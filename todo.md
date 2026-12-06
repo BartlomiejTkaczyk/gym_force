@@ -1,0 +1,68 @@
+# Fundamenty kodu — do zrobienia
+
+Tymczasowa lista plików, które muszą istnieć, żeby pierwszy Area dało się
+napisać zgodnie z `docs/architecture/`. Odhaczamy na bieżąco; po skończeniu
+plik można usunąć.
+
+Ścieżki z gwiazdką (*) to propozycja — dokumenty wskazują tam tylko folder
+albo samo istnienie elementu.
+
+## Do ustalenia przed kodem
+
+Dokumenty nie precyzują, gdzie leżą te elementy. Po ustaleniu dopisać
+do `structure.md`.
+
+- [x] Wspólny logger (Talker) — w którym module?
+  → `shared/logging/app_log.dart`, opisane w `structure.md`, „Dependency injection"
+
+## `core/`
+
+- [x] `core/result/result.dart` — `Result<T>`, `Ok<T>`, `Err<T>`
+  (`error-handling.md`, „Wynik operacji")
+- [x] `core/errors/app_error.dart` — `AppError` oraz `NetworkError`,
+  `TimeoutError`, `UnauthorizedError`, `StorageError`, `StorageFullError`,
+  `ConstraintViolationError`, `ConflictError`, `UnexpectedError`
+  (`error-handling.md`, „Mapowanie błędów")
+
+## `shared/`
+
+- [x] `shared/day_areas/day_area.dart` — kontrakt `DayArea` i wspólny zestaw
+  statusów `DayAreaStatus` (`structure.md`, „Kontrakt Area")
+- [x] `shared/day_areas/day_areas_provider.dart` — `dayAreasProvider`
+- [x] `shared/database/app_database.dart` i `app_database_provider.dart` —
+  `AppDatabase` bez tabel i `appDatabaseProvider` (`structure.md`,
+  „Dane lokalne" i „Dependency injection")
+- [x] `web/sqlite3.wasm` i `web/drift_worker.js` — baza działa w podglądzie
+  w przeglądarce (opis w `CLAUDE.md`, „Drift in the browser")
+- [x] `shared/database/drift_error_mapper.dart` — `mapDriftError`, zamiana
+  wyjątków bazy na `AppError` (`error-handling.md`, „Mapowanie błędów")
+- [x] `shared/logging/app_log.dart` — globalna instancja Talkera `appLog`
+  (`structure.md`, „Dependency injection"; `error-handling.md`, „Logowanie")
+
+## `app/`
+
+- [x] `main.dart` — wywołanie bootstrapu (`structure.md`, „Główne foldery")
+- [x] `app/bootstrap.dart` — `ProviderScope`, obserwator Riverpoda, przekazanie
+  listy Areas (`structure.md`, „Dependency injection" i „Rejestracja Areas").
+  Bazy nie otwiera: Drift robi to przy pierwszym użyciu providera.
+- [x] `app/day_areas.dart` — lista Areas w kolejności Pebbles; na razie pusta
+- [x] `app/health_force_app.dart` — `MaterialApp` z routerem
+  (`structure.md`, tabela folderów)
+- [x] `app/routing/app_router.dart` i `routes.dart` — `/home` i `/home/<areaId>`
+  (`structure.md`, tabela folderów)
+
+## `features/home/`
+
+- [ ] `screens/home_screen.dart` — `HomeScreen` (`naming.md`, słownik)
+  - [x] API dla routera: `selectedAreaId` i `onAreaSelected`
+  - [ ] zawartość — na razie pusty `Scaffold`
+- [ ] `screens/layouts/home/home_layout.dart` — kompozycja Home
+  (`structure.md`, „Ekrany i layouty")
+- [ ] Widget `Pebble` * — znacznik statusu Area, w tym czarna kropka przy błędzie
+  (`naming.md`, słownik; `error-handling.md`, „Błędy na Home")
+
+## Poza listą
+
+- Pliki poszczególnych Areas (wizytówka, provider statusu, Tiles) powstaną
+  razem z każdym feature’em.
+- Po powstaniu pierwszych tabel: napisać `docs/architecture/database.md`.

@@ -1,0 +1,57 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:health_force_mockup/app/routing/routes.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
+import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
+import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:talker_flutter/talker_flutter.dart';
+
+part 'app_router.g.dart';
+
+/// Every screen has its own path, so it can be opened from the browser's
+/// address bar during development.
+///
+/// Home has a path per selected Area (`/home`, `/home/<areaId>`). Both routes
+/// build the same page, so selecting an Area changes the path but keeps the
+/// screen.
+@Riverpod(keepAlive: true)
+GoRouter appRouter(Ref ref) {
+  final router = GoRouter(
+    initialLocation: Routes.home,
+    observers: [TalkerRouteObserver(appLog)],
+    redirect: (context, state) => state.uri.path == '/' ? Routes.home : null,
+    routes: [
+      GoRoute(
+        path: Routes.home,
+        pageBuilder: (context, state) => _homePage(context, null),
+      ),
+      GoRoute(
+        path: '${Routes.home}/:areaId',
+        // An unknown Area falls back to plain Home.
+        redirect: (context, state) {
+          final areaId = state.pathParameters['areaId'];
+          final isKnown = ref
+              .read(dayAreasProvider)
+              .any((area) => area.id == areaId);
+          return isKnown ? null : Routes.home;
+        },
+        pageBuilder: (context, state) =>
+            _homePage(context, state.pathParameters['areaId']),
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+}
+
+/// The same key on both Home routes makes the navigator update the page in
+/// place instead of opening a new one.
+Page<void> _homePage(BuildContext context, String? areaId) => NoTransitionPage(
+  key: const ValueKey('home'),
+  child: HomeScreen(
+    selectedAreaId: areaId,
+    onAreaSelected: (id) =>
+        context.go(id == null ? Routes.home : Routes.homeArea(id)),
+  ),
+);

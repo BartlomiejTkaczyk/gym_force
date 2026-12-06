@@ -1,0 +1,18 @@
+# Analyzer configuration: Dart and Flutter lints plus Riverpod lints.
+# Run with `flutter analyze`.
+include: package:flutter_lints/flutter.yaml
+
+# riverpod_lint runs as a native analyzer plugin and resolves its own
+# dependencies; keep its version in step with the `riverpod` package.
+plugins:
+  riverpod_lint: 3.2.0
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**

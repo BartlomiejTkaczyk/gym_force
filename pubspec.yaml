@@ -1,0 +1,72 @@
+name: health_force_mockup
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  # Flutter SDK
+  flutter:
+    sdk: flutter
+
+  # Design library, used instead of package:flutter/material.dart
+  material_ui: ^1.12.0
+
+  # State management
+  flutter_riverpod: ^3.5.0
+  hooks_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  flutter_hooks: ^0.21.4
+
+  # Routing
+  go_router: ^18.1.5
+
+  # Serialization / codegen annotations
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+
+  # Local database
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  # Supplies the directory in which drift_flutter stores the database file.
+  path_provider: ^2.1.6
+  # Defines SqliteException, which the Drift error mapper recognises.
+  sqlite3: ^3.5.2
+
+  # UI
+  cupertino_icons: ^1.0.8
+  fl_chart: ^1.3.2
+  loading_animation_widget: ^1.3.0
+  shimmer: ^4.0.0
+
+  # Utils
+  intl: ^0.20.3
+  uuid: ^4.6.0
+  shared_preferences: ^2.5.6
+  talker: ^5.3.0
+  talker_flutter: ^5.3.0
+  talker_riverpod_logger: ^5.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Testing
+  mocktail: ^1.0.5
+  fake_async: ^1.3.3
+
+  # Linting
+  flutter_lints: ^6.0.0
+  # Riverpod lints are installed as an analyzer plugin in analysis_options.yaml.
+
+  # Code generation
+  build_runner: ^2.17.1
+  json_serializable: ^6.15.2
+  freezed: ^4.0.3
+  riverpod_generator: ^4.0.10
+  drift_dev: ^2.35.3
+
+flutter:
+  uses-material-design: true

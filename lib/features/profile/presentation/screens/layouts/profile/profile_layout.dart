@@ -1,3 +1,4 @@
+import 'package:health_force_mockup/features/profile/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/widgets/profile_card.dart';
 import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
@@ -19,8 +20,10 @@ class ProfileLayout extends StatelessWidget {
     this.profileMissing = false,
     required this.sleepSummary,
     required this.trainingSummary,
+    required this.planSummaries,
     required this.onSleepSettingsOpened,
     required this.onTrainingSettingsOpened,
+    required this.onPlanOpened,
     required this.onBack,
   });
 
@@ -34,8 +37,12 @@ class ProfileLayout extends StatelessWidget {
   /// The training plan of the current week in one line; null until it is
   /// read.
   final String? trainingSummary;
+
+  /// Each plan in one line; a plan not read yet has no line.
+  final Map<TrainingPlanId, String?> planSummaries;
   final VoidCallback onSleepSettingsOpened;
   final VoidCallback onTrainingSettingsOpened;
+  final ValueChanged<TrainingPlanId> onPlanOpened;
   final VoidCallback onBack;
 
   @override
@@ -94,26 +101,21 @@ class ProfileLayout extends StatelessWidget {
                   ),
                 ],
               ),
-              const SettingsGroup(
+              SettingsGroup(
                 title: 'Plany treningowe',
                 note: 'Ćwiczenia, serie, powtórzenia, opisy i filmy.',
                 children: [
-                  LinkRow(
-                    icon: RowIcon(
-                      letter: 'A',
-                      background: AppColors.night900,
-                      foreground: Color(0xFFFFFFFF),
+                  for (final id in TrainingPlanId.values)
+                    LinkRow(
+                      icon: RowIcon(
+                        letter: id.letter,
+                        background: AppColors.night900,
+                        foreground: const Color(0xFFFFFFFF),
+                      ),
+                      label: id.planName,
+                      value: planSummaries[id],
+                      onTap: () => onPlanOpened(id),
                     ),
-                    label: 'Trening A',
-                  ),
-                  LinkRow(
-                    icon: RowIcon(
-                      letter: 'B',
-                      background: AppColors.night900,
-                      foreground: Color(0xFFFFFFFF),
-                    ),
-                    label: 'Trening B',
-                  ),
                 ],
               ),
             ],

@@ -16,6 +16,10 @@ abstract final class AppColors {
   /// Dark accent surfaces.
   static const night900 = Color(0xFF12163A);
 
+  /// Removing something for good.
+  static const danger = Color(0xFFE5484D);
+  static const dangerInk = Color(0xFFB51D14);
+
   /// App background.
   static const mist = Color(0xFFEEF0FA);
 }

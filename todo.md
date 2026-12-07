@@ -99,8 +99,11 @@ Ekrany z makiety `features/06-settings`. Ustalenia:
 - [ ] c) ustawienia Jedzenia: cele dzienne, woda, suplementy
 - [x] d) ustawienia Treningu: plan bieżącego tygodnia — liczba treningów,
   dni i godzina każdego dnia (`/profile/training-settings`)
-- [ ] e) plany A i B: ćwiczenia, serie, powtórzenia, przerwa, opis, film,
-  zdjęcia
+- [x] e1) plany A i B: partie mięśni, ćwiczenia, serie, powtórzenia,
+  przerwa, opis, film, kolejność (`/profile/plans/A`, `/profile/plans/B`);
+  wiersze planów w Profilu pokazują partie i liczbę ćwiczeń
+- [ ] e2) zdjęcia ćwiczeń z podpisami (`image_picker`, tabela
+  `exercise_photos`, pliki w katalogu aplikacji)
 - [ ] f) ustawienia KPI
 
 ## Poza listą

@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/profile_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/sleep_settings_screen.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/training_plan_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/training_settings_screen.dart';
 import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
 import 'package:health_force_mockup/shared/logging/app_log.dart';
@@ -49,6 +51,7 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => ProfileScreen(
           onSleepSettingsOpened: () => context.push(Routes.sleepSettings),
           onTrainingSettingsOpened: () => context.push(Routes.trainingSettings),
+          onPlanOpened: (id) => context.push(Routes.trainingPlan(id.letter)),
           // Opened straight from the address bar, it has nothing under it.
           onBack: () =>
               context.canPop() ? context.pop() : context.go(Routes.home),
@@ -63,6 +66,21 @@ GoRouter appRouter(Ref ref) {
             path: 'training-settings',
             builder: (context, state) =>
                 TrainingSettingsScreen(onBack: context.pop),
+          ),
+          GoRoute(
+            path: 'plans/:letter',
+            // A plan other than A and B falls back to Profile.
+            redirect: (context, state) =>
+                TrainingPlanId.fromLetter(state.pathParameters['letter']) ==
+                    null
+                ? Routes.profile
+                : null,
+            builder: (context, state) => TrainingPlanScreen(
+              planId: TrainingPlanId.fromLetter(
+                state.pathParameters['letter'],
+              )!,
+              onBack: context.pop,
+            ),
           ),
         ],
       ),

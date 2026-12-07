@@ -14,4 +14,7 @@ abstract final class Routes {
 
   /// The training settings, opened from Profile.
   static const trainingSettings = '$profile/training-settings';
+
+  /// The training plan with [letter] ('A' or 'B'), opened from Profile.
+  static String trainingPlan(String letter) => '$profile/plans/$letter';
 }

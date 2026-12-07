@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/profile/presentation/formatters/sleep_settings_format.dart';
+import 'package:health_force_mockup/features/profile/presentation/formatters/training_plan_format.dart';
 import 'package:health_force_mockup/features/profile/presentation/formatters/training_week_format.dart';
 import 'package:health_force_mockup/features/profile/presentation/providers/user_profile_provider.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/layouts/profile/profile_layout.dart';
 import 'package:health_force_mockup/features/profile/presentation/view_models/sleep_settings_view_model.dart';
+import 'package:health_force_mockup/features/profile/presentation/view_models/training_plan_view_model.dart';
 import 'package:health_force_mockup/features/profile/presentation/view_models/training_week_view_model.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,17 +14,20 @@ import 'package:material_ui/material_ui.dart';
 /// Profile: who the user is and the way to the settings of each Area and to
 /// the training plans.
 ///
-/// The callbacks open the settings screens; [onBack] leaves the screen.
+/// The callbacks open the settings screens and the plans; [onBack] leaves
+/// the screen.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({
     super.key,
     required this.onSleepSettingsOpened,
     required this.onTrainingSettingsOpened,
+    required this.onPlanOpened,
     required this.onBack,
   });
 
   final VoidCallback onSleepSettingsOpened;
   final VoidCallback onTrainingSettingsOpened;
+  final ValueChanged<TrainingPlanId> onPlanOpened;
   final VoidCallback onBack;
 
   @override
@@ -31,6 +37,13 @@ class ProfileScreen extends ConsumerWidget {
     final known = profile.value;
     final sleepSettings = ref.watch(sleepSettingsViewModelProvider).value;
     final trainingWeek = ref.watch(trainingWeekViewModelProvider).value;
+    final planSummaries = {
+      for (final id in TrainingPlanId.values)
+        id: switch (ref.watch(trainingPlanViewModelProvider(id)).value) {
+          final plan? => formatTrainingPlan(plan),
+          null => null,
+        },
+    };
 
     return Scaffold(
       backgroundColor: AppColors.mist,
@@ -44,7 +57,9 @@ class ProfileScreen extends ConsumerWidget {
             ? null
             : formatTrainingWeek(trainingWeek),
         onSleepSettingsOpened: onSleepSettingsOpened,
+        planSummaries: planSummaries,
         onTrainingSettingsOpened: onTrainingSettingsOpened,
+        onPlanOpened: onPlanOpened,
         onBack: onBack,
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
+import 'package:health_force_mockup/shared/database/tables/plan_tables.dart';
 import 'package:health_force_mockup/shared/database/tables/profile_tables.dart';
 import 'package:health_force_mockup/shared/database/tables/sleep_tables.dart';
 import 'package:health_force_mockup/shared/database/tables/training_tables.dart';
@@ -10,14 +11,21 @@ part 'app_database.g.dart';
 
 /// The app's local database.
 @DriftDatabase(
-  tables: [UserProfiles, SleepSettings, TrainingWeeks, TrainingDays],
+  tables: [
+    UserProfiles,
+    SleepSettings,
+    TrainingWeeks,
+    TrainingDays,
+    TrainingPlans,
+    PlanExercises,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   /// Opens the database file. Tests pass their own [executor].
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -29,6 +37,10 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await migrator.createTable(trainingWeeks);
         await migrator.createTable(trainingDays);
+      }
+      if (from < 5) {
+        await migrator.createTable(trainingPlans);
+        await migrator.createTable(planExercises);
       }
     },
     // SQLite ignores foreign keys unless asked to check them.

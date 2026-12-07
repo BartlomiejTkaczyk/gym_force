@@ -64,6 +64,11 @@ Plan treningów jest ustalany na każdy tydzień osobno (`training_weeks`,
 `training_days`). Tydzień bez wiersza przejmuje plan ostatniego wcześniej
 ustawionego tygodnia.
 
+Plany treningowe A i B (`training_plans`, `plan_exercises`) zapisujemy
+w całości: ćwiczenia są aktualizowane w miejscu po `id`, a usunięte
+z planu znikają z tabeli. Plan bez wiersza nie ma jeszcze partii mięśni ani
+ćwiczeń.
+
 ## Migracje
 
 `AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu

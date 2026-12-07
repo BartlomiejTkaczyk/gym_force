@@ -29,7 +29,7 @@ Wiersze Drifta nie wychodzą poza infrastrukturę: repozytorium zwraca encje.
 | Dane | Zapis | Przykład |
 |---|---|---|
 | Element listy | `id`: tekst, UUID tworzony w aplikacji | suplement, ćwiczenie |
-| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Snu |
+| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Snu i Jedzenia |
 | Chwila w czasie | `DateTime` Drifta, sufiks `At` | `updatedAt` |
 | Data kalendarzowa | tekst `RRRR-MM-DD`, sufiks `Date`, przez `CalendarDateConverter` | `weekStartDate` |
 | Godzina dnia | minuty od północy, sufiks `MinuteOfDay` | 18:00 → `1080` |

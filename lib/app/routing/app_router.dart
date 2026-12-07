@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
 import 'package:health_force_mockup/features/profile/domain/entities/training_plan.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/food_settings_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/profile_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/sleep_settings_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/training_plan_screen.dart';
@@ -50,6 +51,7 @@ GoRouter appRouter(Ref ref) {
         path: Routes.profile,
         builder: (context, state) => ProfileScreen(
           onSleepSettingsOpened: () => context.push(Routes.sleepSettings),
+          onFoodSettingsOpened: () => context.push(Routes.foodSettings),
           onTrainingSettingsOpened: () => context.push(Routes.trainingSettings),
           onPlanOpened: (id) => context.push(Routes.trainingPlan(id.letter)),
           // Opened straight from the address bar, it has nothing under it.
@@ -61,6 +63,11 @@ GoRouter appRouter(Ref ref) {
             path: 'sleep-settings',
             builder: (context, state) =>
                 SleepSettingsScreen(onBack: context.pop),
+          ),
+          GoRoute(
+            path: 'food-settings',
+            builder: (context, state) =>
+                FoodSettingsScreen(onBack: context.pop),
           ),
           GoRoute(
             path: 'training-settings',

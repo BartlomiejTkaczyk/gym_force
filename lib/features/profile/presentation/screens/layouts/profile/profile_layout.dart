@@ -19,9 +19,11 @@ class ProfileLayout extends StatelessWidget {
     required this.profile,
     this.profileMissing = false,
     required this.sleepSummary,
+    required this.foodSummary,
     required this.trainingSummary,
     required this.planSummaries,
     required this.onSleepSettingsOpened,
+    required this.onFoodSettingsOpened,
     required this.onTrainingSettingsOpened,
     required this.onPlanOpened,
     required this.onBack,
@@ -34,6 +36,9 @@ class ProfileLayout extends StatelessWidget {
   /// The sleep settings in one line; null until they are read.
   final String? sleepSummary;
 
+  /// The daily food goals in one line; null until they are read.
+  final String? foodSummary;
+
   /// The training plan of the current week in one line; null until it is
   /// read.
   final String? trainingSummary;
@@ -41,6 +46,7 @@ class ProfileLayout extends StatelessWidget {
   /// Each plan in one line; a plan not read yet has no line.
   final Map<TrainingPlanId, String?> planSummaries;
   final VoidCallback onSleepSettingsOpened;
+  final VoidCallback onFoodSettingsOpened;
   final VoidCallback onTrainingSettingsOpened;
   final ValueChanged<TrainingPlanId> onPlanOpened;
   final VoidCallback onBack;
@@ -73,13 +79,15 @@ class ProfileLayout extends StatelessWidget {
                     value: sleepSummary,
                     onTap: onSleepSettingsOpened,
                   ),
-                  const LinkRow(
-                    icon: RowIcon(
+                  LinkRow(
+                    icon: const RowIcon(
                       icon: Icons.restaurant,
                       background: Color(0xFFF6CDA4),
                       foreground: Color(0xFF67351A),
                     ),
                     label: 'Jedzenie',
+                    value: foodSummary,
+                    onTap: onFoodSettingsOpened,
                   ),
                   LinkRow(
                     icon: const RowIcon(

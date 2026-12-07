@@ -96,7 +96,9 @@ Ekrany z makiety `features/06-settings`. Ustalenia:
   na Home (`/profile`). Wiersze jeszcze niczego nie otwierają.
 - [x] b) ustawienia Snu: cel snu, czas zasypiania
   (`/profile/sleep-settings`); wiersz Sen w Profilu pokazuje wartości
-- [ ] c) ustawienia Jedzenia: cele dzienne, woda, suplementy
+- [x] c) ustawienia Jedzenia: cele dzienne, woda, suplementy
+  (`/profile/food-settings`, schemat w wersji 7); wiersz Jedzenie
+  w Profilu pokazuje wartości
 - [x] d) ustawienia Treningu: plan bieżącego tygodnia — liczba treningów,
   dni i godzina każdego dnia (`/profile/training-settings`)
 - [x] e1) plany A i B: partie mięśni, ćwiczenia, serie, powtórzenia,

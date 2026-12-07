@@ -9,6 +9,9 @@ class SteppedRange {
   final int max;
   final int step;
 
+  /// Whether [value] is in the range.
+  bool contains(int value) => value >= min && value <= max;
+
   /// [value] moved into the range.
   int clamp(int value) => value.clamp(min, max);
 

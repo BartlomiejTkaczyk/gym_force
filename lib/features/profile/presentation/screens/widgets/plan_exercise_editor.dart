@@ -1,5 +1,6 @@
 import 'package:health_force_mockup/features/profile/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/profile/presentation/formatters/training_plan_format.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/widgets/exercise_photos_field.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:health_force_mockup/shared/ui/settings/number_stepper.dart';
 import 'package:health_force_mockup/shared/ui/settings/settings_text_area.dart';
@@ -20,6 +21,8 @@ class PlanExerciseEditor extends StatelessWidget {
     required this.onMovedUp,
     required this.onMovedDown,
     required this.onRemoved,
+    required this.onPhotosAdded,
+    required this.onPhotoReplaced,
   });
 
   final PlanExercise exercise;
@@ -42,16 +45,17 @@ class PlanExerciseEditor extends StatelessWidget {
   final VoidCallback? onMovedDown;
   final VoidCallback onRemoved;
 
+  /// Called to pick photos to add; the exercise has room for one at least.
+  final VoidCallback onPhotosAdded;
+
+  /// Called with the id of the photo to swap for another.
+  final ValueChanged<String> onPhotoReplaced;
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      _Header(
-        exercise: exercise,
-        number: number,
-        open: open,
-        onTap: onToggled,
-      ),
+      _Header(exercise: exercise, number: number, open: open, onTap: onToggled),
       if (open)
         ColoredBox(
           color: const Color(0x59FFFFFF),
@@ -64,6 +68,8 @@ class PlanExerciseEditor extends StatelessWidget {
               onMovedUp: onMovedUp,
               onMovedDown: onMovedDown,
               onRemoved: onRemoved,
+              onPhotosAdded: onPhotosAdded,
+              onPhotoReplaced: onPhotoReplaced,
             ),
           ),
         ),
@@ -198,6 +204,8 @@ class _Fields extends StatelessWidget {
     required this.onMovedUp,
     required this.onMovedDown,
     required this.onRemoved,
+    required this.onPhotosAdded,
+    required this.onPhotoReplaced,
   });
 
   final PlanExercise exercise;
@@ -206,6 +214,8 @@ class _Fields extends StatelessWidget {
   final VoidCallback? onMovedUp;
   final VoidCallback? onMovedDown;
   final VoidCallback onRemoved;
+  final VoidCallback onPhotosAdded;
+  final ValueChanged<String> onPhotoReplaced;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -258,6 +268,15 @@ class _Fields extends StatelessWidget {
           format: formatRest,
           onChanged: (seconds) => onChanged((e) => e.withRest(seconds)),
         ),
+      ),
+      ExercisePhotosField(
+        exerciseName: exercise.name,
+        photos: exercise.photos,
+        onAdded: onPhotosAdded,
+        onReplaced: onPhotoReplaced,
+        onCaptionChanged: (photoId, caption) =>
+            onChanged((e) => e.withPhotoCaption(photoId, caption)),
+        onRemoved: (photoId) => onChanged((e) => e.withPhotoRemoved(photoId)),
       ),
       _Labeled(
         label: 'Jak wykonać – każdy krok w osobnej linii',

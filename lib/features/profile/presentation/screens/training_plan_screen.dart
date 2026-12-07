@@ -4,6 +4,7 @@ import 'package:health_force_mockup/features/profile/domain/entities/training_pl
 import 'package:health_force_mockup/features/profile/presentation/screens/layouts/training_plan/training_plan_layout.dart';
 import 'package:health_force_mockup/features/profile/presentation/view_models/training_plan_view_model.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:health_force_mockup/shared/ui/pick_photos.dart';
 import 'package:health_force_mockup/shared/ui/remove_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,6 +50,19 @@ class TrainingPlanScreen extends HookConsumerWidget {
       await store(viewModel.removeExercise(exercise.id));
     }
 
+    Future<void> addPhotos(PlanExercise exercise) async {
+      if (exercise.photosLeft < 1) return;
+      final images = await pickPhotos(limit: exercise.photosLeft);
+      if (images.isEmpty) return;
+      await store(viewModel.addPhotos(exercise.id, images));
+    }
+
+    Future<void> replacePhoto(String exerciseId, String photoId) async {
+      final images = await pickPhotos(limit: 1);
+      if (images.isEmpty) return;
+      await store(viewModel.replacePhoto(exerciseId, photoId, images.first));
+    }
+
     return Scaffold(
       backgroundColor: AppColors.mist,
       body: TrainingPlanLayout(
@@ -73,6 +87,8 @@ class TrainingPlanScreen extends HookConsumerWidget {
           addedExerciseId.value = added.id;
           store(added.saved);
         },
+        onPhotosAdded: addPhotos,
+        onPhotoReplaced: replacePhoto,
         onRetry: () => ref.invalidate(provider),
         onBack: onBack,
       ),

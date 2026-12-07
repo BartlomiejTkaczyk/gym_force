@@ -51,3 +51,30 @@ class PlanExercises extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// The photos of the exercises, in the order of the exercise's gallery.
+///
+/// The picture itself is stored here, already made smaller when picked.
+/// Lists read only the other columns and load a picture when it is shown.
+@DataClassName('ExercisePhotoRow')
+class ExercisePhotos extends Table {
+  /// A UUID. A photo swapped for another gets a new id.
+  TextColumn get id => text()();
+
+  TextColumn get exerciseId =>
+      text().references(PlanExercises, #id, onDelete: KeyAction.cascade)();
+
+  /// The place in the gallery, from 0.
+  IntColumn get position => integer()();
+
+  /// What the photo shows; empty when not described.
+  TextColumn get caption => text()();
+
+  /// The picture, usually a JPEG.
+  BlobColumn get image => blob()();
+
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}

@@ -2104,6 +2104,431 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExerciseRow> {
   }
 }
 
+class $ExercisePhotosTable extends ExercisePhotos
+    with TableInfo<$ExercisePhotosTable, ExercisePhotoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExercisePhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _exerciseIdMeta = const VerificationMeta(
+    'exerciseId',
+  );
+  @override
+  late final GeneratedColumn<String> exerciseId = GeneratedColumn<String>(
+    'exercise_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plan_exercises (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _captionMeta = const VerificationMeta(
+    'caption',
+  );
+  @override
+  late final GeneratedColumn<String> caption = GeneratedColumn<String>(
+    'caption',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _imageMeta = const VerificationMeta('image');
+  @override
+  late final GeneratedColumn<Uint8List> image = GeneratedColumn<Uint8List>(
+    'image',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    exerciseId,
+    position,
+    caption,
+    image,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exercise_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExercisePhotoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('exercise_id')) {
+      context.handle(
+        _exerciseIdMeta,
+        exerciseId.isAcceptableOrUnknown(data['exercise_id']!, _exerciseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_exerciseIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('caption')) {
+      context.handle(
+        _captionMeta,
+        caption.isAcceptableOrUnknown(data['caption']!, _captionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_captionMeta);
+    }
+    if (data.containsKey('image')) {
+      context.handle(
+        _imageMeta,
+        image.isAcceptableOrUnknown(data['image']!, _imageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_imageMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExercisePhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExercisePhotoRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      exerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exercise_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      caption: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}caption'],
+      )!,
+      image: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}image'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExercisePhotosTable createAlias(String alias) {
+    return $ExercisePhotosTable(attachedDatabase, alias);
+  }
+}
+
+class ExercisePhotoRow extends DataClass
+    implements Insertable<ExercisePhotoRow> {
+  /// A UUID. A photo swapped for another gets a new id.
+  final String id;
+  final String exerciseId;
+
+  /// The place in the gallery, from 0.
+  final int position;
+
+  /// What the photo shows; empty when not described.
+  final String caption;
+
+  /// The picture, usually a JPEG.
+  final Uint8List image;
+  final DateTime updatedAt;
+  const ExercisePhotoRow({
+    required this.id,
+    required this.exerciseId,
+    required this.position,
+    required this.caption,
+    required this.image,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['exercise_id'] = Variable<String>(exerciseId);
+    map['position'] = Variable<int>(position);
+    map['caption'] = Variable<String>(caption);
+    map['image'] = Variable<Uint8List>(image);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ExercisePhotosCompanion toCompanion(bool nullToAbsent) {
+    return ExercisePhotosCompanion(
+      id: Value(id),
+      exerciseId: Value(exerciseId),
+      position: Value(position),
+      caption: Value(caption),
+      image: Value(image),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ExercisePhotoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExercisePhotoRow(
+      id: serializer.fromJson<String>(json['id']),
+      exerciseId: serializer.fromJson<String>(json['exerciseId']),
+      position: serializer.fromJson<int>(json['position']),
+      caption: serializer.fromJson<String>(json['caption']),
+      image: serializer.fromJson<Uint8List>(json['image']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'exerciseId': serializer.toJson<String>(exerciseId),
+      'position': serializer.toJson<int>(position),
+      'caption': serializer.toJson<String>(caption),
+      'image': serializer.toJson<Uint8List>(image),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ExercisePhotoRow copyWith({
+    String? id,
+    String? exerciseId,
+    int? position,
+    String? caption,
+    Uint8List? image,
+    DateTime? updatedAt,
+  }) => ExercisePhotoRow(
+    id: id ?? this.id,
+    exerciseId: exerciseId ?? this.exerciseId,
+    position: position ?? this.position,
+    caption: caption ?? this.caption,
+    image: image ?? this.image,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ExercisePhotoRow copyWithCompanion(ExercisePhotosCompanion data) {
+    return ExercisePhotoRow(
+      id: data.id.present ? data.id.value : this.id,
+      exerciseId: data.exerciseId.present
+          ? data.exerciseId.value
+          : this.exerciseId,
+      position: data.position.present ? data.position.value : this.position,
+      caption: data.caption.present ? data.caption.value : this.caption,
+      image: data.image.present ? data.image.value : this.image,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExercisePhotoRow(')
+          ..write('id: $id, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('position: $position, ')
+          ..write('caption: $caption, ')
+          ..write('image: $image, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    exerciseId,
+    position,
+    caption,
+    $driftBlobEquality.hash(image),
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExercisePhotoRow &&
+          other.id == this.id &&
+          other.exerciseId == this.exerciseId &&
+          other.position == this.position &&
+          other.caption == this.caption &&
+          $driftBlobEquality.equals(other.image, this.image) &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ExercisePhotosCompanion extends UpdateCompanion<ExercisePhotoRow> {
+  final Value<String> id;
+  final Value<String> exerciseId;
+  final Value<int> position;
+  final Value<String> caption;
+  final Value<Uint8List> image;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ExercisePhotosCompanion({
+    this.id = const Value.absent(),
+    this.exerciseId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.caption = const Value.absent(),
+    this.image = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExercisePhotosCompanion.insert({
+    required String id,
+    required String exerciseId,
+    required int position,
+    required String caption,
+    required Uint8List image,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       exerciseId = Value(exerciseId),
+       position = Value(position),
+       caption = Value(caption),
+       image = Value(image);
+  static Insertable<ExercisePhotoRow> custom({
+    Expression<String>? id,
+    Expression<String>? exerciseId,
+    Expression<int>? position,
+    Expression<String>? caption,
+    Expression<Uint8List>? image,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (exerciseId != null) 'exercise_id': exerciseId,
+      if (position != null) 'position': position,
+      if (caption != null) 'caption': caption,
+      if (image != null) 'image': image,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExercisePhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? exerciseId,
+    Value<int>? position,
+    Value<String>? caption,
+    Value<Uint8List>? image,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ExercisePhotosCompanion(
+      id: id ?? this.id,
+      exerciseId: exerciseId ?? this.exerciseId,
+      position: position ?? this.position,
+      caption: caption ?? this.caption,
+      image: image ?? this.image,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (exerciseId.present) {
+      map['exercise_id'] = Variable<String>(exerciseId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (caption.present) {
+      map['caption'] = Variable<String>(caption.value);
+    }
+    if (image.present) {
+      map['image'] = Variable<Uint8List>(image.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExercisePhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('position: $position, ')
+          ..write('caption: $caption, ')
+          ..write('image: $image, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2113,6 +2538,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TrainingDaysTable trainingDays = $TrainingDaysTable(this);
   late final $TrainingPlansTable trainingPlans = $TrainingPlansTable(this);
   late final $PlanExercisesTable planExercises = $PlanExercisesTable(this);
+  late final $ExercisePhotosTable exercisePhotos = $ExercisePhotosTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2124,6 +2550,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     trainingDays,
     trainingPlans,
     planExercises,
+    exercisePhotos,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2140,6 +2567,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('plan_exercises', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'plan_exercises',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('exercise_photos', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -3423,6 +3857,24 @@ final class $$PlanExercisesTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static MultiTypedResultKey<$ExercisePhotosTable, List<ExercisePhotoRow>>
+  _exercisePhotosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.exercisePhotos,
+    aliasName: 'plan_exercises__id__exercise_photos__exercise_id',
+  );
+
+  $$ExercisePhotosTableProcessedTableManager get exercisePhotosRefs {
+    final manager = $$ExercisePhotosTableTableManager(
+      $_db,
+      $_db.exercisePhotos,
+    ).filter((f) => f.exerciseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_exercisePhotosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$PlanExercisesTableFilterComposer
@@ -3500,6 +3952,31 @@ class $$PlanExercisesTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> exercisePhotosRefs(
+    Expression<bool> Function($$ExercisePhotosTableFilterComposer f) f,
+  ) {
+    final $$ExercisePhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.exercisePhotos,
+      getReferencedColumn: (t) => t.exerciseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisePhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.exercisePhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -3641,6 +4118,31 @@ class $$PlanExercisesTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> exercisePhotosRefs<T extends Object>(
+    Expression<T> Function($$ExercisePhotosTableAnnotationComposer a) f,
+  ) {
+    final $$ExercisePhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.exercisePhotos,
+      getReferencedColumn: (t) => t.exerciseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisePhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.exercisePhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PlanExercisesTableTableManager
@@ -3656,7 +4158,7 @@ class $$PlanExercisesTableTableManager
           $$PlanExercisesTableUpdateCompanionBuilder,
           (PlanExerciseRow, $$PlanExercisesTableReferences),
           PlanExerciseRow,
-          PrefetchHooks Function({bool planId})
+          PrefetchHooks Function({bool planId, bool exercisePhotosRefs})
         > {
   $$PlanExercisesTableTableManager(_$AppDatabase db, $PlanExercisesTable table)
     : super(
@@ -3729,7 +4231,373 @@ class $$PlanExercisesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({planId = false}) {
+          prefetchHooksCallback:
+              ({planId = false, exercisePhotosRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (exercisePhotosRefs) db.exercisePhotos,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (planId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.planId,
+                            referencedTable: $$PlanExercisesTableReferences
+                                ._planIdTable(db),
+                            referencedColumn: $$PlanExercisesTableReferences
+                                ._planIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (exercisePhotosRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PlanExerciseRow,
+                          $PlanExercisesTable,
+                          ExercisePhotoRow,
+                          $ExercisePhotosTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PlanExercisesTableReferences
+                              ._exercisePhotosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PlanExercisesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).exercisePhotosRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'exercise_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PlanExercisesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanExercisesTable,
+      PlanExerciseRow,
+      $$PlanExercisesTableFilterComposer,
+      $$PlanExercisesTableOrderingComposer,
+      $$PlanExercisesTableAnnotationComposer,
+      $$PlanExercisesTableCreateCompanionBuilder,
+      $$PlanExercisesTableUpdateCompanionBuilder,
+      (PlanExerciseRow, $$PlanExercisesTableReferences),
+      PlanExerciseRow,
+      PrefetchHooks Function({bool planId, bool exercisePhotosRefs})
+    >;
+typedef $$ExercisePhotosTableCreateCompanionBuilder =
+    ExercisePhotosCompanion Function({
+      required String id,
+      required String exerciseId,
+      required int position,
+      required String caption,
+      required Uint8List image,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ExercisePhotosTableUpdateCompanionBuilder =
+    ExercisePhotosCompanion Function({
+      Value<String> id,
+      Value<String> exerciseId,
+      Value<int> position,
+      Value<String> caption,
+      Value<Uint8List> image,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$ExercisePhotosTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $ExercisePhotosTable, ExercisePhotoRow> {
+  $$ExercisePhotosTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PlanExercisesTable _exerciseIdTable(_$AppDatabase db) => db
+      .planExercises
+      .createAlias('exercise_photos__exercise_id__plan_exercises__id');
+
+  $$PlanExercisesTableProcessedTableManager get exerciseId {
+    final $_column = $_itemColumn<String>('exercise_id')!;
+
+    final manager = $$PlanExercisesTableTableManager(
+      $_db,
+      $_db.planExercises,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_exerciseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExercisePhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $ExercisePhotosTable> {
+  $$ExercisePhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get caption => $composableBuilder(
+    column: $table.caption,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get image => $composableBuilder(
+    column: $table.image,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PlanExercisesTableFilterComposer get exerciseId {
+    final $$PlanExercisesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.planExercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanExercisesTableFilterComposer(
+            $db: $db,
+            $table: $db.planExercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExercisePhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExercisePhotosTable> {
+  $$ExercisePhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get caption => $composableBuilder(
+    column: $table.caption,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get image => $composableBuilder(
+    column: $table.image,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PlanExercisesTableOrderingComposer get exerciseId {
+    final $$PlanExercisesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.planExercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanExercisesTableOrderingComposer(
+            $db: $db,
+            $table: $db.planExercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExercisePhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExercisePhotosTable> {
+  $$ExercisePhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get caption =>
+      $composableBuilder(column: $table.caption, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get image =>
+      $composableBuilder(column: $table.image, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PlanExercisesTableAnnotationComposer get exerciseId {
+    final $$PlanExercisesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.planExercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanExercisesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planExercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExercisePhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExercisePhotosTable,
+          ExercisePhotoRow,
+          $$ExercisePhotosTableFilterComposer,
+          $$ExercisePhotosTableOrderingComposer,
+          $$ExercisePhotosTableAnnotationComposer,
+          $$ExercisePhotosTableCreateCompanionBuilder,
+          $$ExercisePhotosTableUpdateCompanionBuilder,
+          (ExercisePhotoRow, $$ExercisePhotosTableReferences),
+          ExercisePhotoRow,
+          PrefetchHooks Function({bool exerciseId})
+        > {
+  $$ExercisePhotosTableTableManager(
+    _$AppDatabase db,
+    $ExercisePhotosTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExercisePhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExercisePhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExercisePhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> exerciseId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> caption = const Value.absent(),
+                Value<Uint8List> image = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExercisePhotosCompanion(
+                id: id,
+                exerciseId: exerciseId,
+                position: position,
+                caption: caption,
+                image: image,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String exerciseId,
+                required int position,
+                required String caption,
+                required Uint8List image,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExercisePhotosCompanion.insert(
+                id: id,
+                exerciseId: exerciseId,
+                position: position,
+                caption: caption,
+                image: image,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExercisePhotosTable, ExercisePhotoRow>(table),
+                  $$ExercisePhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({exerciseId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -3749,14 +4617,14 @@ class $$PlanExercisesTableTableManager
                       dynamic
                     >
                   >(state) {
-                    if (planId) {
+                    if (exerciseId) {
                       state = state.withJoin(
                         currentTable: table,
-                        currentColumn: table.planId,
-                        referencedTable: $$PlanExercisesTableReferences
-                            ._planIdTable(db),
-                        referencedColumn: $$PlanExercisesTableReferences
-                            ._planIdTable(db)
+                        currentColumn: table.exerciseId,
+                        referencedTable: $$ExercisePhotosTableReferences
+                            ._exerciseIdTable(db),
+                        referencedColumn: $$ExercisePhotosTableReferences
+                            ._exerciseIdTable(db)
                             .id,
                       ) as T;
                     }
@@ -3772,19 +4640,19 @@ class $$PlanExercisesTableTableManager
       );
 }
 
-typedef $$PlanExercisesTableProcessedTableManager =
+typedef $$ExercisePhotosTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $PlanExercisesTable,
-      PlanExerciseRow,
-      $$PlanExercisesTableFilterComposer,
-      $$PlanExercisesTableOrderingComposer,
-      $$PlanExercisesTableAnnotationComposer,
-      $$PlanExercisesTableCreateCompanionBuilder,
-      $$PlanExercisesTableUpdateCompanionBuilder,
-      (PlanExerciseRow, $$PlanExercisesTableReferences),
-      PlanExerciseRow,
-      PrefetchHooks Function({bool planId})
+      $ExercisePhotosTable,
+      ExercisePhotoRow,
+      $$ExercisePhotosTableFilterComposer,
+      $$ExercisePhotosTableOrderingComposer,
+      $$ExercisePhotosTableAnnotationComposer,
+      $$ExercisePhotosTableCreateCompanionBuilder,
+      $$ExercisePhotosTableUpdateCompanionBuilder,
+      (ExercisePhotoRow, $$ExercisePhotosTableReferences),
+      ExercisePhotoRow,
+      PrefetchHooks Function({bool exerciseId})
     >;
 
 class $AppDatabaseManager {
@@ -3802,4 +4670,6 @@ class $AppDatabaseManager {
       $$TrainingPlansTableTableManager(_db, _db.trainingPlans);
   $$PlanExercisesTableTableManager get planExercises =>
       $$PlanExercisesTableTableManager(_db, _db.planExercises);
+  $$ExercisePhotosTableTableManager get exercisePhotos =>
+      $$ExercisePhotosTableTableManager(_db, _db.exercisePhotos);
 }

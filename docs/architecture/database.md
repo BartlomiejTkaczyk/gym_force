@@ -37,7 +37,7 @@ Wiersze Drifta nie wychodzą poza infrastrukturę: repozytorium zwraca encje.
 | Zbiór dni tygodnia | maska bitów, poniedziałek to bit 0 | pn., śr., pt. → `0b10101` |
 | Ułamek | liczba całkowita w mniejszej jednostce, jednostka w nazwie | 0,5 kg → `toleranceGrams = 500` |
 | Zamknięty zestaw wartości | nazwa wartości enuma (`textEnum`) | `'scoop'` |
-| Plik, np. zdjęcie | ścieżka względna do katalogu aplikacji | — |
+| Zdjęcie | `BlobColumn`, obraz zmniejszony przy wyborze | zdjęcie ćwiczenia |
 | Kolejność na liście | `position`: liczba | — |
 
 - UUID nie zderza się z rekordami z innego urządzenia przy synchronizacji.
@@ -45,7 +45,9 @@ Wiersze Drifta nie wychodzą poza infrastrukturę: repozytorium zwraca encje.
 - Ułamki jako liczby całkowite porównujemy bez błędów zaokrągleń.
 - Nazwa wartości enuma nie zmienia znaczenia, gdy zmieni się kolejność
   wartości w kodzie.
-- Plików nie trzymamy w bazie.
+- Zdjęcia w bazie działają tak samo na telefonie i w przeglądarce i znikają
+  razem ze swoim wierszem. Zapytania list nie czytają kolumny z obrazem;
+  obraz wczytujemy osobno, gdy jest pokazywany.
 
 Każda tabela ma kolumnę `updatedAt`, potrzebną później synchronizacji.
 Repozytorium ustawia ją przy każdym zapisie.
@@ -67,7 +69,9 @@ ustawionego tygodnia.
 Plany treningowe A i B (`training_plans`, `plan_exercises`) zapisujemy
 w całości: ćwiczenia są aktualizowane w miejscu po `id`, a usunięte
 z planu znikają z tabeli. Plan bez wiersza nie ma jeszcze partii mięśni ani
-ćwiczeń.
+ćwiczeń. Zdjęcia ćwiczeń (`exercise_photos`, najwyżej 6 na ćwiczenie)
+zapisujemy tak samo; zdjęcie podmienione na inne dostaje nowe `id`, więc raz
+wczytany obraz się nie zmienia.
 
 ## Migracje
 

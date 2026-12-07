@@ -102,8 +102,8 @@ Ekrany z makiety `features/06-settings`. Ustalenia:
 - [x] e1) plany A i B: partie mięśni, ćwiczenia, serie, powtórzenia,
   przerwa, opis, film, kolejność (`/profile/plans/A`, `/profile/plans/B`);
   wiersze planów w Profilu pokazują partie i liczbę ćwiczeń
-- [ ] e2) zdjęcia ćwiczeń z podpisami (`image_picker`, tabela
-  `exercise_photos`, pliki w katalogu aplikacji)
+- [x] e2) zdjęcia ćwiczeń z podpisami: z galerii (`image_picker`), najwyżej
+  6 na ćwiczenie, zapisane w bazie (`exercise_photos`)
 - [ ] f) ustawienia KPI
 
 ## Poza listą

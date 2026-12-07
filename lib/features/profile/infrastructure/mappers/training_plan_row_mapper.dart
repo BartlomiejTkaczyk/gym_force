@@ -5,24 +5,23 @@ import 'package:health_force_mockup/shared/database/app_database.dart';
 /// Turns a stored plan into the domain model.
 extension TrainingPlanRowMapper on TrainingPlanRow {
   /// The plan with its [exercises], already in their order.
-  TrainingPlan toDomain(TrainingPlanId id, List<PlanExerciseRow> exercises) =>
-      TrainingPlan(
-        id: id,
-        focus: focus,
-        exercises: [for (final exercise in exercises) exercise.toDomain()],
-      );
+  TrainingPlan toDomain(TrainingPlanId id, List<PlanExercise> exercises) =>
+      TrainingPlan(id: id, focus: focus, exercises: exercises);
 }
 
 extension PlanExerciseRowMapper on PlanExerciseRow {
-  PlanExercise toDomain() => PlanExercise(
-    id: id,
-    name: name,
-    sets: sets,
-    reps: reps,
-    howTo: howTo,
-    videoUrl: videoUrl,
-    restSeconds: restSeconds,
-  );
+  /// The exercise with its [photos], already in their order.
+  PlanExercise toDomain([List<ExercisePhoto> photos = const []]) =>
+      PlanExercise(
+        id: id,
+        name: name,
+        sets: sets,
+        reps: reps,
+        howTo: howTo,
+        videoUrl: videoUrl,
+        restSeconds: restSeconds,
+        photos: photos,
+      );
 }
 
 /// Turns the domain model into the rows to store.
@@ -51,4 +50,31 @@ extension TrainingPlanToRows on TrainingPlan {
             updatedAt: Value(updatedAt),
           ),
       ];
+}
+
+extension ExercisePhotoToRows on ExercisePhoto {
+  /// The row of a photo just added, with its [image].
+  ExercisePhotosCompanion toNewRow({
+    required String exerciseId,
+    required int position,
+    required Uint8List image,
+    required DateTime updatedAt,
+  }) => ExercisePhotosCompanion.insert(
+    id: id,
+    exerciseId: exerciseId,
+    position: position,
+    caption: caption,
+    image: image,
+    updatedAt: Value(updatedAt),
+  );
+
+  /// The changes to a stored photo; its picture stays.
+  ExercisePhotosCompanion toChangedRow({
+    required int position,
+    required DateTime updatedAt,
+  }) => ExercisePhotosCompanion(
+    position: Value(position),
+    caption: Value(caption),
+    updatedAt: Value(updatedAt),
+  );
 }

@@ -21,6 +21,18 @@ enum TrainingPlanId {
       values.where((id) => id.letter == letter).firstOrNull;
 }
 
+/// A photo of an exercise. The picture itself is read on its own, by [id].
+@freezed
+abstract class ExercisePhoto with _$ExercisePhoto {
+  const factory ExercisePhoto({
+    /// A UUID. A photo swapped for another gets a new id.
+    required String id,
+
+    /// What the photo shows; empty when not described.
+    required String caption,
+  }) = _ExercisePhoto;
+}
+
 /// One exercise of a plan and how it is done.
 @freezed
 abstract class PlanExercise with _$PlanExercise {
@@ -39,6 +51,9 @@ abstract class PlanExercise with _$PlanExercise {
 
     /// The rest between sets.
     required int restSeconds,
+
+    /// In the order of the gallery; [maxPhotos] at most.
+    @Default([]) List<ExercisePhoto> photos,
   }) = _PlanExercise;
 
   const PlanExercise._();
@@ -57,6 +72,11 @@ abstract class PlanExercise with _$PlanExercise {
 
   /// From 15 seconds to 5 minutes, in steps of 15 seconds.
   static const restRange = SteppedRange(min: 15, max: 300, step: 15);
+
+  static const maxPhotos = 6;
+
+  /// How many more photos the exercise can take.
+  int get photosLeft => maxPhotos - photos.length;
 
   /// The steps of [howTo] that have any text.
   List<String> get steps => [
@@ -78,6 +98,28 @@ abstract class PlanExercise with _$PlanExercise {
 
   PlanExercise withRest(int seconds) =>
       copyWith(restSeconds: restRange.clamp(seconds));
+
+  /// The exercise with [added] at the end of the gallery, as many as fit.
+  PlanExercise withPhotosAdded(List<ExercisePhoto> added) =>
+      copyWith(photos: [...photos, ...added.take(photosLeft)]);
+
+  /// The exercise with the photo [id] swapped for [photo], in its place.
+  PlanExercise withPhotoReplaced(String id, ExercisePhoto photo) =>
+      copyWith(photos: [for (final old in photos) old.id == id ? photo : old]);
+
+  PlanExercise withPhotoCaption(String id, String caption) => copyWith(
+    photos: [
+      for (final photo in photos)
+        photo.id == id ? photo.copyWith(caption: caption) : photo,
+    ],
+  );
+
+  PlanExercise withPhotoRemoved(String id) => copyWith(
+    photos: [
+      for (final photo in photos)
+        if (photo.id != id) photo,
+    ],
+  );
 }
 
 /// A training plan: the muscle groups it works and its exercises.

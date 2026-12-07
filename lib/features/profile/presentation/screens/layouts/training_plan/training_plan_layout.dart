@@ -28,6 +28,8 @@ class TrainingPlanLayout extends StatelessWidget {
     required this.onExerciseMoved,
     required this.onExerciseRemoved,
     required this.onExerciseAdded,
+    required this.onPhotosAdded,
+    required this.onPhotoReplaced,
     required this.onRetry,
     required this.onBack,
   });
@@ -60,6 +62,12 @@ class TrainingPlanLayout extends StatelessWidget {
   /// Called with the exercise to remove; asking first is up to the caller.
   final ValueChanged<PlanExercise> onExerciseRemoved;
   final VoidCallback onExerciseAdded;
+
+  /// Called with the exercise to pick photos for.
+  final ValueChanged<PlanExercise> onPhotosAdded;
+
+  /// Called with the exercise's id and the id of the photo to swap.
+  final void Function(String exerciseId, String photoId) onPhotoReplaced;
   final VoidCallback onRetry;
   final VoidCallback onBack;
 
@@ -132,6 +140,9 @@ class TrainingPlanLayout extends StatelessWidget {
                   ? () => onExerciseMoved(exercise.id, 1)
                   : null,
               onRemoved: () => onExerciseRemoved(exercise),
+              onPhotosAdded: () => onPhotosAdded(exercise),
+              onPhotoReplaced: (photoId) =>
+                  onPhotoReplaced(exercise.id, photoId),
             ),
           AddRow(label: 'Dodaj ćwiczenie', onTap: onExerciseAdded),
         ],

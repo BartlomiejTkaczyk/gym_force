@@ -22,6 +22,7 @@ class ProfileLayout extends StatelessWidget {
     required this.profile,
     this.profileMissing = false,
     this.sleepSettings,
+    this.foodSettings,
     required this.onBack,
   });
 
@@ -29,6 +30,7 @@ class ProfileLayout extends StatelessWidget {
   final UserProfile? profile;
   final bool profileMissing;
   final ProfileLink? sleepSettings;
+  final ProfileLink? foodSettings;
   final VoidCallback onBack;
 
   @override
@@ -59,13 +61,15 @@ class ProfileLayout extends StatelessWidget {
                     value: sleepSettings?.summary,
                     onTap: sleepSettings?.onOpened,
                   ),
-                  const LinkRow(
-                    icon: RowIcon(
+                  LinkRow(
+                    icon: const RowIcon(
                       icon: Icons.restaurant,
                       background: Color(0xFFF6CDA4),
                       foreground: Color(0xFF67351A),
                     ),
                     label: 'Jedzenie',
+                    value: foodSettings?.summary,
+                    onTap: foodSettings?.onOpened,
                   ),
                   const LinkRow(
                     icon: RowIcon(

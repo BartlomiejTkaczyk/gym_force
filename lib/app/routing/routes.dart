@@ -11,4 +11,7 @@ abstract final class Routes {
 
   /// The sleep settings, opened from Profile.
   static const sleepSettings = '$profile/sleep-settings';
+
+  /// The food settings, opened from Profile.
+  static const foodSettings = '$profile/food-settings';
 }

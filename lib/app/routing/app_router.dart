@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/food_settings_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/profile_screen.dart';
 import 'package:health_force_mockup/features/sleep/presentation/screens/sleep_settings_screen.dart';
 import 'package:health_force_mockup/features/sleep/presentation/screens/widgets/sleep_settings_summary.dart';
@@ -51,6 +52,7 @@ GoRouter appRouter(Ref ref) {
             summary: const SleepSettingsSummary(),
             onOpened: () => context.push(Routes.sleepSettings),
           ),
+          onFoodSettingsOpened: () => context.push(Routes.foodSettings),
           // Opened straight from the address bar, it has nothing under it.
           onBack: () =>
               context.canPop() ? context.pop() : context.go(Routes.home),
@@ -60,6 +62,11 @@ GoRouter appRouter(Ref ref) {
             path: 'sleep-settings',
             builder: (context, state) =>
                 SleepSettingsScreen(onBack: context.pop),
+          ),
+          GoRoute(
+            path: 'food-settings',
+            builder: (context, state) =>
+                FoodSettingsScreen(onBack: context.pop),
           ),
         ],
       ),

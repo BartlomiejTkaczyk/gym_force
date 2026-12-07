@@ -3,8 +3,8 @@ import 'package:health_force_mockup/shared/theme/app_colors.dart';
 
 /// A soft pastel backdrop with blurred blobs of colour. It gives the glass
 /// surfaces something to blur.
-class HomeBackground extends StatelessWidget {
-  const HomeBackground({super.key});
+class AppBackground extends StatelessWidget {
+  const AppBackground({super.key});
 
   @override
   Widget build(BuildContext context) => const ColoredBox(

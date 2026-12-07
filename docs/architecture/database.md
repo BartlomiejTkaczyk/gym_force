@@ -1,0 +1,79 @@
+# Baza danych
+
+Dane zapisujemy lokalnie w SQLite przez Drift. Aplikacja ma jedną bazę,
+`AppDatabase` w `shared/database/`. Kontrakty repozytoriów i zasady warstw
+opisuje [structure.md](structure.md#dane-lokalne), a błędy
+[error-handling.md](error-handling.md).
+
+## Tabele
+
+Definicje tabel leżą w `shared/database/tables/`, jeden plik na moduł,
+np. `profile_tables.dart`, `sleep_tables.dart`. `AppDatabase` wymienia
+wszystkie tabele, a `shared/` nie importuje feature’ów, dlatego definicje są
+wspólne. Kod, który czyta i zapisuje tabelę, należy do infrastruktury jej
+właściciela: Area albo wspólnego modułu.
+
+| Element | Nazwa | Przykład |
+|---|---|---|
+| Plik | `<moduł>_tables.dart` | `profile_tables.dart` |
+| Klasa tabeli | liczba mnoga | `UserProfiles` |
+| Klasa wiersza | `@DataClassName('<Nazwa>Row')` | `UserProfileRow` |
+| Mapper wiersza | rozszerzenie z `toDomain()` w `infrastructure/mappers/` | `UserProfileRowMapper` |
+
+Klasa wiersza ma sufiks `Row`, żeby nie zderzała się z encją domeny.
+Wiersze Drifta nie wychodzą poza infrastrukturę: repozytorium zwraca encje.
+
+## Kolumny
+
+| Dane | Zapis | Przykład |
+|---|---|---|
+| Element listy | `id`: tekst, UUID tworzony w aplikacji | suplement, ćwiczenie |
+| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Area |
+| Chwila w czasie | `DateTime` Drifta, sufiks `At` | `updatedAt` |
+| Data kalendarzowa | tekst `RRRR-MM-DD`, sufiks `Date` | `planStartDate` |
+| Godzina dnia | minuty od północy, sufiks `MinuteOfDay` | 18:00 → `1080` |
+| Dni tygodnia | maska bitów, poniedziałek to bit 0 | pn., śr., pt. → `0b10101` |
+| Ułamek | liczba całkowita w mniejszej jednostce, jednostka w nazwie | 0,5 kg → `toleranceGrams = 500` |
+| Zamknięty zestaw wartości | nazwa wartości enuma (`textEnum`) | `'scoop'` |
+| Plik, np. zdjęcie | ścieżka względna do katalogu aplikacji | — |
+| Kolejność na liście | `position`: liczba | — |
+
+- UUID nie zderza się z rekordami z innego urządzenia przy synchronizacji.
+- Data jako tekst nie przesuwa się przy zmianie strefy czasowej.
+- Ułamki jako liczby całkowite porównujemy bez błędów zaokrągleń.
+- Nazwa wartości enuma nie zmienia znaczenia, gdy zmieni się kolejność
+  wartości w kodzie.
+- Plików nie trzymamy w bazie.
+
+Każda tabela ma kolumnę `updatedAt`, potrzebną później synchronizacji.
+Repozytorium ustawia ją przy każdym zapisie.
+
+## Ustawienia
+
+Ustawienia trzymamy jako obecne wartości: zmiana nadpisuje wiersz. Reguły
+statusów korzystają z obecnych ustawień także dla minionych dni.
+
+## Migracje
+
+`AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu
+podnosi wersję i dodaje krok w `onUpgrade`, warunkowany numerem wersji
+(`if (from < 3)`). Nowa baza powstaje od razu w najnowszym schemacie
+(`createAll`).
+
+Przed otwarciem bazy włączamy sprawdzanie kluczy obcych
+(`PRAGMA foreign_keys = ON`).
+
+## Błędy
+
+Oba narzędzia są w `shared/database/drift_errors.dart`. Zamieniają wyjątek
+na `AppError` i logują go raz.
+
+- Jednorazowy odczyt i zapis: `runDrift(() => …)` zwraca `Ok` z wartością
+  albo `Err` z `AppError`.
+- Obserwowane zapytanie (`watch…`): `mapDriftErrors()` na strumieniu.
+
+## Dane przykładowe
+
+`lib/dev/sample_data.dart` zapisuje dane przykładowe tam, gdzie nic jeszcze
+nie ma. Istniejących danych nie nadpisuje. Bootstrap wywołuje go przed
+startem UI.

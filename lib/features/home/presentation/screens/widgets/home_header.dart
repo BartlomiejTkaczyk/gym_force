@@ -5,15 +5,24 @@ import 'package:material_ui/material_ui.dart';
 /// The top of Home: the user's avatar and a greeting by name.
 ///
 /// Without a [profile] the greeting has no name: while the profile is being
-/// read, the place for the name stays empty; when it [failed], the greeting
-/// stands alone and the avatar shows a person.
+/// read, the place for the name stays empty; when it is [missing], the
+/// greeting stands alone and the avatar shows a person.
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key, required this.profile, this.failed = false});
+  const HomeHeader({
+    super.key,
+    required this.profile,
+    this.missing = false,
+    required this.onProfileOpened,
+  });
 
   final UserProfile? profile;
 
-  /// Whether the profile could not be read.
-  final bool failed;
+  /// Whether there is no profile to show: it does not exist or could not be
+  /// read.
+  final bool missing;
+
+  /// Called when the avatar is tapped.
+  final VoidCallback onProfileOpened;
 
   static const _greetingStyle = TextStyle(
     fontSize: 40,
@@ -33,14 +42,18 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final profile = this.profile;
-    final hasName = profile != null || !failed;
+    final hasName = profile != null || !missing;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Align(
           alignment: Alignment.centerRight,
-          child: _Avatar(initials: profile?.initials, failed: failed),
+          child: _Avatar(
+            initials: profile?.initials,
+            missing: missing,
+            onTap: onProfileOpened,
+          ),
         ),
         const SizedBox(height: 24),
         Text(hasName ? 'Dzień dobry,' : 'Dzień dobry', style: _greetingStyle),
@@ -53,11 +66,16 @@ class HomeHeader extends StatelessWidget {
 }
 
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.initials, required this.failed});
+  const _Avatar({
+    required this.initials,
+    required this.missing,
+    required this.onTap,
+  });
 
-  /// Null while the profile is being read or when it failed.
+  /// Null while the profile is being read or when it is missing.
   final String? initials;
-  final bool failed;
+  final bool missing;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -65,45 +83,49 @@ class _Avatar extends StatelessWidget {
 
     return Semantics(
       label: 'Twój profil',
-      child: Container(
-        width: 44,
-        height: 44,
-        alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.brand300, AppColors.brand600],
-          ),
-          boxShadow: [
-            // A light ring around the avatar.
-            BoxShadow(color: Color(0xCCFFFFFF), spreadRadius: 2),
-            BoxShadow(
-              color: Color(0x38232864),
-              offset: Offset(0, 12),
-              blurRadius: 32,
-              spreadRadius: -14,
+      button: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.brand300, AppColors.brand600],
             ),
-          ],
-        ),
-        child: ExcludeSemantics(
-          child: initials != null
-              ? Text(
-                  initials,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+            boxShadow: [
+              // A light ring around the avatar.
+              BoxShadow(color: Color(0xCCFFFFFF), spreadRadius: 2),
+              BoxShadow(
+                color: Color(0x38232864),
+                offset: Offset(0, 12),
+                blurRadius: 32,
+                spreadRadius: -14,
+              ),
+            ],
+          ),
+          child: ExcludeSemantics(
+            child: initials != null
+                ? Text(
+                    initials,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFFFFFFF),
+                    ),
+                  )
+                : missing
+                ? const Icon(
+                    Icons.person_outline,
+                    size: 22,
                     color: Color(0xFFFFFFFF),
-                  ),
-                )
-              : failed
-              ? const Icon(
-                  Icons.person_outline,
-                  size: 22,
-                  color: Color(0xFFFFFFFF),
-                )
-              : null,
+                  )
+                : null,
+          ),
         ),
       ),
     );

@@ -10,16 +10,19 @@ import 'package:material_ui/material_ui.dart';
 /// Home: the Pebbles of all Areas and the Tiles of the selected one.
 ///
 /// [selectedAreaId] comes from the route. [onAreaSelected] changes the route
-/// without leaving the screen; null clears the selection.
+/// without leaving the screen; null clears the selection. [onProfileOpened]
+/// opens Profile.
 class HomeScreen extends HookConsumerWidget {
   const HomeScreen({
     super.key,
     required this.selectedAreaId,
     required this.onAreaSelected,
+    required this.onProfileOpened,
   });
 
   final String? selectedAreaId;
   final ValueChanged<String?> onAreaSelected;
+  final VoidCallback onProfileOpened;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +49,9 @@ class HomeScreen extends HookConsumerWidget {
         // A profile that was read once stays on screen if reading it again
         // fails.
         profile: profile.value,
-        profileFailed: profile.hasError && !profile.hasValue,
+        profileMissing:
+            profile.value == null && (profile.hasValue || profile.hasError),
+        onProfileOpened: onProfileOpened,
         today: today,
         selectedDate: pickedDate.value ?? today,
         // The selected Area stays: an earlier day hides its Tiles, and they

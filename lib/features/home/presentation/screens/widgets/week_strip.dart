@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/glass_card.dart';
+import 'package:health_force_mockup/shared/ui/glass_card.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 

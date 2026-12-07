@@ -1,5 +1,5 @@
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/area_tiles.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/home_background.dart';
+import 'package:health_force_mockup/shared/ui/app_background.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/home_header.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/week_strip.dart';
@@ -18,7 +18,8 @@ class HomeLayout extends StatelessWidget {
   const HomeLayout({
     super.key,
     required this.profile,
-    this.profileFailed = false,
+    this.profileMissing = false,
+    required this.onProfileOpened,
     required this.today,
     required this.selectedDate,
     required this.onDateSelected,
@@ -27,9 +28,10 @@ class HomeLayout extends StatelessWidget {
     required this.onAreaSelected,
   });
 
-  /// Null while the profile is being read or when it failed.
+  /// Null while the profile is being read or when there is none.
   final UserProfile? profile;
-  final bool profileFailed;
+  final bool profileMissing;
+  final VoidCallback onProfileOpened;
 
   final DateTime today;
   final DateTime selectedDate;
@@ -53,7 +55,7 @@ class HomeLayout extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const HomeBackground(),
+        const AppBackground(),
         SafeArea(
           bottom: false,
           child: SingleChildScrollView(
@@ -61,7 +63,11 @@ class HomeLayout extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                HomeHeader(profile: profile, failed: profileFailed),
+                HomeHeader(
+                  profile: profile,
+                  missing: profileMissing,
+                  onProfileOpened: onProfileOpened,
+                ),
                 const SizedBox(height: 20),
                 WeekStrip(
                   today: today,

@@ -8,22 +8,25 @@ part of 'user_profile_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The user's profile for the header of Home. Follows every change.
+/// The user's profile for the header of Home, or null while there is none.
+/// Follows every change.
 
 @ProviderFor(userProfile)
 final userProfileProvider = UserProfileProvider._();
 
-/// The user's profile for the header of Home. Follows every change.
+/// The user's profile for the header of Home, or null while there is none.
+/// Follows every change.
 
 final class UserProfileProvider
     extends
         $FunctionalProvider<
-          AsyncValue<UserProfile>,
-          UserProfile,
-          Stream<UserProfile>
+          AsyncValue<UserProfile?>,
+          UserProfile?,
+          Stream<UserProfile?>
         >
-    with $FutureModifier<UserProfile>, $StreamProvider<UserProfile> {
-  /// The user's profile for the header of Home. Follows every change.
+    with $FutureModifier<UserProfile?>, $StreamProvider<UserProfile?> {
+  /// The user's profile for the header of Home, or null while there is none.
+  /// Follows every change.
   UserProfileProvider._()
     : super(
         from: null,
@@ -40,14 +43,14 @@ final class UserProfileProvider
 
   @$internal
   @override
-  $StreamProviderElement<UserProfile> $createElement(
+  $StreamProviderElement<UserProfile?> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<UserProfile> create(Ref ref) {
+  Stream<UserProfile?> create(Ref ref) {
     return userProfile(ref);
   }
 }
 
-String _$userProfileHash() => r'680b3993e84e55e0dca8a68d4ee69e24c0571a94';
+String _$userProfileHash() => r'56c16ca80e32f053ee17e2a75c68806637a4f919';

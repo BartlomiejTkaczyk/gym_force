@@ -42,9 +42,12 @@ do `structure.md`.
   zmienia się o północy i po powrocie do aplikacji
 - [x] `shared/theme/app_colors.dart`* — `AppColors`, kolory aplikacji
 - [x] `shared/profile/`* — profil użytkownika: encja `UserProfile`, kontrakt
-  `UserProfileRepository` (`watch()`), `InMemoryUserProfileRepository`
-  z przykładowym profilem i `userProfileRepositoryProvider`
-  - [ ] prawdziwe przechowywanie profilu zamiast pamięci
+  `UserProfileRepository` (`watch()`), `DriftUserProfileRepository`
+  i `userProfileRepositoryProvider`
+- [x] `shared/database/tables/` — pierwsza tabela `user_profiles`; schemat
+  w wersji 2 (`docs/architecture/database.md`)
+- [x] `shared/ui/` — `GlassCard`, `AppBackground`, `ScreenHeader`
+  i elementy ekranów ustawień (`settings/`)
 
 ## `app/`
 
@@ -76,8 +79,27 @@ do `structure.md`.
   - [x] obserwuje status swojego Area; czarna kropka przy błędzie
 - [ ] Czcionki z makiety (Inter Tight, Instrument Serif) — na razie domyślna
 
+## Profil i ustawienia
+
+Ekrany z makiety `features/06-settings`. Ustalenia:
+- ustawienia trzymamy jako obecne wartości (bez historii);
+- Profil pisze swoje wiersze sam, bez kontraktu z Areas;
+- dokładnie dwa plany treningowe: A i B;
+- dni treningowe i godzina treningu ustala się osobno na każdy tydzień;
+  pola „planowany czas” nie ma; przerwa między seriami należy do ćwiczenia.
+
+- [x] a) fundament bazy i `database.md`; profil w bazie (`lib/dev/sample_data.dart`
+  zapisuje przykładowy); ekran Profilu `features/profile/`, otwierany awatarem
+  na Home (`/profile`). Wiersze jeszcze niczego nie otwierają.
+- [x] b) ustawienia Snu: cel snu, czas zasypiania (`features/sleep/`,
+  `/profile/sleep-settings`); wiersz Sen w Profilu pokazuje wartości
+- [ ] c) ustawienia Jedzenia: cele dzienne, woda, suplementy
+- [ ] d) ustawienia Treningu (dni i godzina na każdy tydzień — do ustalenia)
+- [ ] e) plany A i B: ćwiczenia, serie, powtórzenia, przerwa, opis, film,
+  zdjęcia
+- [ ] f) ustawienia KPI
+
 ## Poza listą
 
 - Pliki poszczególnych Areas (wizytówka, provider statusu, Tiles) powstaną
   razem z każdym feature’em.
-- Po powstaniu pierwszych tabel: napisać `docs/architecture/database.md`.

@@ -41,6 +41,8 @@ Zasady są w [`docs/architecture/`](docs/architecture/):
   plików, providerów, metod i pól.
 - [`error-handling.md`](docs/architecture/error-handling.md) — `Result`,
   `AppError`, mapowanie błędów, komunikaty i logowanie.
+- [`database.md`](docs/architecture/database.md) — tabele Drifta, zapis
+  kolumn, migracje i dane przykładowe.
 
 ## Technologie
 

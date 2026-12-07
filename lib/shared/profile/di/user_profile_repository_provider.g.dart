@@ -59,4 +59,4 @@ final class UserProfileRepositoryProvider
 }
 
 String _$userProfileRepositoryHash() =>
-    r'b46b1ae2013bc5c1f2c4dc5c04015ab926d9867f';
+    r'0a5d632ad2b9cd0345c426618e137f3e9dbff7e7';

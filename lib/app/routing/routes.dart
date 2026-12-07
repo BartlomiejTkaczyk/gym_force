@@ -5,4 +5,10 @@ abstract final class Routes {
 
   /// Home with the Area [areaId] selected.
   static String homeArea(String areaId) => '$home/$areaId';
+
+  /// The user's profile and the way to the settings.
+  static const profile = '/profile';
+
+  /// The sleep settings, opened from Profile.
+  static const sleepSettings = '$profile/sleep-settings';
 }

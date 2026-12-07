@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/profile_screen.dart';
+import 'package:health_force_mockup/features/sleep/presentation/screens/sleep_settings_screen.dart';
+import 'package:health_force_mockup/features/sleep/presentation/screens/widgets/sleep_settings_summary.dart';
 import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
 import 'package:health_force_mockup/shared/logging/app_log.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,6 +20,8 @@ part 'app_router.g.dart';
 /// screen.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
+  // A screen opened on top of another (push) also shows its own path.
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   final router = GoRouter(
     initialLocation: Routes.home,
     observers: [TalkerRouteObserver(appLog)],
@@ -39,6 +44,25 @@ GoRouter appRouter(Ref ref) {
         pageBuilder: (context, state) =>
             _homePage(context, state.pathParameters['areaId']),
       ),
+      GoRoute(
+        path: Routes.profile,
+        builder: (context, state) => ProfileScreen(
+          sleepSettings: (
+            summary: const SleepSettingsSummary(),
+            onOpened: () => context.push(Routes.sleepSettings),
+          ),
+          // Opened straight from the address bar, it has nothing under it.
+          onBack: () =>
+              context.canPop() ? context.pop() : context.go(Routes.home),
+        ),
+        routes: [
+          GoRoute(
+            path: 'sleep-settings',
+            builder: (context, state) =>
+                SleepSettingsScreen(onBack: context.pop),
+          ),
+        ],
+      ),
     ],
   );
   ref.onDispose(router.dispose);
@@ -53,5 +77,6 @@ Page<void> _homePage(BuildContext context, String? areaId) => NoTransitionPage(
     selectedAreaId: areaId,
     onAreaSelected: (id) =>
         context.go(id == null ? Routes.home : Routes.homeArea(id)),
+    onProfileOpened: () => context.push(Routes.profile),
   ),
 );

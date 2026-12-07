@@ -246,6 +246,7 @@ Nie używają typów Fluttera ani SDK integracji.
 Feature korzysta z kontraktu repozytorium w `domain/repositories/`
 i nie zna sposobu zapisu. Synchronizacja z Supabase dojdzie później
 jako osobny adapter, bez zmian w domenie i prezentacji.
+Tabele, zapis kolumn i migracje opisuje [database.md](database.md).
 
 ## Dependency injection
 

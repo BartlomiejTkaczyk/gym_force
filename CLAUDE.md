@@ -62,6 +62,8 @@ describe the target structure; the code may not have caught up with them yet.
   classes, files, providers, methods and fields
 - [error-handling.md](docs/architecture/error-handling.md) — `Result`,
   `AppError`, error mapping, user messages and logging
+- [database.md](docs/architecture/database.md) — Drift tables, column
+  conventions, migrations and sample data
 
 The app is built around the Home screen. Each Area (`sleep`, `food`,
 `training`, `kpi`) is a feature that supplies the Tiles shown on Home; a

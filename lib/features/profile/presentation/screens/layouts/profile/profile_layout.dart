@@ -7,28 +7,35 @@ import 'package:health_force_mockup/shared/ui/settings/link_row.dart';
 import 'package:health_force_mockup/shared/ui/settings/settings_group.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A Profile row's way to a settings screen: the current settings in one
-/// line and the action that opens the screen.
-typedef ProfileLink = ({Widget summary, VoidCallback onOpened});
-
 /// The composition of Profile: the card with the user's name, the settings of
 /// each Area and the training plans.
 ///
-/// A row without its [ProfileLink] has no settings screen yet: it shows no
-/// value and opens nothing.
+/// A settings row shows its summary once the settings are read. The rows
+/// whose screens do not exist yet show no value and open nothing.
 class ProfileLayout extends StatelessWidget {
   const ProfileLayout({
     super.key,
     required this.profile,
     this.profileMissing = false,
-    this.sleepSettings,
+    required this.sleepSummary,
+    required this.trainingSummary,
+    required this.onSleepSettingsOpened,
+    required this.onTrainingSettingsOpened,
     required this.onBack,
   });
 
   /// Null while the profile is being read or when there is none.
   final UserProfile? profile;
   final bool profileMissing;
-  final ProfileLink? sleepSettings;
+
+  /// The sleep settings in one line; null until they are read.
+  final String? sleepSummary;
+
+  /// The training plan of the current week in one line; null until it is
+  /// read.
+  final String? trainingSummary;
+  final VoidCallback onSleepSettingsOpened;
+  final VoidCallback onTrainingSettingsOpened;
   final VoidCallback onBack;
 
   @override
@@ -56,8 +63,8 @@ class ProfileLayout extends StatelessWidget {
                       foreground: AppColors.brand700,
                     ),
                     label: 'Sen',
-                    value: sleepSettings?.summary,
-                    onTap: sleepSettings?.onOpened,
+                    value: sleepSummary,
+                    onTap: onSleepSettingsOpened,
                   ),
                   const LinkRow(
                     icon: RowIcon(
@@ -67,13 +74,15 @@ class ProfileLayout extends StatelessWidget {
                     ),
                     label: 'Jedzenie',
                   ),
-                  const LinkRow(
-                    icon: RowIcon(
+                  LinkRow(
+                    icon: const RowIcon(
                       icon: Icons.fitness_center,
                       background: AppColors.night900,
                       foreground: Color(0xFFFFFFFF),
                     ),
                     label: 'Trening',
+                    value: trainingSummary,
+                    onTap: onTrainingSettingsOpened,
                   ),
                   const LinkRow(
                     icon: RowIcon(

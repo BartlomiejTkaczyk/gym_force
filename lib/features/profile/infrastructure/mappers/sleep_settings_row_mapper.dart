@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_settings.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/sleep_settings.dart';
 import 'package:health_force_mockup/shared/database/app_database.dart';
 
 /// Turns stored sleep settings into the domain model.

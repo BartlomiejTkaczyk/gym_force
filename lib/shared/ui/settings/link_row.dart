@@ -19,9 +19,8 @@ class LinkRow extends StatelessWidget {
   final Widget icon;
   final String label;
 
-  /// The current value in one line, usually a [Text]. The row gives it its
-  /// look.
-  final Widget? value;
+  /// The current value in one line.
+  final String? value;
   final VoidCallback? onTap;
 
   @override
@@ -55,14 +54,14 @@ class LinkRow extends StatelessWidget {
                         ),
                       ),
                       if (value != null)
-                        DefaultTextStyle(
+                        Text(
+                          value,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 12.5,
                             color: AppColors.inkMuted,
                           ),
-                          child: value,
                         ),
                     ],
                   ),

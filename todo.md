@@ -83,18 +83,22 @@ do `structure.md`.
 
 Ekrany z makiety `features/06-settings`. Ustalenia:
 - ustawienia trzymamy jako obecne wartości (bez historii);
-- Profil pisze swoje wiersze sam, bez kontraktu z Areas;
+- ustawienia wszystkich Areas należą do Profilu (`features/profile/`):
+  ekrany i zapis w bazie; inne feature’y czytają ustawienia z tabel;
 - dokładnie dwa plany treningowe: A i B;
-- dni treningowe i godzina treningu ustala się osobno na każdy tydzień;
-  pola „planowany czas” nie ma; przerwa między seriami należy do ćwiczenia.
+- dni treningowe ustala się osobno na każdy tydzień, a godzinę osobno dla
+  każdego dnia; nowy tydzień zaczyna od planu poprzedniego; ustawia się tylko
+  bieżący tydzień; pola „planowany czas” nie ma; przerwa między seriami
+  należy do ćwiczenia.
 
 - [x] a) fundament bazy i `database.md`; profil w bazie (`lib/dev/sample_data.dart`
   zapisuje przykładowy); ekran Profilu `features/profile/`, otwierany awatarem
   na Home (`/profile`). Wiersze jeszcze niczego nie otwierają.
-- [x] b) ustawienia Snu: cel snu, czas zasypiania (`features/sleep/`,
-  `/profile/sleep-settings`); wiersz Sen w Profilu pokazuje wartości
+- [x] b) ustawienia Snu: cel snu, czas zasypiania
+  (`/profile/sleep-settings`); wiersz Sen w Profilu pokazuje wartości
 - [ ] c) ustawienia Jedzenia: cele dzienne, woda, suplementy
-- [ ] d) ustawienia Treningu (dni i godzina na każdy tydzień — do ustalenia)
+- [x] d) ustawienia Treningu: plan bieżącego tygodnia — liczba treningów,
+  dni i godzina każdego dnia (`/profile/training-settings`)
 - [ ] e) plany A i B: ćwiczenia, serie, powtórzenia, przerwa, opis, film,
   zdjęcia
 - [ ] f) ustawienia KPI

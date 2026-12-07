@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/profile_screen.dart';
-import 'package:health_force_mockup/features/sleep/presentation/screens/sleep_settings_screen.dart';
-import 'package:health_force_mockup/features/sleep/presentation/screens/widgets/sleep_settings_summary.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/sleep_settings_screen.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/training_settings_screen.dart';
 import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
 import 'package:health_force_mockup/shared/logging/app_log.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -47,10 +47,8 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: Routes.profile,
         builder: (context, state) => ProfileScreen(
-          sleepSettings: (
-            summary: const SleepSettingsSummary(),
-            onOpened: () => context.push(Routes.sleepSettings),
-          ),
+          onSleepSettingsOpened: () => context.push(Routes.sleepSettings),
+          onTrainingSettingsOpened: () => context.push(Routes.trainingSettings),
           // Opened straight from the address bar, it has nothing under it.
           onBack: () =>
               context.canPop() ? context.pop() : context.go(Routes.home),
@@ -60,6 +58,11 @@ GoRouter appRouter(Ref ref) {
             path: 'sleep-settings',
             builder: (context, state) =>
                 SleepSettingsScreen(onBack: context.pop),
+          ),
+          GoRoute(
+            path: 'training-settings',
+            builder: (context, state) =>
+                TrainingSettingsScreen(onBack: context.pop),
           ),
         ],
       ),

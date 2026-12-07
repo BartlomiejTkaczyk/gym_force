@@ -11,4 +11,7 @@ abstract final class Routes {
 
   /// The sleep settings, opened from Profile.
   static const sleepSettings = '$profile/sleep-settings';
+
+  /// The training settings, opened from Profile.
+  static const trainingSettings = '$profile/training-settings';
 }

@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_settings.dart';
-import 'package:health_force_mockup/features/sleep/presentation/formatters/sleep_duration_format.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/sleep_settings.dart';
+import 'package:health_force_mockup/features/profile/presentation/formatters/sleep_settings_format.dart';
 import 'package:health_force_mockup/shared/ui/app_background.dart';
 import 'package:health_force_mockup/shared/ui/screen_header.dart';
 import 'package:health_force_mockup/shared/ui/settings/number_stepper.dart';

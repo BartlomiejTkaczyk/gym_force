@@ -10,8 +10,9 @@ opisuje [structure.md](structure.md#dane-lokalne), a błędy
 Definicje tabel leżą w `shared/database/tables/`, jeden plik na moduł,
 np. `profile_tables.dart`, `sleep_tables.dart`. `AppDatabase` wymienia
 wszystkie tabele, a `shared/` nie importuje feature’ów, dlatego definicje są
-wspólne. Kod, który czyta i zapisuje tabelę, należy do infrastruktury jej
-właściciela: Area albo wspólnego modułu.
+wspólne. Kod, który czyta i zapisuje tabelę, należy do infrastruktury
+feature’a albo wspólnego modułu, który jej potrzebuje. Tę samą tabelę może
+czytać kilka feature’ów, każdy własnym repozytorium.
 
 | Element | Nazwa | Przykład |
 |---|---|---|
@@ -28,11 +29,12 @@ Wiersze Drifta nie wychodzą poza infrastrukturę: repozytorium zwraca encje.
 | Dane | Zapis | Przykład |
 |---|---|---|
 | Element listy | `id`: tekst, UUID tworzony w aplikacji | suplement, ćwiczenie |
-| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Area |
+| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Snu |
 | Chwila w czasie | `DateTime` Drifta, sufiks `At` | `updatedAt` |
-| Data kalendarzowa | tekst `RRRR-MM-DD`, sufiks `Date` | `planStartDate` |
+| Data kalendarzowa | tekst `RRRR-MM-DD`, sufiks `Date`, przez `CalendarDateConverter` | `weekStartDate` |
 | Godzina dnia | minuty od północy, sufiks `MinuteOfDay` | 18:00 → `1080` |
-| Dni tygodnia | maska bitów, poniedziałek to bit 0 | pn., śr., pt. → `0b10101` |
+| Dzień tygodnia | liczba 1–7 jak `DateTime.weekday`, poniedziałek to 1 | `weekday` |
+| Zbiór dni tygodnia | maska bitów, poniedziałek to bit 0 | pn., śr., pt. → `0b10101` |
 | Ułamek | liczba całkowita w mniejszej jednostce, jednostka w nazwie | 0,5 kg → `toleranceGrams = 500` |
 | Zamknięty zestaw wartości | nazwa wartości enuma (`textEnum`) | `'scoop'` |
 | Plik, np. zdjęcie | ścieżka względna do katalogu aplikacji | — |
@@ -52,6 +54,15 @@ Repozytorium ustawia ją przy każdym zapisie.
 
 Ustawienia trzymamy jako obecne wartości: zmiana nadpisuje wiersz. Reguły
 statusów korzystają z obecnych ustawień także dla minionych dni.
+
+Ustawienia wszystkich Areas zapisuje Profil (`features/profile/`). Feature,
+który potrzebuje ustawienia, czyta jego tabelę własnym repozytorium.
+Feature’y nie importują się nawzajem i nie przekazują sobie ustawień przez
+`app/`.
+
+Plan treningów jest ustalany na każdy tydzień osobno (`training_weeks`,
+`training_days`). Tydzień bez wiersza przejmuje plan ostatniego wcześniej
+ustawionego tygodnia.
 
 ## Migracje
 

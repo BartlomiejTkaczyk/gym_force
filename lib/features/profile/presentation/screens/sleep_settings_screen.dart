@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/presentation/screens/layouts/sleep_settings/sleep_settings_layout.dart';
-import 'package:health_force_mockup/features/sleep/presentation/view_models/sleep_settings_view_model.dart';
+import 'package:health_force_mockup/features/profile/presentation/screens/layouts/sleep_settings/sleep_settings_layout.dart';
+import 'package:health_force_mockup/features/profile/presentation/view_models/sleep_settings_view_model.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 

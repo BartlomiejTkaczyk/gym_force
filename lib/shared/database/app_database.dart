@@ -1,19 +1,23 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
 import 'package:health_force_mockup/shared/database/tables/profile_tables.dart';
 import 'package:health_force_mockup/shared/database/tables/sleep_tables.dart';
+import 'package:health_force_mockup/shared/database/tables/training_tables.dart';
 import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
 /// The app's local database.
-@DriftDatabase(tables: [UserProfiles, SleepSettings])
+@DriftDatabase(
+  tables: [UserProfiles, SleepSettings, TrainingWeeks, TrainingDays],
+)
 class AppDatabase extends _$AppDatabase {
   /// Opens the database file. Tests pass their own [executor].
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -22,6 +26,10 @@ class AppDatabase extends _$AppDatabase {
       // Version 1 had no tables.
       if (from < 2) await migrator.createTable(userProfiles);
       if (from < 3) await migrator.createTable(sleepSettings);
+      if (from < 4) {
+        await migrator.createTable(trainingWeeks);
+        await migrator.createTable(trainingDays);
+      }
     },
     // SQLite ignores foreign keys unless asked to check them.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),

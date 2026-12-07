@@ -1,7 +1,7 @@
 import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_settings.dart';
-import 'package:health_force_mockup/features/sleep/domain/repositories/sleep_settings_repository.dart';
-import 'package:health_force_mockup/features/sleep/infrastructure/mappers/sleep_settings_row_mapper.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/sleep_settings.dart';
+import 'package:health_force_mockup/features/profile/domain/repositories/sleep_settings_repository.dart';
+import 'package:health_force_mockup/features/profile/infrastructure/mappers/sleep_settings_row_mapper.dart';
 import 'package:health_force_mockup/shared/database/app_database.dart';
 import 'package:health_force_mockup/shared/database/drift_errors.dart';
 

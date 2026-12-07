@@ -1,5 +1,5 @@
 import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_settings.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/sleep_settings.dart';
 
 /// Access to the sleep settings.
 abstract interface class SleepSettingsRepository {

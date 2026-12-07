@@ -1,21 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:health_force_mockup/features/profile/presentation/formatters/sleep_settings_format.dart';
+import 'package:health_force_mockup/features/profile/presentation/formatters/training_week_format.dart';
 import 'package:health_force_mockup/features/profile/presentation/providers/user_profile_provider.dart';
 import 'package:health_force_mockup/features/profile/presentation/screens/layouts/profile/profile_layout.dart';
+import 'package:health_force_mockup/features/profile/presentation/view_models/sleep_settings_view_model.dart';
+import 'package:health_force_mockup/features/profile/presentation/view_models/training_week_view_model.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
-
-export 'package:health_force_mockup/features/profile/presentation/screens/layouts/profile/profile_layout.dart'
-    show ProfileLink;
 
 /// Profile: who the user is and the way to the settings of each Area and to
 /// the training plans.
 ///
-/// The settings belong to the Areas, so whoever opens Profile gives their
-/// rows as [ProfileLink]s. [onBack] leaves the screen.
+/// The callbacks open the settings screens; [onBack] leaves the screen.
 class ProfileScreen extends ConsumerWidget {
-  const ProfileScreen({super.key, this.sleepSettings, required this.onBack});
+  const ProfileScreen({
+    super.key,
+    required this.onSleepSettingsOpened,
+    required this.onTrainingSettingsOpened,
+    required this.onBack,
+  });
 
-  final ProfileLink? sleepSettings;
+  final VoidCallback onSleepSettingsOpened;
+  final VoidCallback onTrainingSettingsOpened;
   final VoidCallback onBack;
 
   @override
@@ -23,13 +29,22 @@ class ProfileScreen extends ConsumerWidget {
     final profile = ref.watch(userProfileProvider);
     // A profile that was read once stays on screen if reading it again fails.
     final known = profile.value;
+    final sleepSettings = ref.watch(sleepSettingsViewModelProvider).value;
+    final trainingWeek = ref.watch(trainingWeekViewModelProvider).value;
 
     return Scaffold(
       backgroundColor: AppColors.mist,
       body: ProfileLayout(
         profile: known,
         profileMissing: known == null && (profile.hasValue || profile.hasError),
-        sleepSettings: sleepSettings,
+        sleepSummary: sleepSettings == null
+            ? null
+            : formatSleepSettings(sleepSettings),
+        trainingSummary: trainingWeek == null
+            ? null
+            : formatTrainingWeek(trainingWeek),
+        onSleepSettingsOpened: onSleepSettingsOpened,
+        onTrainingSettingsOpened: onTrainingSettingsOpened,
         onBack: onBack,
       ),
     );

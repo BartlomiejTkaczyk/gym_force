@@ -1,6 +1,6 @@
 import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/di/sleep_settings_repository_provider.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_settings.dart';
+import 'package:health_force_mockup/features/profile/di/sleep_settings_repository_provider.dart';
+import 'package:health_force_mockup/features/profile/domain/entities/sleep_settings.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sleep_settings_view_model.g.dart';

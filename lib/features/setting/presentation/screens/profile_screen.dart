@@ -1,0 +1,76 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
+import 'package:health_force_mockup/features/setting/presentation/formatters/food_settings_format.dart';
+import 'package:health_force_mockup/features/setting/presentation/formatters/sleep_settings_format.dart';
+import 'package:health_force_mockup/features/setting/presentation/formatters/training_plan_format.dart';
+import 'package:health_force_mockup/features/setting/presentation/formatters/training_week_format.dart';
+import 'package:health_force_mockup/features/setting/presentation/providers/user_profile_provider.dart';
+import 'package:health_force_mockup/features/setting/presentation/screens/layouts/profile/profile_layout.dart';
+import 'package:health_force_mockup/features/setting/presentation/view_models/food_settings_view_model.dart';
+import 'package:health_force_mockup/features/setting/presentation/view_models/sleep_settings_view_model.dart';
+import 'package:health_force_mockup/features/setting/presentation/view_models/training_plan_view_model.dart';
+import 'package:health_force_mockup/features/setting/presentation/view_models/training_week_view_model.dart';
+import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Profile: who the user is and the way to the settings of each Area and to
+/// the training plans.
+///
+/// The callbacks open the settings screens and the plans; [onBack] leaves
+/// the screen.
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({
+    super.key,
+    required this.onSleepSettingsOpened,
+    required this.onFoodSettingsOpened,
+    required this.onTrainingSettingsOpened,
+    required this.onPlanOpened,
+    required this.onBack,
+  });
+
+  final VoidCallback onSleepSettingsOpened;
+  final VoidCallback onFoodSettingsOpened;
+  final VoidCallback onTrainingSettingsOpened;
+  final ValueChanged<TrainingPlanId> onPlanOpened;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profile = ref.watch(userProfileProvider);
+    // A profile that was read once stays on screen if reading it again fails.
+    final known = profile.value;
+    final sleepSettings = ref.watch(sleepSettingsViewModelProvider).value;
+    final foodSettings = ref.watch(foodSettingsViewModelProvider).value;
+    final trainingWeek = ref.watch(trainingWeekViewModelProvider).value;
+    final planSummaries = {
+      for (final id in TrainingPlanId.values)
+        id: switch (ref.watch(trainingPlanViewModelProvider(id)).value) {
+          final plan? => formatTrainingPlan(plan),
+          null => null,
+        },
+    };
+
+    return Scaffold(
+      backgroundColor: AppColors.mist,
+      body: ProfileLayout(
+        profile: known,
+        profileMissing: known == null && (profile.hasValue || profile.hasError),
+        sleepSummary: sleepSettings == null
+            ? null
+            : formatSleepSettings(sleepSettings),
+        foodSummary: foodSettings == null
+            ? null
+            : formatFoodSettings(foodSettings),
+        trainingSummary: trainingWeek == null
+            ? null
+            : formatTrainingWeek(trainingWeek),
+        onSleepSettingsOpened: onSleepSettingsOpened,
+        onFoodSettingsOpened: onFoodSettingsOpened,
+        planSummaries: planSummaries,
+        onTrainingSettingsOpened: onTrainingSettingsOpened,
+        onPlanOpened: onPlanOpened,
+        onBack: onBack,
+      ),
+    );
+  }
+}

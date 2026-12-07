@@ -57,7 +57,7 @@ Repozytorium ustawia ją przy każdym zapisie.
 Ustawienia trzymamy jako obecne wartości: zmiana nadpisuje wiersz. Reguły
 statusów korzystają z obecnych ustawień także dla minionych dni.
 
-Ustawienia wszystkich Areas zapisuje Profil (`features/profile/`). Feature,
+Ustawienia wszystkich Areas zapisuje feature `features/setting/`. Feature,
 który potrzebuje ustawienia, czyta jego tabelę własnym repozytorium.
 Feature’y nie importują się nawzajem i nie przekazują sobie ustawień przez
 `app/`.

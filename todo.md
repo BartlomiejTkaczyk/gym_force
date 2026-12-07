@@ -83,7 +83,7 @@ do `structure.md`.
 
 Ekrany z makiety `features/06-settings`. Ustalenia:
 - ustawienia trzymamy jako obecne wartości (bez historii);
-- ustawienia wszystkich Areas należą do Profilu (`features/profile/`):
+- ustawienia wszystkich Areas należą do `features/setting/`:
   ekrany i zapis w bazie; inne feature’y czytają ustawienia z tabel;
 - dokładnie dwa plany treningowe: A i B;
 - dni treningowe ustala się osobno na każdy tydzień, a godzinę osobno dla
@@ -92,7 +92,7 @@ Ekrany z makiety `features/06-settings`. Ustalenia:
   należy do ćwiczenia.
 
 - [x] a) fundament bazy i `database.md`; profil w bazie (`lib/dev/sample_data.dart`
-  zapisuje przykładowy); ekran Profilu `features/profile/`, otwierany awatarem
+  zapisuje przykładowy); ekran Profilu `features/setting/`, otwierany awatarem
   na Home (`/profile`). Wiersze jeszcze niczego nie otwierają.
 - [x] b) ustawienia Snu: cel snu, czas zasypiania
   (`/profile/sleep-settings`); wiersz Sen w Profilu pokazuje wartości

@@ -159,7 +159,7 @@ rysuje Pebbles i układa Tiles wybranego Area, ale nie zna ich zawartości.
 | Element | Odpowiedzialność |
 |---|---|
 | Area, np. `features/sleep/` | Dane, reguła statusu dnia, Tiles, ich liczba i kolejność oraz własne ekrany, jeśli je ma. |
-| Profil, `features/profile/` | Profil użytkownika i ustawienia wszystkich Areas: ekrany ustawień i ich zapis w bazie. |
+| Ustawienia, `features/setting/` | Ekran Profilu i ustawienia wszystkich Areas: ekrany ustawień i ich zapis w bazie. Dane profilu użytkownika są w `shared/profile/`. |
 | Home, `features/home/` | Rama ekranu: nagłówek, pasek tygodnia, Pebbles i miejsce na Tiles wybranego Area. |
 | Kontrakt, `shared/day_areas/` | `DayArea`, wspólny zestaw statusów i provider listy Areas. |
 | `app/` | Lista Areas i ich kolejność. |
@@ -176,8 +176,8 @@ O tym, które Tiles pokazać i w jakiej kolejności, decyduje Area. Lista może
 zależeć od jego stanu, np. od ustawień. Home jej nie filtruje ani nie
 przestawia.
 
-Ustawienia Area zapisuje Profil. Area nie importuje Profilu: czyta swoje
-ustawienia z bazy, własnym repozytorium
+Ustawienia Area zapisuje `features/setting/`. Area go nie importuje: czyta
+swoje ustawienia z bazy, własnym repozytorium
 ([database.md](database.md#ustawienia)).
 
 Home wywołuje funkcję dopiero po wybraniu Area i układa zwrócone widgety

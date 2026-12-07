@@ -21,14 +21,15 @@ flutter run              # telefon lub emulator
 ## Praca nad kodem
 
 ```sh
-dart run build_runner build   # generowanie kodu
+dart run build_runner watch   # generowanie kodu, działa w tle
 flutter analyze               # analiza i linty
 flutter test                  # testy
 ```
 
-Kod generujemy ponownie po zmianie providera `@riverpod`, modelu Freezed,
-klasy `@JsonSerializable` albo tabeli lub bazy Drifta. Plików `*.g.dart`
-i `*.freezed.dart` nie edytujemy ręcznie.
+`build_runner watch` uruchamiamy raz, w osobnym terminalu, i zostawiamy
+na czas pracy. Sam generuje kod ponownie po zmianie providera `@riverpod`,
+modelu Freezed, klasy `@JsonSerializable` albo tabeli lub bazy Drifta.
+Plików `*.g.dart` i `*.freezed.dart` nie edytujemy ręcznie.
 
 ## Architektura
 

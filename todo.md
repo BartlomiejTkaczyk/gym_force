@@ -38,6 +38,13 @@ do `structure.md`.
   wyjątków bazy na `AppError` (`error-handling.md`, „Mapowanie błędów")
 - [x] `shared/logging/app_log.dart` — globalna instancja Talkera `appLog`
   (`structure.md`, „Dependency injection"; `error-handling.md`, „Logowanie")
+- [x] `shared/clock/today_provider.dart`* — `todayProvider`, bieżący dzień;
+  zmienia się o północy i po powrocie do aplikacji
+- [x] `shared/theme/app_colors.dart`* — `AppColors`, kolory aplikacji
+- [x] `shared/profile/`* — profil użytkownika: encja `UserProfile`, kontrakt
+  `UserProfileRepository` (`watch()`), `InMemoryUserProfileRepository`
+  z przykładowym profilem i `userProfileRepositoryProvider`
+  - [ ] prawdziwe przechowywanie profilu zamiast pamięci
 
 ## `app/`
 
@@ -45,7 +52,8 @@ do `structure.md`.
 - [x] `app/bootstrap.dart` — `ProviderScope`, obserwator Riverpoda, przekazanie
   listy Areas (`structure.md`, „Dependency injection" i „Rejestracja Areas").
   Bazy nie otwiera: Drift robi to przy pierwszym użyciu providera.
-- [x] `app/day_areas.dart` — lista Areas w kolejności Pebbles; na razie pusta
+- [x] `app/day_areas.dart` — lista Areas w kolejności Pebbles; na razie
+  przykładowe Areas z `lib/dev/sample_day_areas.dart`
 - [x] `app/health_force_app.dart` — `MaterialApp` z routerem
   (`structure.md`, tabela folderów)
 - [x] `app/routing/app_router.dart` i `routes.dart` — `/home` i `/home/<areaId>`
@@ -53,13 +61,20 @@ do `structure.md`.
 
 ## `features/home/`
 
-- [ ] `screens/home_screen.dart` — `HomeScreen` (`naming.md`, słownik)
+- [x] `screens/home_screen.dart` — `HomeScreen` (`naming.md`, słownik)
   - [x] API dla routera: `selectedAreaId` i `onAreaSelected`
-  - [ ] zawartość — na razie pusty `Scaffold`
-- [ ] `screens/layouts/home/home_layout.dart` — kompozycja Home
-  (`structure.md`, „Ekrany i layouty")
-- [ ] Widget `Pebble` * — znacznik statusu Area, w tym czarna kropka przy błędzie
+  - [x] zawartość: lista Areas, dzisiejsza data, wybrany dzień
+  - [x] imię i inicjały z profilu — `presentation/providers/user_profile_provider.dart`
+- [x] `screens/layouts/home/home_layout.dart` — kompozycja Home
+  (`structure.md`, „Ekrany i layouty"): nagłówek, pasek tygodnia, Pebbles,
+  Tiles wybranego Area
+- [x] Widget `Pebble` — znacznik statusu Area
   (`naming.md`, słownik; `error-handling.md`, „Błędy na Home")
+  - [x] wygląd sześciu statusów i lodu minionego dnia —
+    `screens/widgets/pebble/`; podgląd na przykładowych danych:
+    `lib/dev/pebble_preview.dart`
+  - [x] obserwuje status swojego Area; czarna kropka przy błędzie
+- [ ] Czcionki z makiety (Inter Tight, Instrument Serif) — na razie domyślna
 
 ## Poza listą
 

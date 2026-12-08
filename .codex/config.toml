@@ -1,0 +1,7 @@
+[mcp_servers.dart]
+command = 'C:\Users\LENOVO\dev\flutter\bin\cache\dart-sdk\bin\dart.exe'
+args = [
+    "mcp-server",
+    "--enable",
+    "flutter_app_lifecycle",
+]

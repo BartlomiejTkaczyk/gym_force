@@ -17,7 +17,11 @@ Future<void> bootstrap() async {
     observers: [
       TalkerRiverpodObserver(
         talker: appLog,
-        settings: const TalkerRiverpodLoggerSettings(),
+        // Types only: states and errors may hold the user's health data.
+        settings: const TalkerRiverpodLoggerSettings(
+          printStateFullData: false,
+          printFailFullData: false,
+        ),
       ),
     ],
     overrides: [dayAreasProvider.overrideWithValue(appDayAreas)],

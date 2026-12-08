@@ -75,3 +75,17 @@ class SupplementIntakes extends Table {
   @override
   Set<Column<Object>> get primaryKey => {supplementId, takenDate};
 }
+
+/// The water drunk, one row per day with the day's total. A day without a
+/// row has none drunk.
+@DataClassName('WaterIntakeRow')
+class WaterIntakes extends Table {
+  TextColumn get intakeDate => text().map(const CalendarDateConverter())();
+
+  IntColumn get drunkMl => integer()();
+
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {intakeDate};
+}

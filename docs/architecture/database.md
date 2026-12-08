@@ -81,6 +81,11 @@ i dzień: wzięcie dodaje wiersz, cofnięcie go usuwa, a suplement bez wiersza
 nie był tego dnia wzięty. Usunięcie suplementu z listy usuwa też jego
 wpisy.
 
+Wypitą wodę (`water_intakes`) zapisujemy jako sumę dnia w mililitrach,
+jeden wiersz na dzień; każda zmiana nadpisuje sumę. Dzień bez wiersza nie
+ma wypitej wody. Cel (liczba szklanek i pojemność szklanki) pochodzi
+z obecnych ustawień Jedzenia.
+
 ## Migracje
 
 `AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu

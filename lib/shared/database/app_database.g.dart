@@ -3850,6 +3850,276 @@ class SupplementIntakesCompanion extends UpdateCompanion<SupplementIntakeRow> {
   }
 }
 
+class $WaterIntakesTable extends WaterIntakes
+    with TableInfo<$WaterIntakesTable, WaterIntakeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WaterIntakesTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> intakeDate =
+      GeneratedColumn<String>(
+        'intake_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($WaterIntakesTable.$converterintakeDate);
+  static const VerificationMeta _drunkMlMeta = const VerificationMeta(
+    'drunkMl',
+  );
+  @override
+  late final GeneratedColumn<int> drunkMl = GeneratedColumn<int>(
+    'drunk_ml',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [intakeDate, drunkMl, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'water_intakes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WaterIntakeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('drunk_ml')) {
+      context.handle(
+        _drunkMlMeta,
+        drunkMl.isAcceptableOrUnknown(data['drunk_ml']!, _drunkMlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_drunkMlMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {intakeDate};
+  @override
+  WaterIntakeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WaterIntakeRow(
+      intakeDate: $WaterIntakesTable.$converterintakeDate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}intake_date'],
+        )!,
+      ),
+      drunkMl: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}drunk_ml'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WaterIntakesTable createAlias(String alias) {
+    return $WaterIntakesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $converterintakeDate =
+      const CalendarDateConverter();
+}
+
+class WaterIntakeRow extends DataClass implements Insertable<WaterIntakeRow> {
+  final DateTime intakeDate;
+  final int drunkMl;
+  final DateTime updatedAt;
+  const WaterIntakeRow({
+    required this.intakeDate,
+    required this.drunkMl,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['intake_date'] = Variable<String>(
+        $WaterIntakesTable.$converterintakeDate.toSql(intakeDate),
+      );
+    }
+    map['drunk_ml'] = Variable<int>(drunkMl);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  WaterIntakesCompanion toCompanion(bool nullToAbsent) {
+    return WaterIntakesCompanion(
+      intakeDate: Value(intakeDate),
+      drunkMl: Value(drunkMl),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory WaterIntakeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WaterIntakeRow(
+      intakeDate: serializer.fromJson<DateTime>(json['intakeDate']),
+      drunkMl: serializer.fromJson<int>(json['drunkMl']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'intakeDate': serializer.toJson<DateTime>(intakeDate),
+      'drunkMl': serializer.toJson<int>(drunkMl),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  WaterIntakeRow copyWith({
+    DateTime? intakeDate,
+    int? drunkMl,
+    DateTime? updatedAt,
+  }) => WaterIntakeRow(
+    intakeDate: intakeDate ?? this.intakeDate,
+    drunkMl: drunkMl ?? this.drunkMl,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  WaterIntakeRow copyWithCompanion(WaterIntakesCompanion data) {
+    return WaterIntakeRow(
+      intakeDate: data.intakeDate.present
+          ? data.intakeDate.value
+          : this.intakeDate,
+      drunkMl: data.drunkMl.present ? data.drunkMl.value : this.drunkMl,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WaterIntakeRow(')
+          ..write('intakeDate: $intakeDate, ')
+          ..write('drunkMl: $drunkMl, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(intakeDate, drunkMl, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WaterIntakeRow &&
+          other.intakeDate == this.intakeDate &&
+          other.drunkMl == this.drunkMl &&
+          other.updatedAt == this.updatedAt);
+}
+
+class WaterIntakesCompanion extends UpdateCompanion<WaterIntakeRow> {
+  final Value<DateTime> intakeDate;
+  final Value<int> drunkMl;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const WaterIntakesCompanion({
+    this.intakeDate = const Value.absent(),
+    this.drunkMl = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WaterIntakesCompanion.insert({
+    required DateTime intakeDate,
+    required int drunkMl,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : intakeDate = Value(intakeDate),
+       drunkMl = Value(drunkMl);
+  static Insertable<WaterIntakeRow> custom({
+    Expression<String>? intakeDate,
+    Expression<int>? drunkMl,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (intakeDate != null) 'intake_date': intakeDate,
+      if (drunkMl != null) 'drunk_ml': drunkMl,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WaterIntakesCompanion copyWith({
+    Value<DateTime>? intakeDate,
+    Value<int>? drunkMl,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return WaterIntakesCompanion(
+      intakeDate: intakeDate ?? this.intakeDate,
+      drunkMl: drunkMl ?? this.drunkMl,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (intakeDate.present) {
+      map['intake_date'] = Variable<String>(
+        $WaterIntakesTable.$converterintakeDate.toSql(intakeDate.value),
+      );
+    }
+    if (drunkMl.present) {
+      map['drunk_ml'] = Variable<int>(drunkMl.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WaterIntakesCompanion(')
+          ..write('intakeDate: $intakeDate, ')
+          ..write('drunkMl: $drunkMl, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3864,6 +4134,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SupplementsTable supplements = $SupplementsTable(this);
   late final $SupplementIntakesTable supplementIntakes =
       $SupplementIntakesTable(this);
+  late final $WaterIntakesTable waterIntakes = $WaterIntakesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3879,6 +4150,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     foodSettings,
     supplements,
     supplementIntakes,
+    waterIntakes,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6919,6 +7191,181 @@ typedef $$SupplementIntakesTableProcessedTableManager =
       SupplementIntakeRow,
       PrefetchHooks Function({bool supplementId})
     >;
+typedef $$WaterIntakesTableCreateCompanionBuilder =
+    WaterIntakesCompanion Function({
+      required DateTime intakeDate,
+      required int drunkMl,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$WaterIntakesTableUpdateCompanionBuilder =
+    WaterIntakesCompanion Function({
+      Value<DateTime> intakeDate,
+      Value<int> drunkMl,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$WaterIntakesTableFilterComposer
+    extends Composer<_$AppDatabase, $WaterIntakesTable> {
+  $$WaterIntakesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get intakeDate =>
+      $composableBuilder(
+        column: $table.intakeDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get drunkMl => $composableBuilder(
+    column: $table.drunkMl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WaterIntakesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WaterIntakesTable> {
+  $$WaterIntakesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get intakeDate => $composableBuilder(
+    column: $table.intakeDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get drunkMl => $composableBuilder(
+    column: $table.drunkMl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WaterIntakesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WaterIntakesTable> {
+  $$WaterIntakesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<DateTime, String> get intakeDate =>
+      $composableBuilder(
+        column: $table.intakeDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get drunkMl =>
+      $composableBuilder(column: $table.drunkMl, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$WaterIntakesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WaterIntakesTable,
+          WaterIntakeRow,
+          $$WaterIntakesTableFilterComposer,
+          $$WaterIntakesTableOrderingComposer,
+          $$WaterIntakesTableAnnotationComposer,
+          $$WaterIntakesTableCreateCompanionBuilder,
+          $$WaterIntakesTableUpdateCompanionBuilder,
+          (
+            WaterIntakeRow,
+            BaseReferences<_$AppDatabase, $WaterIntakesTable, WaterIntakeRow>,
+          ),
+          WaterIntakeRow,
+          PrefetchHooks Function()
+        > {
+  $$WaterIntakesTableTableManager(_$AppDatabase db, $WaterIntakesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WaterIntakesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WaterIntakesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WaterIntakesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> intakeDate = const Value.absent(),
+                Value<int> drunkMl = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WaterIntakesCompanion(
+                intakeDate: intakeDate,
+                drunkMl: drunkMl,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required DateTime intakeDate,
+                required int drunkMl,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WaterIntakesCompanion.insert(
+                intakeDate: intakeDate,
+                drunkMl: drunkMl,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WaterIntakesTable, WaterIntakeRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WaterIntakesTable,
+                    WaterIntakeRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WaterIntakesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WaterIntakesTable,
+      WaterIntakeRow,
+      $$WaterIntakesTableFilterComposer,
+      $$WaterIntakesTableOrderingComposer,
+      $$WaterIntakesTableAnnotationComposer,
+      $$WaterIntakesTableCreateCompanionBuilder,
+      $$WaterIntakesTableUpdateCompanionBuilder,
+      (
+        WaterIntakeRow,
+        BaseReferences<_$AppDatabase, $WaterIntakesTable, WaterIntakeRow>,
+      ),
+      WaterIntakeRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6943,4 +7390,6 @@ class $AppDatabaseManager {
       $$SupplementsTableTableManager(_db, _db.supplements);
   $$SupplementIntakesTableTableManager get supplementIntakes =>
       $$SupplementIntakesTableTableManager(_db, _db.supplementIntakes);
+  $$WaterIntakesTableTableManager get waterIntakes =>
+      $$WaterIntakesTableTableManager(_db, _db.waterIntakes);
 }

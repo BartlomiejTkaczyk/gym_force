@@ -1,8 +1,8 @@
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/setting/di/supplement_repository_provider.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_color.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_shape.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
 import 'package:health_force_mockup/features/setting/domain/repositories/supplement_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';

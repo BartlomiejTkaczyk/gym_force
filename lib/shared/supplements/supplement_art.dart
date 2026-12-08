@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_color.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_shape.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_art/supplement_palette.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_art/svg_path.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
+import 'package:health_force_mockup/shared/ui/svg_path.dart';
 
 /// A supplement drawn in its shape and colour. Decoration only: the
 /// supplement's name is always next to it.

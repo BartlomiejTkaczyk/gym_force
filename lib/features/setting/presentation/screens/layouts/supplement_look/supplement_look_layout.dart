@@ -1,8 +1,8 @@
 import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_color.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_shape.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_art/supplement_art.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_art/supplement_palette.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_art.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 

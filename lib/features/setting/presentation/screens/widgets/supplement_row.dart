@@ -1,7 +1,7 @@
 import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
 import 'package:health_force_mockup/features/setting/presentation/formatters/food_formats.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_art/supplement_art.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_art/supplement_palette.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_art.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:health_force_mockup/shared/ui/settings/field_box.dart';
 import 'package:health_force_mockup/shared/ui/settings/settings_text_field.dart';

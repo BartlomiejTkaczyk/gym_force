@@ -22,6 +22,7 @@ part 'app_database.g.dart';
     ExercisePhotos,
     FoodSettings,
     Supplements,
+    SupplementIntakes,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -29,7 +30,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,6 +52,7 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(foodSettings);
         await migrator.createTable(supplements);
       }
+      if (from < 8) await migrator.createTable(supplementIntakes);
     },
     // SQLite ignores foreign keys unless asked to check them.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),

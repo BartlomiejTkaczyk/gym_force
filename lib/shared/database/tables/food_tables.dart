@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
 
 /// The food settings: the daily goals and the water. Holds one row at most;
 /// until the first change there is none.
@@ -57,4 +58,20 @@ class Supplements extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {id};
+}
+
+/// The supplements taken, one row per supplement and day. A supplement
+/// without a row for a day was not taken that day.
+@DataClassName('SupplementIntakeRow')
+class SupplementIntakes extends Table {
+  TextColumn get supplementId =>
+      text().references(Supplements, #id, onDelete: KeyAction.cascade)();
+
+  /// The day it was taken.
+  TextColumn get takenDate => text().map(const CalendarDateConverter())();
+
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {supplementId, takenDate};
 }

@@ -73,6 +73,14 @@ z planu znikają z tabeli. Plan bez wiersza nie ma jeszcze partii mięśni ani
 zapisujemy tak samo; zdjęcie podmienione na inne dostaje nowe `id`, więc raz
 wczytany obraz się nie zmienia.
 
+## Wpisy dnia
+
+To, co użytkownik zrobił danego dnia, zapisujemy z datą kalendarzową dnia.
+Wzięte suplementy (`supplement_intakes`) mają jeden wiersz na suplement
+i dzień: wzięcie dodaje wiersz, cofnięcie go usuwa, a suplement bez wiersza
+nie był tego dnia wzięty. Usunięcie suplementu z listy usuwa też jego
+wpisy.
+
 ## Migracje
 
 `AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu

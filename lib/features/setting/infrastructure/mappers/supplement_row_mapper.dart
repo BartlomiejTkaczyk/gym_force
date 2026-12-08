@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_color.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_shape.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
 import 'package:health_force_mockup/shared/database/app_database.dart';
 
 /// Turns a stored supplement into the domain model.

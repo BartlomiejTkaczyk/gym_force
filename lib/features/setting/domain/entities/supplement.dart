@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_color.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_shape.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
 
 part 'supplement.freezed.dart';
 

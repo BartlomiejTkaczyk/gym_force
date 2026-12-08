@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_color.dart';
-import 'package:health_force_mockup/features/setting/domain/enums/supplement_shape.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
+import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
 
 /// The tones of a supplement colour: [light] for glow and tints, [base] for
 /// the supplement itself, [deep] for its shading.

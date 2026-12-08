@@ -44,8 +44,8 @@ database.
 ## Dart MCP server
 
 A Dart MCP server named `dart` is set up for this project; its tools are named
-`mcp__dart__*`. Its configuration is local to this machine and is not part of
-the repository.
+`mcp__dart__*`. Its configuration is in `.codex/config.toml`; it starts the
+Dart SDK of the Flutter installation on this machine.
 
 Use it to work with the running app: launch and stop it, hot reload and hot
 restart, read its logs and runtime errors, and inspect the widget tree. If the
@@ -62,6 +62,8 @@ describe the target structure; the code may not have caught up with them yet.
   classes, files, providers, methods and fields
 - [error-handling.md](docs/architecture/error-handling.md) — `Result`,
   `AppError`, error mapping, user messages and logging
+- [database.md](docs/architecture/database.md) — Drift tables, column
+  conventions, migrations and sample data
 
 The app is built around the Home screen. Each Area (`sleep`, `food`,
 `training`, `kpi`) is a feature that supplies the Tiles shown on Home; a

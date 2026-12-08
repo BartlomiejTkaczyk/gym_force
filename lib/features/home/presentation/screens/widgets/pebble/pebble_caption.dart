@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_look.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';

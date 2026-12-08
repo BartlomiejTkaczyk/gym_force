@@ -46,8 +46,9 @@ do `structure.md`.
   i `userProfileRepositoryProvider`
 - [x] `shared/database/tables/` — pierwsza tabela `user_profiles`; schemat
   w wersji 2 (`docs/architecture/database.md`)
-- [x] `shared/ui/` — `GlassCard`, `AppBackground`, `ScreenHeader`
-  i elementy ekranów ustawień (`settings/`)
+- [x] `shared/ui/` — `GlassCard`, `AppBackground`, `ScreenHeader`,
+  elementy ekranów ustawień (`settings/`) i kamień kamyka (`pebble/`,
+  używa go też przełącznik oceny nocy w Area Sen)
 
 ## `app/`
 
@@ -73,9 +74,9 @@ do `structure.md`.
   Tiles wybranego Area
 - [x] Widget `Pebble` — znacznik statusu Area
   (`naming.md`, słownik; `error-handling.md`, „Błędy na Home")
-  - [x] wygląd sześciu statusów i lodu minionego dnia —
-    `screens/widgets/pebble/`; podgląd na przykładowych danych:
-    `lib/dev/pebble_preview.dart`
+  - [x] wygląd sześciu statusów i lodu minionego dnia — kamień
+    w `shared/ui/pebble/`, podpis w `screens/widgets/pebble/`; podgląd
+    na przykładowych danych: `lib/dev/pebble_preview.dart`
   - [x] obserwuje status swojego Area; czarna kropka przy błędzie
 - [ ] Czcionki z makiety (Inter Tight, Instrument Serif) — na razie domyślna
 

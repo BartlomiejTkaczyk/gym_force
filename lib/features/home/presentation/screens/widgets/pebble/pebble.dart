@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_force_mockup/shared/ui/glass_card.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_caption.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_stone.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_stone.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 

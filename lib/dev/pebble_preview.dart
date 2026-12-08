@@ -1,5 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_stone.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_stone.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_caption.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:material_ui/material_ui.dart';

@@ -7,13 +7,6 @@ import 'package:material_ui/material_ui.dart';
 /// Area features until those exist.
 final List<DayArea> sampleDayAreas = [
   _sampleArea(
-    id: 'sleep',
-    name: 'Sen',
-    icon: Icons.bedtime_outlined,
-    todayStatus: DayAreaStatus.done,
-    tiles: ['Noc', 'Ostatnie 7 nocy'],
-  ),
-  _sampleArea(
     id: 'food',
     name: 'Jedzenie',
     icon: Icons.restaurant,

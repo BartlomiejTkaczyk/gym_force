@@ -7,6 +7,8 @@ part 'night.freezed.dart';
 @freezed
 abstract class Night with _$Night {
   const factory Night({
+    required String id,
+
     /// When "Zaczynam sen" was pressed.
     required DateTime markedAt,
 
@@ -25,6 +27,13 @@ abstract class Night with _$Night {
 
   /// Below this share of the sleep goal a night was too short.
   static const shortShare = 0.85;
+
+  /// A night going on this long was forgotten: it goes away, as if
+  /// cancelled.
+  static const forgottenAfter = Duration(hours: 20);
+
+  /// When this night goes away if it is still going on.
+  DateTime get forgottenAt => markedAt.add(forgottenAfter);
 
   /// When sleep started: typed in by hand, or [latency] after "Zaczynam sen".
   /// Woken up before that, there was no sleep: it starts at [end].

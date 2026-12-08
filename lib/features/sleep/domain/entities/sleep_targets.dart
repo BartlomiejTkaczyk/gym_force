@@ -3,6 +3,10 @@
 class SleepTargets {
   const SleepTargets({required this.goalMinutes, required this.latencyMinutes});
 
+  /// The targets until the user changes the sleep settings: 8 h of sleep,
+  /// 15 min to fall asleep.
+  static const initial = SleepTargets(goalMinutes: 480, latencyMinutes: 15);
+
   final int goalMinutes;
   final int latencyMinutes;
 

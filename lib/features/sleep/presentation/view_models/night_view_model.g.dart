@@ -8,31 +8,31 @@ part of 'night_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The nights of the night card and what the user does with them.
+/// The nights of the Sleep Tiles and what the user does with them.
 ///
-/// Nights are not stored yet: they are kept in memory and start from fake
-/// data, last night from 23:15 to 6:50, not rated.
+/// A change is shown at once and stored; if storing fails, it is taken back.
+/// A night going on for [Night.forgottenAfter] is removed, as if cancelled.
 
 @ProviderFor(NightViewModel)
 final nightViewModelProvider = NightViewModelProvider._();
 
-/// The nights of the night card and what the user does with them.
+/// The nights of the Sleep Tiles and what the user does with them.
 ///
-/// Nights are not stored yet: they are kept in memory and start from fake
-/// data, last night from 23:15 to 6:50, not rated.
+/// A change is shown at once and stored; if storing fails, it is taken back.
+/// A night going on for [Night.forgottenAfter] is removed, as if cancelled.
 final class NightViewModelProvider
-    extends $NotifierProvider<NightViewModel, NightState> {
-  /// The nights of the night card and what the user does with them.
+    extends $StreamNotifierProvider<NightViewModel, NightState> {
+  /// The nights of the Sleep Tiles and what the user does with them.
   ///
-  /// Nights are not stored yet: they are kept in memory and start from fake
-  /// data, last night from 23:15 to 6:50, not rated.
+  /// A change is shown at once and stored; if storing fails, it is taken back.
+  /// A night going on for [Night.forgottenAfter] is removed, as if cancelled.
   NightViewModelProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'nightViewModelProvider',
-        isAutoDispose: false,
+        isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -43,34 +43,26 @@ final class NightViewModelProvider
   @$internal
   @override
   NightViewModel create() => NightViewModel();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(NightState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<NightState>(value),
-    );
-  }
 }
 
-String _$nightViewModelHash() => r'a8cb8e675696bdf71063600bae216cde04bfbdc4';
+String _$nightViewModelHash() => r'6876c37eb427864a7cf8bf34cd6e6ff05d6bbd13';
 
-/// The nights of the night card and what the user does with them.
+/// The nights of the Sleep Tiles and what the user does with them.
 ///
-/// Nights are not stored yet: they are kept in memory and start from fake
-/// data, last night from 23:15 to 6:50, not rated.
+/// A change is shown at once and stored; if storing fails, it is taken back.
+/// A night going on for [Night.forgottenAfter] is removed, as if cancelled.
 
-abstract class _$NightViewModel extends $Notifier<NightState> {
-  NightState build();
+abstract class _$NightViewModel extends $StreamNotifier<NightState> {
+  Stream<NightState> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<NightState, NightState>;
+    final ref = this.ref as $Ref<AsyncValue<NightState>, NightState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<NightState, NightState>,
-              NightState,
+              AnyNotifier<AsyncValue<NightState>, NightState>,
+              AsyncValue<NightState>,
               Object?,
               Object?
             >;

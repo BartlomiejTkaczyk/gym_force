@@ -16,7 +16,52 @@ Future<void> writeSampleData(AppDatabase database) async {
         mode: InsertMode.insertOrIgnore,
       );
   await _writeSamplePlans(database);
+  await _writeSampleNights(database);
 }
+
+/// The last seven nights, rated, and last night, not rated yet, unless any
+/// night is stored already.
+Future<void> _writeSampleNights(AppDatabase database) async {
+  final stored = await (database.select(database.nights)..limit(1)).get();
+  if (stored.isNotEmpty) return;
+
+  final now = DateTime.now();
+  // Last night ends at 6:50: today, or yesterday when it is not 6:50 yet.
+  final day = now.hour * 60 + now.minute < 410 ? now.day - 1 : now.day;
+  DateTime at(int daysAgo, int minutes) => DateTime(
+    now.year,
+    now.month,
+    day - daysAgo,
+  ).add(Duration(minutes: minutes));
+
+  await database.batch((batch) {
+    batch.insertAll(database.nights, [
+      for (final (daysAgo, asleep, woke, rating) in _sampleNights)
+        NightsCompanion.insert(
+          id: const Uuid().v4(),
+          // "Zaczynam sen" 15 minutes before falling asleep, the usual time
+          // to fall asleep.
+          markedAt: at(daysAgo, asleep - 15),
+          wokeAt: Value(at(daysAgo, woke)),
+          rating: Value(rating),
+        ),
+    ]);
+  });
+}
+
+/// Each night: days before last night's morning, falling asleep and waking
+/// up as minutes from that morning's midnight (-10 is 23:50 the evening
+/// before), and how it felt.
+const _sampleNights = [
+  (7, -10, 7 * 60 + 20, 'good'),
+  (6, 10, 8 * 60 + 25, 'good'),
+  (5, -25, 6 * 60 + 45, 'normal'),
+  (4, 40, 6 * 60 + 50, 'bad'),
+  (3, -40, 7 * 60, 'good'),
+  (2, -15, 6 * 60 + 55, 'normal'),
+  (1, 5, 7 * 60 + 10, 'good'),
+  (0, -30, 6 * 60 + 50, null),
+];
 
 /// The plans A and B, unless any plan is stored already.
 Future<void> _writeSamplePlans(AppDatabase database) async {

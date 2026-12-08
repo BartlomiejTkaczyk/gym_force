@@ -16,10 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$NightState {
 
 /// The night going on: "Zaczynam sen" pressed, "Wstaję" not yet.
- Night? get current;/// The night that ended last.
- Night? get last;/// The night that ended before [last]. Kept from "Wstaję" until the
-/// rating, so "Jeszcze śpię" can bring it back.
- Night? get previous;
+ Night? get current;/// The nights that have ended, oldest first: the last [recentCount] at
+/// most.
+ List<Night> get ended;
 /// Create a copy of NightState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +30,20 @@ $NightStateCopyWith<NightState> get copyWith => _$NightStateCopyWithImpl<NightSt
 @override
 bool operator ==(Object other) {
   final _this = this as NightState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NightState&&(identical(other.current, _this.current) || other.current == _this.current)&&(identical(other.last, _this.last) || other.last == _this.last)&&(identical(other.previous, _this.previous) || other.previous == _this.previous));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NightState&&(identical(other.current, _this.current) || other.current == _this.current)&&const DeepCollectionEquality().equals(other.ended, _this.ended));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NightState;
-  return Object.hash(runtimeType,_this.current,_this.last,_this.previous);
+  return Object.hash(runtimeType,_this.current,const DeepCollectionEquality().hash(_this.ended));
 }
 
 @override
 String toString() {
   final _this = this as NightState;
-  return 'NightState(current: ${_this.current}, last: ${_this.last}, previous: ${_this.previous})';
+  return 'NightState(current: ${_this.current}, ended: ${_this.ended})';
 }
 
 
@@ -55,11 +54,11 @@ abstract mixin class $NightStateCopyWith<$Res>  {
   factory $NightStateCopyWith(NightState value, $Res Function(NightState) _then) = _$NightStateCopyWithImpl;
 @useResult
 $Res call({
- Night? current, Night? last, Night? previous
+ Night? current, List<Night> ended
 });
 
 
-$NightCopyWith<$Res>? get current;$NightCopyWith<$Res>? get last;$NightCopyWith<$Res>? get previous;
+$NightCopyWith<$Res>? get current;
 
 }
 /// @nodoc
@@ -72,12 +71,11 @@ class _$NightStateCopyWithImpl<$Res>
 
 /// Create a copy of NightState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? current = freezed,Object? last = freezed,Object? previous = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? current = freezed,Object? ended = null,}) {
   return _then(NightState(
 current: freezed == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
-as Night?,last: freezed == last ? _self.last : last // ignore: cast_nullable_to_non_nullable
-as Night?,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
-as Night?,
+as Night?,ended: null == ended ? _self.ended : ended // ignore: cast_nullable_to_non_nullable
+as List<Night>,
   ));
 }
 /// Create a copy of NightState
@@ -91,30 +89,6 @@ $NightCopyWith<$Res>? get current {
 
   return $NightCopyWith<$Res>(_self.current!, (value) {
     return _then(_self.copyWith(current: value));
-  });
-}/// Create a copy of NightState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$NightCopyWith<$Res>? get last {
-    if (_self.last == null) {
-    return null;
-  }
-
-  return $NightCopyWith<$Res>(_self.last!, (value) {
-    return _then(_self.copyWith(last: value));
-  });
-}/// Create a copy of NightState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$NightCopyWith<$Res>? get previous {
-    if (_self.previous == null) {
-    return null;
-  }
-
-  return $NightCopyWith<$Res>(_self.previous!, (value) {
-    return _then(_self.copyWith(previous: value));
   });
 }
 }
@@ -198,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Night? current,  Night? last,  Night? previous)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Night? current,  List<Night> ended)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NightState() when $default != null:
-return $default(_that.current,_that.last,_that.previous);case _:
+return $default(_that.current,_that.ended);case _:
   return orElse();
 
 }
@@ -219,10 +193,10 @@ return $default(_that.current,_that.last,_that.previous);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Night? current,  Night? last,  Night? previous)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Night? current,  List<Night> ended)  $default,) {final _that = this;
 switch (_that) {
 case _NightState():
-return $default(_that.current,_that.last,_that.previous);case _:
+return $default(_that.current,_that.ended);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -239,10 +213,10 @@ return $default(_that.current,_that.last,_that.previous);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Night? current,  Night? last,  Night? previous)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Night? current,  List<Night> ended)?  $default,) {final _that = this;
 switch (_that) {
 case _NightState() when $default != null:
-return $default(_that.current,_that.last,_that.previous);case _:
+return $default(_that.current,_that.ended);case _:
   return null;
 
 }
@@ -253,17 +227,23 @@ return $default(_that.current,_that.last,_that.previous);case _:
 /// @nodoc
 
 
-class _NightState implements NightState {
-  const _NightState({this.current, this.last, this.previous});
+class _NightState extends NightState {
+  const _NightState({this.current,  List<Night> ended = const <Night>[]}): _ended = ended,super._();
   
 
 /// The night going on: "Zaczynam sen" pressed, "Wstaję" not yet.
 @override final  Night? current;
-/// The night that ended last.
-@override final  Night? last;
-/// The night that ended before [last]. Kept from "Wstaję" until the
-/// rating, so "Jeszcze śpię" can bring it back.
-@override final  Night? previous;
+/// The nights that have ended, oldest first: the last [recentCount] at
+/// most.
+ final  List<Night> _ended;
+/// The nights that have ended, oldest first: the last [recentCount] at
+/// most.
+@override@JsonKey() List<Night> get ended {
+  if (_ended is EqualUnmodifiableListView) return _ended;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_ended);
+}
+
 
 /// Create a copy of NightState
 /// with the given fields replaced by the non-null parameter values.
@@ -275,18 +255,18 @@ _$NightStateCopyWith<_NightState> get copyWith => __$NightStateCopyWithImpl<_Nig
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NightState&&(identical(other.current, current) || other.current == current)&&(identical(other.last, last) || other.last == last)&&(identical(other.previous, previous) || other.previous == previous));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NightState&&(identical(other.current, current) || other.current == current)&&const DeepCollectionEquality().equals(other.ended, _ended));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,current,last,previous);
+    return Object.hash(runtimeType,current,const DeepCollectionEquality().hash(_ended));
 }
 
 @override
 String toString() {
-    return 'NightState(current: $current, last: $last, previous: $previous)';
+    return 'NightState(current: $current, ended: $ended)';
 }
 
 
@@ -297,11 +277,11 @@ abstract mixin class _$NightStateCopyWith<$Res> implements $NightStateCopyWith<$
   factory _$NightStateCopyWith(_NightState value, $Res Function(_NightState) _then) = __$NightStateCopyWithImpl;
 @override @useResult
 $Res call({
- Night? current, Night? last, Night? previous
+ Night? current, List<Night> ended
 });
 
 
-@override $NightCopyWith<$Res>? get current;@override $NightCopyWith<$Res>? get last;@override $NightCopyWith<$Res>? get previous;
+@override $NightCopyWith<$Res>? get current;
 
 }
 /// @nodoc
@@ -314,12 +294,11 @@ class __$NightStateCopyWithImpl<$Res>
 
 /// Create a copy of NightState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? current = freezed,Object? last = freezed,Object? previous = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? current = freezed,Object? ended = null,}) {
   return _then(_NightState(
 current: freezed == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
-as Night?,last: freezed == last ? _self.last : last // ignore: cast_nullable_to_non_nullable
-as Night?,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
-as Night?,
+as Night?,ended: null == ended ? _self._ended : ended // ignore: cast_nullable_to_non_nullable
+as List<Night>,
   ));
 }
 
@@ -334,30 +313,6 @@ $NightCopyWith<$Res>? get current {
 
   return $NightCopyWith<$Res>(_self.current!, (value) {
     return _then(_self.copyWith(current: value));
-  });
-}/// Create a copy of NightState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$NightCopyWith<$Res>? get last {
-    if (_self.last == null) {
-    return null;
-  }
-
-  return $NightCopyWith<$Res>(_self.last!, (value) {
-    return _then(_self.copyWith(last: value));
-  });
-}/// Create a copy of NightState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$NightCopyWith<$Res>? get previous {
-    if (_self.previous == null) {
-    return null;
-  }
-
-  return $NightCopyWith<$Res>(_self.previous!, (value) {
-    return _then(_self.copyWith(previous: value));
   });
 }
 }

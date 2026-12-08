@@ -1,9 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
+import 'package:health_force_mockup/features/sleep/domain/entities/sleep_targets.dart';
 import 'package:health_force_mockup/features/sleep/presentation/formatters/sleep_formats.dart';
-import 'package:health_force_mockup/features/sleep/presentation/providers/recent_nights_provider.dart';
 import 'package:health_force_mockup/features/sleep/presentation/providers/sleep_targets_provider.dart';
+import 'package:health_force_mockup/features/sleep/presentation/tiles/common/nights_load_error.dart';
 import 'package:health_force_mockup/features/sleep/presentation/tiles/recent_nights_tile/night_range_chart.dart';
+import 'package:health_force_mockup/features/sleep/presentation/view_models/night_view_model.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
 import 'package:health_force_mockup/shared/ui/formatters/weekday_names.dart';
@@ -18,9 +21,32 @@ class RecentNightsTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final nights = ref.watch(nightViewModelProvider);
     final targets = ref.watch(sleepTargetsProvider);
+    return switch ((nights.value, targets.value)) {
+      (final nights?, final targets?) => _Chart(nights.ended, targets),
+      _ when nights.hasError || targets.hasError => NightsLoadError(
+        onRetry: () => ref
+          ..invalidate(nightViewModelProvider)
+          ..invalidate(sleepTargetsProvider),
+      ),
+      // The local database answers at once; until then nothing shows.
+      _ => const SizedBox.shrink(),
+    };
+  }
+}
+
+/// The header and the chart of [nights].
+class _Chart extends StatelessWidget {
+  const _Chart(this.nights, this.targets);
+
+  final List<Night> nights;
+  final SleepTargets targets;
+
+  @override
+  Widget build(BuildContext context) {
     final columns = [
-      for (final night in ref.watch(recentNightsProvider))
+      for (final night in nights)
         if (night.wokeAt case final wokeAt?)
           _column(
             asleepAt: night.asleepAt(targets.latency, end: wokeAt),

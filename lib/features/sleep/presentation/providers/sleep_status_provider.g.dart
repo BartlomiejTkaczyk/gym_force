@@ -10,18 +10,18 @@ part of 'sleep_status_provider.dart';
 // ignore_for_file: type=lint, type=warning
 /// The status of the Sleep Area on [date], shown by its Pebble.
 ///
-/// Today: in progress while a night goes on, otherwise how last night went
-/// against the goal. An earlier day: how its night went. No night yet: it
-/// needs an action.
+/// A day goes by the night the user woke up from that day: done when it
+/// reached [Night.shortShare] of the goal, missed when shorter. No such night
+/// yet: it needs an action. Today it is in progress while a night goes on.
 
 @ProviderFor(sleepStatus)
 final sleepStatusProvider = SleepStatusFamily._();
 
 /// The status of the Sleep Area on [date], shown by its Pebble.
 ///
-/// Today: in progress while a night goes on, otherwise how last night went
-/// against the goal. An earlier day: how its night went. No night yet: it
-/// needs an action.
+/// A day goes by the night the user woke up from that day: done when it
+/// reached [Night.shortShare] of the goal, missed when shorter. No such night
+/// yet: it needs an action. Today it is in progress while a night goes on.
 
 final class SleepStatusProvider
     extends
@@ -33,9 +33,9 @@ final class SleepStatusProvider
     with $FutureModifier<DayAreaStatus>, $FutureProvider<DayAreaStatus> {
   /// The status of the Sleep Area on [date], shown by its Pebble.
   ///
-  /// Today: in progress while a night goes on, otherwise how last night went
-  /// against the goal. An earlier day: how its night went. No night yet: it
-  /// needs an action.
+  /// A day goes by the night the user woke up from that day: done when it
+  /// reached [Night.shortShare] of the goal, missed when shorter. No such night
+  /// yet: it needs an action. Today it is in progress while a night goes on.
   SleepStatusProvider._({
     required SleepStatusFamily super.from,
     required DateTime super.argument,
@@ -80,13 +80,13 @@ final class SleepStatusProvider
   }
 }
 
-String _$sleepStatusHash() => r'e1e7f84574d5c4584d73f32a78173308cefcaeeb';
+String _$sleepStatusHash() => r'b54fb782c7b10d53b7a5c60dc1d8988af248657f';
 
 /// The status of the Sleep Area on [date], shown by its Pebble.
 ///
-/// Today: in progress while a night goes on, otherwise how last night went
-/// against the goal. An earlier day: how its night went. No night yet: it
-/// needs an action.
+/// A day goes by the night the user woke up from that day: done when it
+/// reached [Night.shortShare] of the goal, missed when shorter. No such night
+/// yet: it needs an action. Today it is in progress while a night goes on.
 
 final class SleepStatusFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<DayAreaStatus>, DateTime> {
@@ -101,9 +101,9 @@ final class SleepStatusFamily extends $Family
 
   /// The status of the Sleep Area on [date], shown by its Pebble.
   ///
-  /// Today: in progress while a night goes on, otherwise how last night went
-  /// against the goal. An earlier day: how its night went. No night yet: it
-  /// needs an action.
+  /// A day goes by the night the user woke up from that day: done when it
+  /// reached [Night.shortShare] of the goal, missed when shorter. No such night
+  /// yet: it needs an action. Today it is in progress while a night goes on.
 
   SleepStatusProvider call(DateTime date) =>
       SleepStatusProvider._(argument: date, from: this);

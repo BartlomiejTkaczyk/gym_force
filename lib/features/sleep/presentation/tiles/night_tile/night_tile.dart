@@ -1,14 +1,16 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
 import 'package:health_force_mockup/features/sleep/presentation/providers/sleep_targets_provider.dart';
+import 'package:health_force_mockup/features/sleep/presentation/tiles/common/nights_load_error.dart';
 import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/evening_card.dart';
 import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/morning_card.dart';
 import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
 import 'package:health_force_mockup/features/sleep/presentation/view_models/night_view_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The night card: one card in two modes, the one that fits the night.
 ///
@@ -30,11 +32,12 @@ class NightTile extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final nights = ref.watch(nightViewModelProvider);
-    final targets = ref.watch(sleepTargetsProvider);
-    final viewModel = ref.read(nightViewModelProvider.notifier);
-    final current = nights.current;
-    final last = nights.last;
+    final nightsValue = ref.watch(nightViewModelProvider);
+    final targetsValue = ref.watch(sleepTargetsProvider);
+    final nights = nightsValue.value;
+    final targets = targetsValue.value;
+    final current = nights?.current;
+    final last = nights?.last;
     // For the turn to the morning at 4:00.
     final now = useNow(current != null ? const Duration(seconds: 30) : null);
 
@@ -44,6 +47,27 @@ class NightTile extends HookConsumerWidget {
       final timer = Timer(_ratedPause, () => justRated.value = false);
       return timer.cancel;
     }, [justRated.value]);
+
+    if (nights == null || targets == null) {
+      if (!nightsValue.hasError && !targetsValue.hasError) {
+        // The local database answers at once; until then nothing shows.
+        return const SizedBox.shrink();
+      }
+      return NightsLoadError(
+        onRetry: () => ref
+          ..invalidate(nightViewModelProvider)
+          ..invalidate(sleepTargetsProvider),
+      );
+    }
+
+    final viewModel = ref.read(nightViewModelProvider.notifier);
+    Future<void> store(Future<Result<void>> change) async {
+      if (await change is Err && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        );
+      }
+    }
 
     final Night? morningNight = current != null
         ? (now.isBefore(_morningAfter(current.markedAt)) ? null : current)
@@ -56,23 +80,25 @@ class NightTile extends HookConsumerWidget {
             key: const ValueKey('morning'),
             night: morningNight,
             targets: targets,
-            onWake: () => viewModel.wake(DateTime.now()),
-            onStillAsleep: viewModel.stillAsleep,
+            onWake: () => store(viewModel.wake(DateTime.now())),
+            onStillAsleep: () => store(viewModel.stillAsleep()),
             onRate: (rating) {
               justRated.value = true;
-              viewModel.rate(rating);
+              store(viewModel.rate(rating));
             },
-            onAsleepTimePicked: (minuteOfDay) => viewModel.typeAsleepAt(
-              _lastAt(minuteOfDay, before: morningNight.wokeAt ?? DateTime.now()),
+            onAsleepTimePicked: (minuteOfDay) => store(
+              viewModel.typeAsleepAt(
+                _lastAt(minuteOfDay, before: morningNight.wokeAt ?? DateTime.now()),
+              ),
             ),
-            onAsleepTimeRestored: () => viewModel.typeAsleepAt(null),
+            onAsleepTimeRestored: () => store(viewModel.typeAsleepAt(null)),
           )
         : EveningCard(
             key: const ValueKey('evening'),
             startedAt: current?.markedAt,
             targets: targets,
-            onStart: () => viewModel.start(DateTime.now()),
-            onCancel: viewModel.cancel,
+            onStart: () => store(viewModel.start(DateTime.now())),
+            onCancel: () => store(viewModel.cancel()),
           );
 
     return AnimatedSize(

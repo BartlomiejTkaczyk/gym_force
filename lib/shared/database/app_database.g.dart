@@ -4120,6 +4120,430 @@ class WaterIntakesCompanion extends UpdateCompanion<WaterIntakeRow> {
   }
 }
 
+class $NightsTable extends Nights with TableInfo<$NightsTable, NightRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NightsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _markedAtMeta = const VerificationMeta(
+    'markedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> markedAt = GeneratedColumn<DateTime>(
+    'marked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typedAsleepAtMeta = const VerificationMeta(
+    'typedAsleepAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> typedAsleepAt =
+      GeneratedColumn<DateTime>(
+        'typed_asleep_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _wokeAtMeta = const VerificationMeta('wokeAt');
+  @override
+  late final GeneratedColumn<DateTime> wokeAt = GeneratedColumn<DateTime>(
+    'woke_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<String> rating = GeneratedColumn<String>(
+    'rating',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    markedAt,
+    typedAsleepAt,
+    wokeAt,
+    rating,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'nights';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NightRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('marked_at')) {
+      context.handle(
+        _markedAtMeta,
+        markedAt.isAcceptableOrUnknown(data['marked_at']!, _markedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_markedAtMeta);
+    }
+    if (data.containsKey('typed_asleep_at')) {
+      context.handle(
+        _typedAsleepAtMeta,
+        typedAsleepAt.isAcceptableOrUnknown(
+          data['typed_asleep_at']!,
+          _typedAsleepAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('woke_at')) {
+      context.handle(
+        _wokeAtMeta,
+        wokeAt.isAcceptableOrUnknown(data['woke_at']!, _wokeAtMeta),
+      );
+    }
+    if (data.containsKey('rating')) {
+      context.handle(
+        _ratingMeta,
+        rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NightRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NightRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      markedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}marked_at'],
+      )!,
+      typedAsleepAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}typed_asleep_at'],
+      ),
+      wokeAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}woke_at'],
+      ),
+      rating: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rating'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $NightsTable createAlias(String alias) {
+    return $NightsTable(attachedDatabase, alias);
+  }
+}
+
+class NightRow extends DataClass implements Insertable<NightRow> {
+  /// A UUID made in the app.
+  final String id;
+
+  /// When "Zaczynam sen" was pressed.
+  final DateTime markedAt;
+
+  /// When the user fell asleep, typed in by hand; null while it is counted
+  /// from [markedAt].
+  final DateTime? typedAsleepAt;
+
+  /// When "Wstaję" was pressed; null while the night goes on.
+  final DateTime? wokeAt;
+
+  /// The name of how the night felt, e.g. `good`; null until the user says.
+  final String? rating;
+  final DateTime updatedAt;
+  const NightRow({
+    required this.id,
+    required this.markedAt,
+    this.typedAsleepAt,
+    this.wokeAt,
+    this.rating,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['marked_at'] = Variable<DateTime>(markedAt);
+    if (!nullToAbsent || typedAsleepAt != null) {
+      map['typed_asleep_at'] = Variable<DateTime>(typedAsleepAt);
+    }
+    if (!nullToAbsent || wokeAt != null) {
+      map['woke_at'] = Variable<DateTime>(wokeAt);
+    }
+    if (!nullToAbsent || rating != null) {
+      map['rating'] = Variable<String>(rating);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  NightsCompanion toCompanion(bool nullToAbsent) {
+    return NightsCompanion(
+      id: Value(id),
+      markedAt: Value(markedAt),
+      typedAsleepAt: typedAsleepAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(typedAsleepAt),
+      wokeAt: wokeAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(wokeAt),
+      rating: rating == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rating),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory NightRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NightRow(
+      id: serializer.fromJson<String>(json['id']),
+      markedAt: serializer.fromJson<DateTime>(json['markedAt']),
+      typedAsleepAt: serializer.fromJson<DateTime?>(json['typedAsleepAt']),
+      wokeAt: serializer.fromJson<DateTime?>(json['wokeAt']),
+      rating: serializer.fromJson<String?>(json['rating']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'markedAt': serializer.toJson<DateTime>(markedAt),
+      'typedAsleepAt': serializer.toJson<DateTime?>(typedAsleepAt),
+      'wokeAt': serializer.toJson<DateTime?>(wokeAt),
+      'rating': serializer.toJson<String?>(rating),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  NightRow copyWith({
+    String? id,
+    DateTime? markedAt,
+    Value<DateTime?> typedAsleepAt = const Value.absent(),
+    Value<DateTime?> wokeAt = const Value.absent(),
+    Value<String?> rating = const Value.absent(),
+    DateTime? updatedAt,
+  }) => NightRow(
+    id: id ?? this.id,
+    markedAt: markedAt ?? this.markedAt,
+    typedAsleepAt: typedAsleepAt.present
+        ? typedAsleepAt.value
+        : this.typedAsleepAt,
+    wokeAt: wokeAt.present ? wokeAt.value : this.wokeAt,
+    rating: rating.present ? rating.value : this.rating,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  NightRow copyWithCompanion(NightsCompanion data) {
+    return NightRow(
+      id: data.id.present ? data.id.value : this.id,
+      markedAt: data.markedAt.present ? data.markedAt.value : this.markedAt,
+      typedAsleepAt: data.typedAsleepAt.present
+          ? data.typedAsleepAt.value
+          : this.typedAsleepAt,
+      wokeAt: data.wokeAt.present ? data.wokeAt.value : this.wokeAt,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NightRow(')
+          ..write('id: $id, ')
+          ..write('markedAt: $markedAt, ')
+          ..write('typedAsleepAt: $typedAsleepAt, ')
+          ..write('wokeAt: $wokeAt, ')
+          ..write('rating: $rating, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, markedAt, typedAsleepAt, wokeAt, rating, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NightRow &&
+          other.id == this.id &&
+          other.markedAt == this.markedAt &&
+          other.typedAsleepAt == this.typedAsleepAt &&
+          other.wokeAt == this.wokeAt &&
+          other.rating == this.rating &&
+          other.updatedAt == this.updatedAt);
+}
+
+class NightsCompanion extends UpdateCompanion<NightRow> {
+  final Value<String> id;
+  final Value<DateTime> markedAt;
+  final Value<DateTime?> typedAsleepAt;
+  final Value<DateTime?> wokeAt;
+  final Value<String?> rating;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const NightsCompanion({
+    this.id = const Value.absent(),
+    this.markedAt = const Value.absent(),
+    this.typedAsleepAt = const Value.absent(),
+    this.wokeAt = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NightsCompanion.insert({
+    required String id,
+    required DateTime markedAt,
+    this.typedAsleepAt = const Value.absent(),
+    this.wokeAt = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       markedAt = Value(markedAt);
+  static Insertable<NightRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? markedAt,
+    Expression<DateTime>? typedAsleepAt,
+    Expression<DateTime>? wokeAt,
+    Expression<String>? rating,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (markedAt != null) 'marked_at': markedAt,
+      if (typedAsleepAt != null) 'typed_asleep_at': typedAsleepAt,
+      if (wokeAt != null) 'woke_at': wokeAt,
+      if (rating != null) 'rating': rating,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NightsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? markedAt,
+    Value<DateTime?>? typedAsleepAt,
+    Value<DateTime?>? wokeAt,
+    Value<String?>? rating,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return NightsCompanion(
+      id: id ?? this.id,
+      markedAt: markedAt ?? this.markedAt,
+      typedAsleepAt: typedAsleepAt ?? this.typedAsleepAt,
+      wokeAt: wokeAt ?? this.wokeAt,
+      rating: rating ?? this.rating,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (markedAt.present) {
+      map['marked_at'] = Variable<DateTime>(markedAt.value);
+    }
+    if (typedAsleepAt.present) {
+      map['typed_asleep_at'] = Variable<DateTime>(typedAsleepAt.value);
+    }
+    if (wokeAt.present) {
+      map['woke_at'] = Variable<DateTime>(wokeAt.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<String>(rating.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NightsCompanion(')
+          ..write('id: $id, ')
+          ..write('markedAt: $markedAt, ')
+          ..write('typedAsleepAt: $typedAsleepAt, ')
+          ..write('wokeAt: $wokeAt, ')
+          ..write('rating: $rating, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4135,6 +4559,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SupplementIntakesTable supplementIntakes =
       $SupplementIntakesTable(this);
   late final $WaterIntakesTable waterIntakes = $WaterIntakesTable(this);
+  late final $NightsTable nights = $NightsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4151,6 +4576,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     supplements,
     supplementIntakes,
     waterIntakes,
+    nights,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7366,6 +7792,228 @@ typedef $$WaterIntakesTableProcessedTableManager =
       WaterIntakeRow,
       PrefetchHooks Function()
     >;
+typedef $$NightsTableCreateCompanionBuilder = NightsCompanion Function({
+  required String id,
+  required DateTime markedAt,
+  Value<DateTime?> typedAsleepAt,
+  Value<DateTime?> wokeAt,
+  Value<String?> rating,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+typedef $$NightsTableUpdateCompanionBuilder = NightsCompanion Function({
+  Value<String> id,
+  Value<DateTime> markedAt,
+  Value<DateTime?> typedAsleepAt,
+  Value<DateTime?> wokeAt,
+  Value<String?> rating,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$NightsTableFilterComposer
+    extends Composer<_$AppDatabase, $NightsTable> {
+  $$NightsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get markedAt => $composableBuilder(
+    column: $table.markedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get typedAsleepAt => $composableBuilder(
+    column: $table.typedAsleepAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get wokeAt => $composableBuilder(
+    column: $table.wokeAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$NightsTableOrderingComposer
+    extends Composer<_$AppDatabase, $NightsTable> {
+  $$NightsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get markedAt => $composableBuilder(
+    column: $table.markedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get typedAsleepAt => $composableBuilder(
+    column: $table.typedAsleepAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get wokeAt => $composableBuilder(
+    column: $table.wokeAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$NightsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NightsTable> {
+  $$NightsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get markedAt =>
+      $composableBuilder(column: $table.markedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get typedAsleepAt => $composableBuilder(
+    column: $table.typedAsleepAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get wokeAt =>
+      $composableBuilder(column: $table.wokeAt, builder: (column) => column);
+
+  GeneratedColumn<String> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$NightsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NightsTable,
+          NightRow,
+          $$NightsTableFilterComposer,
+          $$NightsTableOrderingComposer,
+          $$NightsTableAnnotationComposer,
+          $$NightsTableCreateCompanionBuilder,
+          $$NightsTableUpdateCompanionBuilder,
+          (NightRow, BaseReferences<_$AppDatabase, $NightsTable, NightRow>),
+          NightRow,
+          PrefetchHooks Function()
+        > {
+  $$NightsTableTableManager(_$AppDatabase db, $NightsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NightsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NightsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NightsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> markedAt = const Value.absent(),
+                Value<DateTime?> typedAsleepAt = const Value.absent(),
+                Value<DateTime?> wokeAt = const Value.absent(),
+                Value<String?> rating = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NightsCompanion(
+                id: id,
+                markedAt: markedAt,
+                typedAsleepAt: typedAsleepAt,
+                wokeAt: wokeAt,
+                rating: rating,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime markedAt,
+                Value<DateTime?> typedAsleepAt = const Value.absent(),
+                Value<DateTime?> wokeAt = const Value.absent(),
+                Value<String?> rating = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NightsCompanion.insert(
+                id: id,
+                markedAt: markedAt,
+                typedAsleepAt: typedAsleepAt,
+                wokeAt: wokeAt,
+                rating: rating,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NightsTable, NightRow>(table),
+                  BaseReferences<_$AppDatabase, $NightsTable, NightRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NightsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NightsTable,
+      NightRow,
+      $$NightsTableFilterComposer,
+      $$NightsTableOrderingComposer,
+      $$NightsTableAnnotationComposer,
+      $$NightsTableCreateCompanionBuilder,
+      $$NightsTableUpdateCompanionBuilder,
+      (NightRow, BaseReferences<_$AppDatabase, $NightsTable, NightRow>),
+      NightRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7392,4 +8040,6 @@ class $AppDatabaseManager {
       $$SupplementIntakesTableTableManager(_db, _db.supplementIntakes);
   $$WaterIntakesTableTableManager get waterIntakes =>
       $$WaterIntakesTableTableManager(_db, _db.waterIntakes);
+  $$NightsTableTableManager get nights =>
+      $$NightsTableTableManager(_db, _db.nights);
 }

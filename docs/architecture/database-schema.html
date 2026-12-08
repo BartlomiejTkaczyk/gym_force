@@ -45,6 +45,7 @@
     .diagram { --tint: #eeebf7; --rail: #705998; display: grid; align-items: start; padding: clamp(.85rem, 2.3vw, 1.6rem); border: 1px solid var(--line); border-radius: .7rem; background-color: #f2f1f8; background-image: radial-gradient(#d5d3e2 .8px, transparent .9px); background-size: 12px 12px; }
     .plans { grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr) 4rem minmax(0, 1fr); }
     .weeks { --tint: #e2efee; --rail: #38746e; grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr); }
+    .intakes { --tint: #f4ede3; --rail: #94672c; grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr); }
     .standalone { --tint: #edf0f6; --rail: #657185; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
     .entity { position: relative; border: 1px solid #b7b6c6; border-top: 3px solid var(--rail); border-radius: .4rem; background: #fff; min-width: 0; }
     .entity header { padding: .7rem .85rem; background: var(--tint); }
@@ -73,7 +74,7 @@
     @media (max-width: 64rem) { .standalone { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 49rem) {
       main { max-width: 38rem; }
-      .plans, .weeks, .standalone { grid-template-columns: minmax(0, 1fr); }
+      .plans, .weeks, .intakes, .standalone { grid-template-columns: minmax(0, 1fr); }
       .edge { justify-self: start; align-items: center; flex-direction: column; height: 3.3rem; margin: 0 0 0 1.8rem; gap: 1px; }
       .edge::before, .edge::after { width: 0; height: .23rem; border-top: 0; border-left: 2px solid currentColor; }
       .edge i { border-top: 0; border-left: 2px solid currentColor; }
@@ -83,7 +84,7 @@
 <body>
   <main>
     <header>
-      <div class="mast"><span class="brand"><i class="mark" aria-hidden="true"></i>Health Force</span><span class="version">Drift / v7</span></div>
+      <div class="mast"><span class="brand"><i class="mark" aria-hidden="true"></i>Health Force</span><span class="version">Drift / v10</span></div>
       <h1>Schemat bazy danych</h1>
       <p class="path">lib/shared/database/tables</p>
     </header>
@@ -195,6 +196,47 @@
       <p class="caption">Usunięcie tygodnia usuwa jego zaplanowane dni treningowe.</p>
     </section>
 
+    <section aria-labelledby="supplements">
+      <h2 id="supplements">Suplementy i ich wpisy</h2>
+      <div class="diagram intakes">
+          <article class="entity" aria-labelledby="Supplements">
+            <header><h3 id="Supplements">Supplements</h3><p>Lista suplementów</p></header>
+            <dl class="keys">
+              <div class="field"><dt><code>id</code> <abbr class="key pk" title="Klucz główny">PK</abbr></dt><dd>Text</dd></div>
+            </dl>
+            <details>
+              <summary>Pozostałe pola (7)<span class="sr"> tabeli Supplements</span></summary>
+              <dl>
+              <div class="field"><dt><code>name</code></dt><dd>Text</dd></div>
+              <div class="field"><dt><code>dose</code></dt><dd>Text</dd></div>
+              <div class="field"><dt><code>shape</code></dt><dd>Text</dd></div>
+              <div class="field"><dt><code>color</code></dt><dd>Text</dd></div>
+              <div class="field"><dt><code>reminderMinuteOfDay</code></dt><dd>Int?</dd></div>
+              <div class="field"><dt><code>position</code></dt><dd>Int</dd></div>
+              <div class="field"><dt><code>updatedAt</code></dt><dd>DateTime</dd></div>
+              </dl>
+              <p class="note">Jeden wiersz na suplement. Opcjonalna godzina przypomnienia to liczba minut od północy.</p>
+            </details>
+          </article>
+          <div class="edge"><span aria-hidden="true">1</span><i aria-hidden="true"></i><span aria-hidden="true">0..N</span><span class="sr">Każdy rekord SupplementIntakes należy do jednego rekordu Supplements. Rekord Supplements może mieć zero lub więcej rekordów SupplementIntakes.</span></div>
+          <article class="entity" aria-labelledby="SupplementIntakes">
+            <header><h3 id="SupplementIntakes">SupplementIntakes</h3><p>Wzięte suplementy</p></header>
+            <dl class="keys">
+              <div class="field"><dt><code>supplementId</code> <abbr class="key pk" title="Klucz główny">PK</abbr> <abbr class="key fk" title="Klucz obcy">FK</abbr></dt><dd>Text</dd><dd class="target">↳ Supplements.id</dd></div>
+              <div class="field"><dt><code>takenDate</code> <abbr class="key pk" title="Klucz główny">PK</abbr></dt><dd>Text</dd></div>
+            </dl>
+            <details>
+              <summary>Pozostałe pola (1)<span class="sr"> tabeli SupplementIntakes</span></summary>
+              <dl>
+              <div class="field"><dt><code>updatedAt</code></dt><dd>DateTime</dd></div>
+              </dl>
+              <p class="note">Jeden wiersz na suplement i dzień. Suplement bez wiersza nie był tego dnia wzięty. takenDate to data zapisana jako tekst RRRR-MM-DD.</p>
+            </details>
+          </article>
+      </div>
+      <p class="caption">Usunięcie suplementu usuwa jego wpisy.</p>
+    </section>
+
     <section aria-labelledby="independent">
       <h2 id="independent">Tabele niezależne</h2>
       <div class="diagram standalone">
@@ -228,6 +270,23 @@
               <p class="note">Najwyżej jeden wiersz, z id równym 1. Obie wartości czasu są podane w minutach.</p>
             </details>
           </article>
+          <article class="entity" aria-labelledby="Nights">
+            <header><h3 id="Nights">Nights</h3><p>Noce snu</p></header>
+            <dl class="keys">
+              <div class="field"><dt><code>id</code> <abbr class="key pk" title="Klucz główny">PK</abbr></dt><dd>Text</dd></div>
+            </dl>
+            <details>
+              <summary>Pozostałe pola (5)<span class="sr"> tabeli Nights</span></summary>
+              <dl>
+              <div class="field"><dt><code>markedAt</code></dt><dd>DateTime</dd></div>
+              <div class="field"><dt><code>typedAsleepAt</code></dt><dd>DateTime?</dd></div>
+              <div class="field"><dt><code>wokeAt</code></dt><dd>DateTime?</dd></div>
+              <div class="field"><dt><code>rating</code></dt><dd>Text?</dd></div>
+              <div class="field"><dt><code>updatedAt</code></dt><dd>DateTime</dd></div>
+              </dl>
+              <p class="note">Jeden wiersz na noc, od „Zaczynam sen” do „Wstaję”. Noc należy do dnia z wokeAt. Noc w toku nie ma wokeAt i znika po 20 godzinach. rating to nazwa oceny: bad, normal albo good.</p>
+            </details>
+          </article>
           <article class="entity" aria-labelledby="FoodSettings">
             <header><h3 id="FoodSettings">FoodSettings</h3><p>Cele żywieniowe i woda</p></header>
             <dl class="keys">
@@ -247,23 +306,18 @@
               <p class="note">Najwyżej jeden wiersz, z id równym 1. waterGlasses to dzienna liczba szklanek, a glassMl to pojemność jednej szklanki.</p>
             </details>
           </article>
-          <article class="entity" aria-labelledby="Supplements">
-            <header><h3 id="Supplements">Supplements</h3><p>Lista suplementów</p></header>
+          <article class="entity" aria-labelledby="WaterIntakes">
+            <header><h3 id="WaterIntakes">WaterIntakes</h3><p>Wypita woda</p></header>
             <dl class="keys">
-              <div class="field"><dt><code>id</code> <abbr class="key pk" title="Klucz główny">PK</abbr></dt><dd>Text</dd></div>
+              <div class="field"><dt><code>intakeDate</code> <abbr class="key pk" title="Klucz główny">PK</abbr></dt><dd>Text</dd></div>
             </dl>
             <details>
-              <summary>Pozostałe pola (7)<span class="sr"> tabeli Supplements</span></summary>
+              <summary>Pozostałe pola (2)<span class="sr"> tabeli WaterIntakes</span></summary>
               <dl>
-              <div class="field"><dt><code>name</code></dt><dd>Text</dd></div>
-              <div class="field"><dt><code>dose</code></dt><dd>Text</dd></div>
-              <div class="field"><dt><code>shape</code></dt><dd>Text</dd></div>
-              <div class="field"><dt><code>color</code></dt><dd>Text</dd></div>
-              <div class="field"><dt><code>reminderMinuteOfDay</code></dt><dd>Int?</dd></div>
-              <div class="field"><dt><code>position</code></dt><dd>Int</dd></div>
+              <div class="field"><dt><code>drunkMl</code></dt><dd>Int</dd></div>
               <div class="field"><dt><code>updatedAt</code></dt><dd>DateTime</dd></div>
               </dl>
-              <p class="note">Jeden wiersz na suplement. Opcjonalna godzina przypomnienia to liczba minut od północy.</p>
+              <p class="note">Jeden wiersz na dzień z sumą wypitej wody w mililitrach. intakeDate to data zapisana jako tekst RRRR-MM-DD.</p>
             </details>
           </article>
       </div>

@@ -8,26 +8,22 @@ part of 'sleep_targets_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The sleep goal and the usual time to fall asleep.
-///
-/// Fake for now: the defaults of the sleep settings, 8 h and 15 min, until
-/// the Area reads the settings from the database.
+/// The sleep goal and the usual time to fall asleep, from the sleep settings.
 
 @ProviderFor(sleepTargets)
 final sleepTargetsProvider = SleepTargetsProvider._();
 
-/// The sleep goal and the usual time to fall asleep.
-///
-/// Fake for now: the defaults of the sleep settings, 8 h and 15 min, until
-/// the Area reads the settings from the database.
+/// The sleep goal and the usual time to fall asleep, from the sleep settings.
 
 final class SleepTargetsProvider
-    extends $FunctionalProvider<SleepTargets, SleepTargets, SleepTargets>
-    with $Provider<SleepTargets> {
-  /// The sleep goal and the usual time to fall asleep.
-  ///
-  /// Fake for now: the defaults of the sleep settings, 8 h and 15 min, until
-  /// the Area reads the settings from the database.
+    extends
+        $FunctionalProvider<
+          AsyncValue<SleepTargets>,
+          SleepTargets,
+          Stream<SleepTargets>
+        >
+    with $FutureModifier<SleepTargets>, $StreamProvider<SleepTargets> {
+  /// The sleep goal and the usual time to fall asleep, from the sleep settings.
   SleepTargetsProvider._()
     : super(
         from: null,
@@ -44,21 +40,14 @@ final class SleepTargetsProvider
 
   @$internal
   @override
-  $ProviderElement<SleepTargets> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $StreamProviderElement<SleepTargets> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
 
   @override
-  SleepTargets create(Ref ref) {
+  Stream<SleepTargets> create(Ref ref) {
     return sleepTargets(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(SleepTargets value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<SleepTargets>(value),
-    );
   }
 }
 
-String _$sleepTargetsHash() => r'f851796fd8d3f16680080281bd089274c4b1ce26';
+String _$sleepTargetsHash() => r'dc21b0f26418224ea0196fff08e308fd4910577e';

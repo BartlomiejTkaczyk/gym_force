@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Night {
 
-/// When "Zaczynam sen" was pressed.
+ String get id;/// When "Zaczynam sen" was pressed.
  DateTime get markedAt;/// When the user fell asleep, typed in by hand. It replaces the time
 /// counted from [markedAt].
  DateTime? get typedAsleepAt;/// When "Wstaję" was pressed; null while the night goes on.
@@ -32,20 +32,20 @@ $NightCopyWith<Night> get copyWith => _$NightCopyWithImpl<Night>(this as Night, 
 @override
 bool operator ==(Object other) {
   final _this = this as Night;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Night&&(identical(other.markedAt, _this.markedAt) || other.markedAt == _this.markedAt)&&(identical(other.typedAsleepAt, _this.typedAsleepAt) || other.typedAsleepAt == _this.typedAsleepAt)&&(identical(other.wokeAt, _this.wokeAt) || other.wokeAt == _this.wokeAt)&&(identical(other.rating, _this.rating) || other.rating == _this.rating));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Night&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.markedAt, _this.markedAt) || other.markedAt == _this.markedAt)&&(identical(other.typedAsleepAt, _this.typedAsleepAt) || other.typedAsleepAt == _this.typedAsleepAt)&&(identical(other.wokeAt, _this.wokeAt) || other.wokeAt == _this.wokeAt)&&(identical(other.rating, _this.rating) || other.rating == _this.rating));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Night;
-  return Object.hash(runtimeType,_this.markedAt,_this.typedAsleepAt,_this.wokeAt,_this.rating);
+  return Object.hash(runtimeType,_this.id,_this.markedAt,_this.typedAsleepAt,_this.wokeAt,_this.rating);
 }
 
 @override
 String toString() {
   final _this = this as Night;
-  return 'Night(markedAt: ${_this.markedAt}, typedAsleepAt: ${_this.typedAsleepAt}, wokeAt: ${_this.wokeAt}, rating: ${_this.rating})';
+  return 'Night(id: ${_this.id}, markedAt: ${_this.markedAt}, typedAsleepAt: ${_this.typedAsleepAt}, wokeAt: ${_this.wokeAt}, rating: ${_this.rating})';
 }
 
 
@@ -56,7 +56,7 @@ abstract mixin class $NightCopyWith<$Res>  {
   factory $NightCopyWith(Night value, $Res Function(Night) _then) = _$NightCopyWithImpl;
 @useResult
 $Res call({
- DateTime markedAt, DateTime? typedAsleepAt, DateTime? wokeAt, SleepRating? rating
+ String id, DateTime markedAt, DateTime? typedAsleepAt, DateTime? wokeAt, SleepRating? rating
 });
 
 
@@ -73,9 +73,10 @@ class _$NightCopyWithImpl<$Res>
 
 /// Create a copy of Night
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? markedAt = null,Object? typedAsleepAt = freezed,Object? wokeAt = freezed,Object? rating = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? markedAt = null,Object? typedAsleepAt = freezed,Object? wokeAt = freezed,Object? rating = freezed,}) {
   return _then(Night(
-markedAt: null == markedAt ? _self.markedAt : markedAt // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,markedAt: null == markedAt ? _self.markedAt : markedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,typedAsleepAt: freezed == typedAsleepAt ? _self.typedAsleepAt : typedAsleepAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,wokeAt: freezed == wokeAt ? _self.wokeAt : wokeAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
@@ -164,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime markedAt,  DateTime? typedAsleepAt,  DateTime? wokeAt,  SleepRating? rating)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime markedAt,  DateTime? typedAsleepAt,  DateTime? wokeAt,  SleepRating? rating)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Night() when $default != null:
-return $default(_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);case _:
+return $default(_that.id,_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);case _:
   return orElse();
 
 }
@@ -185,10 +186,10 @@ return $default(_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime markedAt,  DateTime? typedAsleepAt,  DateTime? wokeAt,  SleepRating? rating)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime markedAt,  DateTime? typedAsleepAt,  DateTime? wokeAt,  SleepRating? rating)  $default,) {final _that = this;
 switch (_that) {
 case _Night():
-return $default(_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);case _:
+return $default(_that.id,_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +206,10 @@ return $default(_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime markedAt,  DateTime? typedAsleepAt,  DateTime? wokeAt,  SleepRating? rating)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime markedAt,  DateTime? typedAsleepAt,  DateTime? wokeAt,  SleepRating? rating)?  $default,) {final _that = this;
 switch (_that) {
 case _Night() when $default != null:
-return $default(_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);case _:
+return $default(_that.id,_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);case _:
   return null;
 
 }
@@ -220,9 +221,10 @@ return $default(_that.markedAt,_that.typedAsleepAt,_that.wokeAt,_that.rating);ca
 
 
 class _Night extends Night {
-  const _Night({required this.markedAt, this.typedAsleepAt, this.wokeAt, this.rating}): super._();
+  const _Night({required this.id, required this.markedAt, this.typedAsleepAt, this.wokeAt, this.rating}): super._();
   
 
+@override final  String id;
 /// When "Zaczynam sen" was pressed.
 @override final  DateTime markedAt;
 /// When the user fell asleep, typed in by hand. It replaces the time
@@ -243,18 +245,18 @@ _$NightCopyWith<_Night> get copyWith => __$NightCopyWithImpl<_Night>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Night&&(identical(other.markedAt, markedAt) || other.markedAt == markedAt)&&(identical(other.typedAsleepAt, typedAsleepAt) || other.typedAsleepAt == typedAsleepAt)&&(identical(other.wokeAt, wokeAt) || other.wokeAt == wokeAt)&&(identical(other.rating, rating) || other.rating == rating));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Night&&(identical(other.id, id) || other.id == id)&&(identical(other.markedAt, markedAt) || other.markedAt == markedAt)&&(identical(other.typedAsleepAt, typedAsleepAt) || other.typedAsleepAt == typedAsleepAt)&&(identical(other.wokeAt, wokeAt) || other.wokeAt == wokeAt)&&(identical(other.rating, rating) || other.rating == rating));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,markedAt,typedAsleepAt,wokeAt,rating);
+    return Object.hash(runtimeType,id,markedAt,typedAsleepAt,wokeAt,rating);
 }
 
 @override
 String toString() {
-    return 'Night(markedAt: $markedAt, typedAsleepAt: $typedAsleepAt, wokeAt: $wokeAt, rating: $rating)';
+    return 'Night(id: $id, markedAt: $markedAt, typedAsleepAt: $typedAsleepAt, wokeAt: $wokeAt, rating: $rating)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$NightCopyWith<$Res> implements $NightCopyWith<$Res> {
   factory _$NightCopyWith(_Night value, $Res Function(_Night) _then) = __$NightCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime markedAt, DateTime? typedAsleepAt, DateTime? wokeAt, SleepRating? rating
+ String id, DateTime markedAt, DateTime? typedAsleepAt, DateTime? wokeAt, SleepRating? rating
 });
 
 
@@ -282,9 +284,10 @@ class __$NightCopyWithImpl<$Res>
 
 /// Create a copy of Night
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? markedAt = null,Object? typedAsleepAt = freezed,Object? wokeAt = freezed,Object? rating = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? markedAt = null,Object? typedAsleepAt = freezed,Object? wokeAt = freezed,Object? rating = freezed,}) {
   return _then(_Night(
-markedAt: null == markedAt ? _self.markedAt : markedAt // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,markedAt: null == markedAt ? _self.markedAt : markedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,typedAsleepAt: freezed == typedAsleepAt ? _self.typedAsleepAt : typedAsleepAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,wokeAt: freezed == wokeAt ? _self.wokeAt : wokeAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable

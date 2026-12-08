@@ -86,6 +86,16 @@ jeden wiersz na dzień; każda zmiana nadpisuje sumę. Dzień bez wiersza nie
 ma wypitej wody. Cel (liczba szklanek i pojemność szklanki) pochodzi
 z obecnych ustawień Jedzenia.
 
+Noce (`nights`) mają po jednym wierszu, od „Zaczynam sen” (`markedAt`) do
+„Wstaję” (`wokeAt`). Noc w toku nie ma `wokeAt`. Noc należy do dnia,
+w którym użytkownik się obudził, dlatego tabela nie ma kolumny z datą: dzień
+wynika z `wokeAt`. „Anuluj” usuwa wiersz, a „Jeszcze śpię” czyści `wokeAt`.
+Noc w toku 20 godzin po „Zaczynam sen” uznajemy za zapomnianą i usuwamy jej
+wiersz, tak jak po „Anuluj”.
+Godzinę zaśnięcia wpisaną ręcznie zapisujemy w `typedAsleepAt`. Bez niej
+liczymy ją od `markedAt` z czasem zasypiania z obecnych ustawień Snu; z tych
+ustawień pochodzi też cel snu.
+
 ## Migracje
 
 `AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu

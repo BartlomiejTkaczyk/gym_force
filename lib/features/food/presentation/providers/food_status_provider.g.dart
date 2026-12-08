@@ -8,28 +8,34 @@ part of 'food_status_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The status of Jedzenie on [date].
+/// The status of Jedzenie on [date], by the rule in `FoodDay.statusAt`.
 ///
-/// The status rule does not exist yet, so every day has nothing to do.
+/// It follows every change in the Tiles. Today it is also checked again
+/// when the next supplement's reminder time comes, and when the app comes
+/// back to the screen; a new day turns today into a past day.
 
 @ProviderFor(foodStatus)
 final foodStatusProvider = FoodStatusFamily._();
 
-/// The status of Jedzenie on [date].
+/// The status of Jedzenie on [date], by the rule in `FoodDay.statusAt`.
 ///
-/// The status rule does not exist yet, so every day has nothing to do.
+/// It follows every change in the Tiles. Today it is also checked again
+/// when the next supplement's reminder time comes, and when the app comes
+/// back to the screen; a new day turns today into a past day.
 
 final class FoodStatusProvider
     extends
         $FunctionalProvider<
           AsyncValue<DayAreaStatus>,
-          DayAreaStatus,
-          FutureOr<DayAreaStatus>
+          AsyncValue<DayAreaStatus>,
+          AsyncValue<DayAreaStatus>
         >
-    with $FutureModifier<DayAreaStatus>, $FutureProvider<DayAreaStatus> {
-  /// The status of Jedzenie on [date].
+    with $Provider<AsyncValue<DayAreaStatus>> {
+  /// The status of Jedzenie on [date], by the rule in `FoodDay.statusAt`.
   ///
-  /// The status rule does not exist yet, so every day has nothing to do.
+  /// It follows every change in the Tiles. Today it is also checked again
+  /// when the next supplement's reminder time comes, and when the app comes
+  /// back to the screen; a new day turns today into a past day.
   FoodStatusProvider._({
     required FoodStatusFamily super.from,
     required DateTime super.argument,
@@ -53,14 +59,22 @@ final class FoodStatusProvider
 
   @$internal
   @override
-  $FutureProviderElement<DayAreaStatus> $createElement(
+  $ProviderElement<AsyncValue<DayAreaStatus>> $createElement(
     $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  ) => $ProviderElement(pointer);
 
   @override
-  FutureOr<DayAreaStatus> create(Ref ref) {
+  AsyncValue<DayAreaStatus> create(Ref ref) {
     final argument = this.argument as DateTime;
     return foodStatus(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<DayAreaStatus> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<DayAreaStatus>>(value),
+    );
   }
 
   @override
@@ -74,14 +88,16 @@ final class FoodStatusProvider
   }
 }
 
-String _$foodStatusHash() => r'870a68de60895874b2f0fc79c50d0cf2026fc831';
+String _$foodStatusHash() => r'30c7b5b855a0b6f665e889be95b6c26fbdc52dbc';
 
-/// The status of Jedzenie on [date].
+/// The status of Jedzenie on [date], by the rule in `FoodDay.statusAt`.
 ///
-/// The status rule does not exist yet, so every day has nothing to do.
+/// It follows every change in the Tiles. Today it is also checked again
+/// when the next supplement's reminder time comes, and when the app comes
+/// back to the screen; a new day turns today into a past day.
 
 final class FoodStatusFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<DayAreaStatus>, DateTime> {
+    with $FunctionalFamilyOverride<AsyncValue<DayAreaStatus>, DateTime> {
   FoodStatusFamily._()
     : super(
         retry: null,
@@ -91,9 +107,11 @@ final class FoodStatusFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The status of Jedzenie on [date].
+  /// The status of Jedzenie on [date], by the rule in `FoodDay.statusAt`.
   ///
-  /// The status rule does not exist yet, so every day has nothing to do.
+  /// It follows every change in the Tiles. Today it is also checked again
+  /// when the next supplement's reminder time comes, and when the app comes
+  /// back to the screen; a new day turns today into a past day.
 
   FoodStatusProvider call(DateTime date) =>
       FoodStatusProvider._(argument: date, from: this);

@@ -20,4 +20,13 @@ abstract class DaySupplement with _$DaySupplement {
     int? reminderMinuteOfDay,
     required bool taken,
   }) = _DaySupplement;
+
+  const DaySupplement._();
+
+  /// Whether it should have been taken by [minuteOfDay] and was not: its
+  /// reminder time has come. A supplement without a reminder is never due.
+  bool isDueAt(int minuteOfDay) {
+    final reminder = reminderMinuteOfDay;
+    return !taken && reminder != null && reminder <= minuteOfDay;
+  }
 }

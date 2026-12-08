@@ -219,8 +219,8 @@ return $default(_that.id,_that.name,_that.dose,_that.shape,_that.color,_that.rem
 /// @nodoc
 
 
-class _DaySupplement implements DaySupplement {
-  const _DaySupplement({required this.id, required this.name, required this.dose, required this.shape, required this.color, this.reminderMinuteOfDay, required this.taken});
+class _DaySupplement extends DaySupplement {
+  const _DaySupplement({required this.id, required this.name, required this.dose, required this.shape, required this.color, this.reminderMinuteOfDay, required this.taken}): super._();
   
 
 @override final  String id;

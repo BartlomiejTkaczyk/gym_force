@@ -27,6 +27,12 @@ abstract class DayNutrition with _$DayNutrition {
   /// The most grams of one macro one day can hold.
   static const maxGrams = 1000;
 
+  /// Whether the calories eaten are on target: from 90% to 110% of the goal.
+  /// Eating far past the goal is not on target either.
+  bool get caloriesOnTarget =>
+      eaten.caloriesKcal * 10 >= goal.caloriesKcal * 9 &&
+      eaten.caloriesKcal * 10 <= goal.caloriesKcal * 11;
+
   /// The day with [amounts] eaten, each kept between 0 and its maximum.
   DayNutrition withEaten(NutritionAmounts amounts) => copyWith(
     eaten: NutritionAmounts(

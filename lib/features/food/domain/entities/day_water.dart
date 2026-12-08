@@ -24,6 +24,9 @@ abstract class DayWater with _$DayWater {
 
   int get goalMl => goalGlasses * glassMl;
 
+  /// Whether at least the goal was drunk.
+  bool get goalReached => drunkMl >= goalMl;
+
   /// The day with [ml] drunk, kept between 0 and [maxMl].
   DayWater withDrunk(int ml) => copyWith(drunkMl: ml.clamp(0, maxMl));
 }

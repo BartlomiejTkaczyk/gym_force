@@ -19,6 +19,7 @@ class HalfCircleGauge extends HookWidget {
     required this.color,
     required this.track,
     required this.onChanged,
+    required this.onChangeEnd,
     required this.child,
   });
 
@@ -28,7 +29,13 @@ class HalfCircleGauge extends HookWidget {
   final String unit;
   final Color color;
   final Color track;
+
+  /// Called with the value while the dot is dragged.
   final ValueChanged<int> onChanged;
+
+  /// Called with the value to keep: when the dot is let go, the arc is
+  /// tapped or a screen reader steps the value.
+  final ValueChanged<int> onChangeEnd;
   final Widget child;
 
   static const _width = 84.0;
@@ -45,8 +52,23 @@ class HalfCircleGauge extends HookWidget {
     final target = max > 0 ? (value / max).clamp(0.0, 1.0) : 0.0;
     final share = useGlide(target, instant: dragging.value);
 
-    void dragTo(Offset point) =>
-        onChanged(valueAt(halfCircleShareAt(point, _center), max, 1));
+    // Where the dot was last dragged to; kept when it is let go.
+    final dragged = useRef(value);
+
+    int valueAtPoint(Offset point) =>
+        valueAt(halfCircleShareAt(point, _center), max, 1);
+
+    void dragTo(Offset point) {
+      dragged.value = valueAtPoint(point);
+      onChanged(dragged.value);
+    }
+
+    // A pan that never started is cancelled too (a tap); nothing to keep.
+    void endDrag() {
+      if (!dragging.value) return;
+      dragging.value = false;
+      onChangeEnd(dragged.value);
+    }
 
     final knob =
         _center +
@@ -61,8 +83,8 @@ class HalfCircleGauge extends HookWidget {
       value: '$value $unit',
       increasedValue: '${math.min(max, value + 1)} $unit',
       decreasedValue: '${math.max(0, value - 1)} $unit',
-      onIncrease: () => onChanged(math.min(max, value + 1)),
-      onDecrease: () => onChanged(math.max(0, value - 1)),
+      onIncrease: () => onChangeEnd(math.min(max, value + 1)),
+      onDecrease: () => onChangeEnd(math.max(0, value - 1)),
       child: SizedBox(
         width: _width,
         height: _height,
@@ -81,14 +103,15 @@ class HalfCircleGauge extends HookWidget {
             ),
             // Where a finger grabs the slider: the arc and a bit around it.
             GestureDetector(
-              onTapUp: (details) => dragTo(details.localPosition),
+              onTapUp: (details) =>
+                  onChangeEnd(valueAtPoint(details.localPosition)),
               onPanStart: (details) {
                 dragging.value = true;
                 dragTo(details.localPosition);
               },
               onPanUpdate: (details) => dragTo(details.localPosition),
-              onPanEnd: (_) => dragging.value = false,
-              onPanCancel: () => dragging.value = false,
+              onPanEnd: (_) => endDrag(),
+              onPanCancel: endDrag,
               child: CustomPaint(
                 size: const Size(_width, _height),
                 painter: const _ArcHitArea(),

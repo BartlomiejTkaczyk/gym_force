@@ -86,6 +86,11 @@ jeden wiersz na dzień; każda zmiana nadpisuje sumę. Dzień bez wiersza nie
 ma wypitej wody. Cel (liczba szklanek i pojemność szklanki) pochodzi
 z obecnych ustawień Jedzenia.
 
+Zjedzone kalorie i makroskładniki (`nutrition_intakes`) zapisujemy tak samo:
+jeden wiersz na dzień z sumami dnia w kcal i gramach, nadpisywanymi przy
+każdej zmianie. Dzień bez wiersza nie ma nic zjedzonego. Cele pochodzą
+z obecnych ustawień Jedzenia.
+
 ## Migracje
 
 `AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu

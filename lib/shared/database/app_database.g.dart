@@ -4120,6 +4120,441 @@ class WaterIntakesCompanion extends UpdateCompanion<WaterIntakeRow> {
   }
 }
 
+class $NutritionIntakesTable extends NutritionIntakes
+    with TableInfo<$NutritionIntakesTable, NutritionIntakeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NutritionIntakesTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> intakeDate =
+      GeneratedColumn<String>(
+        'intake_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($NutritionIntakesTable.$converterintakeDate);
+  static const VerificationMeta _caloriesKcalMeta = const VerificationMeta(
+    'caloriesKcal',
+  );
+  @override
+  late final GeneratedColumn<int> caloriesKcal = GeneratedColumn<int>(
+    'calories_kcal',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _proteinGramsMeta = const VerificationMeta(
+    'proteinGrams',
+  );
+  @override
+  late final GeneratedColumn<int> proteinGrams = GeneratedColumn<int>(
+    'protein_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _carbsGramsMeta = const VerificationMeta(
+    'carbsGrams',
+  );
+  @override
+  late final GeneratedColumn<int> carbsGrams = GeneratedColumn<int>(
+    'carbs_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fatGramsMeta = const VerificationMeta(
+    'fatGrams',
+  );
+  @override
+  late final GeneratedColumn<int> fatGrams = GeneratedColumn<int>(
+    'fat_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    intakeDate,
+    caloriesKcal,
+    proteinGrams,
+    carbsGrams,
+    fatGrams,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'nutrition_intakes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NutritionIntakeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('calories_kcal')) {
+      context.handle(
+        _caloriesKcalMeta,
+        caloriesKcal.isAcceptableOrUnknown(
+          data['calories_kcal']!,
+          _caloriesKcalMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_caloriesKcalMeta);
+    }
+    if (data.containsKey('protein_grams')) {
+      context.handle(
+        _proteinGramsMeta,
+        proteinGrams.isAcceptableOrUnknown(
+          data['protein_grams']!,
+          _proteinGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_proteinGramsMeta);
+    }
+    if (data.containsKey('carbs_grams')) {
+      context.handle(
+        _carbsGramsMeta,
+        carbsGrams.isAcceptableOrUnknown(data['carbs_grams']!, _carbsGramsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_carbsGramsMeta);
+    }
+    if (data.containsKey('fat_grams')) {
+      context.handle(
+        _fatGramsMeta,
+        fatGrams.isAcceptableOrUnknown(data['fat_grams']!, _fatGramsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fatGramsMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {intakeDate};
+  @override
+  NutritionIntakeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NutritionIntakeRow(
+      intakeDate: $NutritionIntakesTable.$converterintakeDate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}intake_date'],
+        )!,
+      ),
+      caloriesKcal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}calories_kcal'],
+      )!,
+      proteinGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}protein_grams'],
+      )!,
+      carbsGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}carbs_grams'],
+      )!,
+      fatGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fat_grams'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $NutritionIntakesTable createAlias(String alias) {
+    return $NutritionIntakesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $converterintakeDate =
+      const CalendarDateConverter();
+}
+
+class NutritionIntakeRow extends DataClass
+    implements Insertable<NutritionIntakeRow> {
+  final DateTime intakeDate;
+  final int caloriesKcal;
+  final int proteinGrams;
+  final int carbsGrams;
+  final int fatGrams;
+  final DateTime updatedAt;
+  const NutritionIntakeRow({
+    required this.intakeDate,
+    required this.caloriesKcal,
+    required this.proteinGrams,
+    required this.carbsGrams,
+    required this.fatGrams,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['intake_date'] = Variable<String>(
+        $NutritionIntakesTable.$converterintakeDate.toSql(intakeDate),
+      );
+    }
+    map['calories_kcal'] = Variable<int>(caloriesKcal);
+    map['protein_grams'] = Variable<int>(proteinGrams);
+    map['carbs_grams'] = Variable<int>(carbsGrams);
+    map['fat_grams'] = Variable<int>(fatGrams);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  NutritionIntakesCompanion toCompanion(bool nullToAbsent) {
+    return NutritionIntakesCompanion(
+      intakeDate: Value(intakeDate),
+      caloriesKcal: Value(caloriesKcal),
+      proteinGrams: Value(proteinGrams),
+      carbsGrams: Value(carbsGrams),
+      fatGrams: Value(fatGrams),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory NutritionIntakeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NutritionIntakeRow(
+      intakeDate: serializer.fromJson<DateTime>(json['intakeDate']),
+      caloriesKcal: serializer.fromJson<int>(json['caloriesKcal']),
+      proteinGrams: serializer.fromJson<int>(json['proteinGrams']),
+      carbsGrams: serializer.fromJson<int>(json['carbsGrams']),
+      fatGrams: serializer.fromJson<int>(json['fatGrams']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'intakeDate': serializer.toJson<DateTime>(intakeDate),
+      'caloriesKcal': serializer.toJson<int>(caloriesKcal),
+      'proteinGrams': serializer.toJson<int>(proteinGrams),
+      'carbsGrams': serializer.toJson<int>(carbsGrams),
+      'fatGrams': serializer.toJson<int>(fatGrams),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  NutritionIntakeRow copyWith({
+    DateTime? intakeDate,
+    int? caloriesKcal,
+    int? proteinGrams,
+    int? carbsGrams,
+    int? fatGrams,
+    DateTime? updatedAt,
+  }) => NutritionIntakeRow(
+    intakeDate: intakeDate ?? this.intakeDate,
+    caloriesKcal: caloriesKcal ?? this.caloriesKcal,
+    proteinGrams: proteinGrams ?? this.proteinGrams,
+    carbsGrams: carbsGrams ?? this.carbsGrams,
+    fatGrams: fatGrams ?? this.fatGrams,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  NutritionIntakeRow copyWithCompanion(NutritionIntakesCompanion data) {
+    return NutritionIntakeRow(
+      intakeDate: data.intakeDate.present
+          ? data.intakeDate.value
+          : this.intakeDate,
+      caloriesKcal: data.caloriesKcal.present
+          ? data.caloriesKcal.value
+          : this.caloriesKcal,
+      proteinGrams: data.proteinGrams.present
+          ? data.proteinGrams.value
+          : this.proteinGrams,
+      carbsGrams: data.carbsGrams.present
+          ? data.carbsGrams.value
+          : this.carbsGrams,
+      fatGrams: data.fatGrams.present ? data.fatGrams.value : this.fatGrams,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NutritionIntakeRow(')
+          ..write('intakeDate: $intakeDate, ')
+          ..write('caloriesKcal: $caloriesKcal, ')
+          ..write('proteinGrams: $proteinGrams, ')
+          ..write('carbsGrams: $carbsGrams, ')
+          ..write('fatGrams: $fatGrams, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    intakeDate,
+    caloriesKcal,
+    proteinGrams,
+    carbsGrams,
+    fatGrams,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NutritionIntakeRow &&
+          other.intakeDate == this.intakeDate &&
+          other.caloriesKcal == this.caloriesKcal &&
+          other.proteinGrams == this.proteinGrams &&
+          other.carbsGrams == this.carbsGrams &&
+          other.fatGrams == this.fatGrams &&
+          other.updatedAt == this.updatedAt);
+}
+
+class NutritionIntakesCompanion extends UpdateCompanion<NutritionIntakeRow> {
+  final Value<DateTime> intakeDate;
+  final Value<int> caloriesKcal;
+  final Value<int> proteinGrams;
+  final Value<int> carbsGrams;
+  final Value<int> fatGrams;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const NutritionIntakesCompanion({
+    this.intakeDate = const Value.absent(),
+    this.caloriesKcal = const Value.absent(),
+    this.proteinGrams = const Value.absent(),
+    this.carbsGrams = const Value.absent(),
+    this.fatGrams = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NutritionIntakesCompanion.insert({
+    required DateTime intakeDate,
+    required int caloriesKcal,
+    required int proteinGrams,
+    required int carbsGrams,
+    required int fatGrams,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : intakeDate = Value(intakeDate),
+       caloriesKcal = Value(caloriesKcal),
+       proteinGrams = Value(proteinGrams),
+       carbsGrams = Value(carbsGrams),
+       fatGrams = Value(fatGrams);
+  static Insertable<NutritionIntakeRow> custom({
+    Expression<String>? intakeDate,
+    Expression<int>? caloriesKcal,
+    Expression<int>? proteinGrams,
+    Expression<int>? carbsGrams,
+    Expression<int>? fatGrams,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (intakeDate != null) 'intake_date': intakeDate,
+      if (caloriesKcal != null) 'calories_kcal': caloriesKcal,
+      if (proteinGrams != null) 'protein_grams': proteinGrams,
+      if (carbsGrams != null) 'carbs_grams': carbsGrams,
+      if (fatGrams != null) 'fat_grams': fatGrams,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NutritionIntakesCompanion copyWith({
+    Value<DateTime>? intakeDate,
+    Value<int>? caloriesKcal,
+    Value<int>? proteinGrams,
+    Value<int>? carbsGrams,
+    Value<int>? fatGrams,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return NutritionIntakesCompanion(
+      intakeDate: intakeDate ?? this.intakeDate,
+      caloriesKcal: caloriesKcal ?? this.caloriesKcal,
+      proteinGrams: proteinGrams ?? this.proteinGrams,
+      carbsGrams: carbsGrams ?? this.carbsGrams,
+      fatGrams: fatGrams ?? this.fatGrams,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (intakeDate.present) {
+      map['intake_date'] = Variable<String>(
+        $NutritionIntakesTable.$converterintakeDate.toSql(intakeDate.value),
+      );
+    }
+    if (caloriesKcal.present) {
+      map['calories_kcal'] = Variable<int>(caloriesKcal.value);
+    }
+    if (proteinGrams.present) {
+      map['protein_grams'] = Variable<int>(proteinGrams.value);
+    }
+    if (carbsGrams.present) {
+      map['carbs_grams'] = Variable<int>(carbsGrams.value);
+    }
+    if (fatGrams.present) {
+      map['fat_grams'] = Variable<int>(fatGrams.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NutritionIntakesCompanion(')
+          ..write('intakeDate: $intakeDate, ')
+          ..write('caloriesKcal: $caloriesKcal, ')
+          ..write('proteinGrams: $proteinGrams, ')
+          ..write('carbsGrams: $carbsGrams, ')
+          ..write('fatGrams: $fatGrams, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4135,6 +4570,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SupplementIntakesTable supplementIntakes =
       $SupplementIntakesTable(this);
   late final $WaterIntakesTable waterIntakes = $WaterIntakesTable(this);
+  late final $NutritionIntakesTable nutritionIntakes = $NutritionIntakesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4151,6 +4589,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     supplements,
     supplementIntakes,
     waterIntakes,
+    nutritionIntakes,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7366,6 +7805,256 @@ typedef $$WaterIntakesTableProcessedTableManager =
       WaterIntakeRow,
       PrefetchHooks Function()
     >;
+typedef $$NutritionIntakesTableCreateCompanionBuilder =
+    NutritionIntakesCompanion Function({
+      required DateTime intakeDate,
+      required int caloriesKcal,
+      required int proteinGrams,
+      required int carbsGrams,
+      required int fatGrams,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$NutritionIntakesTableUpdateCompanionBuilder =
+    NutritionIntakesCompanion Function({
+      Value<DateTime> intakeDate,
+      Value<int> caloriesKcal,
+      Value<int> proteinGrams,
+      Value<int> carbsGrams,
+      Value<int> fatGrams,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$NutritionIntakesTableFilterComposer
+    extends Composer<_$AppDatabase, $NutritionIntakesTable> {
+  $$NutritionIntakesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get intakeDate =>
+      $composableBuilder(
+        column: $table.intakeDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get proteinGrams => $composableBuilder(
+    column: $table.proteinGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get carbsGrams => $composableBuilder(
+    column: $table.carbsGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fatGrams => $composableBuilder(
+    column: $table.fatGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$NutritionIntakesTableOrderingComposer
+    extends Composer<_$AppDatabase, $NutritionIntakesTable> {
+  $$NutritionIntakesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get intakeDate => $composableBuilder(
+    column: $table.intakeDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get proteinGrams => $composableBuilder(
+    column: $table.proteinGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get carbsGrams => $composableBuilder(
+    column: $table.carbsGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fatGrams => $composableBuilder(
+    column: $table.fatGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$NutritionIntakesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NutritionIntakesTable> {
+  $$NutritionIntakesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<DateTime, String> get intakeDate =>
+      $composableBuilder(
+        column: $table.intakeDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get proteinGrams => $composableBuilder(
+    column: $table.proteinGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get carbsGrams => $composableBuilder(
+    column: $table.carbsGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get fatGrams =>
+      $composableBuilder(column: $table.fatGrams, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$NutritionIntakesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NutritionIntakesTable,
+          NutritionIntakeRow,
+          $$NutritionIntakesTableFilterComposer,
+          $$NutritionIntakesTableOrderingComposer,
+          $$NutritionIntakesTableAnnotationComposer,
+          $$NutritionIntakesTableCreateCompanionBuilder,
+          $$NutritionIntakesTableUpdateCompanionBuilder,
+          (
+            NutritionIntakeRow,
+            BaseReferences<
+              _$AppDatabase,
+              $NutritionIntakesTable,
+              NutritionIntakeRow
+            >,
+          ),
+          NutritionIntakeRow,
+          PrefetchHooks Function()
+        > {
+  $$NutritionIntakesTableTableManager(
+    _$AppDatabase db,
+    $NutritionIntakesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NutritionIntakesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NutritionIntakesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NutritionIntakesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> intakeDate = const Value.absent(),
+                Value<int> caloriesKcal = const Value.absent(),
+                Value<int> proteinGrams = const Value.absent(),
+                Value<int> carbsGrams = const Value.absent(),
+                Value<int> fatGrams = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NutritionIntakesCompanion(
+                intakeDate: intakeDate,
+                caloriesKcal: caloriesKcal,
+                proteinGrams: proteinGrams,
+                carbsGrams: carbsGrams,
+                fatGrams: fatGrams,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required DateTime intakeDate,
+                required int caloriesKcal,
+                required int proteinGrams,
+                required int carbsGrams,
+                required int fatGrams,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NutritionIntakesCompanion.insert(
+                intakeDate: intakeDate,
+                caloriesKcal: caloriesKcal,
+                proteinGrams: proteinGrams,
+                carbsGrams: carbsGrams,
+                fatGrams: fatGrams,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NutritionIntakesTable, NutritionIntakeRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $NutritionIntakesTable,
+                    NutritionIntakeRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NutritionIntakesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NutritionIntakesTable,
+      NutritionIntakeRow,
+      $$NutritionIntakesTableFilterComposer,
+      $$NutritionIntakesTableOrderingComposer,
+      $$NutritionIntakesTableAnnotationComposer,
+      $$NutritionIntakesTableCreateCompanionBuilder,
+      $$NutritionIntakesTableUpdateCompanionBuilder,
+      (
+        NutritionIntakeRow,
+        BaseReferences<
+          _$AppDatabase,
+          $NutritionIntakesTable,
+          NutritionIntakeRow
+        >,
+      ),
+      NutritionIntakeRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7392,4 +8081,6 @@ class $AppDatabaseManager {
       $$SupplementIntakesTableTableManager(_db, _db.supplementIntakes);
   $$WaterIntakesTableTableManager get waterIntakes =>
       $$WaterIntakesTableTableManager(_db, _db.waterIntakes);
+  $$NutritionIntakesTableTableManager get nutritionIntakes =>
+      $$NutritionIntakesTableTableManager(_db, _db.nutritionIntakes);
 }

@@ -1,110 +1,172 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/dev/sample_food_day.dart';
+import 'package:health_force_mockup/core/result/result.dart';
+import 'package:health_force_mockup/features/food/domain/entities/day_nutrition.dart';
+import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
 import 'package:health_force_mockup/features/food/presentation/formatters/food_day_format.dart';
 import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/half_circle_gauge.dart';
 import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
 import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/plate.dart';
+import 'package:health_force_mockup/features/food/presentation/view_models/day_nutrition_view_model.dart';
+import 'package:health_force_mockup/shared/clock/today_provider.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:health_force_mockup/shared/ui/tile_card.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Kalorie i makro: how much the user has eaten today against the goal. On
 /// top the plate with the calories around its rim and the macros' portions
 /// on it, then the calories eaten; under a line a half circle per macro with
-/// the grams inside. Every number can be set by dragging its dot.
+/// the grams inside. Every number can be set by dragging its dot; it is
+/// stored when the dot is let go.
 ///
-/// Shows made-up data for now; a change lasts until the Tile is rebuilt.
 /// Typing the numbers in and "Edytuj ręcznie" come later.
-class NutritionTile extends HookWidget {
+class NutritionTile extends ConsumerWidget {
   const NutritionTile({super.key});
 
-  static const _goals = {
-    Macro.protein: SampleFoodDay.proteinGoalGrams,
-    Macro.fat: SampleFoodDay.fatGoalGrams,
-    Macro.carbs: SampleFoodDay.carbsGoalGrams,
-  };
-
   @override
-  Widget build(BuildContext context) {
-    final calories = useState(SampleFoodDay.caloriesEatenKcal);
-    final eaten = useState(const {
-      Macro.protein: SampleFoodDay.proteinEatenGrams,
-      Macro.fat: SampleFoodDay.fatEatenGrams,
-      Macro.carbs: SampleFoodDay.carbsEatenGrams,
-    });
-    const caloriesGoal = SampleFoodDay.caloriesGoalKcal;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final nutrition = ref.watch(dayNutritionViewModelProvider(today));
+
+    Future<void> change(_EatenChange change) async {
+      final result = await ref
+          .read(dayNutritionViewModelProvider(today).notifier)
+          .changeEaten(change);
+      if (result is Err && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        );
+      }
+    }
 
     return TileCard(
       icon: Icons.local_fire_department_outlined,
       title: 'Kalorie i makro',
-      child: Column(
-        children: [
-          Plate(
-            caloriesEaten: calories.value,
-            caloriesGoal: caloriesGoal,
-            macroShares: {
-              for (final macro in Macro.values)
-                macro: _goals[macro]! > 0
-                    ? eaten.value[macro]! / _goals[macro]!
-                    : 0,
-            },
-            onCaloriesChanged: (value) => calories.value = value,
-          ),
-          const SizedBox(height: 8),
-          _Calories(eaten: calories.value),
-          const SizedBox(height: 8),
-          Text(
-            'z ${formatWhole(caloriesGoal)} kcal',
-            style: const TextStyle(
-              fontSize: 15,
-              color: AppColors.inkSubtle,
-              fontFeatures: [FontFeature.tabularFigures()],
-            ),
-          ),
-          const SizedBox(height: 20),
-          const Divider(height: 1, thickness: 1, color: Color(0x1A141833)),
-          const SizedBox(height: 20),
-          Row(
-            spacing: 8,
-            children: [
-              for (final macro in Macro.values)
-                Expanded(
-                  child: _MacroColumn(
-                    macro: macro,
-                    eaten: eaten.value[macro]!,
-                    goal: _goals[macro]!,
-                    onChanged: (value) =>
-                        eaten.value = {...eaten.value, macro: value},
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton.icon(
-              // "Edytuj ręcznie" comes later.
-              onPressed: () {},
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.night900,
-                foregroundColor: const Color(0xFFFFFFFF),
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(16)),
-                ),
-                textStyle: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              icon: const Icon(Icons.edit_outlined, size: 18),
-              label: const Text('Edytuj ręcznie'),
-            ),
-          ),
-        ],
-      ),
+      child: switch (nutrition) {
+        AsyncData(:final value) => _Nutrition(value, onChanged: change),
+        AsyncError() => const Text(
+          'Nie udało się wczytać kalorii i makroskładników.',
+          style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+        ),
+        _ => const SizedBox(height: 96),
+      },
     );
   }
+}
+
+/// Gives what was eaten after a change, from what was eaten before it.
+typedef _EatenChange = NutritionAmounts Function(NutritionAmounts eaten);
+
+/// The plate, the calories, the macros and "Edytuj ręcznie".
+class _Nutrition extends HookWidget {
+  const _Nutrition(this.day, {required this.onChanged});
+
+  final DayNutrition day;
+
+  /// Called with the change once a dot is let go. It is applied to what is
+  /// stored then, not to what was last drawn, so two changes in a row both
+  /// count.
+  final ValueChanged<_EatenChange> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    // What a dot is being dragged to; stored when it is let go.
+    final draft = useState<NutritionAmounts?>(null);
+    final eaten = draft.value ?? day.eaten;
+    final goal = day.goal;
+
+    void keep(_EatenChange change) {
+      draft.value = null;
+      onChanged(change);
+    }
+
+    return Column(
+      children: [
+        Plate(
+          caloriesEaten: eaten.caloriesKcal,
+          caloriesGoal: goal.caloriesKcal,
+          macroShares: {
+            for (final macro in Macro.values)
+              macro: goal.gramsOf(macro) > 0
+                  ? eaten.gramsOf(macro) / goal.gramsOf(macro)
+                  : 0,
+          },
+          onCaloriesChanged: (kcal) =>
+              draft.value = eaten.copyWith(caloriesKcal: kcal),
+          onCaloriesChangeEnd: (kcal) =>
+              keep((stored) => stored.copyWith(caloriesKcal: kcal)),
+        ),
+        const SizedBox(height: 8),
+        _Calories(eaten: eaten.caloriesKcal),
+        const SizedBox(height: 8),
+        Text(
+          'z ${formatWhole(goal.caloriesKcal)} kcal',
+          style: const TextStyle(
+            fontSize: 15,
+            color: AppColors.inkSubtle,
+            fontFeatures: [FontFeature.tabularFigures()],
+          ),
+        ),
+        const SizedBox(height: 20),
+        const Divider(height: 1, thickness: 1, color: Color(0x1A141833)),
+        const SizedBox(height: 20),
+        Row(
+          spacing: 8,
+          children: [
+            for (final macro in Macro.values)
+              Expanded(
+                child: _MacroColumn(
+                  macro: macro,
+                  eaten: eaten.gramsOf(macro),
+                  goal: goal.gramsOf(macro),
+                  onChanged: (grams) =>
+                      draft.value = eaten.withGrams(macro, grams),
+                  onChangeEnd: (grams) =>
+                      keep((stored) => stored.withGrams(macro, grams)),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        SizedBox(
+          width: double.infinity,
+          height: 48,
+          child: FilledButton.icon(
+            // "Edytuj ręcznie" comes later.
+            onPressed: () {},
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.night900,
+              foregroundColor: const Color(0xFFFFFFFF),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(16)),
+              ),
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: const Text('Edytuj ręcznie'),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The grams of each macro, looked up by the Tile's [Macro].
+extension on NutritionAmounts {
+  int gramsOf(Macro macro) => switch (macro) {
+    Macro.protein => proteinGrams,
+    Macro.fat => fatGrams,
+    Macro.carbs => carbsGrams,
+  };
+
+  NutritionAmounts withGrams(Macro macro, int grams) => switch (macro) {
+    Macro.protein => copyWith(proteinGrams: grams),
+    Macro.fat => copyWith(fatGrams: grams),
+    Macro.carbs => copyWith(carbsGrams: grams),
+  };
 }
 
 /// A number that will be typed over in place: a dotted underline.
@@ -175,12 +237,14 @@ class _MacroColumn extends StatelessWidget {
     required this.eaten,
     required this.goal,
     required this.onChanged,
+    required this.onChangeEnd,
   });
 
   final Macro macro;
   final int eaten;
   final int goal;
   final ValueChanged<int> onChanged;
+  final ValueChanged<int> onChangeEnd;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -193,6 +257,7 @@ class _MacroColumn extends StatelessWidget {
         color: macro.color,
         track: macro.soft,
         onChanged: onChanged,
+        onChangeEnd: onChangeEnd,
         child: Text(
           '$eaten',
           style: _editable.copyWith(

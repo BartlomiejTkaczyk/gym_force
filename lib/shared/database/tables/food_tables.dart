@@ -89,3 +89,23 @@ class WaterIntakes extends Table {
   @override
   Set<Column<Object>> get primaryKey => {intakeDate};
 }
+
+/// The calories and macros eaten, one row per day with the day's totals. A
+/// day without a row has nothing eaten.
+@DataClassName('NutritionIntakeRow')
+class NutritionIntakes extends Table {
+  TextColumn get intakeDate => text().map(const CalendarDateConverter())();
+
+  IntColumn get caloriesKcal => integer()();
+
+  IntColumn get proteinGrams => integer()();
+
+  IntColumn get carbsGrams => integer()();
+
+  IntColumn get fatGrams => integer()();
+
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {intakeDate};
+}

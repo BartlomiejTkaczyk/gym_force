@@ -18,6 +18,7 @@ class Plate extends HookWidget {
     required this.caloriesGoal,
     required this.macroShares,
     required this.onCaloriesChanged,
+    required this.onCaloriesChangeEnd,
   });
 
   final int caloriesEaten;
@@ -25,7 +26,13 @@ class Plate extends HookWidget {
 
   /// How much of each macro's goal is eaten; may go past 1.
   final Map<Macro, double> macroShares;
+
+  /// Called with the calories while the dot is dragged.
   final ValueChanged<int> onCaloriesChanged;
+
+  /// Called with the calories to keep: when the dot is let go, the rim is
+  /// tapped or a screen reader steps the value.
+  final ValueChanged<int> onCaloriesChangeEnd;
 
   static const size = Size(280, 282);
   static const center = Offset(140, 136);
@@ -52,13 +59,26 @@ class Plate extends HookWidget {
         macro: _usePortion(macroShares[macro] ?? 0),
     };
 
-    void dragTo(Offset point) => onCaloriesChanged(
-      valueAt(
-        ringShareAt(point, center, ringStart, target),
-        caloriesGoal,
-        _step,
-      ),
+    // Where the dot was last dragged to; kept when it is let go.
+    final dragged = useRef(caloriesEaten);
+
+    int valueAtPoint(Offset point) => valueAt(
+      ringShareAt(point, center, ringStart, target),
+      caloriesGoal,
+      _step,
     );
+
+    void dragTo(Offset point) {
+      dragged.value = valueAtPoint(point);
+      onCaloriesChanged(dragged.value);
+    }
+
+    // A pan that never started is cancelled too (a tap); nothing to keep.
+    void endDrag() {
+      if (!dragging.value) return;
+      dragging.value = false;
+      onCaloriesChangeEnd(dragged.value);
+    }
 
     final angle = (ringStart + share * 360) * math.pi / 180;
     final knob =
@@ -72,8 +92,8 @@ class Plate extends HookWidget {
       increasedValue: '${math.min(caloriesGoal, caloriesEaten + _step)} kcal',
       decreasedValue: '${math.max(0, caloriesEaten - _step)} kcal',
       onIncrease: () =>
-          onCaloriesChanged(math.min(caloriesGoal, caloriesEaten + _step)),
-      onDecrease: () => onCaloriesChanged(math.max(0, caloriesEaten - _step)),
+          onCaloriesChangeEnd(math.min(caloriesGoal, caloriesEaten + _step)),
+      onDecrease: () => onCaloriesChangeEnd(math.max(0, caloriesEaten - _step)),
       child: SizedBox.fromSize(
         size: size,
         child: Stack(
@@ -85,14 +105,15 @@ class Plate extends HookWidget {
             ),
             // Where a finger grabs the ring: the rim and a bit around it.
             GestureDetector(
-              onTapUp: (details) => dragTo(details.localPosition),
+              onTapUp: (details) =>
+                  onCaloriesChangeEnd(valueAtPoint(details.localPosition)),
               onPanStart: (details) {
                 dragging.value = true;
                 dragTo(details.localPosition);
               },
               onPanUpdate: (details) => dragTo(details.localPosition),
-              onPanEnd: (_) => dragging.value = false,
-              onPanCancel: () => dragging.value = false,
+              onPanEnd: (_) => endDrag(),
+              onPanCancel: endDrag,
               child: CustomPaint(size: size, painter: const _RimHitArea()),
             ),
             Positioned(

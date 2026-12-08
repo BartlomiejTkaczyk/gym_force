@@ -3,8 +3,11 @@ import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/food/domain/entities/day_nutrition.dart';
 import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
 import 'package:health_force_mockup/features/food/presentation/formatters/food_day_format.dart';
+import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/flame_mark.dart';
 import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/half_circle_gauge.dart';
+import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/macro_amounts.dart';
 import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
+import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/nutrition_edit_dialog.dart';
 import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/plate.dart';
 import 'package:health_force_mockup/features/food/presentation/view_models/day_nutrition_view_model.dart';
 import 'package:health_force_mockup/shared/clock/today_provider.dart';
@@ -17,9 +20,10 @@ import 'package:material_ui/material_ui.dart';
 /// top the plate with the calories around its rim and the macros' portions
 /// on it, then the calories eaten; under a line a half circle per macro with
 /// the grams inside. Every number can be set by dragging its dot; it is
-/// stored when the dot is let go.
+/// stored when the dot is let go. "Edytuj ręcznie" types all four in at
+/// once.
 ///
-/// Typing the numbers in and "Edytuj ręcznie" come later.
+/// Typing a number in place comes later.
 class NutritionTile extends ConsumerWidget {
   const NutritionTile({super.key});
 
@@ -63,9 +67,9 @@ class _Nutrition extends HookWidget {
 
   final DayNutrition day;
 
-  /// Called with the change once a dot is let go. It is applied to what is
-  /// stored then, not to what was last drawn, so two changes in a row both
-  /// count.
+  /// Called with the change once a dot is let go or "Edytuj ręcznie" is
+  /// saved. It is applied to what is stored then, not to what was last
+  /// drawn, so two changes in a row both count.
   final ValueChanged<_EatenChange> onChanged;
 
   @override
@@ -132,8 +136,11 @@ class _Nutrition extends HookWidget {
           width: double.infinity,
           height: 48,
           child: FilledButton.icon(
-            // "Edytuj ręcznie" comes later.
-            onPressed: () {},
+            onPressed: () async {
+              final typed = await showNutritionEditDialog(context, day: day);
+              if (typed == null || !context.mounted) return;
+              keep((_) => typed);
+            },
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.night900,
               foregroundColor: const Color(0xFFFFFFFF),
@@ -152,21 +159,6 @@ class _Nutrition extends HookWidget {
       ],
     );
   }
-}
-
-/// The grams of each macro, looked up by the Tile's [Macro].
-extension on NutritionAmounts {
-  int gramsOf(Macro macro) => switch (macro) {
-    Macro.protein => proteinGrams,
-    Macro.fat => fatGrams,
-    Macro.carbs => carbsGrams,
-  };
-
-  NutritionAmounts withGrams(Macro macro, int grams) => switch (macro) {
-    Macro.protein => copyWith(proteinGrams: grams),
-    Macro.fat => copyWith(fatGrams: grams),
-    Macro.carbs => copyWith(carbsGrams: grams),
-  };
 }
 
 /// A number that will be typed over in place: a dotted underline.
@@ -191,20 +183,7 @@ class _Calories extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 8,
       children: [
-        const Stack(
-          children: [
-            Icon(
-              Icons.local_fire_department,
-              size: 28,
-              color: Color(0xFFFDBA74),
-            ),
-            Icon(
-              Icons.local_fire_department_outlined,
-              size: 28,
-              color: Color(0xFFEA580C),
-            ),
-          ],
-        ),
+        const FlameMark(size: 28),
         DefaultTextStyle.merge(
           style: const TextStyle(
             fontSize: 38,

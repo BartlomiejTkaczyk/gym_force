@@ -5,29 +5,21 @@ import 'package:material_ui/material_ui.dart';
 
 /// Areas with made-up statuses and placeholder Tiles. They stand in for the
 /// Area features until those exist.
-final List<DayArea> sampleDayAreas = [
-  _sampleArea(
-    id: 'food',
-    name: 'Jedzenie',
-    icon: Icons.restaurant,
-    todayStatus: DayAreaStatus.missed,
-    tiles: ['Posiłki', 'Woda', 'Suplementy'],
-  ),
-  _sampleArea(
-    id: 'training',
-    name: 'Trening',
-    icon: Icons.fitness_center,
-    todayStatus: DayAreaStatus.todo,
-    tiles: ['Trening'],
-  ),
-  _sampleArea(
-    id: 'kpi',
-    name: 'KPI',
-    icon: Icons.speed,
-    todayStatus: DayAreaStatus.todo,
-    tiles: ['Pomiary'],
-  ),
-];
+final sampleTrainingArea = _sampleArea(
+  id: 'training',
+  name: 'Trening',
+  icon: Icons.fitness_center,
+  todayStatus: DayAreaStatus.todo,
+  tiles: ['Trening'],
+);
+
+final sampleKpiArea = _sampleArea(
+  id: 'kpi',
+  name: 'KPI',
+  icon: Icons.speed,
+  todayStatus: DayAreaStatus.todo,
+  tiles: ['Pomiary'],
+);
 
 /// How the earlier days ended; each Area starts at another place in the list.
 const _pastStatuses = [

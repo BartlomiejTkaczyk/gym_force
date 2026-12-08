@@ -57,7 +57,7 @@ Repozytorium ustawia ją przy każdym zapisie.
 Ustawienia trzymamy jako obecne wartości: zmiana nadpisuje wiersz. Reguły
 statusów korzystają z obecnych ustawień także dla minionych dni.
 
-Ustawienia wszystkich Areas zapisuje Profil (`features/profile/`). Feature,
+Ustawienia wszystkich Areas zapisuje feature `features/setting/`. Feature,
 który potrzebuje ustawienia, czyta jego tabelę własnym repozytorium.
 Feature’y nie importują się nawzajem i nie przekazują sobie ustawień przez
 `app/`.
@@ -72,6 +72,19 @@ z planu znikają z tabeli. Plan bez wiersza nie ma jeszcze partii mięśni ani
 ćwiczeń. Zdjęcia ćwiczeń (`exercise_photos`, najwyżej 6 na ćwiczenie)
 zapisujemy tak samo; zdjęcie podmienione na inne dostaje nowe `id`, więc raz
 wczytany obraz się nie zmienia.
+
+## Wpisy dnia
+
+To, co użytkownik zrobił danego dnia, zapisujemy z datą kalendarzową dnia.
+Wzięte suplementy (`supplement_intakes`) mają jeden wiersz na suplement
+i dzień: wzięcie dodaje wiersz, cofnięcie go usuwa, a suplement bez wiersza
+nie był tego dnia wzięty. Usunięcie suplementu z listy usuwa też jego
+wpisy.
+
+Wypitą wodę (`water_intakes`) zapisujemy jako sumę dnia w mililitrach,
+jeden wiersz na dzień; każda zmiana nadpisuje sumę. Dzień bez wiersza nie
+ma wypitej wody. Cel (liczba szklanek i pojemność szklanki) pochodzi
+z obecnych ustawień Jedzenia.
 
 ## Migracje
 

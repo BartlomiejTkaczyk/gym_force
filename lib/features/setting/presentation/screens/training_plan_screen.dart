@@ -1,0 +1,97 @@
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:health_force_mockup/core/result/result.dart';
+import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
+import 'package:health_force_mockup/features/setting/presentation/screens/layouts/training_plan/training_plan_layout.dart';
+import 'package:health_force_mockup/features/setting/presentation/view_models/training_plan_view_model.dart';
+import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:health_force_mockup/shared/ui/pick_photos.dart';
+import 'package:health_force_mockup/shared/ui/remove_dialog.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A training plan, opened from Profile: its muscle groups and exercises.
+/// Each change is stored at once.
+///
+/// [onBack] leaves the screen.
+class TrainingPlanScreen extends HookConsumerWidget {
+  const TrainingPlanScreen({
+    super.key,
+    required this.planId,
+    required this.onBack,
+  });
+
+  final TrainingPlanId planId;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = trainingPlanViewModelProvider(planId);
+    final plan = ref.watch(provider);
+    final viewModel = ref.read(provider.notifier);
+    final openExerciseId = useState<String?>(null);
+    final addedExerciseId = useState<String?>(null);
+
+    // The change is already on screen; only a failure needs a word.
+    Future<void> store(Future<Result<void>> change) async {
+      if (await change is! Err<void> || !context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+      );
+    }
+
+    Future<void> remove(PlanExercise exercise) async {
+      final name = exercise.name.trim();
+      final confirmed = await showRemoveDialog(
+        context,
+        title: name.isEmpty ? 'Usunąć ćwiczenie?' : 'Usunąć „$name”?',
+        message: 'Ćwiczenie zniknie z planu ${planId.planName}.',
+      );
+      if (!confirmed) return;
+      await store(viewModel.removeExercise(exercise.id));
+    }
+
+    Future<void> addPhotos(PlanExercise exercise) async {
+      if (exercise.photosLeft < 1) return;
+      final images = await pickPhotos(limit: exercise.photosLeft);
+      if (images.isEmpty) return;
+      await store(viewModel.addPhotos(exercise.id, images));
+    }
+
+    Future<void> replacePhoto(String exerciseId, String photoId) async {
+      final images = await pickPhotos(limit: 1);
+      if (images.isEmpty) return;
+      await store(viewModel.replacePhoto(exerciseId, photoId, images.first));
+    }
+
+    return Scaffold(
+      backgroundColor: AppColors.mist,
+      body: TrainingPlanLayout(
+        title: planId.planName,
+        // A plan that was read once stays on screen if reading it again fails.
+        plan: plan.value,
+        failed: plan.hasError && !plan.hasValue,
+        openExerciseId: openExerciseId.value,
+        addedExerciseId: addedExerciseId.value,
+        onFocusChanged: (focus) => store(viewModel.changeFocus(focus)),
+        onExerciseToggled: (id) {
+          openExerciseId.value = openExerciseId.value == id ? null : id;
+          addedExerciseId.value = null;
+        },
+        onExerciseChanged: (id, change) =>
+            store(viewModel.changeExercise(id, change)),
+        onExerciseMoved: (id, by) => store(viewModel.moveExercise(id, by)),
+        onExerciseRemoved: remove,
+        onExerciseAdded: () {
+          final added = viewModel.addExercise();
+          openExerciseId.value = added.id;
+          addedExerciseId.value = added.id;
+          store(added.saved);
+        },
+        onPhotosAdded: addPhotos,
+        onPhotoReplaced: replacePhoto,
+        onRetry: () => ref.invalidate(provider),
+        onBack: onBack,
+      ),
+    );
+  }
+}

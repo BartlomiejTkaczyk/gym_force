@@ -85,7 +85,7 @@ final class TrainingStatusProvider
   }
 }
 
-String _$trainingStatusHash() => r'29b91e2bc8f2d1ec586e22fcc5374f11d97e2650';
+String _$trainingStatusHash() => r'a13a2592fb217cb6e22f747d06b17192460f802e';
 
 /// The status of Trening on [date]: how the training of that day stands.
 ///

@@ -1,3 +1,4 @@
+import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
 import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
 import 'package:health_force_mockup/features/training/presentation/view_models/week_plan_view_model.dart';
@@ -11,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 /// The start card: what is planned for today and the button that starts the
 /// training. While the training is on it says since when, with "Wznów
 /// trening" and "Anuluj"; once it is done, when it ended and how long it
-/// took, with "Cofnij".
+/// took, with "Cofnij". A change is stored at once.
 class TrainingStartTile extends ConsumerWidget {
   const TrainingStartTile({super.key});
 
@@ -19,11 +20,17 @@ class TrainingStartTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(todayProvider);
     final week = weekPlanViewModelProvider(WeekPlan.startOf(today));
-    final training = ref.watch(week).trainingOn(today.weekday);
 
-    void setPlanned() => ref
-        .read(week.notifier)
-        .setStatus(today.weekday, WeekTrainingStatus.planned);
+    Future<void> store(
+      Future<Result<void>> Function(WeekPlanViewModel week) change,
+    ) async {
+      final result = await change(ref.read(week.notifier));
+      if (result is Err && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        );
+      }
+    }
 
     return GlassCard(
       padding: const EdgeInsets.all(16),
@@ -59,51 +66,88 @@ class TrainingStartTile extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _detailOf(training),
-              style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
+          switch (ref.watch(week)) {
+            AsyncData(:final value) => _TodayTraining(
+              value.trainingOn(today.weekday),
+              onStart: () => store((week) => week.start(today.weekday)),
+              onSetPlanned: () => store(
+                (week) =>
+                    week.setStatus(today.weekday, WeekTrainingStatus.planned),
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            spacing: 8,
-            children: switch (training?.status) {
-              // The training screen it goes back to is not there yet.
-              WeekTrainingStatus.active => [
-                Expanded(
-                  child: _StartButton(label: 'Wznów trening', onPressed: () {}),
-                ),
-                _StartButton(
-                  label: 'Anuluj',
-                  primary: false,
-                  onPressed: setPlanned,
-                ),
-              ],
-              WeekTrainingStatus.done => [
-                _StartButton(
-                  label: 'Cofnij',
-                  primary: false,
-                  onPressed: setPlanned,
-                ),
-              ],
-              _ => [
-                Expanded(
-                  child: _StartButton(
-                    label: 'Rozpocznij trening',
-                    onPressed: training == null
-                        ? null
-                        : () => ref.read(week.notifier).start(today.weekday),
-                  ),
-                ),
-              ],
-            },
-          ),
+            AsyncError() => const Text(
+              'Nie udało się wczytać treningu.',
+              style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+            ),
+            // About as high as the line and the button.
+            _ => const SizedBox(height: 82),
+          },
         ],
       ),
     );
   }
+}
+
+/// What stands with today's [training] and the buttons that go with it.
+class _TodayTraining extends StatelessWidget {
+  const _TodayTraining(
+    this.training, {
+    required this.onStart,
+    required this.onSetPlanned,
+  });
+
+  /// Null on a day without a training.
+  final WeekTraining? training;
+  final VoidCallback onStart;
+
+  /// Called to put the training back in the plan.
+  final VoidCallback onSetPlanned;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Semantics(
+        liveRegion: true,
+        child: Text(
+          _detailOf(training),
+          style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
+        ),
+      ),
+      const SizedBox(height: 16),
+      Row(
+        spacing: 8,
+        children: switch (training?.status) {
+          // The training screen it goes back to is not there yet.
+          WeekTrainingStatus.active => [
+            Expanded(
+              child: _StartButton(label: 'Wznów trening', onPressed: () {}),
+            ),
+            _StartButton(
+              label: 'Anuluj',
+              primary: false,
+              onPressed: onSetPlanned,
+            ),
+          ],
+          WeekTrainingStatus.done => [
+            _StartButton(
+              label: 'Cofnij',
+              primary: false,
+              onPressed: onSetPlanned,
+            ),
+          ],
+          _ => [
+            Expanded(
+              child: _StartButton(
+                label: 'Rozpocznij trening',
+                onPressed: training == null ? null : onStart,
+              ),
+            ),
+          ],
+        },
+      ),
+    ],
+  );
 }
 
 /// The line under the title: what stands with today's [training], or that

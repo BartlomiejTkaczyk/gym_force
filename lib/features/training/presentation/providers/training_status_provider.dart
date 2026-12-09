@@ -14,7 +14,13 @@ part 'training_status_provider.g.dart';
 @riverpod
 AsyncValue<DayAreaStatus> trainingStatus(Ref ref, DateTime date) {
   final today = ref.watch(todayProvider);
-  final plan = ref.watch(weekPlanViewModelProvider(WeekPlan.startOf(date)));
+  final week = ref.watch(weekPlanViewModelProvider(WeekPlan.startOf(date)));
+
+  if (week case AsyncError(:final error, :final stackTrace)) {
+    return AsyncError(error, stackTrace);
+  }
+  final plan = week.value;
+  if (plan == null) return const AsyncLoading();
 
   return AsyncData(switch (plan.trainingOn(date.weekday)?.status) {
     null => DayAreaStatus.none,

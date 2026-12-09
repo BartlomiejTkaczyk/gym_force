@@ -14,7 +14,12 @@ abstract class WeekTraining with _$WeekTraining {
     /// Minutes since midnight, e.g. 1080 for 18:00; null without a day.
     int? startMinuteOfDay,
     @Default(WeekTrainingStatus.planned) WeekTrainingStatus status,
+
+    /// When it was started; null when it was not, also for one set done by
+    /// hand.
     DateTime? startedAt,
+
+    /// When it was ended or set done.
     DateTime? finishedAt,
   }) = _WeekTraining;
 
@@ -27,6 +32,29 @@ abstract class WeekTraining with _$WeekTraining {
     final finished = finishedAt;
     if (started == null || finished == null) return null;
     return finished.difference(started);
+  }
+
+  /// The training started at [now].
+  WeekTraining started(DateTime now) => copyWith(
+    status: WeekTrainingStatus.active,
+    startedAt: now,
+    finishedAt: null,
+  );
+
+  /// The training set by hand at [now] to [status]. Set done, it ends at
+  /// [now] and keeps its start, if it has one; back in the plan or missed,
+  /// it loses its times.
+  WeekTraining withStatus(WeekTrainingStatus status, DateTime now) {
+    if (status == this.status) return this;
+    return switch (status) {
+      WeekTrainingStatus.active => started(now),
+      WeekTrainingStatus.done => copyWith(status: status, finishedAt: now),
+      WeekTrainingStatus.planned || WeekTrainingStatus.missed => copyWith(
+        status: status,
+        startedAt: null,
+        finishedAt: null,
+      ),
+    };
   }
 }
 
@@ -42,6 +70,24 @@ abstract class WeekPlan with _$WeekPlan {
   }) = _WeekPlan;
 
   const WeekPlan._();
+
+  /// The plan of the week starting on [start] before any week is set: four
+  /// trainings, three of them on Monday, Wednesday and Friday at 18:00.
+  factory WeekPlan.initial(DateTime start) => WeekPlan(
+    start: start,
+    trainings: [
+      for (final weekday in const [
+        DateTime.monday,
+        DateTime.wednesday,
+        DateTime.friday,
+      ])
+        WeekTraining(weekday: weekday, startMinuteOfDay: defaultStart),
+      const WeekTraining(),
+    ],
+  );
+
+  /// 18:00, for the first training day of a week.
+  static const defaultStart = 18 * 60;
 
   /// The Monday of the week [day] belongs to.
   static DateTime startOf(DateTime day) =>
@@ -59,16 +105,17 @@ abstract class WeekPlan with _$WeekPlan {
   int get withoutDayCount =>
       trainings.where((training) => training.weekday == null).length;
 
-  /// The plan with the training on [weekday] changed by [change].
-  WeekPlan withTrainingChanged(
-    int weekday,
-    WeekTraining Function(WeekTraining training) change,
-  ) => copyWith(
-    trainings: [
-      for (final training in trainings)
-        training.weekday == weekday ? change(training) : training,
-    ],
-  );
+  /// The plan with the training on [weekday] started at [now].
+  WeekPlan withTrainingStarted(int weekday, DateTime now) =>
+      _withTrainingChanged(weekday, (training) => training.started(now));
+
+  /// The plan with the training on [weekday] set by hand at [now] to
+  /// [status].
+  WeekPlan withStatus(int weekday, WeekTrainingStatus status, DateTime now) =>
+      _withTrainingChanged(
+        weekday,
+        (training) => training.withStatus(status, now),
+      );
 
   /// Whether the training on [from] can be put on [to]. Null stands for a
   /// training without a day in [from], and for taking its day away in [to].
@@ -93,7 +140,7 @@ abstract class WeekPlan with _$WeekPlan {
   WeekPlan withTrainingPut({required int? from, required int? to}) {
     if (from == to || !canPut(from: from, to: to)) return this;
     if (to == null) {
-      return withTrainingChanged(from!, (_) => const WeekTraining());
+      return _withTrainingChanged(from!, (_) => const WeekTraining());
     }
 
     if (from == null) {
@@ -123,12 +170,19 @@ abstract class WeekPlan with _$WeekPlan {
     );
   }
 
+  WeekPlan _withTrainingChanged(
+    int weekday,
+    WeekTraining Function(WeekTraining training) change,
+  ) => copyWith(
+    trainings: [
+      for (final training in trainings)
+        training.weekday == weekday ? change(training) : training,
+    ],
+  );
+
   bool _isGoingOn(int? weekday) =>
       weekday != null &&
       trainingOn(weekday)?.status == WeekTrainingStatus.active;
-
-  /// 18:00, for the first training day of a week.
-  static const _defaultStart = 18 * 60;
 
   int _startTimeFor(int weekday) {
     final days = [
@@ -137,6 +191,6 @@ abstract class WeekPlan with _$WeekPlan {
     ]..sort((a, b) => a.weekday!.compareTo(b.weekday!));
     final earlier = days.where((training) => training.weekday! < weekday);
     final nearest = earlier.isNotEmpty ? earlier.last : days.firstOrNull;
-    return nearest?.startMinuteOfDay ?? _defaultStart;
+    return nearest?.startMinuteOfDay ?? defaultStart;
   }
 }

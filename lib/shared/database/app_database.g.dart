@@ -1230,6 +1230,385 @@ class TrainingDaysCompanion extends UpdateCompanion<TrainingDayRow> {
   }
 }
 
+class $TrainingsTable extends Trainings
+    with TableInfo<$TrainingsTable, TrainingRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TrainingsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> trainingDate =
+      GeneratedColumn<String>(
+        'training_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($TrainingsTable.$convertertrainingDate);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _finishedAtMeta = const VerificationMeta(
+    'finishedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> finishedAt = GeneratedColumn<DateTime>(
+    'finished_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    trainingDate,
+    status,
+    startedAt,
+    finishedAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'trainings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TrainingRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    }
+    if (data.containsKey('finished_at')) {
+      context.handle(
+        _finishedAtMeta,
+        finishedAt.isAcceptableOrUnknown(data['finished_at']!, _finishedAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {trainingDate};
+  @override
+  TrainingRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TrainingRow(
+      trainingDate: $TrainingsTable.$convertertrainingDate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}training_date'],
+        )!,
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      ),
+      finishedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}finished_at'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TrainingsTable createAlias(String alias) {
+    return $TrainingsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertertrainingDate =
+      const CalendarDateConverter();
+}
+
+class TrainingRow extends DataClass implements Insertable<TrainingRow> {
+  /// The day of the training.
+  final DateTime trainingDate;
+
+  /// The name of what it is set to: `active` while it is going on, `done`
+  /// or `missed`.
+  final String status;
+
+  /// When it was started; null for one set done or missed without a start.
+  final DateTime? startedAt;
+
+  /// When it was ended or set done.
+  final DateTime? finishedAt;
+  final DateTime updatedAt;
+  const TrainingRow({
+    required this.trainingDate,
+    required this.status,
+    this.startedAt,
+    this.finishedAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['training_date'] = Variable<String>(
+        $TrainingsTable.$convertertrainingDate.toSql(trainingDate),
+      );
+    }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || startedAt != null) {
+      map['started_at'] = Variable<DateTime>(startedAt);
+    }
+    if (!nullToAbsent || finishedAt != null) {
+      map['finished_at'] = Variable<DateTime>(finishedAt);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  TrainingsCompanion toCompanion(bool nullToAbsent) {
+    return TrainingsCompanion(
+      trainingDate: Value(trainingDate),
+      status: Value(status),
+      startedAt: startedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startedAt),
+      finishedAt: finishedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory TrainingRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TrainingRow(
+      trainingDate: serializer.fromJson<DateTime>(json['trainingDate']),
+      status: serializer.fromJson<String>(json['status']),
+      startedAt: serializer.fromJson<DateTime?>(json['startedAt']),
+      finishedAt: serializer.fromJson<DateTime?>(json['finishedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'trainingDate': serializer.toJson<DateTime>(trainingDate),
+      'status': serializer.toJson<String>(status),
+      'startedAt': serializer.toJson<DateTime?>(startedAt),
+      'finishedAt': serializer.toJson<DateTime?>(finishedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  TrainingRow copyWith({
+    DateTime? trainingDate,
+    String? status,
+    Value<DateTime?> startedAt = const Value.absent(),
+    Value<DateTime?> finishedAt = const Value.absent(),
+    DateTime? updatedAt,
+  }) => TrainingRow(
+    trainingDate: trainingDate ?? this.trainingDate,
+    status: status ?? this.status,
+    startedAt: startedAt.present ? startedAt.value : this.startedAt,
+    finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  TrainingRow copyWithCompanion(TrainingsCompanion data) {
+    return TrainingRow(
+      trainingDate: data.trainingDate.present
+          ? data.trainingDate.value
+          : this.trainingDate,
+      status: data.status.present ? data.status.value : this.status,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      finishedAt: data.finishedAt.present
+          ? data.finishedAt.value
+          : this.finishedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TrainingRow(')
+          ..write('trainingDate: $trainingDate, ')
+          ..write('status: $status, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(trainingDate, status, startedAt, finishedAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TrainingRow &&
+          other.trainingDate == this.trainingDate &&
+          other.status == this.status &&
+          other.startedAt == this.startedAt &&
+          other.finishedAt == this.finishedAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class TrainingsCompanion extends UpdateCompanion<TrainingRow> {
+  final Value<DateTime> trainingDate;
+  final Value<String> status;
+  final Value<DateTime?> startedAt;
+  final Value<DateTime?> finishedAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const TrainingsCompanion({
+    this.trainingDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TrainingsCompanion.insert({
+    required DateTime trainingDate,
+    required String status,
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : trainingDate = Value(trainingDate),
+       status = Value(status);
+  static Insertable<TrainingRow> custom({
+    Expression<String>? trainingDate,
+    Expression<String>? status,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? finishedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (trainingDate != null) 'training_date': trainingDate,
+      if (status != null) 'status': status,
+      if (startedAt != null) 'started_at': startedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TrainingsCompanion copyWith({
+    Value<DateTime>? trainingDate,
+    Value<String>? status,
+    Value<DateTime?>? startedAt,
+    Value<DateTime?>? finishedAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return TrainingsCompanion(
+      trainingDate: trainingDate ?? this.trainingDate,
+      status: status ?? this.status,
+      startedAt: startedAt ?? this.startedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (trainingDate.present) {
+      map['training_date'] = Variable<String>(
+        $TrainingsTable.$convertertrainingDate.toSql(trainingDate.value),
+      );
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<DateTime>(finishedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TrainingsCompanion(')
+          ..write('trainingDate: $trainingDate, ')
+          ..write('status: $status, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $TrainingPlansTable extends TrainingPlans
     with TableInfo<$TrainingPlansTable, TrainingPlanRow> {
   @override
@@ -4562,6 +4941,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SleepSettingsTable sleepSettings = $SleepSettingsTable(this);
   late final $TrainingWeeksTable trainingWeeks = $TrainingWeeksTable(this);
   late final $TrainingDaysTable trainingDays = $TrainingDaysTable(this);
+  late final $TrainingsTable trainings = $TrainingsTable(this);
   late final $TrainingPlansTable trainingPlans = $TrainingPlansTable(this);
   late final $PlanExercisesTable planExercises = $PlanExercisesTable(this);
   late final $ExercisePhotosTable exercisePhotos = $ExercisePhotosTable(this);
@@ -4582,6 +4962,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sleepSettings,
     trainingWeeks,
     trainingDays,
+    trainings,
     trainingPlans,
     planExercises,
     exercisePhotos,
@@ -5577,6 +5958,219 @@ typedef $$TrainingDaysTableProcessedTableManager =
       (TrainingDayRow, $$TrainingDaysTableReferences),
       TrainingDayRow,
       PrefetchHooks Function({bool weekStartDate})
+    >;
+typedef $$TrainingsTableCreateCompanionBuilder = TrainingsCompanion Function({
+  required DateTime trainingDate,
+  required String status,
+  Value<DateTime?> startedAt,
+  Value<DateTime?> finishedAt,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+typedef $$TrainingsTableUpdateCompanionBuilder = TrainingsCompanion Function({
+  Value<DateTime> trainingDate,
+  Value<String> status,
+  Value<DateTime?> startedAt,
+  Value<DateTime?> finishedAt,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$TrainingsTableFilterComposer
+    extends Composer<_$AppDatabase, $TrainingsTable> {
+  $$TrainingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get trainingDate =>
+      $composableBuilder(
+        column: $table.trainingDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TrainingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TrainingsTable> {
+  $$TrainingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get trainingDate => $composableBuilder(
+    column: $table.trainingDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TrainingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TrainingsTable> {
+  $$TrainingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<DateTime, String> get trainingDate =>
+      $composableBuilder(
+        column: $table.trainingDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$TrainingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TrainingsTable,
+          TrainingRow,
+          $$TrainingsTableFilterComposer,
+          $$TrainingsTableOrderingComposer,
+          $$TrainingsTableAnnotationComposer,
+          $$TrainingsTableCreateCompanionBuilder,
+          $$TrainingsTableUpdateCompanionBuilder,
+          (
+            TrainingRow,
+            BaseReferences<_$AppDatabase, $TrainingsTable, TrainingRow>,
+          ),
+          TrainingRow,
+          PrefetchHooks Function()
+        > {
+  $$TrainingsTableTableManager(_$AppDatabase db, $TrainingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TrainingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TrainingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TrainingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> trainingDate = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> startedAt = const Value.absent(),
+                Value<DateTime?> finishedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TrainingsCompanion(
+                trainingDate: trainingDate,
+                status: status,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required DateTime trainingDate,
+                required String status,
+                Value<DateTime?> startedAt = const Value.absent(),
+                Value<DateTime?> finishedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TrainingsCompanion.insert(
+                trainingDate: trainingDate,
+                status: status,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TrainingsTable, TrainingRow>(table),
+                  BaseReferences<_$AppDatabase, $TrainingsTable, TrainingRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TrainingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TrainingsTable,
+      TrainingRow,
+      $$TrainingsTableFilterComposer,
+      $$TrainingsTableOrderingComposer,
+      $$TrainingsTableAnnotationComposer,
+      $$TrainingsTableCreateCompanionBuilder,
+      $$TrainingsTableUpdateCompanionBuilder,
+      (
+        TrainingRow,
+        BaseReferences<_$AppDatabase, $TrainingsTable, TrainingRow>,
+      ),
+      TrainingRow,
+      PrefetchHooks Function()
     >;
 typedef $$TrainingPlansTableCreateCompanionBuilder =
     TrainingPlansCompanion Function({
@@ -8067,6 +8661,8 @@ class $AppDatabaseManager {
       $$TrainingWeeksTableTableManager(_db, _db.trainingWeeks);
   $$TrainingDaysTableTableManager get trainingDays =>
       $$TrainingDaysTableTableManager(_db, _db.trainingDays);
+  $$TrainingsTableTableManager get trainings =>
+      $$TrainingsTableTableManager(_db, _db.trainings);
   $$TrainingPlansTableTableManager get trainingPlans =>
       $$TrainingPlansTableTableManager(_db, _db.trainingPlans);
   $$PlanExercisesTableTableManager get planExercises =>

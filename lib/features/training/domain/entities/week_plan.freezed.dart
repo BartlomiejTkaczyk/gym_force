@@ -18,7 +18,10 @@ mixin _$WeekTraining {
 /// [DateTime.monday] (1) to [DateTime.sunday] (7); null while the
 /// training has no day yet.
  int? get weekday;/// Minutes since midnight, e.g. 1080 for 18:00; null without a day.
- int? get startMinuteOfDay; WeekTrainingStatus get status; DateTime? get startedAt; DateTime? get finishedAt;
+ int? get startMinuteOfDay; WeekTrainingStatus get status;/// When it was started; null when it was not, also for one set done by
+/// hand.
+ DateTime? get startedAt;/// When it was ended or set done.
+ DateTime? get finishedAt;
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -228,7 +231,10 @@ class _WeekTraining extends WeekTraining {
 /// Minutes since midnight, e.g. 1080 for 18:00; null without a day.
 @override final  int? startMinuteOfDay;
 @override@JsonKey() final  WeekTrainingStatus status;
+/// When it was started; null when it was not, also for one set done by
+/// hand.
 @override final  DateTime? startedAt;
+/// When it was ended or set done.
 @override final  DateTime? finishedAt;
 
 /// Create a copy of WeekTraining

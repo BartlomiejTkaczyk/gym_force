@@ -34,3 +34,27 @@ class TrainingDays extends Table {
   @override
   Set<Column<Object>> get primaryKey => {weekStartDate, weekday};
 }
+
+/// What became of the trainings, one row per day whose training is going
+/// on, done or missed. A training day without a row has its training still
+/// ahead.
+@DataClassName('TrainingRow')
+class Trainings extends Table {
+  /// The day of the training.
+  TextColumn get trainingDate => text().map(const CalendarDateConverter())();
+
+  /// The name of what it is set to: `active` while it is going on, `done`
+  /// or `missed`.
+  TextColumn get status => text()();
+
+  /// When it was started; null for one set done or missed without a start.
+  DateTimeColumn get startedAt => dateTime().nullable()();
+
+  /// When it was ended or set done.
+  DateTimeColumn get finishedAt => dateTime().nullable()();
+
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {trainingDate};
+}

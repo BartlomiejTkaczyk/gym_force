@@ -8,24 +8,21 @@ part of 'week_plan_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The trainings of the week starting on [weekStart].
-///
-/// The week is made up and kept only in memory: nothing about a week's
-/// trainings is stored yet.
+/// The trainings of the week starting on [weekStart] and their changes.
+/// Each change is shown at once and stored; if storing fails, it is taken
+/// back.
 
 @ProviderFor(WeekPlanViewModel)
 final weekPlanViewModelProvider = WeekPlanViewModelFamily._();
 
-/// The trainings of the week starting on [weekStart].
-///
-/// The week is made up and kept only in memory: nothing about a week's
-/// trainings is stored yet.
+/// The trainings of the week starting on [weekStart] and their changes.
+/// Each change is shown at once and stored; if storing fails, it is taken
+/// back.
 final class WeekPlanViewModelProvider
-    extends $NotifierProvider<WeekPlanViewModel, WeekPlan> {
-  /// The trainings of the week starting on [weekStart].
-  ///
-  /// The week is made up and kept only in memory: nothing about a week's
-  /// trainings is stored yet.
+    extends $StreamNotifierProvider<WeekPlanViewModel, WeekPlan> {
+  /// The trainings of the week starting on [weekStart] and their changes.
+  /// Each change is shown at once and stored; if storing fails, it is taken
+  /// back.
   WeekPlanViewModelProvider._({
     required WeekPlanViewModelFamily super.from,
     required DateTime super.argument,
@@ -51,14 +48,6 @@ final class WeekPlanViewModelProvider
   @override
   WeekPlanViewModel create() => WeekPlanViewModel();
 
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(WeekPlan value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<WeekPlan>(value),
-    );
-  }
-
   @override
   bool operator ==(Object other) {
     return other is WeekPlanViewModelProvider && other.argument == argument;
@@ -70,20 +59,19 @@ final class WeekPlanViewModelProvider
   }
 }
 
-String _$weekPlanViewModelHash() => r'4921fbeb075b6e0ffc0cc70dec5d6bd273884399';
+String _$weekPlanViewModelHash() => r'd0ce28dbd4147f0a314d9066761cc4ae02964ecd';
 
-/// The trainings of the week starting on [weekStart].
-///
-/// The week is made up and kept only in memory: nothing about a week's
-/// trainings is stored yet.
+/// The trainings of the week starting on [weekStart] and their changes.
+/// Each change is shown at once and stored; if storing fails, it is taken
+/// back.
 
 final class WeekPlanViewModelFamily extends $Family
     with
         $ClassFamilyOverride<
           WeekPlanViewModel,
+          AsyncValue<WeekPlan>,
           WeekPlan,
-          WeekPlan,
-          WeekPlan,
+          Stream<WeekPlan>,
           DateTime
         > {
   WeekPlanViewModelFamily._()
@@ -95,10 +83,9 @@ final class WeekPlanViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The trainings of the week starting on [weekStart].
-  ///
-  /// The week is made up and kept only in memory: nothing about a week's
-  /// trainings is stored yet.
+  /// The trainings of the week starting on [weekStart] and their changes.
+  /// Each change is shown at once and stored; if storing fails, it is taken
+  /// back.
 
   WeekPlanViewModelProvider call(DateTime weekStart) =>
       WeekPlanViewModelProvider._(argument: weekStart, from: this);
@@ -107,25 +94,24 @@ final class WeekPlanViewModelFamily extends $Family
   String toString() => r'weekPlanViewModelProvider';
 }
 
-/// The trainings of the week starting on [weekStart].
-///
-/// The week is made up and kept only in memory: nothing about a week's
-/// trainings is stored yet.
+/// The trainings of the week starting on [weekStart] and their changes.
+/// Each change is shown at once and stored; if storing fails, it is taken
+/// back.
 
-abstract class _$WeekPlanViewModel extends $Notifier<WeekPlan> {
+abstract class _$WeekPlanViewModel extends $StreamNotifier<WeekPlan> {
   late final _$args = ref.$arg as DateTime;
   DateTime get weekStart => _$args;
 
-  WeekPlan build(DateTime weekStart);
+  Stream<WeekPlan> build(DateTime weekStart);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<WeekPlan, WeekPlan>;
+    final ref = this.ref as $Ref<AsyncValue<WeekPlan>, WeekPlan>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<WeekPlan, WeekPlan>,
-              WeekPlan,
+              AnyNotifier<AsyncValue<WeekPlan>, WeekPlan>,
+              AsyncValue<WeekPlan>,
               Object?,
               Object?
             >;

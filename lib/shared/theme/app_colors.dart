@@ -10,6 +10,7 @@ abstract final class AppColors {
   /// Brand: indigo-violet.
   static const brand100 = Color(0xFFE0E7FF);
   static const brand300 = Color(0xFFA5B4FC);
+  static const brand400 = Color(0xFF818CF8);
   static const brand600 = Color(0xFF4F46E5);
   static const brand700 = Color(0xFF4338CA);
 

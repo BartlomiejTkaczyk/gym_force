@@ -13,14 +13,6 @@ final sampleSleepArea = _sampleArea(
   tiles: ['Noc', 'Ostatnie 7 nocy'],
 );
 
-final sampleTrainingArea = _sampleArea(
-  id: 'training',
-  name: 'Trening',
-  icon: Icons.fitness_center,
-  todayStatus: DayAreaStatus.todo,
-  tiles: ['Trening'],
-);
-
 final sampleKpiArea = _sampleArea(
   id: 'kpi',
   name: 'KPI',

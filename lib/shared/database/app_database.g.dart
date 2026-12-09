@@ -41,6 +41,15 @@ class $UserProfilesTable extends UserProfiles
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> startDate =
+      GeneratedColumn<String>(
+        'start_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($UserProfilesTable.$converterstartDaten);
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -54,7 +63,13 @@ class $UserProfilesTable extends UserProfiles
     clientDefault: DateTime.now,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, firstName, lastName, updatedAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    firstName,
+    lastName,
+    startDate,
+    updatedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -113,6 +128,12 @@ class $UserProfilesTable extends UserProfiles
         DriftSqlType.string,
         data['${effectivePrefix}last_name'],
       )!,
+      startDate: $UserProfilesTable.$converterstartDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}start_date'],
+        ),
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -124,6 +145,11 @@ class $UserProfilesTable extends UserProfiles
   $UserProfilesTable createAlias(String alias) {
     return $UserProfilesTable(attachedDatabase, alias);
   }
+
+  static TypeConverter<DateTime, String> $converterstartDate =
+      const CalendarDateConverter();
+  static TypeConverter<DateTime?, String?> $converterstartDaten =
+      NullAwareTypeConverter.wrap($converterstartDate);
 }
 
 class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
@@ -131,11 +157,16 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
   final int id;
   final String firstName;
   final String lastName;
+
+  /// The day the user started working on themselves; days before it are not
+  /// rated. Null until it is set.
+  final DateTime? startDate;
   final DateTime updatedAt;
   const UserProfileRow({
     required this.id,
     required this.firstName,
     required this.lastName,
+    this.startDate,
     required this.updatedAt,
   });
   @override
@@ -144,6 +175,11 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     map['id'] = Variable<int>(id);
     map['first_name'] = Variable<String>(firstName);
     map['last_name'] = Variable<String>(lastName);
+    if (!nullToAbsent || startDate != null) {
+      map['start_date'] = Variable<String>(
+        $UserProfilesTable.$converterstartDaten.toSql(startDate),
+      );
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -153,6 +189,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       id: Value(id),
       firstName: Value(firstName),
       lastName: Value(lastName),
+      startDate: startDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startDate),
       updatedAt: Value(updatedAt),
     );
   }
@@ -166,6 +205,7 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       id: serializer.fromJson<int>(json['id']),
       firstName: serializer.fromJson<String>(json['firstName']),
       lastName: serializer.fromJson<String>(json['lastName']),
+      startDate: serializer.fromJson<DateTime?>(json['startDate']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -176,6 +216,7 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       'id': serializer.toJson<int>(id),
       'firstName': serializer.toJson<String>(firstName),
       'lastName': serializer.toJson<String>(lastName),
+      'startDate': serializer.toJson<DateTime?>(startDate),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -184,11 +225,13 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     int? id,
     String? firstName,
     String? lastName,
+    Value<DateTime?> startDate = const Value.absent(),
     DateTime? updatedAt,
   }) => UserProfileRow(
     id: id ?? this.id,
     firstName: firstName ?? this.firstName,
     lastName: lastName ?? this.lastName,
+    startDate: startDate.present ? startDate.value : this.startDate,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   UserProfileRow copyWithCompanion(UserProfilesCompanion data) {
@@ -196,6 +239,7 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       id: data.id.present ? data.id.value : this.id,
       firstName: data.firstName.present ? data.firstName.value : this.firstName,
       lastName: data.lastName.present ? data.lastName.value : this.lastName,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -206,13 +250,15 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
           ..write('id: $id, ')
           ..write('firstName: $firstName, ')
           ..write('lastName: $lastName, ')
+          ..write('startDate: $startDate, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, firstName, lastName, updatedAt);
+  int get hashCode =>
+      Object.hash(id, firstName, lastName, startDate, updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -220,6 +266,7 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
           other.id == this.id &&
           other.firstName == this.firstName &&
           other.lastName == this.lastName &&
+          other.startDate == this.startDate &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -227,17 +274,20 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
   final Value<int> id;
   final Value<String> firstName;
   final Value<String> lastName;
+  final Value<DateTime?> startDate;
   final Value<DateTime> updatedAt;
   const UserProfilesCompanion({
     this.id = const Value.absent(),
     this.firstName = const Value.absent(),
     this.lastName = const Value.absent(),
+    this.startDate = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
   UserProfilesCompanion.insert({
     this.id = const Value.absent(),
     required String firstName,
     required String lastName,
+    this.startDate = const Value.absent(),
     this.updatedAt = const Value.absent(),
   }) : firstName = Value(firstName),
        lastName = Value(lastName);
@@ -245,12 +295,14 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     Expression<int>? id,
     Expression<String>? firstName,
     Expression<String>? lastName,
+    Expression<String>? startDate,
     Expression<DateTime>? updatedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (firstName != null) 'first_name': firstName,
       if (lastName != null) 'last_name': lastName,
+      if (startDate != null) 'start_date': startDate,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
   }
@@ -259,12 +311,14 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     Value<int>? id,
     Value<String>? firstName,
     Value<String>? lastName,
+    Value<DateTime?>? startDate,
     Value<DateTime>? updatedAt,
   }) {
     return UserProfilesCompanion(
       id: id ?? this.id,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,
+      startDate: startDate ?? this.startDate,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
@@ -281,6 +335,11 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     if (lastName.present) {
       map['last_name'] = Variable<String>(lastName.value);
     }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(
+        $UserProfilesTable.$converterstartDaten.toSql(startDate.value),
+      );
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -293,6 +352,7 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
           ..write('id: $id, ')
           ..write('firstName: $firstName, ')
           ..write('lastName: $lastName, ')
+          ..write('startDate: $startDate, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -4616,6 +4676,7 @@ typedef $$UserProfilesTableCreateCompanionBuilder =
       Value<int> id,
       required String firstName,
       required String lastName,
+      Value<DateTime?> startDate,
       Value<DateTime> updatedAt,
     });
 typedef $$UserProfilesTableUpdateCompanionBuilder =
@@ -4623,6 +4684,7 @@ typedef $$UserProfilesTableUpdateCompanionBuilder =
       Value<int> id,
       Value<String> firstName,
       Value<String> lastName,
+      Value<DateTime?> startDate,
       Value<DateTime> updatedAt,
     });
 
@@ -4649,6 +4711,12 @@ class $$UserProfilesTableFilterComposer
     column: $table.lastName,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get startDate =>
+      $composableBuilder(
+        column: $table.startDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
@@ -4680,6 +4748,11 @@ class $$UserProfilesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -4703,6 +4776,9 @@ class $$UserProfilesTableAnnotationComposer
 
   GeneratedColumn<String> get lastName =>
       $composableBuilder(column: $table.lastName, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -4742,11 +4818,13 @@ class $$UserProfilesTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> firstName = const Value.absent(),
                 Value<String> lastName = const Value.absent(),
+                Value<DateTime?> startDate = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => UserProfilesCompanion(
                 id: id,
                 firstName: firstName,
                 lastName: lastName,
+                startDate: startDate,
                 updatedAt: updatedAt,
               ),
           createCompanionCallback:
@@ -4754,11 +4832,13 @@ class $$UserProfilesTableTableManager
                 Value<int> id = const Value.absent(),
                 required String firstName,
                 required String lastName,
+                Value<DateTime?> startDate = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => UserProfilesCompanion.insert(
                 id: id,
                 firstName: firstName,
                 lastName: lastName,
+                startDate: startDate,
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0

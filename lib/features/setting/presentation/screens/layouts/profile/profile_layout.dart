@@ -4,12 +4,15 @@ import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:health_force_mockup/shared/ui/app_background.dart';
 import 'package:health_force_mockup/shared/ui/screen_header.dart';
+import 'package:health_force_mockup/shared/ui/settings/date_field.dart';
 import 'package:health_force_mockup/shared/ui/settings/link_row.dart';
 import 'package:health_force_mockup/shared/ui/settings/settings_group.dart';
+import 'package:health_force_mockup/shared/ui/settings/settings_row.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The composition of Profile: the card with the user's name, the settings of
-/// each Area and the training plans.
+/// The composition of Profile: the card with the user's name, the day the
+/// user started working on themselves, the settings of each Area and the
+/// training plans.
 ///
 /// A settings row shows its summary once the settings are read. The rows
 /// whose screens do not exist yet show no value and open nothing.
@@ -18,6 +21,8 @@ class ProfileLayout extends StatelessWidget {
     super.key,
     required this.profile,
     this.profileMissing = false,
+    required this.today,
+    required this.onStartDateChanged,
     required this.sleepSummary,
     required this.foodSummary,
     required this.trainingSummary,
@@ -32,6 +37,10 @@ class ProfileLayout extends StatelessWidget {
   /// Null while the profile is being read or when there is none.
   final UserProfile? profile;
   final bool profileMissing;
+
+  /// The latest day the start can be set to.
+  final DateTime today;
+  final ValueChanged<DateTime> onStartDateChanged;
 
   /// The sleep settings in one line; null until they are read.
   final String? sleepSummary;
@@ -65,6 +74,24 @@ class ProfileLayout extends StatelessWidget {
             children: [
               ScreenHeader(title: 'Profil', onBack: onBack),
               ProfileCard(profile: profile, missing: profileMissing),
+              if (profile case final profile?)
+                SettingsGroup(
+                  note:
+                      'Dni przed tą datą nie są liczone: ich kropki pokazują '
+                      '„Nic do zrobienia”.',
+                  children: [
+                    SettingsRow(
+                      label: 'Pracuję nad sobą od',
+                      child: DateField(
+                        label: 'Pracuję nad sobą od',
+                        date: profile.startDate,
+                        firstDate: DateTime(2000),
+                        lastDate: today,
+                        onChanged: onStartDateChanged,
+                      ),
+                    ),
+                  ],
+                ),
               SettingsGroup(
                 title: 'Cele i ustawienia',
                 note: 'Zmiany od razu widać na ekranie Start i w treningu.',

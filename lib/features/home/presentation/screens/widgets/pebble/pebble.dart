@@ -17,6 +17,7 @@ class Pebble extends ConsumerWidget {
     required this.area,
     required this.date,
     this.frozen = false,
+    this.beforeStart = false,
     this.selected = false,
     this.onTap,
   });
@@ -28,6 +29,10 @@ class Pebble extends ConsumerWidget {
   /// Whether the day is over. The Pebble then stands still under ice.
   final bool frozen;
 
+  /// Whether [date] comes before the user's start. The day was not rated:
+  /// the Pebble shows that there was nothing to do, without asking the Area.
+  final bool beforeStart;
+
   /// Whether the Area's Tiles are open under the Pebbles.
   final bool selected;
 
@@ -36,7 +41,9 @@ class Pebble extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(area.statusProvider(date));
+    final status = beforeStart
+        ? const AsyncData(DayAreaStatus.none)
+        : ref.watch(area.statusProvider(date));
     // A status that was read once stays on screen while it is read again.
     final known = status.value;
 

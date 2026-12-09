@@ -84,7 +84,7 @@
 <body>
   <main>
     <header>
-      <div class="mast"><span class="brand"><i class="mark" aria-hidden="true"></i>Health Force</span><span class="version">Drift / v10</span></div>
+      <div class="mast"><span class="brand"><i class="mark" aria-hidden="true"></i>Health Force</span><span class="version">Drift / v11</span></div>
       <h1>Schemat bazy danych</h1>
       <p class="path">lib/shared/database/tables</p>
     </header>
@@ -246,13 +246,14 @@
               <div class="field"><dt><code>id</code> <abbr class="key pk" title="Klucz główny">PK</abbr></dt><dd>Int</dd></div>
             </dl>
             <details>
-              <summary>Pozostałe pola (3)<span class="sr"> tabeli UserProfiles</span></summary>
+              <summary>Pozostałe pola (4)<span class="sr"> tabeli UserProfiles</span></summary>
               <dl>
               <div class="field"><dt><code>firstName</code></dt><dd>Text</dd></div>
               <div class="field"><dt><code>lastName</code></dt><dd>Text</dd></div>
+              <div class="field"><dt><code>startDate</code></dt><dd>Text?</dd></div>
               <div class="field"><dt><code>updatedAt</code></dt><dd>DateTime</dd></div>
               </dl>
-              <p class="note">Najwyżej jeden wiersz. Jego id zawsze wynosi 1.</p>
+              <p class="note">Najwyżej jeden wiersz. Jego id zawsze wynosi 1. startDate to dzień startu pracy nad sobą, zapisany jako tekst RRRR-MM-DD; dni przed nim nie są oceniane.</p>
             </details>
           </article>
           <article class="entity" aria-labelledby="SleepSettings">

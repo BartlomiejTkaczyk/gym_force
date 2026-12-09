@@ -57,6 +57,11 @@ Repozytorium ustawia ją przy każdym zapisie.
 Ustawienia trzymamy jako obecne wartości: zmiana nadpisuje wiersz. Reguły
 statusów korzystają z obecnych ustawień także dla minionych dni.
 
+Profil (`user_profiles`) ma datę startu (`startDate`), od której użytkownik
+pracuje nad sobą. Ustawia się ją na ekranie Profilu; do tego czasu kolumna
+jest pusta. Znaczenie daty dla Home opisuje
+[structure.md](structure.md#kontrakt-area).
+
 Ustawienia wszystkich Areas zapisuje feature `features/setting/`. Feature,
 który potrzebuje ustawienia, czyta jego tabelę własnym repozytorium.
 Feature’y nie importują się nawzajem i nie przekazują sobie ustawień przez

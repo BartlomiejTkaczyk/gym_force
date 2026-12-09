@@ -13,7 +13,8 @@ import 'package:material_ui/material_ui.dart';
 /// and, under them, the Tiles of the selected one.
 ///
 /// A day before [today] is over: its Pebbles are frozen and there is nothing
-/// to open.
+/// to open. A day before the user's start was not rated: its Pebbles show
+/// that there was nothing to do.
 class HomeLayout extends StatelessWidget {
   const HomeLayout({
     super.key,
@@ -95,6 +96,8 @@ class HomeLayout extends StatelessWidget {
                           area: area,
                           date: selectedDate,
                           frozen: !isToday,
+                          beforeStart:
+                              profile?.isBeforeStart(selectedDate) ?? false,
                           selected: area == selectedArea,
                           onTap: isToday && area.tilesBuilder != null
                               ? () => onAreaSelected(

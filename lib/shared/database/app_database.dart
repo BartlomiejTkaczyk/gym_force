@@ -32,7 +32,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -57,6 +57,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 8) await migrator.createTable(supplementIntakes);
       if (from < 9) await migrator.createTable(waterIntakes);
       if (from < 10) await migrator.createTable(nights);
+      if (from < 11) {
+        await migrator.addColumn(userProfiles, userProfiles.startDate);
+      }
     },
     // SQLite ignores foreign keys unless asked to check them.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),

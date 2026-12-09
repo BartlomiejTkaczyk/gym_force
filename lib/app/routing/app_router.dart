@@ -8,6 +8,7 @@ import 'package:health_force_mockup/features/setting/presentation/screens/profil
 import 'package:health_force_mockup/features/setting/presentation/screens/sleep_settings_screen.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/training_plan_screen.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/training_settings_screen.dart';
+import 'package:health_force_mockup/features/training/presentation/screens/training_session_screen.dart';
 import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
 import 'package:health_force_mockup/shared/logging/app_log.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -46,6 +47,15 @@ GoRouter appRouter(Ref ref) {
         },
         pageBuilder: (context, state) =>
             _homePage(context, state.pathParameters['areaId']),
+      ),
+      GoRoute(
+        path: Routes.trainingSession,
+        builder: (context, state) {
+          // Opened straight from the address bar, it has nothing under it.
+          void leave() =>
+              context.canPop() ? context.pop() : context.go(Routes.home);
+          return TrainingSessionScreen(onBack: leave, onFinished: leave);
+        },
       ),
       GoRoute(
         path: Routes.profile,

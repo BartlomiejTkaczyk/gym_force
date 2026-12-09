@@ -1,6 +1,7 @@
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
 import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
+import 'package:health_force_mockup/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:health_force_mockup/features/training/presentation/view_models/week_plan_view_model.dart';
 import 'package:health_force_mockup/shared/clock/today_provider.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
@@ -10,16 +11,21 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The start card: what is planned for today and the button that starts the
-/// training. While the training is on it says since when, with "Wznów
-/// trening" and "Anuluj"; once it is done, when it ended and how long it
-/// took, with "Cofnij". A change is stored at once.
+/// training and opens the training screen. While the training is on it says
+/// since when, with "Wznów trening", which opens the screen again, and
+/// "Anuluj"; once it is done, when it ended and how long it took, with
+/// "Cofnij". A change is stored at once.
 class TrainingStartTile extends ConsumerWidget {
-  const TrainingStartTile({super.key});
+  const TrainingStartTile({super.key, required this.onSessionOpened});
+
+  /// Opens the training screen over Home.
+  final void Function(BuildContext context) onSessionOpened;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(todayProvider);
     final week = weekPlanViewModelProvider(WeekPlan.startOf(today));
+    final session = ref.read(trainingSessionViewModelProvider.notifier);
 
     Future<void> store(
       Future<Result<void>> Function(WeekPlanViewModel week) change,
@@ -69,11 +75,20 @@ class TrainingStartTile extends ConsumerWidget {
           switch (ref.watch(week)) {
             AsyncData(:final value) => _TodayTraining(
               value.trainingOn(today.weekday),
-              onStart: () => store((week) => week.start(today.weekday)),
-              onSetPlanned: () => store(
-                (week) =>
-                    week.setStatus(today.weekday, WeekTrainingStatus.planned),
-              ),
+              onStart: () {
+                // A new training starts with the choice of a plan.
+                session.close();
+                store((week) => week.start(today.weekday));
+                onSessionOpened(context);
+              },
+              onResume: () => onSessionOpened(context),
+              onSetPlanned: () {
+                session.close();
+                store(
+                  (week) =>
+                      week.setStatus(today.weekday, WeekTrainingStatus.planned),
+                );
+              },
             ),
             AsyncError() => const Text(
               'Nie udało się wczytać treningu.',
@@ -93,12 +108,16 @@ class _TodayTraining extends StatelessWidget {
   const _TodayTraining(
     this.training, {
     required this.onStart,
+    required this.onResume,
     required this.onSetPlanned,
   });
 
   /// Null on a day without a training.
   final WeekTraining? training;
   final VoidCallback onStart;
+
+  /// Called to go back to the training going on.
+  final VoidCallback onResume;
 
   /// Called to put the training back in the plan.
   final VoidCallback onSetPlanned;
@@ -118,10 +137,9 @@ class _TodayTraining extends StatelessWidget {
       Row(
         spacing: 8,
         children: switch (training?.status) {
-          // The training screen it goes back to is not there yet.
           WeekTrainingStatus.active => [
             Expanded(
-              child: _StartButton(label: 'Wznów trening', onPressed: () {}),
+              child: _StartButton(label: 'Wznów trening', onPressed: onResume),
             ),
             _StartButton(
               label: 'Anuluj',

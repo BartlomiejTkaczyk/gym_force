@@ -14,41 +14,7 @@ class ScreenHeader extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          button: true,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onBack,
-            // The chevron's own margin: moved left, its tip lines up with
-            // the title.
-            child: Transform.translate(
-              offset: const Offset(-8, 0),
-              child: const SizedBox(
-                height: 44,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.chevron_left,
-                      size: 28,
-                      color: AppColors.brand600,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(right: 12),
-                      child: Text(
-                        'Wróć',
-                        style: TextStyle(
-                          fontSize: 17,
-                          color: AppColors.brand600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+        BackLink(onTap: onBack),
         Text(
           title,
           style: const TextStyle(
@@ -60,6 +26,44 @@ class ScreenHeader extends StatelessWidget {
           ),
         ),
       ],
+    ),
+  );
+}
+
+/// "‹ Wróć", which leaves a screen opened on top of another. Its chevron
+/// lines up with the content under it.
+class BackLink extends StatelessWidget {
+  const BackLink({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      // The chevron's own margin: moved left, its tip lines up with the
+      // content.
+      child: Transform.translate(
+        offset: const Offset(-8, 0),
+        child: const SizedBox(
+          height: 44,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.chevron_left, size: 28, color: AppColors.brand600),
+              Padding(
+                padding: EdgeInsets.only(right: 12),
+                child: Text(
+                  'Wróć',
+                  style: TextStyle(fontSize: 17, color: AppColors.brand600),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     ),
   );
 }

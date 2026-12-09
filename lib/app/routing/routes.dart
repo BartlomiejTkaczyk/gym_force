@@ -20,4 +20,7 @@ abstract final class Routes {
 
   /// The training plan with [letter] ('A' or 'B'), opened from Profile.
   static String trainingPlan(String letter) => '$profile/plans/$letter';
+
+  /// Today's training, opened from the start card of Trening.
+  static const trainingSession = '/training';
 }

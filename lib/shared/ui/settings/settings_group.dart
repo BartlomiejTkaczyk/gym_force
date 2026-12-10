@@ -49,7 +49,7 @@ class SettingsGroup extends StatelessWidget {
                   if (i > 0)
                     const SizedBox(
                       height: 1,
-                      child: ColoredBox(color: Color(0x1A141833)),
+                      child: ColoredBox(color: Color(0x1A292B26)),
                     ),
                   children[i],
                 ],

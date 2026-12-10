@@ -9,20 +9,20 @@ part of 'week_plan_view_model.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The trainings of the week starting on [weekStart] and their changes.
-/// Each change is shown at once and stored; if storing fails, it is taken
-/// back.
+/// Each change is shown at once and stored; if storing fails, the week is
+/// shown as it is stored.
 
 @ProviderFor(WeekPlanViewModel)
 final weekPlanViewModelProvider = WeekPlanViewModelFamily._();
 
 /// The trainings of the week starting on [weekStart] and their changes.
-/// Each change is shown at once and stored; if storing fails, it is taken
-/// back.
+/// Each change is shown at once and stored; if storing fails, the week is
+/// shown as it is stored.
 final class WeekPlanViewModelProvider
     extends $StreamNotifierProvider<WeekPlanViewModel, WeekPlan> {
   /// The trainings of the week starting on [weekStart] and their changes.
-  /// Each change is shown at once and stored; if storing fails, it is taken
-  /// back.
+  /// Each change is shown at once and stored; if storing fails, the week is
+  /// shown as it is stored.
   WeekPlanViewModelProvider._({
     required WeekPlanViewModelFamily super.from,
     required DateTime super.argument,
@@ -59,11 +59,11 @@ final class WeekPlanViewModelProvider
   }
 }
 
-String _$weekPlanViewModelHash() => r'd0ce28dbd4147f0a314d9066761cc4ae02964ecd';
+String _$weekPlanViewModelHash() => r'0abef6d4722a22b18f6fa16ba56700ca41e8fd2d';
 
 /// The trainings of the week starting on [weekStart] and their changes.
-/// Each change is shown at once and stored; if storing fails, it is taken
-/// back.
+/// Each change is shown at once and stored; if storing fails, the week is
+/// shown as it is stored.
 
 final class WeekPlanViewModelFamily extends $Family
     with
@@ -84,8 +84,8 @@ final class WeekPlanViewModelFamily extends $Family
       );
 
   /// The trainings of the week starting on [weekStart] and their changes.
-  /// Each change is shown at once and stored; if storing fails, it is taken
-  /// back.
+  /// Each change is shown at once and stored; if storing fails, the week is
+  /// shown as it is stored.
 
   WeekPlanViewModelProvider call(DateTime weekStart) =>
       WeekPlanViewModelProvider._(argument: weekStart, from: this);
@@ -95,8 +95,8 @@ final class WeekPlanViewModelFamily extends $Family
 }
 
 /// The trainings of the week starting on [weekStart] and their changes.
-/// Each change is shown at once and stored; if storing fails, it is taken
-/// back.
+/// Each change is shown at once and stored; if storing fails, the week is
+/// shown as it is stored.
 
 abstract class _$WeekPlanViewModel extends $StreamNotifier<WeekPlan> {
   late final _$args = ref.$arg as DateTime;

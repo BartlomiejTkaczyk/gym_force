@@ -1,6 +1,6 @@
 /// Route paths, kept apart from the router to avoid import cycles.
 abstract final class Routes {
-  /// Home with no Area selected.
+  /// Home with the first Area selected.
   static const home = '/home';
 
   /// Home with the Area [areaId] selected.
@@ -21,6 +21,14 @@ abstract final class Routes {
   /// The training plan with [letter] ('A' or 'B'), opened from Profile.
   static String trainingPlan(String letter) => '$profile/plans/$letter';
 
-  /// Today's training, opened from the start card of Trening.
-  static const trainingSession = '/training';
+  /// The training on [date], opened from the start card of Trening.
+  static String trainingSession(DateTime date) => '/training/${dateText(date)}';
+
+  /// [date] as it stands in a path: `RRRR-MM-DD`.
+  static String dateText(DateTime date) {
+    final year = date.year.toString().padLeft(4, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    return '$year-$month-$day';
+  }
 }

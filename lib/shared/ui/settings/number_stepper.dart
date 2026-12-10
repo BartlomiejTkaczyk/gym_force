@@ -29,7 +29,7 @@ class NumberStepper extends StatelessWidget {
     decoration: BoxDecoration(
       color: const Color(0xB3FFFFFF),
       borderRadius: const BorderRadius.all(Radius.circular(12)),
-      border: Border.all(color: const Color(0x1A141833)),
+      border: Border.all(color: const Color(0x1A292B26)),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -89,7 +89,9 @@ class _StepButton extends StatelessWidget {
     button: true,
     enabled: onTap != null,
     label: semanticLabel,
+    // Leaving out what is below takes its tap away from screen readers too.
     excludeSemantics: true,
+    onTap: onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,

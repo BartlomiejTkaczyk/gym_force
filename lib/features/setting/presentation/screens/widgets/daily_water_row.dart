@@ -15,7 +15,7 @@ class DailyWaterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColoredBox(
-    color: const Color(0xB3F0F9FF),
+    color: const Color(0xA6E2EADD),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
@@ -43,7 +43,7 @@ class DailyWaterRow extends StatelessWidget {
                     height: 1.25,
                     fontWeight: FontWeight.w600,
                     fontFeatures: [FontFeature.tabularFigures()],
-                    color: Color(0xFF0369A1),
+                    color: Color(0xFF48604A),
                   ),
                 ),
                 Text(

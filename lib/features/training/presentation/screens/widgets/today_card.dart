@@ -79,7 +79,7 @@ class TodayCard extends StatelessWidget {
                   width: 2,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Color(0x1A141833),
+                      color: Color(0x1A292B26),
                       borderRadius: BorderRadius.all(Radius.circular(1)),
                     ),
                   ),
@@ -274,7 +274,7 @@ class _SetMark extends StatelessWidget {
             ? AppColors.night900
             : isNow
             ? AppColors.brand600
-            : const Color(0x33141833),
+            : const Color(0x33292B26),
       ),
     ),
   );
@@ -370,7 +370,7 @@ class _RestMark extends StatelessWidget {
       color: isNow ? AppColors.brand600 : const Color(0xFFFFFFFF),
       shape: BoxShape.circle,
       border: Border.all(
-        color: isNow ? AppColors.brand600 : const Color(0x1A141833),
+        color: isNow ? AppColors.brand600 : const Color(0x1A292B26),
       ),
     ),
     child: Icon(

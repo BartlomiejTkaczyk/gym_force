@@ -42,7 +42,9 @@ class WaterGlassButton extends HookWidget {
       button: true,
       toggled: level >= 1,
       label: 'Szklanka $number',
+      // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => pressed.value = true,
@@ -72,7 +74,7 @@ class WaterGlassButton extends HookWidget {
                           ? WaterColors.deep
                           : next
                           ? WaterColors.water
-                          : const Color(0x33141833),
+                          : const Color(0x33292B26),
                     ),
                     duration: const Duration(milliseconds: 300),
                     builder: (context, outline, _) => CustomPaint(

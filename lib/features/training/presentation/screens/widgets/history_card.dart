@@ -46,7 +46,7 @@ class HistoryCard extends StatelessWidget {
               columnWidths: const {0: IntrinsicColumnWidth()},
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
               border: const TableBorder(
-                horizontalInside: BorderSide(color: Color(0x1A141833)),
+                horizontalInside: BorderSide(color: Color(0x1A292B26)),
               ),
               children: [
                 TableRow(

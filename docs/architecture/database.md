@@ -62,11 +62,12 @@ który potrzebuje ustawienia, czyta jego tabelę własnym repozytorium.
 Feature’y nie importują się nawzajem i nie przekazują sobie ustawień przez
 `app/`.
 
-Plan treningów jest ustalany na każdy tydzień osobno (`training_weeks`,
-`training_days`). Tydzień bez wiersza przejmuje plan ostatniego wcześniej
-ustawionego tygodnia. Dni treningów bieżącego tygodnia zmienia też Trening,
-gdy użytkownik przenosi trening na inny dzień: zapisuje wtedy plan tego
-tygodnia w tych samych tabelach.
+Plan treningów jest ustalany na każdy tydzień osobno
+(`weekly_training_schedules`, `scheduled_training_days`). Tydzień bez
+wiersza przejmuje plan ostatniego wcześniej ustawionego tygodnia. Dni
+treningów bieżącego tygodnia zmienia też Trening, gdy użytkownik przenosi
+trening na inny dzień: zapisuje wtedy plan tego tygodnia w tych samych
+tabelach.
 
 Plany treningowe A i B (`training_plans`, `plan_exercises`) zapisujemy
 w całości: ćwiczenia są aktualizowane w miejscu po `id`, a usunięte
@@ -93,11 +94,27 @@ jeden wiersz na dzień z sumami dnia w kcal i gramach, nadpisywanymi przy
 każdej zmianie. Dzień bez wiersza nie ma nic zjedzonego. Cele pochodzą
 z obecnych ustawień Jedzenia.
 
-Los treningu (`trainings`) ma jeden wiersz na dzień: trening trwa
+Los treningu (`training_logs`) ma jeden wiersz na trening, który trwa
 (`active`), jest zrobiony (`done`) albo opuszczony (`missed`). Dzień
-treningowy bez wiersza ma trening jeszcze w planie. Wiersz trzyma też chwilę
-rozpoczęcia i zakończenia treningu. Trening przeniesiony na inny dzień
-zabiera swój wiersz pod nową datę, a odstawiony bez dnia go traci.
+treningowy bez wiersza ma trening jeszcze w planie. Wiersz trzyma datę,
+chwilę rozpoczęcia i zakończenia, wybrany plan A albo B oraz ćwiczenie
+otwarte na ekranie treningu. Plan wybiera się tylko dla treningu już
+rozpoczętego, czyli mającego wiersz.
+
+Kluczem wiersza jest UUID, a nie data: trening przeniesiony na inny dzień
+zachowuje swój wiersz z seriami, zmienia się tylko data. Data nie jest
+unikalna, żeby dwa treningi mogły zamienić się dniami; jednego treningu na
+dzień pilnuje plan tygodnia. Zapis tygodnia zmienia wiersze w miejscu i nie
+rusza wybranego planu ani otwartego ćwiczenia.
+
+Zapisane serie (`training_sets_log`) mają jeden wiersz na serię z wynikiem:
+ciężar w gramach, powtórzenia, ocenę, chwilę zapisu i koniec przerwy po
+serii. Zapis wyniku, oceny albo końca przerwy zmienia tylko wiersz tej
+jednej serii. Trening przywrócony do planu (także odstawiony bez dnia)
+traci wiersz, a z nim serie. Ćwiczenie usunięte z planu zabiera swoje serie.
+
+„Poprzednie treningi” ćwiczenia to trzy ostatnie wcześniejsze treningi,
+w których zapisano choć jedną jego serię, bez względu na los treningu.
 
 ## Migracje
 

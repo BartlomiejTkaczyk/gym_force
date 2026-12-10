@@ -3,35 +3,39 @@ import 'package:health_force_mockup/features/setting/domain/entities/training_we
 import 'package:health_force_mockup/shared/database/app_database.dart';
 
 /// Turns a stored week into the domain model.
-extension TrainingWeekRowMapper on TrainingWeekRow {
+extension TrainingWeekRowMapper on WeeklyTrainingScheduleRow {
   /// The plan with its [days], as the plan of the week starting on [start]:
   /// a week that was never set takes the plan of an earlier one.
-  TrainingWeek toDomain(List<TrainingDayRow> days, {required DateTime start}) =>
-      TrainingWeek(
-        start: start,
-        trainingCount: trainingCount,
-        days: [
-          for (final day in days)
-            TrainingDay(
-              weekday: day.weekday,
-              startMinuteOfDay: day.startMinuteOfDay,
-            ),
-        ],
-      );
+  TrainingWeek toDomain(
+    List<ScheduledTrainingDayRow> days, {
+    required DateTime start,
+  }) => TrainingWeek(
+    start: start,
+    trainingCount: trainingCount,
+    days: [
+      for (final day in days)
+        TrainingDay(
+          weekday: day.weekday,
+          startMinuteOfDay: day.startMinuteOfDay,
+        ),
+    ],
+  );
 }
 
 /// Turns the domain model into the rows to store.
 extension TrainingWeekToRows on TrainingWeek {
-  TrainingWeeksCompanion toRow({required DateTime updatedAt}) =>
-      TrainingWeeksCompanion.insert(
+  WeeklyTrainingSchedulesCompanion toRow({required DateTime updatedAt}) =>
+      WeeklyTrainingSchedulesCompanion.insert(
         weekStartDate: start,
         trainingCount: trainingCount,
         updatedAt: Value(updatedAt),
       );
 
-  List<TrainingDaysCompanion> toDayRows({required DateTime updatedAt}) => [
+  List<ScheduledTrainingDaysCompanion> toDayRows({
+    required DateTime updatedAt,
+  }) => [
     for (final day in days)
-      TrainingDaysCompanion.insert(
+      ScheduledTrainingDaysCompanion.insert(
         weekStartDate: start,
         weekday: day.weekday,
         startMinuteOfDay: day.startMinuteOfDay,

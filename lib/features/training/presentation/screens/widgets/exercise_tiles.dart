@@ -3,11 +3,12 @@ import 'package:health_force_mockup/features/training/domain/entities/session_pl
 import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
 import 'package:health_force_mockup/features/training/presentation/screens/widgets/photo_placeholder.dart';
 import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_photo_image.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Ćwiczenia": the exercises of the training side by side, each with its
-/// sets done; a finished one has a tick. A tap opens the exercise. The
+/// first photo and its sets done; a finished one has a tick. A tap opens the exercise. The
 /// open one slides into view when it changes.
 class ExerciseTiles extends HookWidget {
   const ExerciseTiles({
@@ -130,7 +131,9 @@ class _ExerciseTile extends StatelessWidget {
         '${log.doneCount} z ${exercise.sets} serii',
         if (finished) 'zrobione',
       ].join(', '),
+      // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         child: AnimatedContainer(
@@ -140,7 +143,7 @@ class _ExerciseTile extends StatelessWidget {
             borderRadius: _radius,
             border: current
                 ? Border.all(color: AppColors.night900, width: 2)
-                : Border.all(color: const Color(0x1A141833)),
+                : Border.all(color: const Color(0x1A292B26)),
           ),
           decoration: BoxDecoration(
             color: current ? const Color(0xFFFFFFFF) : const Color(0x8CFFFFFF),
@@ -155,7 +158,11 @@ class _ExerciseTile extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    const PhotoPlaceholder(iconSize: 18),
+                    SessionPhotoImage(
+                      photoId: exercise.photos.firstOrNull?.id,
+                      width: ExerciseTiles._width,
+                      placeholder: const PhotoPlaceholder(iconSize: 18),
+                    ),
                     if (finished)
                       const Positioned(
                         top: 6,

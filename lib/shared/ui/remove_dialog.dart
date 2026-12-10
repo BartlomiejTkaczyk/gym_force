@@ -37,12 +37,12 @@ class _RemoveDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Dialog(
-    backgroundColor: const Color(0xF2FFFFFF),
+    backgroundColor: const Color(0xFFFFFEFA),
     surfaceTintColor: const Color(0x00000000),
     insetPadding: const EdgeInsets.symmetric(horizontal: 24),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(28)),
-      side: BorderSide(color: Color(0xCCFFFFFF)),
+      side: BorderSide(color: Color(0xFFDEDFD6)),
     ),
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 330),
@@ -128,7 +128,7 @@ class _DialogButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: background,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          border: Border.all(color: const Color(0x1A141833)),
+          border: Border.all(color: const Color(0x1A292B26)),
         ),
         child: Text(
           label,

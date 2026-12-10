@@ -561,13 +561,282 @@ as List<PastSet>,
 }
 
 /// @nodoc
+mixin _$SessionPhoto {
+
+ String get id;/// What the photo shows; empty when not described.
+ String get caption;
+/// Create a copy of SessionPhoto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SessionPhotoCopyWith<SessionPhoto> get copyWith => _$SessionPhotoCopyWithImpl<SessionPhoto>(this as SessionPhoto, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SessionPhoto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionPhoto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.caption, _this.caption) || other.caption == _this.caption));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as SessionPhoto;
+  return Object.hash(runtimeType,_this.id,_this.caption);
+}
+
+@override
+String toString() {
+  final _this = this as SessionPhoto;
+  return 'SessionPhoto(id: ${_this.id}, caption: ${_this.caption})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SessionPhotoCopyWith<$Res>  {
+  factory $SessionPhotoCopyWith(SessionPhoto value, $Res Function(SessionPhoto) _then) = _$SessionPhotoCopyWithImpl;
+@useResult
+$Res call({
+ String id, String caption
+});
+
+
+
+
+}
+/// @nodoc
+class _$SessionPhotoCopyWithImpl<$Res>
+    implements $SessionPhotoCopyWith<$Res> {
+  _$SessionPhotoCopyWithImpl(this._self, this._then);
+
+  final SessionPhoto _self;
+  final $Res Function(SessionPhoto) _then;
+
+/// Create a copy of SessionPhoto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? caption = null,}) {
+  return _then(SessionPhoto(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,caption: null == caption ? _self.caption : caption // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SessionPhoto].
+extension SessionPhotoPatterns on SessionPhoto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SessionPhoto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SessionPhoto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SessionPhoto value)  $default,){
+final _that = this;
+switch (_that) {
+case _SessionPhoto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SessionPhoto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SessionPhoto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String caption)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SessionPhoto() when $default != null:
+return $default(_that.id,_that.caption);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String caption)  $default,) {final _that = this;
+switch (_that) {
+case _SessionPhoto():
+return $default(_that.id,_that.caption);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String caption)?  $default,) {final _that = this;
+switch (_that) {
+case _SessionPhoto() when $default != null:
+return $default(_that.id,_that.caption);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _SessionPhoto implements SessionPhoto {
+  const _SessionPhoto({required this.id, required this.caption});
+  
+
+@override final  String id;
+/// What the photo shows; empty when not described.
+@override final  String caption;
+
+/// Create a copy of SessionPhoto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SessionPhotoCopyWith<_SessionPhoto> get copyWith => __$SessionPhotoCopyWithImpl<_SessionPhoto>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionPhoto&&(identical(other.id, id) || other.id == id)&&(identical(other.caption, caption) || other.caption == caption));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,caption);
+}
+
+@override
+String toString() {
+    return 'SessionPhoto(id: $id, caption: $caption)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SessionPhotoCopyWith<$Res> implements $SessionPhotoCopyWith<$Res> {
+  factory _$SessionPhotoCopyWith(_SessionPhoto value, $Res Function(_SessionPhoto) _then) = __$SessionPhotoCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String caption
+});
+
+
+
+
+}
+/// @nodoc
+class __$SessionPhotoCopyWithImpl<$Res>
+    implements _$SessionPhotoCopyWith<$Res> {
+  __$SessionPhotoCopyWithImpl(this._self, this._then);
+
+  final _SessionPhoto _self;
+  final $Res Function(_SessionPhoto) _then;
+
+/// Create a copy of SessionPhoto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? caption = null,}) {
+  return _then(_SessionPhoto(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,caption: null == caption ? _self.caption : caption // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$SessionExercise {
 
  String get id; String get name; int get sets;/// The repetitions of a set as typed in the plan, e.g. "10" or "8–10".
  String get reps;/// How to do the exercise, step by step; empty when not described.
  List<String> get steps; String? get videoUrl;/// The rest after each set but the last.
- int get restSeconds;/// What each photo shows, in the order of the gallery.
- List<String> get photoCaptions;/// The earlier trainings with this exercise, the latest first.
+ int get restSeconds;/// In the order of the gallery.
+ List<SessionPhoto> get photos;/// The earlier trainings with this exercise, the latest first.
  List<PastExercise> get history;
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
@@ -580,20 +849,20 @@ $SessionExerciseCopyWith<SessionExercise> get copyWith => _$SessionExerciseCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as SessionExercise;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionExercise&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.sets, _this.sets) || other.sets == _this.sets)&&(identical(other.reps, _this.reps) || other.reps == _this.reps)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.videoUrl, _this.videoUrl) || other.videoUrl == _this.videoUrl)&&(identical(other.restSeconds, _this.restSeconds) || other.restSeconds == _this.restSeconds)&&const DeepCollectionEquality().equals(other.photoCaptions, _this.photoCaptions)&&const DeepCollectionEquality().equals(other.history, _this.history));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionExercise&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.sets, _this.sets) || other.sets == _this.sets)&&(identical(other.reps, _this.reps) || other.reps == _this.reps)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.videoUrl, _this.videoUrl) || other.videoUrl == _this.videoUrl)&&(identical(other.restSeconds, _this.restSeconds) || other.restSeconds == _this.restSeconds)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&const DeepCollectionEquality().equals(other.history, _this.history));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SessionExercise;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.sets,_this.reps,const DeepCollectionEquality().hash(_this.steps),_this.videoUrl,_this.restSeconds,const DeepCollectionEquality().hash(_this.photoCaptions),const DeepCollectionEquality().hash(_this.history));
+  return Object.hash(runtimeType,_this.id,_this.name,_this.sets,_this.reps,const DeepCollectionEquality().hash(_this.steps),_this.videoUrl,_this.restSeconds,const DeepCollectionEquality().hash(_this.photos),const DeepCollectionEquality().hash(_this.history));
 }
 
 @override
 String toString() {
   final _this = this as SessionExercise;
-  return 'SessionExercise(id: ${_this.id}, name: ${_this.name}, sets: ${_this.sets}, reps: ${_this.reps}, steps: ${_this.steps}, videoUrl: ${_this.videoUrl}, restSeconds: ${_this.restSeconds}, photoCaptions: ${_this.photoCaptions}, history: ${_this.history})';
+  return 'SessionExercise(id: ${_this.id}, name: ${_this.name}, sets: ${_this.sets}, reps: ${_this.reps}, steps: ${_this.steps}, videoUrl: ${_this.videoUrl}, restSeconds: ${_this.restSeconds}, photos: ${_this.photos}, history: ${_this.history})';
 }
 
 
@@ -604,7 +873,7 @@ abstract mixin class $SessionExerciseCopyWith<$Res>  {
   factory $SessionExerciseCopyWith(SessionExercise value, $Res Function(SessionExercise) _then) = _$SessionExerciseCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, int sets, String reps, List<String> steps, String? videoUrl, int restSeconds, List<String> photoCaptions, List<PastExercise> history
+ String id, String name, int sets, String reps, List<String> steps, String? videoUrl, int restSeconds, List<SessionPhoto> photos, List<PastExercise> history
 });
 
 
@@ -621,7 +890,7 @@ class _$SessionExerciseCopyWithImpl<$Res>
 
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? sets = null,Object? reps = null,Object? steps = null,Object? videoUrl = freezed,Object? restSeconds = null,Object? photoCaptions = null,Object? history = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? sets = null,Object? reps = null,Object? steps = null,Object? videoUrl = freezed,Object? restSeconds = null,Object? photos = null,Object? history = null,}) {
   return _then(SessionExercise(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -630,8 +899,8 @@ as int,reps: null == reps ? _self.reps : reps // ignore: cast_nullable_to_non_nu
 as String,steps: null == steps ? _self.steps : steps // ignore: cast_nullable_to_non_nullable
 as List<String>,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
 as String?,restSeconds: null == restSeconds ? _self.restSeconds : restSeconds // ignore: cast_nullable_to_non_nullable
-as int,photoCaptions: null == photoCaptions ? _self.photoCaptions : photoCaptions // ignore: cast_nullable_to_non_nullable
-as List<String>,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
+as int,photos: null == photos ? _self.photos : photos // ignore: cast_nullable_to_non_nullable
+as List<SessionPhoto>,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
 as List<PastExercise>,
   ));
 }
@@ -717,10 +986,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int sets,  String reps,  List<String> steps,  String? videoUrl,  int restSeconds,  List<String> photoCaptions,  List<PastExercise> history)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int sets,  String reps,  List<String> steps,  String? videoUrl,  int restSeconds,  List<SessionPhoto> photos,  List<PastExercise> history)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionExercise() when $default != null:
-return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.videoUrl,_that.restSeconds,_that.photoCaptions,_that.history);case _:
+return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.videoUrl,_that.restSeconds,_that.photos,_that.history);case _:
   return orElse();
 
 }
@@ -738,10 +1007,10 @@ return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.vide
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int sets,  String reps,  List<String> steps,  String? videoUrl,  int restSeconds,  List<String> photoCaptions,  List<PastExercise> history)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int sets,  String reps,  List<String> steps,  String? videoUrl,  int restSeconds,  List<SessionPhoto> photos,  List<PastExercise> history)  $default,) {final _that = this;
 switch (_that) {
 case _SessionExercise():
-return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.videoUrl,_that.restSeconds,_that.photoCaptions,_that.history);case _:
+return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.videoUrl,_that.restSeconds,_that.photos,_that.history);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -758,10 +1027,10 @@ return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.vide
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int sets,  String reps,  List<String> steps,  String? videoUrl,  int restSeconds,  List<String> photoCaptions,  List<PastExercise> history)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int sets,  String reps,  List<String> steps,  String? videoUrl,  int restSeconds,  List<SessionPhoto> photos,  List<PastExercise> history)?  $default,) {final _that = this;
 switch (_that) {
 case _SessionExercise() when $default != null:
-return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.videoUrl,_that.restSeconds,_that.photoCaptions,_that.history);case _:
+return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.videoUrl,_that.restSeconds,_that.photos,_that.history);case _:
   return null;
 
 }
@@ -773,7 +1042,7 @@ return $default(_that.id,_that.name,_that.sets,_that.reps,_that.steps,_that.vide
 
 
 class _SessionExercise extends SessionExercise {
-  const _SessionExercise({required this.id, required this.name, required this.sets, required this.reps,  List<String> steps = const [], this.videoUrl, required this.restSeconds,  List<String> photoCaptions = const [],  List<PastExercise> history = const []}): _steps = steps,_photoCaptions = photoCaptions,_history = history,super._();
+  const _SessionExercise({required this.id, required this.name, required this.sets, required this.reps,  List<String> steps = const [], this.videoUrl, required this.restSeconds,  List<SessionPhoto> photos = const [],  List<PastExercise> history = const []}): _steps = steps,_photos = photos,_history = history,super._();
   
 
 @override final  String id;
@@ -793,13 +1062,13 @@ class _SessionExercise extends SessionExercise {
 @override final  String? videoUrl;
 /// The rest after each set but the last.
 @override final  int restSeconds;
-/// What each photo shows, in the order of the gallery.
- final  List<String> _photoCaptions;
-/// What each photo shows, in the order of the gallery.
-@override@JsonKey() List<String> get photoCaptions {
-  if (_photoCaptions is EqualUnmodifiableListView) return _photoCaptions;
+/// In the order of the gallery.
+ final  List<SessionPhoto> _photos;
+/// In the order of the gallery.
+@override@JsonKey() List<SessionPhoto> get photos {
+  if (_photos is EqualUnmodifiableListView) return _photos;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_photoCaptions);
+  return EqualUnmodifiableListView(_photos);
 }
 
 /// The earlier trainings with this exercise, the latest first.
@@ -822,18 +1091,18 @@ _$SessionExerciseCopyWith<_SessionExercise> get copyWith => __$SessionExerciseCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionExercise&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.sets, sets) || other.sets == sets)&&(identical(other.reps, reps) || other.reps == reps)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.restSeconds, restSeconds) || other.restSeconds == restSeconds)&&const DeepCollectionEquality().equals(other.photoCaptions, _photoCaptions)&&const DeepCollectionEquality().equals(other.history, _history));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionExercise&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.sets, sets) || other.sets == sets)&&(identical(other.reps, reps) || other.reps == reps)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.restSeconds, restSeconds) || other.restSeconds == restSeconds)&&const DeepCollectionEquality().equals(other.photos, _photos)&&const DeepCollectionEquality().equals(other.history, _history));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,sets,reps,const DeepCollectionEquality().hash(_steps),videoUrl,restSeconds,const DeepCollectionEquality().hash(_photoCaptions),const DeepCollectionEquality().hash(_history));
+    return Object.hash(runtimeType,id,name,sets,reps,const DeepCollectionEquality().hash(_steps),videoUrl,restSeconds,const DeepCollectionEquality().hash(_photos),const DeepCollectionEquality().hash(_history));
 }
 
 @override
 String toString() {
-    return 'SessionExercise(id: $id, name: $name, sets: $sets, reps: $reps, steps: $steps, videoUrl: $videoUrl, restSeconds: $restSeconds, photoCaptions: $photoCaptions, history: $history)';
+    return 'SessionExercise(id: $id, name: $name, sets: $sets, reps: $reps, steps: $steps, videoUrl: $videoUrl, restSeconds: $restSeconds, photos: $photos, history: $history)';
 }
 
 
@@ -844,7 +1113,7 @@ abstract mixin class _$SessionExerciseCopyWith<$Res> implements $SessionExercise
   factory _$SessionExerciseCopyWith(_SessionExercise value, $Res Function(_SessionExercise) _then) = __$SessionExerciseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, int sets, String reps, List<String> steps, String? videoUrl, int restSeconds, List<String> photoCaptions, List<PastExercise> history
+ String id, String name, int sets, String reps, List<String> steps, String? videoUrl, int restSeconds, List<SessionPhoto> photos, List<PastExercise> history
 });
 
 
@@ -861,7 +1130,7 @@ class __$SessionExerciseCopyWithImpl<$Res>
 
 /// Create a copy of SessionExercise
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? sets = null,Object? reps = null,Object? steps = null,Object? videoUrl = freezed,Object? restSeconds = null,Object? photoCaptions = null,Object? history = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? sets = null,Object? reps = null,Object? steps = null,Object? videoUrl = freezed,Object? restSeconds = null,Object? photos = null,Object? history = null,}) {
   return _then(_SessionExercise(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -870,8 +1139,8 @@ as int,reps: null == reps ? _self.reps : reps // ignore: cast_nullable_to_non_nu
 as String,steps: null == steps ? _self._steps : steps // ignore: cast_nullable_to_non_nullable
 as List<String>,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
 as String?,restSeconds: null == restSeconds ? _self.restSeconds : restSeconds // ignore: cast_nullable_to_non_nullable
-as int,photoCaptions: null == photoCaptions ? _self._photoCaptions : photoCaptions // ignore: cast_nullable_to_non_nullable
-as List<String>,history: null == history ? _self._history : history // ignore: cast_nullable_to_non_nullable
+as int,photos: null == photos ? _self._photos : photos // ignore: cast_nullable_to_non_nullable
+as List<SessionPhoto>,history: null == history ? _self._history : history // ignore: cast_nullable_to_non_nullable
 as List<PastExercise>,
   ));
 }
@@ -885,7 +1154,8 @@ mixin _$SessionPlan {
 /// 'A' or 'B'.
  String get letter;/// The muscle groups, e.g. "Nogi, plecy, klatka"; empty when not set.
  String get focus;/// In the order they come in the training.
- List<SessionExercise> get exercises;/// The day the plan was last done; null when it never was.
+ List<SessionExercise> get exercises;/// The day of the last training before today with a set saved in this
+/// plan; null when there was none.
  DateTime? get lastDate;
 /// Create a copy of SessionPlan
 /// with the given fields replaced by the non-null parameter values.
@@ -1102,7 +1372,8 @@ class _SessionPlan extends SessionPlan {
   return EqualUnmodifiableListView(_exercises);
 }
 
-/// The day the plan was last done; null when it never was.
+/// The day of the last training before today with a set saved in this
+/// plan; null when there was none.
 @override final  DateTime? lastDate;
 
 /// Create a copy of SessionPlan

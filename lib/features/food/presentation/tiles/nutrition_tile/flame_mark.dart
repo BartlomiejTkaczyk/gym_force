@@ -13,12 +13,12 @@ class FlameMark extends StatelessWidget {
       Icon(
         Icons.local_fire_department,
         size: size,
-        color: const Color(0xFFFDBA74),
+        color: const Color(0xFFFFC499),
       ),
       Icon(
         Icons.local_fire_department_outlined,
         size: size,
-        color: const Color(0xFFEA580C),
+        color: const Color(0xFFB45B2D),
       ),
     ],
   );

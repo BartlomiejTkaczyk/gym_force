@@ -39,9 +39,9 @@ class SupplementLookLayout extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 24),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xF2FFFFFF),
+        color: const Color(0xFFFFFEFA),
         borderRadius: const BorderRadius.all(Radius.circular(28)),
-        border: Border.all(color: const Color(0xCCFFFFFF)),
+        border: Border.all(color: const Color(0xFFDEDFD6)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x40000000),
@@ -221,16 +221,18 @@ class _ShapeOption extends StatelessWidget {
       button: true,
       selected: chosen,
       label: shape.label,
+      // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
           padding: EdgeInsets.fromLTRB(5 - edge, 11 - edge, 5 - edge, 7 - edge),
           decoration: BoxDecoration(
-            color: chosen ? const Color(0xFFFFFFFF) : const Color(0x08141833),
+            color: chosen ? const Color(0xFFFFFFFF) : const Color(0x08292B26),
             borderRadius: const BorderRadius.all(Radius.circular(16)),
             border: Border.all(
-              color: chosen ? color.tones.base : const Color(0x1A141833),
+              color: chosen ? color.tones.base : const Color(0x1A292B26),
               width: edge,
             ),
             boxShadow: chosen
@@ -308,7 +310,9 @@ class _ColorOption extends StatelessWidget {
       button: true,
       selected: chosen,
       label: color.label,
+      // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -322,9 +326,7 @@ class _ColorOption extends StatelessWidget {
               colors: [tones.light, tones.base, tones.deep],
               stops: const [0, 0.45, 1],
             ),
-            border: chosen
-                ? null
-                : Border.all(color: const Color(0x1A141833)),
+            border: chosen ? null : Border.all(color: const Color(0x1A292B26)),
             // A white ring inside a ring of the colour.
             boxShadow: chosen
                 ? [

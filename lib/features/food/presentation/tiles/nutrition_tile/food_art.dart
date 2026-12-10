@@ -85,22 +85,22 @@ void _paintFish(Canvas canvas) {
       _gradient(
         _fishOutline,
         const [
-          Color(0xFF2A74C4),
-          Color(0xFF4D9BE4),
-          Color(0xFFB3D7F6),
-          Color(0xFFE6F2FD),
+          Color(0xFF53796F),
+          Color(0xFF85AB9A),
+          Color(0xFFC1D9C8),
+          Color(0xFFEDF4EA),
         ],
         const [0.1, 0.45, 0.78, 1],
       ),
     )
-    ..drawPath(_fishTail, _fill(const Color(0xFF2A74C4), 0.85))
+    ..drawPath(_fishTail, _fill(const Color(0xFF53796F), 0.85))
     ..drawPath(_fishTailLines, _line(_white, 1, 0.5))
-    ..drawPath(_fishGill, _line(const Color(0xFF1D5AA0), 1.2, 0.55))
-    ..drawPath(_fishFin, _fill(const Color(0xFF2A74C4), 0.75))
+    ..drawPath(_fishGill, _line(const Color(0xFF3E665E), 1.2, 0.55))
+    ..drawPath(_fishFin, _fill(const Color(0xFF53796F), 0.75))
     ..drawPath(_fishScales, _line(_white, 1, 0.55))
     ..drawCircle(const Offset(14.5, 29), 2.9, _fill(_white))
-    ..drawCircle(const Offset(14.9, 29.1), 1.5, _fill(const Color(0xFF141833)))
-    ..drawPath(_fishMouth, _line(const Color(0xFF1D5AA0), 1))
+    ..drawCircle(const Offset(14.9, 29.1), 1.5, _fill(const Color(0xFF292B26)))
+    ..drawPath(_fishMouth, _line(const Color(0xFF3E665E), 1))
     ..drawPath(_fishShine, _line(_white, 1.6, 0.5));
 }
 

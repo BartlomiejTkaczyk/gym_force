@@ -22,44 +22,44 @@ extension SupplementColorLook on SupplementColor {
 
   SupplementTones get tones => switch (this) {
     SupplementColor.violet => (
-      light: const Color(0xFFDDD6FE),
-      base: const Color(0xFF8B5CF6),
-      deep: const Color(0xFF6D28D9),
+      light: const Color(0xFFE7DFEB),
+      base: const Color(0xFF94829C),
+      deep: const Color(0xFF63526D),
     ),
     SupplementColor.fuchsia => (
-      light: const Color(0xFFF5D0FE),
-      base: const Color(0xFFD946EF),
-      deep: const Color(0xFFA21CAF),
+      light: const Color(0xFFEEDFE7),
+      base: const Color(0xFFA47591),
+      deep: const Color(0xFF76485F),
     ),
     SupplementColor.rose => (
-      light: const Color(0xFFFECDD3),
-      base: const Color(0xFFF43F5E),
-      deep: const Color(0xFFBE123C),
+      light: const Color(0xFFF4DCD3),
+      base: const Color(0xFFBD7968),
+      deep: const Color(0xFF853F32),
     ),
     SupplementColor.orange => (
-      light: const Color(0xFFFED7AA),
-      base: const Color(0xFFF97316),
-      deep: const Color(0xFFC2410C),
+      light: const Color(0xFFF8E3CF),
+      base: const Color(0xFFCA8458),
+      deep: const Color(0xFF914320),
     ),
     SupplementColor.amber => (
-      light: const Color(0xFFFDE68A),
-      base: const Color(0xFFF59E0B),
-      deep: const Color(0xFFB45309),
+      light: const Color(0xFFF2E7C7),
+      base: const Color(0xFFB7954D),
+      deep: const Color(0xFF725821),
     ),
     SupplementColor.green => (
-      light: const Color(0xFFBBF7D0),
-      base: const Color(0xFF22C55E),
-      deep: const Color(0xFF15803D),
+      light: const Color(0xFFE2EADD),
+      base: const Color(0xFF829B72),
+      deep: const Color(0xFF48604A),
     ),
     SupplementColor.teal => (
-      light: const Color(0xFF99F6E4),
-      base: const Color(0xFF14B8A6),
-      deep: const Color(0xFF0F766E),
+      light: const Color(0xFFD5E7DF),
+      base: const Color(0xFF6D9D90),
+      deep: const Color(0xFF38665D),
     ),
     SupplementColor.sky => (
-      light: const Color(0xFFBAE6FD),
-      base: const Color(0xFF0EA5E9),
-      deep: const Color(0xFF0369A1),
+      light: const Color(0xFFDCE6E9),
+      base: const Color(0xFF7796A7),
+      deep: const Color(0xFF425F75),
     ),
   };
 }

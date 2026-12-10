@@ -68,13 +68,13 @@ class _SampleTile extends StatelessWidget {
     height: 140,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: const Color(0x8CFFFFFF),
+      color: const Color(0xFFFFFEFA),
       borderRadius: const BorderRadius.all(Radius.circular(28)),
-      border: Border.all(color: const Color(0xB3FFFFFF)),
+      border: Border.all(color: const Color(0xFFDEDFD6)),
     ),
     child: Text(
       'Tile: $title',
-      style: const TextStyle(fontSize: 15, color: Color(0xFF5F6585)),
+      style: const TextStyle(fontSize: 15, color: Color(0xFF66695F)),
     ),
   );
 }

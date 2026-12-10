@@ -26,6 +26,17 @@ abstract class PastExercise with _$PastExercise {
   }) = _PastExercise;
 }
 
+/// A photo of an exercise. The picture itself is read on its own, by [id].
+@freezed
+abstract class SessionPhoto with _$SessionPhoto {
+  const factory SessionPhoto({
+    required String id,
+
+    /// What the photo shows; empty when not described.
+    required String caption,
+  }) = _SessionPhoto;
+}
+
 /// An exercise of a plan, as the training screen shows it.
 @freezed
 abstract class SessionExercise with _$SessionExercise {
@@ -44,8 +55,8 @@ abstract class SessionExercise with _$SessionExercise {
     /// The rest after each set but the last.
     required int restSeconds,
 
-    /// What each photo shows, in the order of the gallery.
-    @Default([]) List<String> photoCaptions,
+    /// In the order of the gallery.
+    @Default([]) List<SessionPhoto> photos,
 
     /// The earlier trainings with this exercise, the latest first.
     @Default([]) List<PastExercise> history,
@@ -75,7 +86,8 @@ abstract class SessionPlan with _$SessionPlan {
     /// In the order they come in the training.
     required List<SessionExercise> exercises,
 
-    /// The day the plan was last done; null when it never was.
+    /// The day of the last training before today with a set saved in this
+    /// plan; null when there was none.
     DateTime? lastDate,
   }) = _SessionPlan;
 
@@ -83,4 +95,7 @@ abstract class SessionPlan with _$SessionPlan {
 
   /// "Trening A" or "Trening B".
   String get name => 'Trening $letter';
+
+  /// The letters of the two plans, in the order they are shown.
+  static const letters = ['A', 'B'];
 }

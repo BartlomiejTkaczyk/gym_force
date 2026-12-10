@@ -211,7 +211,7 @@ class _Field extends StatelessWidget {
               color: AppColors.inkMuted,
             ),
             enabledBorder: _border(
-              valid ? const Color(0x26141833) : AppColors.danger,
+              valid ? const Color(0x26292B26) : AppColors.danger,
               valid ? 1 : 2,
             ),
             focusedBorder: _border(

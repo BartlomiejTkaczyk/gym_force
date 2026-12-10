@@ -112,7 +112,7 @@ class _Nutrition extends HookWidget {
           ),
         ),
         const SizedBox(height: 20),
-        const Divider(height: 1, thickness: 1, color: Color(0x1A141833)),
+        const Divider(height: 1, thickness: 1, color: Color(0x1A292B26)),
         const SizedBox(height: 20),
         Row(
           spacing: 8,
@@ -165,7 +165,7 @@ class _Nutrition extends HookWidget {
 const _editable = TextStyle(
   decoration: TextDecoration.underline,
   decorationStyle: TextDecorationStyle.dotted,
-  decorationColor: Color(0x40141833),
+  decorationColor: Color(0x40292B26),
   fontFeatures: [FontFeature.tabularFigures()],
 );
 

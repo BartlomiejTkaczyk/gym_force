@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
+import 'package:health_force_mockup/dev/sample_day_goals.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/food_settings_screen.dart';
@@ -19,9 +20,9 @@ part 'app_router.g.dart';
 /// Every screen has its own path, so it can be opened from the browser's
 /// address bar during development.
 ///
-/// Home has a path per selected Area (`/home`, `/home/<areaId>`). Both routes
-/// build the same page, so selecting an Area changes the path but keeps the
-/// screen.
+/// Home has a path per selected Area (`/home/<areaId>`); plain `/home`
+/// selects the first one. Both routes build the same page, so selecting an
+/// Area changes the path but keeps the screen.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   // A screen opened on top of another (push) also shows its own path.
@@ -49,12 +50,19 @@ GoRouter appRouter(Ref ref) {
             _homePage(context, state.pathParameters['areaId']),
       ),
       GoRoute(
-        path: Routes.trainingSession,
+        path: '/training/:date',
+        // A path without a proper date falls back to Home.
+        redirect: (context, state) =>
+            _dateOf(state.pathParameters['date']) == null ? Routes.home : null,
         builder: (context, state) {
           // Opened straight from the address bar, it has nothing under it.
           void leave() =>
               context.canPop() ? context.pop() : context.go(Routes.home);
-          return TrainingSessionScreen(onBack: leave, onFinished: leave);
+          return TrainingSessionScreen(
+            date: _dateOf(state.pathParameters['date'])!,
+            onBack: leave,
+            onFinished: leave,
+          );
         },
       ),
       GoRoute(
@@ -107,14 +115,25 @@ GoRouter appRouter(Ref ref) {
   return router;
 }
 
+/// The day [text] stands for in a path, as local midnight; null unless it
+/// is a real date written as `RRRR-MM-DD`.
+DateTime? _dateOf(String? text) {
+  final parsed = text == null ? null : DateTime.tryParse(text);
+  if (parsed == null) return null;
+  final date = DateTime(parsed.year, parsed.month, parsed.day);
+  // Also turns down a time of day, and a day past the end of its month.
+  return Routes.dateText(date) == text ? date : null;
+}
+
 /// The same key on both Home routes makes the navigator update the page in
 /// place instead of opening a new one.
 Page<void> _homePage(BuildContext context, String? areaId) => NoTransitionPage(
   key: const ValueKey('home'),
   child: HomeScreen(
     selectedAreaId: areaId,
-    onAreaSelected: (id) =>
-        context.go(id == null ? Routes.home : Routes.homeArea(id)),
+    onAreaSelected: (id) => context.go(Routes.homeArea(id)),
     onProfileOpened: () => context.push(Routes.profile),
+    // Made up: the Areas do not tell yet how their goals went.
+    goalsOf: sampleDayGoals,
   ),
 );

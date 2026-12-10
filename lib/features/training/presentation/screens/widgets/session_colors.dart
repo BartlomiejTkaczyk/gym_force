@@ -9,28 +9,28 @@ typedef RatingColors = ({Color mark, Color light, Color ink});
 /// Colours of the training screen.
 abstract final class SessionColors {
   /// A finished exercise.
-  static const doneLight = Color(0xFFC8DFCF);
-  static const doneDark = Color(0xFF365C43);
+  static const doneLight = Color(0xFFDCE8CA);
+  static const doneDark = Color(0xFF405736);
 
   /// The film slide, from its top left corner.
-  static const filmFrom = Color(0xFF1F2560);
+  static const filmFrom = Color(0xFF465146);
 
-  /// Grey for Prosta, blue for Odpowiednia, red for Za ciężka.
+  /// Grey for Prosta, sage for Odpowiednia, brick red for Za ciężka.
   static RatingColors ofRating(SetRating rating) => switch (rating) {
     SetRating.easy => (
-      mark: const Color(0xFF8E95A3),
-      light: const Color(0xFFECEEF2),
-      ink: const Color(0xFF4B5263),
+      mark: const Color(0xFF838779),
+      light: const Color(0xFFEAEAE3),
+      ink: const Color(0xFF54594B),
     ),
     SetRating.right => (
-      mark: const Color(0xFF3B82F6),
-      light: const Color(0xFFDCE8FE),
-      ink: const Color(0xFF1D4ED8),
+      mark: const Color(0xFF648573),
+      light: const Color(0xFFE2EADD),
+      ink: const Color(0xFF405C49),
     ),
     SetRating.hard => (
-      mark: const Color(0xFFE5484D),
-      light: const Color(0xFFFDE4E3),
-      ink: const Color(0xFFB51D14),
+      mark: const Color(0xFFB3614C),
+      light: const Color(0xFFF5E1D9),
+      ink: const Color(0xFF873E2F),
     ),
   };
 }

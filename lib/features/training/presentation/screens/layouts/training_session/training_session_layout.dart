@@ -45,14 +45,17 @@ class TrainingSessionLayout extends HookWidget {
   final VoidCallback onFinish;
   final ValueChanged<String> onExerciseOpened;
 
-  /// Called with the index of the set in the open exercise and its result.
-  final void Function(int index, SetResult result) onSetSaved;
-  final void Function(int index, SetRating rating) onRated;
+  /// Called with the id of the exercise, the index of the set in it and
+  /// its result. The exercise is the one the result was entered for, also
+  /// when another is open by then.
+  final void Function(String exerciseId, int index, SetResult result)
+  onSetSaved;
+  final void Function(String exerciseId, int index, SetRating rating) onRated;
 
-  /// Called with the index of the set the rest follows and the seconds to
-  /// add, or to take away when below zero.
-  final void Function(int index, int seconds) onRestChanged;
-  final ValueChanged<int> onRestSkipped;
+  /// Called with the id of the exercise, the index of the set the rest
+  /// follows and the seconds to add, or to take away when below zero.
+  final void Function(String exerciseId, int index, int seconds) onRestChanged;
+  final void Function(String exerciseId, int index) onRestSkipped;
 
   @override
   Widget build(BuildContext context) {
@@ -109,10 +112,14 @@ class TrainingSessionLayout extends HookWidget {
                       log: log!,
                       now: now,
                       startOf: (index) => session.startOf(exercise, index),
-                      onSetSaved: onSetSaved,
-                      onRated: onRated,
-                      onRestChanged: onRestChanged,
-                      onRestSkipped: onRestSkipped,
+                      onSetSaved: (index, result) =>
+                          onSetSaved(exercise.id, index, result),
+                      onRated: (index, rating) =>
+                          onRated(exercise.id, index, rating),
+                      onRestChanged: (index, seconds) =>
+                          onRestChanged(exercise.id, index, seconds),
+                      onRestSkipped: (index) =>
+                          onRestSkipped(exercise.id, index),
                     ),
                   ),
                 ],
@@ -251,8 +258,8 @@ class _OpenExercise extends StatelessWidget {
             children: [
               ExerciseGallery(
                 name: exercise.name,
-                photoCaptions: exercise.photoCaptions,
-                hasFilm: exercise.videoUrl != null,
+                photos: exercise.photos,
+                videoUrl: exercise.videoUrl,
               ),
               Padding(
                 padding: const EdgeInsets.all(16),

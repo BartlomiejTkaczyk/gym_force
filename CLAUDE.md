@@ -65,6 +65,10 @@ describe the target structure; the code may not have caught up with them yet.
 - [database.md](docs/architecture/database.md) — Drift tables, column
   conventions, migrations and sample data
 
+Never change, add or delete anything in `docs/` without the user's explicit
+consent, given for that change. When code makes a document out of date, say
+what should change and ask first.
+
 The app is built around the Home screen. Each Area (`sleep`, `food`,
 `training`, `kpi`) is a feature that supplies the Tiles shown on Home; a
 Pebble is the Area's status marker. Most features have no screen of their own.

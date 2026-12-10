@@ -68,7 +68,7 @@ class StatusChoice extends StatelessWidget {
                     borderRadius: BorderRadius.all(Radius.circular(3)),
                     boxShadow: [
                       BoxShadow(
-                        color: Color(0x1F141833),
+                        color: Color(0x1F292B26),
                         offset: Offset(2, 2),
                         blurRadius: 2,
                         spreadRadius: -1,
@@ -86,12 +86,12 @@ class StatusChoice extends StatelessWidget {
                   borderRadius: BorderRadius.all(Radius.circular(18)),
                   boxShadow: [
                     BoxShadow(
-                      color: Color(0x73232864),
+                      color: Color(0x73343828),
                       offset: Offset(0, 10),
                       blurRadius: 24,
                       spreadRadius: -10,
                     ),
-                    BoxShadow(color: Color(0x0F141833), spreadRadius: 1),
+                    BoxShadow(color: Color(0x0F292B26), spreadRadius: 1),
                   ],
                 ),
                 child: Padding(
@@ -154,7 +154,7 @@ class _ChoiceButton extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       checked: chosen,
       child: Material(
-        color: chosen ? color : const Color(0x0D141833),
+        color: chosen ? color : const Color(0x0D292B26),
         borderRadius: const BorderRadius.all(Radius.circular(12)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

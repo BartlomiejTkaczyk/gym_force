@@ -15,7 +15,7 @@ Future<void> showSupplementLookDialog(
   context: context,
   barrierDismissible: true,
   barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-  barrierColor: const Color(0x4012163A),
+  barrierColor: const Color(0x4030332C),
   transitionDuration: const Duration(milliseconds: 250),
   pageBuilder: (context, animation, secondaryAnimation) =>
       _SupplementLookDialog(supplementId: supplementId, animation: animation),

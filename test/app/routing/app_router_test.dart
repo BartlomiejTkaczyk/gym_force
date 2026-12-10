@@ -43,7 +43,7 @@ void main() {
   HomeScreen homeScreen(WidgetTester tester) =>
       tester.widget<HomeScreen>(find.byType(HomeScreen));
 
-  testWidgets('starts on Home with no Area selected', (tester) async {
+  testWidgets('starts on Home with no Area in the path', (tester) async {
     await pumpApp(tester);
 
     expect(currentPath(), '/home');
@@ -70,13 +70,6 @@ void main() {
 
     expect(currentPath(), '/home/sleep');
     expect(homeScreen(tester).selectedAreaId, 'sleep');
-    expect(tester.element(find.byType(HomeScreen)), same(screenElement));
-
-    homeScreen(tester).onAreaSelected(null);
-    await tester.pumpAndSettle();
-
-    expect(currentPath(), '/home');
-    expect(homeScreen(tester).selectedAreaId, isNull);
     expect(tester.element(find.byType(HomeScreen)), same(screenElement));
   });
 

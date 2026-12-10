@@ -21,6 +21,10 @@ abstract class WeekTraining with _$WeekTraining {
 
     /// When it was ended or set done.
     DateTime? finishedAt,
+
+    /// The id under which what became of it is kept, with what was done in
+    /// it; null while it is planned.
+    String? logId,
   }) = _WeekTraining;
 
   const WeekTraining._();
@@ -34,25 +38,40 @@ abstract class WeekTraining with _$WeekTraining {
     return finished.difference(started);
   }
 
-  /// The training started at [now].
-  WeekTraining started(DateTime now) => copyWith(
+  /// The training started at [now]. One still planned gets [newLogId].
+  WeekTraining started(DateTime now, {required String newLogId}) => copyWith(
     status: WeekTrainingStatus.active,
     startedAt: now,
     finishedAt: null,
+    logId: logId ?? newLogId,
   );
 
-  /// The training set by hand at [now] to [status]. Set done, it ends at
-  /// [now] and keeps its start, if it has one; back in the plan or missed,
-  /// it loses its times.
-  WeekTraining withStatus(WeekTrainingStatus status, DateTime now) {
+  /// The training set by hand at [now] to [status]; one still planned gets
+  /// [newLogId]. Set done, it ends at [now] and keeps its start, if it has
+  /// one; missed, it loses its times. Back in the plan, it is as if it
+  /// never was: it loses its times and what was done in it.
+  WeekTraining withStatus(
+    WeekTrainingStatus status,
+    DateTime now, {
+    required String newLogId,
+  }) {
     if (status == this.status) return this;
     return switch (status) {
-      WeekTrainingStatus.active => started(now),
-      WeekTrainingStatus.done => copyWith(status: status, finishedAt: now),
-      WeekTrainingStatus.planned || WeekTrainingStatus.missed => copyWith(
+      WeekTrainingStatus.active => started(now, newLogId: newLogId),
+      WeekTrainingStatus.done => copyWith(
+        status: status,
+        finishedAt: now,
+        logId: logId ?? newLogId,
+      ),
+      WeekTrainingStatus.missed => copyWith(
         status: status,
         startedAt: null,
         finishedAt: null,
+        logId: logId ?? newLogId,
+      ),
+      WeekTrainingStatus.planned => WeekTraining(
+        weekday: weekday,
+        startMinuteOfDay: startMinuteOfDay,
       ),
     };
   }
@@ -105,17 +124,28 @@ abstract class WeekPlan with _$WeekPlan {
   int get withoutDayCount =>
       trainings.where((training) => training.weekday == null).length;
 
-  /// The plan with the training on [weekday] started at [now].
-  WeekPlan withTrainingStarted(int weekday, DateTime now) =>
-      _withTrainingChanged(weekday, (training) => training.started(now));
+  /// The plan with the training on [weekday] started at [now]; one still
+  /// planned gets [newLogId].
+  WeekPlan withTrainingStarted(
+    int weekday,
+    DateTime now, {
+    required String newLogId,
+  }) => _withTrainingChanged(
+    weekday,
+    (training) => training.started(now, newLogId: newLogId),
+  );
 
   /// The plan with the training on [weekday] set by hand at [now] to
-  /// [status].
-  WeekPlan withStatus(int weekday, WeekTrainingStatus status, DateTime now) =>
-      _withTrainingChanged(
-        weekday,
-        (training) => training.withStatus(status, now),
-      );
+  /// [status]; one still planned gets [newLogId].
+  WeekPlan withStatus(
+    int weekday,
+    WeekTrainingStatus status,
+    DateTime now, {
+    required String newLogId,
+  }) => _withTrainingChanged(
+    weekday,
+    (training) => training.withStatus(status, now, newLogId: newLogId),
+  );
 
   /// Whether the training on [from] can be put on [to]. Null stands for a
   /// training without a day in [from], and for taking its day away in [to].
@@ -132,9 +162,10 @@ abstract class WeekPlan with _$WeekPlan {
   /// The plan with the training on [from] put on [to], as far as [canPut]
   /// allows it; null stands for the same as there.
   ///
-  /// Moved to another day, the training keeps what it was set to and its
-  /// start time; a training already on that day takes its place. With its
-  /// day taken away it is planned again. One that gets its first day starts
+  /// Moved to another day, the training keeps what it was set to, what was
+  /// done in it and its start time; a training already on that day takes
+  /// its place. With its day taken away it is planned again and loses what
+  /// was done in it. One that gets its first day starts
   /// at the time of the nearest training day before it, or else of the
   /// first one after it.
   WeekPlan withTrainingPut({required int? from, required int? to}) {

@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:health_force_mockup/shared/database/app_database.dart';
+import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
 import 'package:uuid/uuid.dart';
 
 /// Stores sample data where nothing is stored yet; existing data stays as it
@@ -15,38 +16,159 @@ Future<void> writeSampleData(AppDatabase database) async {
         // The profile has one row; an existing one wins.
         mode: InsertMode.insertOrIgnore,
       );
-  await _writeSamplePlans(database);
+  final exercises = await _writeSamplePlans(database);
+  // Only with the sample plans written now: plans of the user's own get no
+  // made-up results.
+  if (exercises.isNotEmpty) await _writeSampleTrainings(database, exercises);
 }
 
-/// The plans A and B, unless any plan is stored already.
-Future<void> _writeSamplePlans(AppDatabase database) async {
-  final stored = await database.select(database.trainingPlans).get();
+/// Six trainings done in the two weeks before this one, A and B in turn,
+/// with every set of [exercises] saved; unless any training was logged
+/// before this week, or any has a plan chosen.
+Future<void> _writeSampleTrainings(
+  AppDatabase database,
+  List<_SampleExercise> exercises,
+) async {
+  final now = DateTime.now();
+  final monday = DateTime(now.year, now.month, now.day - (now.weekday - 1));
+  final logs = database.trainingLogs;
+  final stored =
+      await (database.select(logs)
+            ..where(
+              (row) =>
+                  row.trainingDate.isSmallerThanValue(
+                    const CalendarDateConverter().toSql(monday),
+                  ) |
+                  row.planId.isNotNull(),
+            )
+            ..limit(1))
+          .get();
   if (stored.isNotEmpty) return;
 
+  await database.batch((batch) {
+    for (final (daysBefore, letter, age) in _sampleTrainings) {
+      final day = DateTime(monday.year, monday.month, monday.day - daysBefore);
+      final startedAt = day.add(const Duration(hours: 18));
+      final logId = const Uuid().v4();
+      final planExercises = [
+        for (final exercise in exercises)
+          if (exercise.planId == letter) exercise,
+      ];
+
+      batch.insert(
+        logs,
+        TrainingLogsCompanion.insert(
+          id: logId,
+          trainingDate: day,
+          status: 'done',
+          startedAt: Value(startedAt),
+          finishedAt: Value(startedAt.add(const Duration(minutes: 65))),
+          planId: Value(letter),
+        ),
+      );
+      for (final (index, exercise) in planExercises.indexed) {
+        final weights = _sampleWeights[letter]!;
+        final kg = weights[index % weights.length] - 2.5 * age;
+        for (var set = 0; set < _sampleSets; set++) {
+          final isLast = set == _sampleSets - 1;
+          final savedAt = startedAt.add(
+            Duration(minutes: 5 + index * 12 + set * 3),
+          );
+          batch.insert(
+            database.trainingSetsLog,
+            TrainingSetsLogCompanion.insert(
+              trainingLogId: logId,
+              exerciseId: exercise.id,
+              position: set,
+              weightGrams: (kg * 1000).round(),
+              reps: isLast ? exercise.reps - 1 : exercise.reps,
+              rating: Value(_sampleRatings[age][set % 3]),
+              savedAt: savedAt,
+              restEndsAt: Value(
+                isLast
+                    ? null
+                    : savedAt.add(const Duration(seconds: _sampleRestSeconds)),
+              ),
+            ),
+          );
+        }
+      }
+    }
+  });
+}
+
+/// Each training: days before this Monday, its plan, and how many trainings
+/// of that plan came after it, which makes it a little lighter.
+const _sampleTrainings = [
+  (14, 'A', 2),
+  (12, 'B', 2),
+  (10, 'A', 1),
+  (7, 'B', 1),
+  (5, 'A', 0),
+  (3, 'B', 0),
+];
+
+/// The weight of each exercise of a plan in its latest sample training.
+const _sampleWeights = {
+  'A': [80.0, 45.0, 30.0, 25.0, 40.0],
+  'B': [60.0, 35.0, 20.0, 40.0, 25.0],
+};
+
+/// How the three sets felt, from the latest training back.
+const _sampleRatings = [
+  ['right', 'right', 'hard'],
+  ['easy', 'right', 'right'],
+  ['easy', 'easy', 'right'],
+];
+
+/// The plans A and B, unless any plan is stored already. Gives the
+/// exercises written, none when the plans were there.
+Future<List<_SampleExercise>> _writeSamplePlans(AppDatabase database) async {
+  final stored = await database.select(database.trainingPlans).get();
+  if (stored.isNotEmpty) return const [];
+
+  final written = <_SampleExercise>[];
   await database.batch((batch) {
     for (final (letter, focus, exercises) in _samplePlans) {
       batch.insert(
         database.trainingPlans,
         TrainingPlansCompanion.insert(id: letter, focus: focus),
       );
-      batch.insertAll(database.planExercises, [
-        for (final (position, (name, reps, howTo, videoUrl))
-            in exercises.indexed)
+      for (final (position, (name, reps, howTo, videoUrl))
+          in exercises.indexed) {
+        final id = const Uuid().v4();
+        batch.insert(
+          database.planExercises,
           PlanExercisesCompanion.insert(
-            id: const Uuid().v4(),
+            id: id,
             planId: letter,
             position: position,
             name: name,
-            sets: 3,
+            sets: _sampleSets,
             reps: reps,
             howTo: howTo.join('\n'),
             videoUrl: Value(videoUrl),
-            restSeconds: 90,
+            restSeconds: _sampleRestSeconds,
           ),
-      ]);
+        );
+        // The sample repetitions all end with a number: '8–10', '12'.
+        final top = int.parse(RegExp(r'\d+$').firstMatch(reps)![0]!);
+        written.add((id: id, planId: letter, reps: top));
+      }
     }
   });
+  return written;
 }
+
+/// An exercise of a sample plan: its id, its plan and the most repetitions
+/// it asks for.
+typedef _SampleExercise = ({String id, String planId, int reps});
+
+/// The sets of each sample exercise.
+const _sampleSets = 3;
+
+/// The rest after each set of a sample exercise.
+const _sampleRestSeconds = 90;
 
 /// Each plan: its letter, muscle groups and exercises (name, repetitions,
 /// steps and film), all with 3 sets.

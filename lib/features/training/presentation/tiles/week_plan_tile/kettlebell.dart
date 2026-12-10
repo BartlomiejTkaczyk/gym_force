@@ -15,44 +15,44 @@ class BellColors {
     required this.ink,
   });
 
-  /// A training still ahead: navy.
+  /// A training still ahead: graphite.
   static const plan = BellColors(
-    light: Color(0xFF5A62A8),
-    base: Color(0xFF262C68),
-    deep: Color(0xFF12163A),
-    ink: Color(0xFFFFFFFF),
+    light: Color(0xFF7C8170),
+    base: Color(0xFF465146),
+    deep: Color(0xFF30332C),
+    ink: Color(0xFFFFFEFA),
   );
 
-  /// Today's training: the yellow of a Pebble that needs an action.
+  /// Today's training: the apricot of a Pebble that needs an action.
   static const todo = BellColors(
-    light: Color(0xFFFBF0C2),
-    base: Color(0xFFE6C25A),
-    deep: Color(0xFFB98A1E),
-    ink: Color(0xFF4F3A08),
+    light: Color(0xFFFFDAB7),
+    base: Color(0xFFEEA273),
+    deep: Color(0xFF733818),
+    ink: Color(0xFF733818),
   );
 
-  /// A training going on: the purple of a Pebble in progress.
+  /// A training going on: the sea green of a Pebble in progress.
   static const active = BellColors(
-    light: Color(0xFFE7DCF3),
-    base: Color(0xFFA88FC3),
-    deep: Color(0xFF6A4F84),
-    ink: Color(0xFF2F1F40),
+    light: Color(0xFFC8DCD5),
+    base: Color(0xFF84A59A),
+    deep: Color(0xFF2E5148),
+    ink: Color(0xFF2E5148),
   );
 
   /// A training done: the green of a Pebble that is done.
   static const done = BellColors(
-    light: Color(0xFFD6EBDC),
-    base: Color(0xFF86B894),
-    deep: Color(0xFF4C7D5C),
-    ink: Color(0xFF1C3A28),
+    light: Color(0xFFDCE8CA),
+    base: Color(0xFFA5BB8C),
+    deep: Color(0xFF405736),
+    ink: Color(0xFF405736),
   );
 
-  /// A training missed: the red of a Pebble that was not done.
+  /// A training missed: the brick red of a Pebble that was not done.
   static const missed = BellColors(
-    light: Color(0xFFF8AEA5),
-    base: Color(0xFFE45D51),
-    deep: Color(0xFFB0241A),
-    ink: Color(0xFFFFFFFF),
+    light: Color(0xFFF0B5A5),
+    base: Color(0xFFC67763),
+    deep: Color(0xFF702F24),
+    ink: Color(0xFF702F24),
   );
 
   final Color light;

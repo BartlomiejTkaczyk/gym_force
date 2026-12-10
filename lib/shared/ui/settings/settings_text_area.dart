@@ -49,7 +49,7 @@ class SettingsTextArea extends HookWidget {
       decoration: BoxDecoration(
         color: const Color(0xB3FFFFFF),
         borderRadius: const BorderRadius.all(Radius.circular(12)),
-        border: Border.all(color: const Color(0x1A141833)),
+        border: Border.all(color: const Color(0x1A292B26)),
       ),
       child: Semantics(
         label: label,

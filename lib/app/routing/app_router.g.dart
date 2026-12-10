@@ -11,9 +11,9 @@ part of 'app_router.dart';
 /// Every screen has its own path, so it can be opened from the browser's
 /// address bar during development.
 ///
-/// Home has a path per selected Area (`/home`, `/home/<areaId>`). Both routes
-/// build the same page, so selecting an Area changes the path but keeps the
-/// screen.
+/// Home has a path per selected Area (`/home/<areaId>`); plain `/home`
+/// selects the first one. Both routes build the same page, so selecting an
+/// Area changes the path but keeps the screen.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
@@ -21,9 +21,9 @@ final appRouterProvider = AppRouterProvider._();
 /// Every screen has its own path, so it can be opened from the browser's
 /// address bar during development.
 ///
-/// Home has a path per selected Area (`/home`, `/home/<areaId>`). Both routes
-/// build the same page, so selecting an Area changes the path but keeps the
-/// screen.
+/// Home has a path per selected Area (`/home/<areaId>`); plain `/home`
+/// selects the first one. Both routes build the same page, so selecting an
+/// Area changes the path but keeps the screen.
 
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
@@ -31,9 +31,9 @@ final class AppRouterProvider
   /// Every screen has its own path, so it can be opened from the browser's
   /// address bar during development.
   ///
-  /// Home has a path per selected Area (`/home`, `/home/<areaId>`). Both routes
-  /// build the same page, so selecting an Area changes the path but keeps the
-  /// screen.
+  /// Home has a path per selected Area (`/home/<areaId>`); plain `/home`
+  /// selects the first one. Both routes build the same page, so selecting an
+  /// Area changes the path but keeps the screen.
   AppRouterProvider._()
     : super(
         from: null,
@@ -67,4 +67,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'82032fe838694272f27519097e764c885b56220a';
+String _$appRouterHash() => r'18334f90e6b31c0a2b73ffcc284837f27349a5c0';

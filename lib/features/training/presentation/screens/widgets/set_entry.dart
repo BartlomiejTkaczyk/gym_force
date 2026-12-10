@@ -131,7 +131,7 @@ class SetEntry extends HookWidget {
                       foregroundColor: AppColors.brand600,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       shape: _buttonShape.copyWith(
-                        side: const BorderSide(color: Color(0x1A141833)),
+                        side: const BorderSide(color: Color(0x1A292B26)),
                       ),
                       textStyle: const TextStyle(
                         fontSize: 14,

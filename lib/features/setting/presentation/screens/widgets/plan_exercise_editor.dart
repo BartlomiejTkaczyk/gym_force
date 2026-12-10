@@ -115,7 +115,7 @@ class _Header extends StatelessWidget {
                     height: 28,
                     alignment: Alignment.center,
                     decoration: const BoxDecoration(
-                      color: Color(0x12141833),
+                      color: Color(0x12292B26),
                       shape: BoxShape.circle,
                     ),
                     child: Text(
@@ -391,7 +391,7 @@ class _SmallButton extends StatelessWidget {
                 : BoxDecoration(
                     color: const Color(0xB3FFFFFF),
                     borderRadius: const BorderRadius.all(Radius.circular(12)),
-                    border: Border.all(color: const Color(0x1A141833)),
+                    border: Border.all(color: const Color(0x1A292B26)),
                   ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

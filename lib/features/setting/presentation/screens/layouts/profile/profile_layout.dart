@@ -82,8 +82,8 @@ class ProfileLayout extends StatelessWidget {
                   LinkRow(
                     icon: const RowIcon(
                       icon: Icons.restaurant,
-                      background: Color(0xFFF6CDA4),
-                      foreground: Color(0xFF67351A),
+                      background: Color(0xFFF0DFB1),
+                      foreground: Color(0xFF664D18),
                     ),
                     label: 'Jedzenie',
                     value: foodSummary,
@@ -102,8 +102,8 @@ class ProfileLayout extends StatelessWidget {
                   const LinkRow(
                     icon: RowIcon(
                       icon: Icons.speed,
-                      background: Color(0xFFD8C8EA),
-                      foreground: Color(0xFF59406D),
+                      background: Color(0xFFC8DCD5),
+                      foreground: Color(0xFF2E5148),
                     ),
                     label: 'KPI',
                   ),

@@ -113,7 +113,7 @@ class _LastTraining extends StatelessWidget {
               color: Color(0xB3FFFFFF),
               shape: BoxShape.circle,
               border: Border.fromBorderSide(
-                BorderSide(color: Color(0x1A141833)),
+                BorderSide(color: Color(0x1A292B26)),
               ),
             ),
             child: SizedBox.square(

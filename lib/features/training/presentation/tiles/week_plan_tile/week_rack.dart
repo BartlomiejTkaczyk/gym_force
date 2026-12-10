@@ -60,9 +60,9 @@ const _accusative = [
 ///
 /// On top is the mat with the bells that have no day yet. Under it is the
 /// rack: a bell on every training day, the day of the month painted on it.
-/// Its colour is its training: navy in the plan, yellow today's, purple and
-/// going up and down while the training is on, green with a tick done, red
-/// and knocked over missed. A day off is an empty place with just its
+/// Its colour is its training: graphite in the plan, apricot today's, sea
+/// green and going up and down while the training is on, green with a tick
+/// done, red and knocked over missed. A day off is an empty place with just its
 /// number.
 ///
 /// Any bell can be picked up and carried; the places it can be put on show
@@ -734,7 +734,7 @@ class _MatPainter extends CustomPainter {
         mat,
         Paint()
           ..color = Color.lerp(
-            const Color(0x0D141833),
+            const Color(0x0D292B26),
             AppColors.brand100,
             lit,
           )!,
@@ -773,21 +773,21 @@ class _Shelf extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       borderRadius: const BorderRadius.all(Radius.circular(7)),
-      border: Border.all(color: const Color(0x0D141833)),
+      border: Border.all(color: const Color(0x0D292B26)),
       gradient: const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
           Color(0xFFFFFFFF),
-          Color(0xFFEFF0F9),
-          Color(0xFFCDD1E8),
-          Color(0xFFB4B9D8),
+          Color(0xFFF2F1E8),
+          Color(0xFFD7D8CB),
+          Color(0xFFB8BDAB),
         ],
         stops: [0, 0.36, 0.4, 1],
       ),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x80232864),
+          color: Color(0x80343828),
           offset: Offset(0, 9),
           blurRadius: 12,
           spreadRadius: -8,

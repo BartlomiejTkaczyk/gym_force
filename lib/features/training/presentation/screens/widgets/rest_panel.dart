@@ -102,7 +102,7 @@ class RestPanel extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(2)),
               child: Container(
                 height: 4,
-                color: const Color(0x1A141833),
+                color: const Color(0x1A292B26),
                 alignment: Alignment.centerLeft,
                 child: TweenAnimationBuilder(
                   tween: Tween<double>(end: share),
@@ -189,7 +189,7 @@ class _ChangeButton extends StatelessWidget {
           foregroundColor: AppColors.ink,
           padding: EdgeInsets.zero,
           shape: RestPanel._buttonShape.copyWith(
-            side: const BorderSide(color: Color(0x1A141833)),
+            side: const BorderSide(color: Color(0x1A292B26)),
           ),
           textStyle: const TextStyle(
             fontSize: 14,

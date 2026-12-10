@@ -2,7 +2,7 @@ import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The top of Home: the user's avatar and a greeting by name.
+/// The top of Home: a greeting by name and, on the right, the user's avatar.
 ///
 /// Without a [profile] the greeting has no name: while the profile is being
 /// read, the place for the name stays empty; when it is [missing], the
@@ -25,17 +25,17 @@ class HomeHeader extends StatelessWidget {
   final VoidCallback onProfileOpened;
 
   static const _greetingStyle = TextStyle(
-    fontSize: 40,
-    height: 1.02,
+    fontSize: 24,
     fontWeight: FontWeight.w700,
-    letterSpacing: -1.4,
+    letterSpacing: -0.72,
     color: AppColors.ink,
   );
 
   static const _nameStyle = TextStyle(
-    fontSize: 54,
-    height: 1.02,
+    fontSize: 30,
+    fontWeight: FontWeight.w400,
     fontStyle: FontStyle.italic,
+    letterSpacing: 0,
     color: AppColors.brand600,
   );
 
@@ -44,22 +44,33 @@ class HomeHeader extends StatelessWidget {
     final profile = this.profile;
     final hasName = profile != null || !missing;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      spacing: 12,
       children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: _Avatar(
-            initials: profile?.initials,
-            missing: missing,
-            onTap: onProfileOpened,
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              text: hasName ? 'Dzień dobry, ' : 'Dzień dobry',
+              children: [
+                if (profile != null)
+                  TextSpan(text: profile.firstName, style: _nameStyle),
+              ],
+            ),
+            style: _greetingStyle,
+            // As tall as with the name, so the screen does not jump when the
+            // name comes.
+            strutStyle: const StrutStyle(
+              fontSize: 30,
+              height: 1.25,
+              forceStrutHeight: true,
+            ),
           ),
         ),
-        const SizedBox(height: 24),
-        Text(hasName ? 'Dzień dobry,' : 'Dzień dobry', style: _greetingStyle),
-        // While the profile is being read, an empty line keeps the place, so
-        // the screen does not jump when the name comes.
-        if (hasName) Text(profile?.firstName ?? '', style: _nameStyle),
+        _Avatar(
+          initials: profile?.initials,
+          missing: missing,
+          onTap: onProfileOpened,
+        ),
       ],
     );
   }
@@ -92,16 +103,12 @@ class _Avatar extends StatelessWidget {
           alignment: Alignment.center,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [AppColors.brand300, AppColors.brand600],
-            ),
+            color: AppColors.sageLight,
             boxShadow: [
-              // A light ring around the avatar.
-              BoxShadow(color: Color(0xCCFFFFFF), spreadRadius: 2),
+              // A ring around the avatar.
+              BoxShadow(color: Color(0x3348604A), spreadRadius: 2),
               BoxShadow(
-                color: Color(0x38232864),
+                color: Color(0x1A343828),
                 offset: Offset(0, 12),
                 blurRadius: 32,
                 spreadRadius: -14,
@@ -115,14 +122,14 @@ class _Avatar extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFFFFFFFF),
+                      color: AppColors.sageInk,
                     ),
                   )
                 : missing
                 ? const Icon(
                     Icons.person_outline,
                     size: 22,
-                    color: Color(0xFFFFFFFF),
+                    color: AppColors.sageInk,
                   )
                 : null,
           ),

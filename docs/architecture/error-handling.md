@@ -36,7 +36,9 @@ a nie domyślnie `StorageError`.
 Wspólne błędy: `NetworkError`, `TimeoutError`, `UnauthorizedError`,
 `StorageError`, `StorageFullError`, `ConstraintViolationError`,
 `ConflictError`, `UnexpectedError`.
-Błędy sieciowe i `ConflictError` zaczną być używane razem z synchronizacją.
+Błędy sieciowe zaczną być używane razem z synchronizacją. `ConflictError`
+zwraca już repozytorium lokalnej bazy, gdy zapis opiera się na danych,
+które zmieniły się od odczytu.
 
 Awarie lokalnej bazy dzielimy na:
 

@@ -72,7 +72,7 @@ class SupplementRow extends StatelessWidget {
               _IconAction(
                 icon: Icons.delete_outline,
                 size: 40,
-                color: const Color(0xFFB51D14),
+                color: const Color(0xFF873E2F),
                 semanticLabel: 'Usuń: $name',
                 onTap: onDeleted,
               ),
@@ -112,7 +112,9 @@ class _LookButton extends StatelessWidget {
       label:
           'Wygląd: $name – ${shape.label.toLowerCase()}, '
           '${color.label.toLowerCase()}',
+      // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -121,7 +123,7 @@ class _LookButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(12)),
-            border: Border.all(color: const Color(0x1A141833)),
+            border: Border.all(color: const Color(0x1A292B26)),
             gradient: RadialGradient(
               center: const Alignment(0, -0.3),
               radius: 0.82,
@@ -164,7 +166,10 @@ class _Reminder extends StatelessWidget {
       return Semantics(
         button: true,
         label: 'Dodaj przypomnienie: $name',
+        // Leaving out what is below takes its tap away from screen readers
+        // too.
         excludeSemantics: true,
+        onTap: () => onChanged(Supplement.newReminderMinuteOfDay),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => onChanged(Supplement.newReminderMinuteOfDay),
@@ -219,7 +224,10 @@ class _Reminder extends StatelessWidget {
         Semantics(
           button: true,
           label: 'Przypomnienie: $name, $time',
+          // Leaving out what is below takes its tap away from screen readers
+          // too.
           excludeSemantics: true,
+          onTap: () => _pickTime(context, minuteOfDay),
           child: GestureDetector(
             onTap: () => _pickTime(context, minuteOfDay),
             child: FieldBox(
@@ -284,7 +292,9 @@ class _IconAction extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: semanticLabel,
+    // Leaving out what is below takes its tap away from screen readers too.
     excludeSemantics: true,
+    onTap: onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,

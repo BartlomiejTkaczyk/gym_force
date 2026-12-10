@@ -183,7 +183,7 @@ class _Bar extends StatelessWidget {
               child: SizedBox(
                 height: 6,
                 child: ColoredBox(
-                  color: const Color(0x1A141833),
+                  color: const Color(0x1A292B26),
                   child: AnimatedFractionallySizedBox(
                     duration: const Duration(milliseconds: 500),
                     curve: Curves.easeOut,

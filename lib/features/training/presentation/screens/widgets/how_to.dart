@@ -18,7 +18,7 @@ class HowTo extends HookWidget {
 
     return DecoratedBox(
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: Color(0x1A141833))),
+        border: Border(top: BorderSide(color: Color(0x1A292B26))),
       ),
       child: Padding(
         padding: const EdgeInsets.only(top: 4),
@@ -106,7 +106,7 @@ class _Step extends StatelessWidget {
         height: 20,
         alignment: Alignment.center,
         decoration: const BoxDecoration(
-          color: Color(0x12141833),
+          color: Color(0x12292B26),
           shape: BoxShape.circle,
         ),
         child: Text(

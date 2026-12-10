@@ -68,7 +68,9 @@ class _Choice extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       checked: chosen,
       label: ratingLabel(rating),
+      // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -86,7 +88,7 @@ class _Choice extends StatelessWidget {
               border: Border.all(
                 color: chosen
                     ? colors.mark.withValues(alpha: 0.5)
-                    : const Color(0x1A141833),
+                    : const Color(0x1A292B26),
               ),
               boxShadow: chosen
                   ? const [

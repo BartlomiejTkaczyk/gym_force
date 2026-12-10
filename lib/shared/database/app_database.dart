@@ -15,9 +15,10 @@ part 'app_database.g.dart';
   tables: [
     UserProfiles,
     SleepSettings,
-    TrainingWeeks,
-    TrainingDays,
-    Trainings,
+    WeeklyTrainingSchedules,
+    ScheduledTrainingDays,
+    TrainingLogs,
+    TrainingSetsLog,
     TrainingPlans,
     PlanExercises,
     ExercisePhotos,
@@ -33,7 +34,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -42,9 +43,10 @@ class AppDatabase extends _$AppDatabase {
       // Version 1 had no tables.
       if (from < 2) await migrator.createTable(userProfiles);
       if (from < 3) await migrator.createTable(sleepSettings);
+      // Named training_weeks and training_days before version 13.
       if (from < 4) {
-        await migrator.createTable(trainingWeeks);
-        await migrator.createTable(trainingDays);
+        await migrator.createTable(weeklyTrainingSchedules);
+        await migrator.createTable(scheduledTrainingDays);
       }
       if (from < 5) {
         await migrator.createTable(trainingPlans);
@@ -58,11 +60,64 @@ class AppDatabase extends _$AppDatabase {
       if (from < 8) await migrator.createTable(supplementIntakes);
       if (from < 9) await migrator.createTable(waterIntakes);
       if (from < 10) await migrator.createTable(nutritionIntakes);
-      if (from < 11) await migrator.createTable(trainings);
+      if (from < 13) {
+        if (from >= 4) {
+          await migrator.renameTable(weeklyTrainingSchedules, 'training_weeks');
+          await migrator.renameTable(scheduledTrainingDays, 'training_days');
+        }
+        await migrator.createTable(trainingLogs);
+        await migrator.createTable(trainingSetsLog);
+        if (from >= 11) await _moveTrainingsToLogs(from);
+      }
     },
     // SQLite ignores foreign keys unless asked to check them.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),
   );
+
+  /// Moves the trainings kept by version 11 in `trainings`, and by version
+  /// 12 also in `training_sessions` and `session_sets`, to the training
+  /// logs. A training with a session takes the session's id, so its sets
+  /// still point at it; one without gets a new UUID. Sets of a session no
+  /// training points at are left behind.
+  Future<void> _moveTrainingsToLogs(int from) async {
+    if (from == 11) {
+      await customStatement('''
+        INSERT INTO training_logs
+          (id, training_date, status, started_at, finished_at, updated_at)
+        SELECT $_newUuid, training_date, status, started_at, finished_at,
+          updated_at
+        FROM trainings''');
+      await customStatement('DROP TABLE trainings');
+      return;
+    }
+
+    await customStatement('''
+      INSERT INTO training_logs
+        (id, training_date, status, started_at, finished_at, plan_id,
+          open_exercise_id, updated_at)
+      SELECT COALESCE(t.session_id, $_newUuid), t.training_date, t.status,
+        t.started_at, t.finished_at, s.plan_id, s.open_exercise_id,
+        t.updated_at
+      FROM trainings t LEFT JOIN training_sessions s ON s.id = t.session_id''');
+    await customStatement('''
+      INSERT INTO training_sets_log
+        (training_log_id, exercise_id, position, weight_grams, reps, rating,
+          saved_at, rest_ends_at, updated_at)
+      SELECT session_id, exercise_id, position, weight_grams, reps, rating,
+        saved_at, rest_ends_at, updated_at
+      FROM session_sets
+      WHERE session_id IN (SELECT id FROM training_logs)''');
+    await customStatement('DROP TABLE session_sets');
+    await customStatement('DROP TABLE trainings');
+    await customStatement('DROP TABLE training_sessions');
+  }
+
+  /// A new random UUID (version 4) for each row, in SQL.
+  static const _newUuid =
+      "lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || "
+      "substr(hex(randomblob(2)), 2) || '-' || "
+      "substr('89ab', (random() & 3) + 1, 1) || "
+      "substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6)))";
 
   static QueryExecutor _openConnection() => driftDatabase(
     name: 'health_force',

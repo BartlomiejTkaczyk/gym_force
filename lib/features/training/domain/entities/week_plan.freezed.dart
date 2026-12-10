@@ -21,7 +21,9 @@ mixin _$WeekTraining {
  int? get startMinuteOfDay; WeekTrainingStatus get status;/// When it was started; null when it was not, also for one set done by
 /// hand.
  DateTime? get startedAt;/// When it was ended or set done.
- DateTime? get finishedAt;
+ DateTime? get finishedAt;/// The id under which what became of it is kept, with what was done in
+/// it; null while it is planned.
+ String? get logId;
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,20 +35,20 @@ $WeekTrainingCopyWith<WeekTraining> get copyWith => _$WeekTrainingCopyWithImpl<W
 @override
 bool operator ==(Object other) {
   final _this = this as WeekTraining;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeekTraining&&(identical(other.weekday, _this.weekday) || other.weekday == _this.weekday)&&(identical(other.startMinuteOfDay, _this.startMinuteOfDay) || other.startMinuteOfDay == _this.startMinuteOfDay)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeekTraining&&(identical(other.weekday, _this.weekday) || other.weekday == _this.weekday)&&(identical(other.startMinuteOfDay, _this.startMinuteOfDay) || other.startMinuteOfDay == _this.startMinuteOfDay)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt)&&(identical(other.logId, _this.logId) || other.logId == _this.logId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as WeekTraining;
-  return Object.hash(runtimeType,_this.weekday,_this.startMinuteOfDay,_this.status,_this.startedAt,_this.finishedAt);
+  return Object.hash(runtimeType,_this.weekday,_this.startMinuteOfDay,_this.status,_this.startedAt,_this.finishedAt,_this.logId);
 }
 
 @override
 String toString() {
   final _this = this as WeekTraining;
-  return 'WeekTraining(weekday: ${_this.weekday}, startMinuteOfDay: ${_this.startMinuteOfDay}, status: ${_this.status}, startedAt: ${_this.startedAt}, finishedAt: ${_this.finishedAt})';
+  return 'WeekTraining(weekday: ${_this.weekday}, startMinuteOfDay: ${_this.startMinuteOfDay}, status: ${_this.status}, startedAt: ${_this.startedAt}, finishedAt: ${_this.finishedAt}, logId: ${_this.logId})';
 }
 
 
@@ -57,7 +59,7 @@ abstract mixin class $WeekTrainingCopyWith<$Res>  {
   factory $WeekTrainingCopyWith(WeekTraining value, $Res Function(WeekTraining) _then) = _$WeekTrainingCopyWithImpl;
 @useResult
 $Res call({
- int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt
+ int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt, String? logId
 });
 
 
@@ -74,14 +76,15 @@ class _$WeekTrainingCopyWithImpl<$Res>
 
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? logId = freezed,}) {
   return _then(WeekTraining(
 weekday: freezed == weekday ? _self.weekday : weekday // ignore: cast_nullable_to_non_nullable
 as int?,startMinuteOfDay: freezed == startMinuteOfDay ? _self.startMinuteOfDay : startMinuteOfDay // ignore: cast_nullable_to_non_nullable
 as int?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as WeekTrainingStatus,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,finishedAt: freezed == finishedAt ? _self.finishedAt : finishedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,logId: freezed == logId ? _self.logId : logId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -166,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WeekTraining() when $default != null:
-return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt);case _:
+return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId);case _:
   return orElse();
 
 }
@@ -187,10 +190,10 @@ return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId)  $default,) {final _that = this;
 switch (_that) {
 case _WeekTraining():
-return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt);case _:
+return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +210,10 @@ return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId)?  $default,) {final _that = this;
 switch (_that) {
 case _WeekTraining() when $default != null:
-return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt);case _:
+return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId);case _:
   return null;
 
 }
@@ -222,7 +225,7 @@ return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedA
 
 
 class _WeekTraining extends WeekTraining {
-  const _WeekTraining({this.weekday, this.startMinuteOfDay, this.status = WeekTrainingStatus.planned, this.startedAt, this.finishedAt}): super._();
+  const _WeekTraining({this.weekday, this.startMinuteOfDay, this.status = WeekTrainingStatus.planned, this.startedAt, this.finishedAt, this.logId}): super._();
   
 
 /// [DateTime.monday] (1) to [DateTime.sunday] (7); null while the
@@ -236,6 +239,9 @@ class _WeekTraining extends WeekTraining {
 @override final  DateTime? startedAt;
 /// When it was ended or set done.
 @override final  DateTime? finishedAt;
+/// The id under which what became of it is kept, with what was done in
+/// it; null while it is planned.
+@override final  String? logId;
 
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +253,18 @@ _$WeekTrainingCopyWith<_WeekTraining> get copyWith => __$WeekTrainingCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeekTraining&&(identical(other.weekday, weekday) || other.weekday == weekday)&&(identical(other.startMinuteOfDay, startMinuteOfDay) || other.startMinuteOfDay == startMinuteOfDay)&&(identical(other.status, status) || other.status == status)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeekTraining&&(identical(other.weekday, weekday) || other.weekday == weekday)&&(identical(other.startMinuteOfDay, startMinuteOfDay) || other.startMinuteOfDay == startMinuteOfDay)&&(identical(other.status, status) || other.status == status)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt)&&(identical(other.logId, logId) || other.logId == logId));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,weekday,startMinuteOfDay,status,startedAt,finishedAt);
+    return Object.hash(runtimeType,weekday,startMinuteOfDay,status,startedAt,finishedAt,logId);
 }
 
 @override
 String toString() {
-    return 'WeekTraining(weekday: $weekday, startMinuteOfDay: $startMinuteOfDay, status: $status, startedAt: $startedAt, finishedAt: $finishedAt)';
+    return 'WeekTraining(weekday: $weekday, startMinuteOfDay: $startMinuteOfDay, status: $status, startedAt: $startedAt, finishedAt: $finishedAt, logId: $logId)';
 }
 
 
@@ -269,7 +275,7 @@ abstract mixin class _$WeekTrainingCopyWith<$Res> implements $WeekTrainingCopyWi
   factory _$WeekTrainingCopyWith(_WeekTraining value, $Res Function(_WeekTraining) _then) = __$WeekTrainingCopyWithImpl;
 @override @useResult
 $Res call({
- int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt
+ int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt, String? logId
 });
 
 
@@ -286,14 +292,15 @@ class __$WeekTrainingCopyWithImpl<$Res>
 
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? logId = freezed,}) {
   return _then(_WeekTraining(
 weekday: freezed == weekday ? _self.weekday : weekday // ignore: cast_nullable_to_non_nullable
 as int?,startMinuteOfDay: freezed == startMinuteOfDay ? _self.startMinuteOfDay : startMinuteOfDay // ignore: cast_nullable_to_non_nullable
 as int?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as WeekTrainingStatus,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,finishedAt: freezed == finishedAt ? _self.finishedAt : finishedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,logId: freezed == logId ? _self.logId : logId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

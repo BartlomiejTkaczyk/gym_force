@@ -1,6 +1,6 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_stone.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_caption.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// Run with `flutter run -d chrome -t lib/dev/pebble_preview.dart`.
 void main() => runApp(const _PebblePreviewApp());
 
-const _background = Color(0xFFEEF0FA);
+const _background = Color(0xFFF6F5F1);
 
 typedef _Sample = ({String name, IconData icon, DayAreaStatus status});
 
@@ -80,7 +80,7 @@ class _Gallery extends StatelessWidget {
           const Text(
             'Dotknij kamyka, żeby zmienić jego status.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Color(0xFF5F6585)),
+            style: TextStyle(fontSize: 12, color: Color(0xFF66695F)),
           ),
         ],
       ),
@@ -113,7 +113,7 @@ class _Section extends StatelessWidget {
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF141833),
+            color: Color(0xFF292B26),
           ),
         ),
         const SizedBox(height: 8),
@@ -134,7 +134,8 @@ class _Section extends StatelessWidget {
   );
 }
 
-/// A Pebble with its caption. Tapping it moves it to the next status.
+/// A Pebble with its name and status. Tapping it moves it to the next
+/// status.
 class _SamplePebble extends HookWidget {
   const _SamplePebble({required this.sample, required this.frozen});
 
@@ -166,11 +167,16 @@ class _SamplePebble extends HookWidget {
               ),
             ),
             const SizedBox(height: 4),
-            PebbleCaption(
-              name: sample.name,
-              status: status.value,
-              frozen: frozen,
+            Text(
+              sample.name,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF292B26),
+              ),
             ),
+            const SizedBox(height: 2),
+            PebbleStatusLine(status: status.value, frozen: frozen),
           ],
         ),
       ),

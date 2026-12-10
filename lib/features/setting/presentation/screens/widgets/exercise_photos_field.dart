@@ -117,7 +117,10 @@ class _PhotoTile extends StatelessWidget {
               Semantics(
                 button: true,
                 label: 'Zmień $named',
+                // Leaving out what is below takes its tap away from screen
+                // readers too.
                 excludeSemantics: true,
+                onTap: onTap,
                 child: GestureDetector(
                   onTap: onTap,
                   child: ClipRRect(
@@ -132,7 +135,10 @@ class _PhotoTile extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   label: 'Usuń $named',
+                  // Leaving out what is below takes its tap away from screen
+                  // readers too.
                   excludeSemantics: true,
+                  onTap: onRemoved,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onRemoved,
@@ -183,9 +189,9 @@ class _PhotoImage extends ConsumerWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0x14141833),
+        color: const Color(0x14292B26),
         borderRadius: _tileRadius,
-        border: Border.all(color: const Color(0x1A141833)),
+        border: Border.all(color: const Color(0x1A292B26)),
       ),
       child: image == null
           ? const SizedBox.expand()
@@ -209,7 +215,9 @@ class _AddTile extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: 'Dodaj zdjęcia: $exerciseName',
+    // Leaving out what is below takes its tap away from screen readers too.
     excludeSemantics: true,
+    onTap: onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -249,7 +257,7 @@ class _DashedBorderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0x26141833)
+      ..color = const Color(0x26292B26)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     final outline = Path()
@@ -307,7 +315,7 @@ class _CaptionField extends HookWidget {
       decoration: BoxDecoration(
         color: const Color(0xB3FFFFFF),
         borderRadius: const BorderRadius.all(Radius.circular(8)),
-        border: Border.all(color: const Color(0x1A141833)),
+        border: Border.all(color: const Color(0x1A292B26)),
       ),
       child: Semantics(
         label: label,

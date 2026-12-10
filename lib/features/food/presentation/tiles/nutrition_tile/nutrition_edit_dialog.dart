@@ -96,12 +96,12 @@ class _NutritionEditDialog extends HookWidget {
     }
 
     return Dialog(
-      backgroundColor: const Color(0xF2FFFFFF),
+      backgroundColor: const Color(0xFFFFFEFA),
       surfaceTintColor: const Color(0x00000000),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(28)),
-        side: BorderSide(color: Color(0xCCFFFFFF)),
+        side: BorderSide(color: Color(0xFFDEDFD6)),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 330),
@@ -245,9 +245,9 @@ class _AmountRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
       decoration: BoxDecoration(
-        color: const Color(0x08141833),
+        color: const Color(0x08292B26),
         borderRadius: const BorderRadius.all(Radius.circular(16)),
-        border: Border.all(color: const Color(0x0F141833)),
+        border: Border.all(color: const Color(0x0F292B26)),
       ),
       child: Row(
         spacing: 12,
@@ -381,7 +381,7 @@ class _AmountField extends HookWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFFFFFF),
         borderRadius: const BorderRadius.all(Radius.circular(12)),
-        border: Border.all(color: const Color(0x26141833)),
+        border: Border.all(color: const Color(0x26292B26)),
       ),
       // Drawn over the box, so the text does not move when it shows.
       foregroundDecoration: ring == null
@@ -465,7 +465,7 @@ const _buttonShape = RoundedRectangleBorder(
 final _cancelStyle = FilledButton.styleFrom(
   backgroundColor: const Color(0xFFFFFFFF),
   foregroundColor: AppColors.ink,
-  side: const BorderSide(color: Color(0x1A141833)),
+  side: const BorderSide(color: Color(0x1A292B26)),
   shape: _buttonShape,
   textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
 );

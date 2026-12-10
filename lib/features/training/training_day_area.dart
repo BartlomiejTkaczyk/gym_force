@@ -5,10 +5,10 @@ import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Trening on Home: its Pebble and two Tiles, the plan of the week first,
-/// then the start card. [onSessionOpened] opens the training screen; the
-/// app supplies it, as it knows the routes.
+/// then the start card. [onSessionOpened] opens the training screen on the
+/// training of a date; the app supplies it, as it knows the routes.
 DayArea trainingDayArea({
-  required void Function(BuildContext context) onSessionOpened,
+  required void Function(BuildContext context, DateTime date) onSessionOpened,
 }) => DayArea(
   id: 'training',
   name: 'Trening',

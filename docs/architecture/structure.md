@@ -180,9 +180,10 @@ Ustawienia Area zapisuje `features/setting/`. Area go nie importuje: czyta
 swoje ustawienia z bazy, własnym repozytorium
 ([database.md](database.md#ustawienia)).
 
-Home wywołuje funkcję dopiero po wybraniu Area i układa zwrócone widgety
-jeden pod drugim, pod rzędem Pebbles. Otrzymuje listę `Widget`, więc nie
-importuje prezentacji Area. Area bez tej funkcji ma tylko Pebble.
+Jeden Area jest zawsze wybrany, domyślnie pierwszy. Home układa jego Tiles
+jeden pod drugim, pod nazwą i statusem Area; Pebbles są w pasku na dole
+ekranu. Otrzymuje listę `Widget`, więc nie importuje prezentacji Area. Area
+bez tej funkcji ma tylko Pebble.
 
 Pebble obserwuje provider statusu. Akcja w Tile zapisuje dane przez
 ViewModel Area, a status przelicza się sam. Tile nie przekazuje zmian

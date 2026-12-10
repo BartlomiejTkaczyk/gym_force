@@ -15,8 +15,8 @@ class DriftTrainingWeekRepository implements TrainingWeekRepository {
 
   @override
   Stream<TrainingWeek> watch(DateTime start) {
-    final weeks = _database.trainingWeeks;
-    final days = _database.trainingDays;
+    final weeks = _database.weeklyTrainingSchedules;
+    final days = _database.scheduledTrainingDays;
 
     // The latest week set on or before the one asked for.
     final followedStart = subqueryExpression<String>(
@@ -50,9 +50,9 @@ class DriftTrainingWeekRepository implements TrainingWeekRepository {
   Future<Result<void>> save(TrainingWeek week) => runDrift(
     () => _database.transaction(() async {
       final now = DateTime.now();
-      final days = _database.trainingDays;
+      final days = _database.scheduledTrainingDays;
       await _database
-          .into(_database.trainingWeeks)
+          .into(_database.weeklyTrainingSchedules)
           .insertOnConflictUpdate(week.toRow(updatedAt: now));
       await (_database.delete(
         days,

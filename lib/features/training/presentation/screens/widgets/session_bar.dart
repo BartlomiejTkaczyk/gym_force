@@ -1,11 +1,9 @@
-import 'dart:ui';
-
 import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
 import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The frosted bar at the bottom of the training screen, shown once the
+/// The bar at the bottom of the training screen, shown once the
 /// exercise is done. A panel with a new [panelKey] rises in.
 class SessionBar extends StatelessWidget {
   const SessionBar({super.key, required this.panelKey, required this.child});
@@ -27,7 +25,7 @@ class SessionBar extends StatelessWidget {
           borderRadius: _radius,
           boxShadow: [
             BoxShadow(
-              color: Color(0x38232864),
+              color: Color(0x1A343828),
               offset: Offset(0, 12),
               blurRadius: 32,
               spreadRadius: -14,
@@ -36,40 +34,34 @@ class SessionBar extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: _radius,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xD9FFFFFF),
-                borderRadius: _radius,
-                border: Border.all(color: const Color(0xB3FFFFFF)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                child: AnimatedSwitcher(
-                  duration: reduceMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 300),
-                  switchInCurve: Curves.easeOut,
-                  // The panel before goes at once; only the new one moves.
-                  layoutBuilder: (current, previous) =>
-                      current ?? const SizedBox.shrink(),
-                  transitionBuilder: (child, animation) => FadeTransition(
-                    opacity: animation,
-                    child: AnimatedBuilder(
-                      animation: animation,
-                      builder: (context, child) => Transform.translate(
-                        offset: Offset(0, 6 * (1 - animation.value)),
-                        child: child,
-                      ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: _radius,
+              border: Border.all(color: AppColors.rule),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: AnimatedSwitcher(
+                duration: reduceMotion
+                    ? Duration.zero
+                    : const Duration(milliseconds: 300),
+                switchInCurve: Curves.easeOut,
+                // The panel before goes at once; only the new one moves.
+                layoutBuilder: (current, previous) =>
+                    current ?? const SizedBox.shrink(),
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: AnimatedBuilder(
+                    animation: animation,
+                    builder: (context, child) => Transform.translate(
+                      offset: Offset(0, 6 * (1 - animation.value)),
                       child: child,
                     ),
+                    child: child,
                   ),
-                  child: KeyedSubtree(key: panelKey, child: child),
                 ),
+                child: KeyedSubtree(key: panelKey, child: child),
               ),
             ),
           ),

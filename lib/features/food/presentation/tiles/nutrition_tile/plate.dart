@@ -152,7 +152,7 @@ const _places = {
   Macro.carbs: (x: 42.0, y: 31.0, size: 88.0, turn: -8.0),
 };
 
-const _ink = Color(0xFF141833);
+const _ink = Color(0xFF292B26);
 
 class _PlatePainter extends CustomPainter {
   const _PlatePainter({required this.share, required this.portions});
@@ -186,7 +186,7 @@ class _PlatePainter extends CustomPainter {
           ..shader = const RadialGradient(
             center: Alignment(-0.24, -0.4),
             radius: 0.85,
-            colors: [Color(0xFFFFFFFF), Color(0xFFF7F7FB), Color(0xFFE7E9F2)],
+            colors: [Color(0xFFFFFFFF), Color(0xFFF6F5EE), Color(0xFFE5E5D9)],
             stops: [0, 0.7, 1],
           ).createShader(plate),
       )
@@ -200,7 +200,7 @@ class _PlatePainter extends CustomPainter {
       ..drawCircle(
         c,
         Plate.wellRadius,
-        Paint()..color = const Color(0xFFFCFCFE),
+        Paint()..color = const Color(0xFFFFFEFA),
       )
       ..drawCircle(
         c,

@@ -171,7 +171,10 @@ class _SupplementPainter extends CustomPainter {
     canvas.save();
     // A tall shape: drawn a size up, so it looks as big as the wide ones.
     _scaleAround(canvas, 1.2);
-    canvas.saveLayer(null, Paint()..color = const Color.fromRGBO(0, 0, 0, 0.94));
+    canvas.saveLayer(
+      null,
+      Paint()..color = const Color.fromRGBO(0, 0, 0, 0.94),
+    );
     part(_circle(26.2, 5.8, 3.4));
     part(_circle(37.8, 5.8, 3.4));
     part(_oval(22.6, 21, 3.6, 5.6), 35);
@@ -283,7 +286,7 @@ final _dropOutline = svgPath(
 final _dropShine = svgPath('M25.2 21 Q23.6 27.4 27.2 31.4');
 
 /// A faint edge, so the white parts stand out on white.
-const _edgeColor = Color(0x1A141833);
+const _edgeColor = Color(0x1A292B26);
 final _edge = Paint()
   ..style = PaintingStyle.stroke
   ..strokeWidth = 1
@@ -306,7 +309,7 @@ Paint _linear(
 /// White, shaded like a lit cylinder.
 Paint _white(Rect bounds) => _linear(
   bounds,
-  const [Color(0xFFFFFFFF), Color(0xFFF3F4FA), Color(0xFFD4D8E8)],
+  const [Color(0xFFFFFFFF), Color(0xFFF6F5EE), Color(0xFFDBDBD1)],
   const [0, 0.55, 1],
 );
 
@@ -320,7 +323,7 @@ Paint _solid(Color color) => Paint()..color = color;
 
 Color _light(double opacity) => Color.fromRGBO(255, 255, 255, opacity);
 
-Color _ink(double opacity) => Color.fromRGBO(20, 24, 51, opacity);
+Color _ink(double opacity) => Color.fromRGBO(41, 43, 38, opacity);
 
 Rect _oval(double centerX, double centerY, double radiusX, double radiusY) =>
     Rect.fromCenter(

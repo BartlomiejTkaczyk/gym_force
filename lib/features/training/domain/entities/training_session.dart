@@ -13,6 +13,9 @@ abstract class LoggedSet with _$LoggedSet {
 
     /// How it felt; null until the user says.
     SetRating? rating,
+
+    /// When its result was saved.
+    DateTime? savedAt,
   }) = _LoggedSet;
 
   const LoggedSet._();
@@ -100,7 +103,9 @@ abstract class ExerciseLog with _$ExerciseLog {
   }) => copyWith(
     sets: [
       for (final (at, set) in sets.indexed)
-        at == index ? set.copyWith(weightKg: weightKg, reps: reps) : set,
+        at == index
+            ? set.copyWith(weightKg: weightKg, reps: reps, savedAt: now)
+            : set,
     ],
     rests: [
       for (final (at, rest) in rests.indexed)
@@ -129,11 +134,13 @@ abstract class ExerciseLog with _$ExerciseLog {
   );
 }
 
-/// Today's training on the training screen: the plan chosen, the exercise
-/// open and what was done in each exercise.
+/// A training on the training screen: the plan chosen, the exercise open
+/// and what was done in each exercise.
 @freezed
 abstract class TrainingSession with _$TrainingSession {
   const factory TrainingSession({
+    /// The id of the training's log, under which it is kept.
+    required String id,
     required SessionPlan plan,
 
     /// The exercise shown; the first one when it is not in the plan.

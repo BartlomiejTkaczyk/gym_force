@@ -61,7 +61,9 @@ class _DayButton extends StatelessWidget {
     button: true,
     toggled: chosen,
     label: WeekdayNames.full(weekday),
+    // Leaving out what is below takes its tap away from screen readers too.
     excludeSemantics: true,
+    onTap: onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -73,7 +75,7 @@ class _DayButton extends StatelessWidget {
           color: chosen ? AppColors.night900 : const Color(0x99FFFFFF),
           borderRadius: const BorderRadius.all(Radius.circular(12)),
           border: Border.all(
-            color: chosen ? AppColors.night900 : const Color(0x1A141833),
+            color: chosen ? AppColors.night900 : const Color(0x1A292B26),
           ),
         ),
         child: Text(

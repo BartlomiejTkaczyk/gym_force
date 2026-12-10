@@ -8,9 +8,9 @@ import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_t
 /// The two yellows are close on purpose, so no arc goes by colour alone:
 /// each stands right above its number and its name.
 enum Macro {
-  protein('Białko', Color(0xFF3B8FD9), Color(0xFFD9E9F8), Food.fish),
-  fat('Tłuszcze', Color(0xFFEFD066), Color(0xFFF7F0DA), Food.butter),
-  carbs('Węglowodany', Color(0xFFD9A81A), Color(0xFFF8EDC9), Food.bread);
+  protein('Białko', Color(0xFF608778), Color(0xFFDFEBE2), Food.fish),
+  fat('Tłuszcze', Color(0xFFDABA73), Color(0xFFF5EFDF), Food.butter),
+  carbs('Węglowodany', Color(0xFFB58941), Color(0xFFF0E5D1), Food.bread);
 
   const Macro(this.label, this.color, this.soft, this.food);
 
@@ -22,6 +22,6 @@ enum Macro {
 
 /// The calories in orange, and the pale orange of their track.
 abstract final class CaloriesColors {
-  static const ring = Color(0xFFF2702E);
-  static const soft = Color(0xFFFDE0CF);
+  static const ring = Color(0xFFD96931);
+  static const soft = Color(0xFFF8E9DA);
 }

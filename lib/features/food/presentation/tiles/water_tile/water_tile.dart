@@ -146,7 +146,7 @@ class _Water extends HookWidget {
           ),
         ),
         const SizedBox(height: 8),
-        const Divider(height: 1, thickness: 1, color: Color(0x1A141833)),
+        const Divider(height: 1, thickness: 1, color: Color(0x1A292B26)),
         const SizedBox(height: 8),
         WaterAmountPicker(onAdded: (ml) => onChanged(drunkMl + ml)),
       ],

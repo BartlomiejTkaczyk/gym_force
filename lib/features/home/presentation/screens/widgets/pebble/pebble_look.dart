@@ -39,47 +39,47 @@ class PebbleLook {
   };
 
   static const _none = PebbleLook._(
-    body: Color(0xFFE4E6EA),
-    shade: Color(0xFFBFC3CB),
-    ink: Color(0xFF5B6271),
+    body: Color(0xFFE3E3DA),
+    shade: Color(0xFFC1C3B6),
+    ink: Color(0xFF54594B),
     motion: PebbleMotionKind.calm,
   );
 
   static const _todo = PebbleLook._(
-    body: Color(0xFFF3E3A3),
-    shade: Color(0xFFD6B24A),
-    ink: Color(0xFF64490C),
+    body: Color(0xFFFFDAB7),
+    shade: Color(0xFFEEA273),
+    ink: Color(0xFF733818),
     motion: PebbleMotionKind.frayed,
     lapSeconds: 72,
   );
 
   static const _active = PebbleLook._(
-    body: Color(0xFFD8C8EA),
-    shade: Color(0xFFA991C0),
-    ink: Color(0xFF59406D),
+    body: Color(0xFFC8DCD5),
+    shade: Color(0xFF84A59A),
+    ink: Color(0xFF2E5148),
     motion: PebbleMotionKind.flow,
   );
 
   static const _done = PebbleLook._(
-    body: Color(0xFFC8DFCF),
-    shade: Color(0xFF94B89F),
-    ink: Color(0xFF365C43),
+    body: Color(0xFFDCE8CA),
+    shade: Color(0xFFA5BB8C),
+    ink: Color(0xFF405736),
     motion: PebbleMotionKind.calm,
   );
 
   static const _postponed = PebbleLook._(
-    body: Color(0xFFF6CDA4),
-    shade: Color(0xFFDE8F4E),
-    ink: Color(0xFF67351A),
+    body: Color(0xFFF0DFB1),
+    shade: Color(0xFFCBA85D),
+    ink: Color(0xFF664D18),
     motion: PebbleMotionKind.frayed,
     lapSeconds: 54,
     split: true,
   );
 
   static const _missed = PebbleLook._(
-    body: Color(0xFFEE5E52),
-    shade: Color(0xFFB51D14),
-    ink: Color(0xFF4D0A06),
+    body: Color(0xFFF0B5A5),
+    shade: Color(0xFFC67763),
+    ink: Color(0xFF702F24),
     motion: PebbleMotionKind.frayed,
   );
 
@@ -97,7 +97,7 @@ class PebbleLook {
   /// Seconds per turn of a frayed stone.
   final double lapSeconds;
 
-  /// Whether the stone is split in two: half the "needs action" yellow, half
+  /// Whether the stone is split in two: half the "needs action" apricot, half
   /// the "not done" red.
   final bool split;
 }

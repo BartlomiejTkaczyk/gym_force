@@ -33,7 +33,7 @@ class ProfileCard extends StatelessWidget {
                 height: 56,
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
-                  color: AppColors.night900,
+                  color: AppColors.sageLight,
                   shape: BoxShape.circle,
                 ),
                 child: profile != null
@@ -42,14 +42,14 @@ class ProfileCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFFFFFFFF),
+                          color: AppColors.sageInk,
                         ),
                       )
                     : missing
                     ? const Icon(
                         Icons.person_outline,
                         size: 26,
-                        color: Color(0xFFFFFFFF),
+                        color: AppColors.sageInk,
                       )
                     : null,
               ),

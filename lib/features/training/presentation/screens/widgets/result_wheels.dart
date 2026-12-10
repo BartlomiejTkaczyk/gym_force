@@ -44,7 +44,7 @@ class ResultWheels extends StatelessWidget {
       Container(
         height: 28,
         decoration: const BoxDecoration(
-          color: Color(0x0F141833),
+          color: Color(0x0F292B26),
           borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
       ),

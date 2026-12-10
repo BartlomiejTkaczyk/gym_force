@@ -1,20 +1,29 @@
+import 'dart:math' as math;
+
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/widgets/area_header.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/area_tiles.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_goals.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_tab_bar.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/widgets/ended_day_card.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/home_header.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/week_strip.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:intl/intl.dart';
+import 'package:health_force_mockup/shared/ui/app_background.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The composition of Home: the header, the week, the Pebbles of all Areas
-/// and, under them, the Tiles of the selected one.
+/// The room the bar of Pebbles takes over the bottom of the screen: its
+/// height and a gap over it.
+const _barRoom = 96.0;
+
+/// The composition of Home: the header and the week, then one Area at a
+/// time — its name, its status and its Tiles — and at the bottom the bar of
+/// the Pebbles of all Areas, which switches between them.
 ///
-/// A day before [today] is over: its Pebbles are frozen and there is nothing
-/// to open.
-class HomeLayout extends StatelessWidget {
+/// A day before [today] is over: its Pebbles are frozen, and instead of its
+/// Tiles an Area shows how the day ended.
+class HomeLayout extends HookWidget {
   const HomeLayout({
     super.key,
     required this.profile,
@@ -23,8 +32,9 @@ class HomeLayout extends StatelessWidget {
     required this.today,
     required this.selectedDate,
     required this.onDateSelected,
+    required this.goalsOf,
     required this.areas,
-    required this.selectedAreaId,
+    required this.selectedArea,
     required this.onAreaSelected,
   });
 
@@ -37,18 +47,38 @@ class HomeLayout extends StatelessWidget {
   final DateTime selectedDate;
   final ValueChanged<DateTime> onDateSelected;
 
-  final List<DayArea> areas;
-  final String? selectedAreaId;
+  /// The goals drawn around each day of the week.
+  final DayGoalsOf goalsOf;
 
-  /// Called with the id of the Area to select, or null to clear the selection.
-  final ValueChanged<String?> onAreaSelected;
+  final List<DayArea> areas;
+
+  /// One of [areas]. Null only when there are none.
+  final DayArea? selectedArea;
+
+  /// Called with the id of the Area to select.
+  final ValueChanged<String> onAreaSelected;
 
   @override
   Widget build(BuildContext context) {
+    final selectedArea = this.selectedArea;
     final isToday = DateUtils.isSameDay(selectedDate, today);
-    final selectedArea = isToday
-        ? areas.where((area) => area.id == selectedAreaId).firstOrNull
-        : null;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    // The bar keeps off the edge of a screen that has no inset of its own.
+    final bottomInset = math.max(MediaQuery.paddingOf(context).bottom, 20.0);
+    final scroll = useScrollController();
+
+    void scrollToTop() {
+      if (!scroll.hasClients) return;
+      if (reduceMotion) {
+        scroll.jumpTo(0);
+      } else {
+        scroll.animateTo(
+          0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+        );
+      }
+    }
 
     // Fills the screen even when the content is shorter, so the background
     // reaches the bottom.
@@ -59,7 +89,11 @@ class HomeLayout extends StatelessWidget {
         SafeArea(
           bottom: false,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            // Each Area has its own place the screen was scrolled to, and
+            // comes back there when it is selected again.
+            key: PageStorageKey(selectedArea?.id),
+            controller: scroll,
+            padding: EdgeInsets.fromLTRB(20, 12, 20, bottomInset + _barRoom),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -68,70 +102,51 @@ class HomeLayout extends StatelessWidget {
                   missing: profileMissing,
                   onProfileOpened: onProfileOpened,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 WeekStrip(
                   today: today,
                   selectedDate: selectedDate,
                   onDateSelected: onDateSelected,
+                  goalsOf: goalsOf,
                 ),
-                const SizedBox(height: 24),
-                Text(
-                  isToday ? 'Twój dzień' : _longDate(context, selectedDate),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.4,
-                    color: AppColors.ink,
+                if (selectedArea != null) ...[
+                  const SizedBox(height: 24),
+                  AreaHeader(
+                    area: selectedArea,
+                    date: selectedDate,
+                    frozen: !isToday,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 6,
-                  children: [
-                    for (final area in areas)
-                      Expanded(
-                        child: Pebble(
-                          area: area,
-                          date: selectedDate,
-                          frozen: !isToday,
-                          selected: area == selectedArea,
-                          onTap: isToday && area.tilesBuilder != null
-                              ? () => onAreaSelected(
-                                  area == selectedArea ? null : area.id,
-                                )
-                              : null,
-                        ),
-                      ),
-                  ],
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeOutCubic,
-                  alignment: Alignment.topCenter,
-                  child: selectedArea == null
-                      ? const SizedBox(width: double.infinity)
-                      : Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: AreaTiles(
-                            key: ValueKey(selectedArea.id),
-                            area: selectedArea,
-                          ),
-                        ),
-                ),
+                  const SizedBox(height: 12),
+                  if (isToday)
+                    AreaTiles(area: selectedArea)
+                  else
+                    EndedDayCard(
+                      area: selectedArea,
+                      date: selectedDate,
+                      onTodayOpened: () => onDateSelected(today),
+                    ),
+                ],
               ],
             ),
           ),
         ),
+        if (selectedArea != null)
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: bottomInset,
+            child: DayTabBar(
+              areas: areas,
+              selected: selectedArea,
+              date: selectedDate,
+              frozen: !isToday,
+              // A tap on the selected Area takes it back to its top.
+              onAreaTapped: (area) => area == selectedArea
+                  ? scrollToTop()
+                  : onAreaSelected(area.id),
+            ),
+          ),
       ],
     );
   }
-}
-
-/// E.g. "Środa, 25 listopada".
-String _longDate(BuildContext context, DateTime date) {
-  final locale = Localizations.localeOf(context).toLanguageTag();
-  return toBeginningOfSentenceCase(
-    DateFormat('EEEE, d MMMM', locale).format(date),
-  );
 }

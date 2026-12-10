@@ -8,73 +8,136 @@ part of 'training_session_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Today's training on the training screen; null until a plan is chosen.
+/// The training on [date] on the training screen; null until a plan is
+/// chosen for it. Each change in it is shown at once and stored; if
+/// storing fails, the training is shown as it is stored.
 ///
-/// It is kept only in memory, so it stays while the user looks at Home
-/// and is gone when the app closes: nothing about it is stored yet.
+/// A change to a set names its exercise: the exercise open may be another
+/// one by the time the change comes, e.g. from a dialog left open.
 
 @ProviderFor(TrainingSessionViewModel)
-final trainingSessionViewModelProvider = TrainingSessionViewModelProvider._();
+final trainingSessionViewModelProvider = TrainingSessionViewModelFamily._();
 
-/// Today's training on the training screen; null until a plan is chosen.
+/// The training on [date] on the training screen; null until a plan is
+/// chosen for it. Each change in it is shown at once and stored; if
+/// storing fails, the training is shown as it is stored.
 ///
-/// It is kept only in memory, so it stays while the user looks at Home
-/// and is gone when the app closes: nothing about it is stored yet.
+/// A change to a set names its exercise: the exercise open may be another
+/// one by the time the change comes, e.g. from a dialog left open.
 final class TrainingSessionViewModelProvider
-    extends $NotifierProvider<TrainingSessionViewModel, TrainingSession?> {
-  /// Today's training on the training screen; null until a plan is chosen.
+    extends
+        $StreamNotifierProvider<TrainingSessionViewModel, TrainingSession?> {
+  /// The training on [date] on the training screen; null until a plan is
+  /// chosen for it. Each change in it is shown at once and stored; if
+  /// storing fails, the training is shown as it is stored.
   ///
-  /// It is kept only in memory, so it stays while the user looks at Home
-  /// and is gone when the app closes: nothing about it is stored yet.
-  TrainingSessionViewModelProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'trainingSessionViewModelProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  /// A change to a set names its exercise: the exercise open may be another
+  /// one by the time the change comes, e.g. from a dialog left open.
+  TrainingSessionViewModelProvider._({
+    required TrainingSessionViewModelFamily super.from,
+    required DateTime super.argument,
+  }) : super(
+         retry: null,
+         name: r'trainingSessionViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$trainingSessionViewModelHash();
+
+  @override
+  String toString() {
+    return r'trainingSessionViewModelProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
   TrainingSessionViewModel create() => TrainingSessionViewModel();
 
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(TrainingSession? value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<TrainingSession?>(value),
-    );
+  @override
+  bool operator ==(Object other) {
+    return other is TrainingSessionViewModelProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
   }
 }
 
 String _$trainingSessionViewModelHash() =>
-    r'f257434afbf4f1e12c03906077d965edd7d462a5';
+    r'9e6f03046a0f342a72d9b71ed12f4cbe209b6b79';
 
-/// Today's training on the training screen; null until a plan is chosen.
+/// The training on [date] on the training screen; null until a plan is
+/// chosen for it. Each change in it is shown at once and stored; if
+/// storing fails, the training is shown as it is stored.
 ///
-/// It is kept only in memory, so it stays while the user looks at Home
-/// and is gone when the app closes: nothing about it is stored yet.
+/// A change to a set names its exercise: the exercise open may be another
+/// one by the time the change comes, e.g. from a dialog left open.
 
-abstract class _$TrainingSessionViewModel extends $Notifier<TrainingSession?> {
-  TrainingSession? build();
+final class TrainingSessionViewModelFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          TrainingSessionViewModel,
+          AsyncValue<TrainingSession?>,
+          TrainingSession?,
+          Stream<TrainingSession?>,
+          DateTime
+        > {
+  TrainingSessionViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'trainingSessionViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The training on [date] on the training screen; null until a plan is
+  /// chosen for it. Each change in it is shown at once and stored; if
+  /// storing fails, the training is shown as it is stored.
+  ///
+  /// A change to a set names its exercise: the exercise open may be another
+  /// one by the time the change comes, e.g. from a dialog left open.
+
+  TrainingSessionViewModelProvider call(DateTime date) =>
+      TrainingSessionViewModelProvider._(argument: date, from: this);
+
+  @override
+  String toString() => r'trainingSessionViewModelProvider';
+}
+
+/// The training on [date] on the training screen; null until a plan is
+/// chosen for it. Each change in it is shown at once and stored; if
+/// storing fails, the training is shown as it is stored.
+///
+/// A change to a set names its exercise: the exercise open may be another
+/// one by the time the change comes, e.g. from a dialog left open.
+
+abstract class _$TrainingSessionViewModel
+    extends $StreamNotifier<TrainingSession?> {
+  late final _$args = ref.$arg as DateTime;
+  DateTime get date => _$args;
+
+  Stream<TrainingSession?> build(DateTime date);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<TrainingSession?, TrainingSession?>;
+    final ref =
+        this.ref as $Ref<AsyncValue<TrainingSession?>, TrainingSession?>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<TrainingSession?, TrainingSession?>,
-              TrainingSession?,
+              AnyNotifier<AsyncValue<TrainingSession?>, TrainingSession?>,
+              AsyncValue<TrainingSession?>,
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

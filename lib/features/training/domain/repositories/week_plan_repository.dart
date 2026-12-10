@@ -11,7 +11,14 @@ abstract interface class WeekPlanRepository {
   /// it, or [WeekPlan.initial] when there is none.
   Stream<WeekPlan> watchWeek(DateTime start);
 
-  /// Stores [plan] as it is: the days of its trainings as the plan of its
-  /// week, and what each training is set to.
-  Future<Result<void>> save(WeekPlan plan);
+  /// Stores what changed from [previous] to [plan]: the days of the
+  /// trainings as the plan of the week, when they changed, and each
+  /// training set to something else, put on another day or back in the
+  /// plan. The rest of the week stays as stored, so a change made to it
+  /// meanwhile is kept.
+  ///
+  /// Gives a conflict, and stores nothing, when a day would hold two
+  /// trainings with something done in them: [previous] was read before
+  /// that day changed.
+  Future<Result<void>> save(WeekPlan plan, {required WeekPlan previous});
 }

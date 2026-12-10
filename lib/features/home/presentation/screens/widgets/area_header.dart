@@ -1,0 +1,52 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
+import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The line over what the selected Area shows: its name and, on the right,
+/// its status on [date] in words.
+class AreaHeader extends ConsumerWidget {
+  const AreaHeader({
+    super.key,
+    required this.area,
+    required this.date,
+    this.frozen = false,
+  });
+
+  final DayArea area;
+  final DateTime date;
+
+  /// Whether the day is over. The status is then worded as a result.
+  final bool frozen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Null while the status is not known. Only the name is shown then.
+    final status = ref.watch(area.statusProvider(date)).value;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      spacing: 12,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            area.name,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w600,
+              letterSpacing: -0.4,
+              color: AppColors.ink,
+            ),
+          ),
+        ),
+        // The longer of the two: it is the one to wrap on a narrow screen.
+        if (status != null)
+          Flexible(
+            child: PebbleStatusLine(status: status, frozen: frozen),
+          ),
+      ],
+    );
+  }
+}

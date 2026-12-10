@@ -1,7 +1,6 @@
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
 import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:health_force_mockup/features/training/presentation/view_models/week_plan_view_model.dart';
 import 'package:health_force_mockup/shared/clock/today_provider.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
@@ -18,16 +17,16 @@ import 'package:material_ui/material_ui.dart';
 class TrainingStartTile extends ConsumerWidget {
   const TrainingStartTile({super.key, required this.onSessionOpened});
 
-  /// Opens the training screen over Home.
-  final void Function(BuildContext context) onSessionOpened;
+  /// Opens the training screen over Home, on the training of the date.
+  final void Function(BuildContext context, DateTime date) onSessionOpened;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(todayProvider);
     final week = weekPlanViewModelProvider(WeekPlan.startOf(today));
-    final session = ref.read(trainingSessionViewModelProvider.notifier);
 
-    Future<void> store(
+    /// Whether the change got stored.
+    Future<bool> store(
       Future<Result<void>> Function(WeekPlanViewModel week) change,
     ) async {
       final result = await change(ref.read(week.notifier));
@@ -36,6 +35,7 @@ class TrainingStartTile extends ConsumerWidget {
           const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
         );
       }
+      return result is Ok;
     }
 
     return GlassCard(
@@ -75,20 +75,21 @@ class TrainingStartTile extends ConsumerWidget {
           switch (ref.watch(week)) {
             AsyncData(:final value) => _TodayTraining(
               value.trainingOn(today.weekday),
-              onStart: () {
-                // A new training starts with the choice of a plan.
-                session.close();
-                store((week) => week.start(today.weekday));
-                onSessionOpened(context);
+              // A training still in the plan has none chosen, so the
+              // screen starts with the choice of one. It opens once the
+              // start is stored, as the chosen plan is kept with it.
+              onStart: () async {
+                if (await store((week) => week.start(today.weekday)) &&
+                    context.mounted) {
+                  onSessionOpened(context, today);
+                }
               },
-              onResume: () => onSessionOpened(context),
-              onSetPlanned: () {
-                session.close();
-                store(
-                  (week) =>
-                      week.setStatus(today.weekday, WeekTrainingStatus.planned),
-                );
-              },
+              onResume: () => onSessionOpened(context, today),
+              // Back in the plan, it loses the sets saved in it.
+              onSetPlanned: () => store(
+                (week) =>
+                    week.setStatus(today.weekday, WeekTrainingStatus.planned),
+              ),
             ),
             AsyncError() => const Text(
               'Nie udało się wczytać treningu.',
@@ -247,7 +248,7 @@ class _StartButton extends StatelessWidget {
               foregroundColor: AppColors.ink,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               shape: _shape.copyWith(
-                side: const BorderSide(color: Color(0x1A141833)),
+                side: const BorderSide(color: Color(0x1A292B26)),
               ),
               textStyle: const TextStyle(
                 fontSize: 15,

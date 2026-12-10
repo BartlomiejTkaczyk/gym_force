@@ -1,9 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/widgets.dart';
+import 'package:health_force_mockup/shared/theme/app_colors.dart';
 
-/// A frosted-glass surface: translucent white over a blurred background, with
-/// a light edge and a soft shadow.
+/// A card: a warm white surface with a thin edge and a soft, wide shadow.
+/// What is in it is cut to its rounded corners.
 class GlassCard extends StatelessWidget {
   const GlassCard({super.key, this.padding = EdgeInsets.zero, this.child});
 
@@ -18,7 +17,7 @@ class GlassCard extends StatelessWidget {
       borderRadius: _radius,
       boxShadow: [
         BoxShadow(
-          color: Color(0x38232864),
+          color: Color(0x1A343828),
           offset: Offset(0, 12),
           blurRadius: 32,
           spreadRadius: -14,
@@ -27,16 +26,13 @@ class GlassCard extends StatelessWidget {
     ),
     child: ClipRRect(
       borderRadius: _radius,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: const Color(0x8CFFFFFF),
-            borderRadius: _radius,
-            border: Border.all(color: const Color(0xB3FFFFFF)),
-          ),
-          child: Padding(padding: padding, child: child),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: _radius,
+          border: Border.all(color: AppColors.rule),
         ),
+        child: Padding(padding: padding, child: child),
       ),
     ),
   );

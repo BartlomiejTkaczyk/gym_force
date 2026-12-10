@@ -1,33 +1,46 @@
 import 'dart:ui';
 
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
 import 'package:health_force_mockup/features/training/presentation/screens/widgets/photo_placeholder.dart';
 import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_photo_image.dart';
+import 'package:health_force_mockup/shared/ui/open_link.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The photos of an exercise side by side: swiped, or chosen with the dots
 /// under them. Without photos one placeholder stands in for the machine.
-/// With a film, it comes last and its dot is a play sign.
+/// With a film, it comes last and its dot is a play sign; a tap on it opens
+/// the film.
 class ExerciseGallery extends HookWidget {
   const ExerciseGallery({
     super.key,
     required this.name,
-    required this.photoCaptions,
-    required this.hasFilm,
+    required this.photos,
+    required this.videoUrl,
   });
 
   /// The exercise's name, for what the photos are read out as.
   final String name;
-  final List<String> photoCaptions;
-  final bool hasFilm;
+  final List<SessionPhoto> photos;
+
+  /// The link to the film; null without one.
+  final String? videoUrl;
+
+  /// Stands in for the photos of an exercise without any.
+  static const _noPhoto = SessionPhoto(id: '', caption: 'Zdjęcie maszyny');
 
   @override
   Widget build(BuildContext context) {
     final pages = usePageController();
     final current = useState(0);
-    final captions = photoCaptions.isEmpty
-        ? const ['Zdjęcie maszyny']
-        : photoCaptions;
+    final shown = photos.isEmpty ? const [_noPhoto] : photos;
+    final captions = [
+      for (final (index, photo) in shown.indexed)
+        photo.caption.isEmpty ? 'Zdjęcie ${index + 1}' : photo.caption,
+    ];
+    final videoUrl = this.videoUrl;
+    final hasFilm = videoUrl != null;
     final count = captions.length + (hasFilm ? 1 : 0);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
@@ -50,12 +63,12 @@ class ExerciseGallery extends HookWidget {
                 controller: pages,
                 onPageChanged: (index) => current.value = index,
                 children: [
-                  for (final caption in captions)
-                    PhotoPlaceholder(
-                      label: '$name: $caption',
-                      caption: caption,
+                  for (final (index, photo) in shown.indexed)
+                    _PhotoSlide(
+                      photo: photo,
+                      label: '$name: ${captions[index]}',
                     ),
-                  if (hasFilm) const _FilmSlide(),
+                  if (videoUrl != null) _FilmSlide(url: videoUrl),
                 ],
               ),
             ),
@@ -104,7 +117,7 @@ class _Dots extends StatelessWidget {
       filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: const Color(0xFF12163A).withValues(alpha: 0.35),
+          color: const Color(0xFF30332C).withValues(alpha: 0.35),
           borderRadius: _pill,
         ),
         child: Padding(
@@ -185,10 +198,62 @@ class _Dot extends StatelessWidget {
   }
 }
 
-/// The film's slide: a play sign and where the film opens. Opening it is
-/// not there yet.
+/// A photo, filling the slide. Until its picture is read, and for a photo
+/// without one, the placeholder stands in with what the photo shows.
+class _PhotoSlide extends StatelessWidget {
+  const _PhotoSlide({required this.photo, required this.label});
+
+  final SessionPhoto photo;
+
+  /// What the photo is read out as.
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    image: true,
+    label: label,
+    excludeSemantics: true,
+    child: SessionPhotoImage(
+      photoId: photo.id.isEmpty ? null : photo.id,
+      width: MediaQuery.sizeOf(context).width,
+      placeholder: PhotoPlaceholder(
+        caption: photo.caption.isEmpty ? null : photo.caption,
+      ),
+    ),
+  );
+}
+
+/// The film's slide: a play sign and where the film opens. A tap opens it,
+/// in the YouTube app or the browser.
 class _FilmSlide extends StatelessWidget {
-  const _FilmSlide();
+  const _FilmSlide({required this.url});
+
+  final String url;
+
+  Future<void> _open(BuildContext context) async {
+    if (await openLink(url) || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Nie udało się otworzyć filmu.')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Otwórz film: jak wykonać',
+    // Leaving out what is below takes its tap away from screen readers too.
+    excludeSemantics: true,
+    onTap: () => _open(context),
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _open(context),
+      child: const _FilmFace(),
+    ),
+  );
+}
+
+class _FilmFace extends StatelessWidget {
+  const _FilmFace();
 
   @override
   Widget build(BuildContext context) => const DecoratedBox(
@@ -196,7 +261,7 @@ class _FilmSlide extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [SessionColors.filmFrom, Color(0xFF12163A)],
+        colors: [SessionColors.filmFrom, Color(0xFF30332C)],
       ),
     ),
     child: Padding(

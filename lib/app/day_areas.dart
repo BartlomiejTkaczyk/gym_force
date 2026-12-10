@@ -12,7 +12,8 @@ final List<DayArea> appDayAreas = [
   sampleSleepArea,
   foodDayArea,
   trainingDayArea(
-    onSessionOpened: (context) => context.push(Routes.trainingSession),
+    onSessionOpened: (context, date) =>
+        context.push(Routes.trainingSession(date)),
   ),
   sampleKpiArea,
 ];

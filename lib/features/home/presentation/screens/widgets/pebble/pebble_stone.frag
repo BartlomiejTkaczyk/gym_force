@@ -49,9 +49,9 @@ const float kTearReach = 22.3;
 const vec2 kLightFrom = vec2(3.0, -3.0);
 const vec2 kLightAxis = vec2(94.0, 106.0);
 
-const vec3 kInnerShadow = vec3(0.192, 0.133, 0.192);
+const vec3 kInnerShadow = vec3(0.200, 0.212, 0.161);
 const vec3 kSplitShadow = vec3(0.290, 0.071, 0.039);
-const vec3 kDropShadow = vec3(0.204, 0.176, 0.255);
+const vec3 kDropShadow = vec3(0.196, 0.192, 0.145);
 
 // Distance from the centre of the box to the edge of a stone, at an angle.
 //

@@ -32,6 +32,7 @@ class ProfileLayout extends StatelessWidget {
     required this.onTrainingSettingsOpened,
     required this.onKpiSettingsOpened,
     required this.onPlanOpened,
+    required this.onPlansImported,
     required this.onBack,
   });
 
@@ -63,6 +64,9 @@ class ProfileLayout extends StatelessWidget {
   final VoidCallback onTrainingSettingsOpened;
   final VoidCallback onKpiSettingsOpened;
   final ValueChanged<TrainingPlanId> onPlanOpened;
+
+  /// Imports the plans from a file; null while an import is running.
+  final VoidCallback? onPlansImported;
   final VoidCallback onBack;
 
   @override
@@ -158,6 +162,16 @@ class ProfileLayout extends StatelessWidget {
                       value: planSummaries[id],
                       onTap: () => onPlanOpened(id),
                     ),
+                  LinkRow(
+                    icon: const RowIcon(
+                      icon: Icons.file_open_outlined,
+                      background: AppColors.mist,
+                      foreground: AppColors.ink,
+                    ),
+                    label: 'Importuj z pliku',
+                    value: 'Archiwum ZIP z planami A i B',
+                    onTap: onPlansImported,
+                  ),
                 ],
               ),
             ],

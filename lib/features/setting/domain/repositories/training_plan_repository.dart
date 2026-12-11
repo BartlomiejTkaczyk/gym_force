@@ -19,6 +19,13 @@ abstract interface class TrainingPlanRepository {
     Map<String, Uint8List> newImages = const {},
   });
 
+  /// Stores each of [plans] as [save] does, all of them or, when one fails,
+  /// none.
+  Future<Result<void>> saveAll(
+    List<TrainingPlan> plans, {
+    Map<String, Uint8List> newImages = const {},
+  });
+
   /// The picture of the photo [photoId]; null when there is no such
   /// photo.
   Future<Result<Uint8List?>> readPhotoImage(String photoId);

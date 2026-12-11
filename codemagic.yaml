@@ -1,6 +1,6 @@
 workflows:
-  ios-debug:
-    name: Gym Force iOS (unsigned debug)
+  ios-sideload:
+    name: Gym Force iOS (Sideloadly)
     instance_type: mac_mini_m2
     environment:
       flutter: 3.47.5
@@ -8,7 +8,14 @@ workflows:
     scripts:
       - name: Install Flutter dependencies
         script: flutter pub get --enforce-lockfile
-      - name: Build unsigned iOS app
-        script: flutter build ios --debug --no-codesign --no-pub
+      - name: Build unsigned iOS release
+        script: flutter build ios --release --no-codesign --no-pub
+      - name: Package IPA for Sideloadly
+        script: |
+          set -e
+          staging_dir=$(mktemp -d)
+          mkdir "$staging_dir/Payload"
+          ditto build/ios/iphoneos/Runner.app "$staging_dir/Payload/Runner.app"
+          ditto -c -k --norsrc --keepParent "$staging_dir/Payload" build/ios/gym_force-unsigned.ipa
     artifacts:
-      - build/ios/iphoneos/*.app
+      - build/ios/gym_force-unsigned.ipa

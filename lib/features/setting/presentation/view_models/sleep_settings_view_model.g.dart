@@ -8,15 +8,18 @@ part of 'sleep_settings_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The sleep settings and their changes. Each change is stored at once.
+/// The sleep settings and their changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 @ProviderFor(SleepSettingsViewModel)
 final sleepSettingsViewModelProvider = SleepSettingsViewModelProvider._();
 
-/// The sleep settings and their changes. Each change is stored at once.
+/// The sleep settings and their changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 final class SleepSettingsViewModelProvider
     extends $StreamNotifierProvider<SleepSettingsViewModel, SleepSettings> {
-  /// The sleep settings and their changes. Each change is stored at once.
+  /// The sleep settings and their changes. Each change is shown at once and
+  /// stored in turn; see [ChangeQueue].
   SleepSettingsViewModelProvider._()
     : super(
         from: null,
@@ -37,9 +40,10 @@ final class SleepSettingsViewModelProvider
 }
 
 String _$sleepSettingsViewModelHash() =>
-    r'f2d87c4fb1ce727d66504aefc888dd689691fc86';
+    r'36ab782b7ef73881b49b1960161cc63b4721a418';
 
-/// The sleep settings and their changes. Each change is stored at once.
+/// The sleep settings and their changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 abstract class _$SleepSettingsViewModel extends $StreamNotifier<SleepSettings> {
   Stream<SleepSettings> build();

@@ -18,8 +18,14 @@ abstract final class Routes {
   /// The training settings, opened from Profile.
   static const trainingSettings = '$profile/training-settings';
 
+  /// The KPI settings, opened from Profile.
+  static const kpiSettings = '$profile/kpi-settings';
+
   /// The training plan with [letter] ('A' or 'B'), opened from Profile.
   static String trainingPlan(String letter) => '$profile/plans/$letter';
+
+  /// The full view of KPI, opened from the KPI Area on Home.
+  static const kpiOverview = '/kpi';
 
   /// The training on [date], opened from the start card of Trening.
   static String trainingSession(DateTime date) => '/training/${dateText(date)}';

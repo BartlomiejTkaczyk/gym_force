@@ -8,18 +8,18 @@ part of 'day_nutrition_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The calories and macros of [date]. A change is shown at once and stored;
-/// if storing fails, it is taken back.
+/// The calories and macros of [date]. A change is shown at once and stored
+/// in turn; see [ChangeQueue].
 
 @ProviderFor(DayNutritionViewModel)
 final dayNutritionViewModelProvider = DayNutritionViewModelFamily._();
 
-/// The calories and macros of [date]. A change is shown at once and stored;
-/// if storing fails, it is taken back.
+/// The calories and macros of [date]. A change is shown at once and stored
+/// in turn; see [ChangeQueue].
 final class DayNutritionViewModelProvider
     extends $StreamNotifierProvider<DayNutritionViewModel, DayNutrition> {
-  /// The calories and macros of [date]. A change is shown at once and stored;
-  /// if storing fails, it is taken back.
+  /// The calories and macros of [date]. A change is shown at once and stored
+  /// in turn; see [ChangeQueue].
   DayNutritionViewModelProvider._({
     required DayNutritionViewModelFamily super.from,
     required DateTime super.argument,
@@ -57,10 +57,10 @@ final class DayNutritionViewModelProvider
 }
 
 String _$dayNutritionViewModelHash() =>
-    r'22e58798c05ad5645354b5727de77664e749eea0';
+    r'd26e829523460dd748bbe45249167170d9e0d428';
 
-/// The calories and macros of [date]. A change is shown at once and stored;
-/// if storing fails, it is taken back.
+/// The calories and macros of [date]. A change is shown at once and stored
+/// in turn; see [ChangeQueue].
 
 final class DayNutritionViewModelFamily extends $Family
     with
@@ -80,8 +80,8 @@ final class DayNutritionViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The calories and macros of [date]. A change is shown at once and stored;
-  /// if storing fails, it is taken back.
+  /// The calories and macros of [date]. A change is shown at once and stored
+  /// in turn; see [ChangeQueue].
 
   DayNutritionViewModelProvider call(DateTime date) =>
       DayNutritionViewModelProvider._(argument: date, from: this);
@@ -90,8 +90,8 @@ final class DayNutritionViewModelFamily extends $Family
   String toString() => r'dayNutritionViewModelProvider';
 }
 
-/// The calories and macros of [date]. A change is shown at once and stored;
-/// if storing fails, it is taken back.
+/// The calories and macros of [date]. A change is shown at once and stored
+/// in turn; see [ChangeQueue].
 
 abstract class _$DayNutritionViewModel extends $StreamNotifier<DayNutrition> {
   late final _$args = ref.$arg as DateTime;

@@ -1,3 +1,4 @@
+import 'package:health_force_mockup/core/changes/change_queue.dart';
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/setting/di/food_settings_repository_provider.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/food_settings.dart';
@@ -5,12 +6,19 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'food_settings_view_model.g.dart';
 
-/// The food settings and their changes. Each change is stored at once.
+/// The food settings and their changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 @riverpod
 class FoodSettingsViewModel extends _$FoodSettingsViewModel {
+  late final _changes = ChangeQueue<FoodSettings>(
+    show: (settings) {
+      if (ref.mounted) state = AsyncData(settings);
+    },
+  );
+
   @override
   Stream<FoodSettings> build() =>
-      ref.watch(foodSettingsRepositoryProvider).watch();
+      ref.watch(foodSettingsRepositoryProvider).watch().map(_changes.read);
 
   Future<Result<void>> changeCalories(int kcal) =>
       _change((settings) => settings.withCalories(kcal));
@@ -30,21 +38,10 @@ class FoodSettingsViewModel extends _$FoodSettingsViewModel {
   Future<Result<void>> changeGlass(int ml) =>
       _change((settings) => settings.withGlass(ml));
 
-  /// Shows the change at once, so quick taps build on each other, and stores
-  /// it. If storing fails, the settings go back to what they were.
   Future<Result<void>> _change(
     FoodSettings Function(FoodSettings settings) change,
-  ) async {
-    final current = state.value;
-    // Nothing to change before the settings are read.
-    if (current == null) return const Ok(null);
-
-    final changed = change(current);
-    state = AsyncData(changed);
-    final result = await ref
-        .read(foodSettingsRepositoryProvider)
-        .update(changed);
-    if (result is Err<void> && ref.mounted) state = AsyncData(current);
-    return result;
+  ) {
+    final repository = ref.read(foodSettingsRepositoryProvider);
+    return _changes.add(change, store: repository.update);
   }
 }

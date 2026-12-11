@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:health_force_mockup/app/routing/routes.dart';
 import 'package:health_force_mockup/dev/sample_day_goals.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
+import 'package:health_force_mockup/features/kpi/presentation/screens/kpi_overview_screen.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/food_settings_screen.dart';
+import 'package:health_force_mockup/features/setting/presentation/screens/kpi_settings_screen.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/profile_screen.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/sleep_settings_screen.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/training_plan_screen.dart';
@@ -66,11 +68,21 @@ GoRouter appRouter(Ref ref) {
         },
       ),
       GoRoute(
+        path: Routes.kpiOverview,
+        builder: (context, state) => KpiOverviewScreen(
+          // Opened straight from the address bar, it has nothing under it.
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(Routes.homeArea('kpi')),
+        ),
+      ),
+      GoRoute(
         path: Routes.profile,
         builder: (context, state) => ProfileScreen(
           onSleepSettingsOpened: () => context.push(Routes.sleepSettings),
           onFoodSettingsOpened: () => context.push(Routes.foodSettings),
           onTrainingSettingsOpened: () => context.push(Routes.trainingSettings),
+          onKpiSettingsOpened: () => context.push(Routes.kpiSettings),
           onPlanOpened: (id) => context.push(Routes.trainingPlan(id.letter)),
           // Opened straight from the address bar, it has nothing under it.
           onBack: () =>
@@ -91,6 +103,10 @@ GoRouter appRouter(Ref ref) {
             path: 'training-settings',
             builder: (context, state) =>
                 TrainingSettingsScreen(onBack: context.pop),
+          ),
+          GoRoute(
+            path: 'kpi-settings',
+            builder: (context, state) => KpiSettingsScreen(onBack: context.pop),
           ),
           GoRoute(
             path: 'plans/:letter',

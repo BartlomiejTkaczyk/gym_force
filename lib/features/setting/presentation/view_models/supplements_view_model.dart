@@ -1,20 +1,27 @@
+import 'package:health_force_mockup/core/changes/change_queue.dart';
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/setting/di/supplement_repository_provider.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
 import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
 import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
-import 'package:health_force_mockup/features/setting/domain/repositories/supplement_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
 part 'supplements_view_model.g.dart';
 
-/// The list of supplements and its changes. Each change is stored at once.
+/// The list of supplements and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 @riverpod
 class SupplementsViewModel extends _$SupplementsViewModel {
+  late final _changes = ChangeQueue<List<Supplement>>(
+    show: (list) {
+      if (ref.mounted) state = AsyncData(list);
+    },
+  );
+
   @override
   Stream<List<Supplement>> build() =>
-      ref.watch(supplementRepositoryProvider).watchAll();
+      ref.watch(supplementRepositoryProvider).watchAll().map(_changes.read);
 
   /// Adds an empty supplement at the end of the list. Gives its id, or null
   /// if the list is not read yet and nothing was added.
@@ -22,13 +29,11 @@ class SupplementsViewModel extends _$SupplementsViewModel {
     final current = state.value;
     if (current == null) return const Ok(null);
 
-    final supplement = Supplement.blank(
-      id: const Uuid().v4(),
-      others: current,
-    );
-    final result = await _store(
-      [...current, supplement],
-      (repository) => repository.create(supplement),
+    final supplement = Supplement.blank(id: const Uuid().v4(), others: current);
+    final repository = ref.read(supplementRepositoryProvider);
+    final result = await _changes.add(
+      (list) => [...list, supplement],
+      store: (_) => repository.create(supplement),
     );
     return switch (result) {
       Ok() => Ok(supplement.id),
@@ -55,48 +60,34 @@ class SupplementsViewModel extends _$SupplementsViewModel {
   );
 
   Future<Result<void>> delete(String id) {
-    final current = state.value;
-    if (current == null) return Future.value(const Ok(null));
-
-    return _store([
-      for (final supplement in current)
-        if (supplement.id != id) supplement,
-    ], (repository) => repository.delete(id));
+    final repository = ref.read(supplementRepositoryProvider);
+    return _changes.add(
+      (list) => [
+        for (final supplement in list)
+          if (supplement.id != id) supplement,
+      ],
+      store: (_) => repository.delete(id),
+    );
   }
 
-  /// Changes the supplement with [id]. A supplement that is no longer on the
-  /// list stays gone.
+  /// Changes the supplement with [id]. A supplement that is not on the list,
+  /// e.g. one whose adding failed, stays gone.
   Future<Result<void>> _change(
     String id,
     Supplement Function(Supplement supplement) change,
   ) {
-    final current = state.value;
-    final supplement = current
-        ?.where((supplement) => supplement.id == id)
-        .firstOrNull;
-    if (current == null || supplement == null) {
-      return Future.value(const Ok(null));
-    }
-
-    final changed = change(supplement);
-    return _store([
-      for (final other in current) other.id == id ? changed : other,
-    ], (repository) => repository.update(changed));
-  }
-
-  /// Shows the [changed] list at once, so quick changes build on each other,
-  /// and stores the change. If storing fails, the list goes back to what it
-  /// was.
-  Future<Result<void>> _store(
-    List<Supplement> changed,
-    Future<Result<void>> Function(SupplementRepository repository) store,
-  ) async {
-    final before = state.value;
-    state = AsyncData(changed);
-    final result = await store(ref.read(supplementRepositoryProvider));
-    if (result is Err<void> && before != null && ref.mounted) {
-      state = AsyncData(before);
-    }
-    return result;
+    final repository = ref.read(supplementRepositoryProvider);
+    return _changes.add(
+      (list) => [
+        for (final supplement in list)
+          supplement.id == id ? change(supplement) : supplement,
+      ],
+      store: (list) {
+        final changed = list.where((supplement) => supplement.id == id);
+        return changed.isEmpty
+            ? Future.value(const Ok(null))
+            : repository.update(changed.first);
+      },
+    );
   }
 }

@@ -63,11 +63,14 @@ abstract class TrainingWeek with _$TrainingWeek {
   TrainingWeek withTrainingCount(int count) =>
       copyWith(trainingCount: trainingCountRange.clamp(count));
 
-  /// The plan with [weekday] taken away, or added. An added day starts at the
-  /// same time as the nearest training day before it, or the first one after
-  /// it; with one day more than trainings, the week gets one training more.
-  TrainingWeek withDayToggled(int weekday) {
-    if (days.any((day) => day.weekday == weekday)) {
+  /// The plan with a training on [weekday] when [on], or without one. An
+  /// added day starts at the same time as the nearest training day before
+  /// it, or the first one after it; with one day more than trainings, the
+  /// week gets one training more.
+  TrainingWeek withDay(int weekday, {required bool on}) {
+    final has = days.any((day) => day.weekday == weekday);
+    if (has == on) return this;
+    if (has) {
       return copyWith(
         days: [
           for (final day in days)

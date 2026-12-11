@@ -1,12 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
 import 'package:health_force_mockup/features/setting/presentation/formatters/food_settings_format.dart';
+import 'package:health_force_mockup/features/setting/presentation/formatters/kpi_settings_format.dart';
 import 'package:health_force_mockup/features/setting/presentation/formatters/sleep_settings_format.dart';
 import 'package:health_force_mockup/features/setting/presentation/formatters/training_plan_format.dart';
 import 'package:health_force_mockup/features/setting/presentation/formatters/training_week_format.dart';
 import 'package:health_force_mockup/features/setting/presentation/providers/user_profile_provider.dart';
 import 'package:health_force_mockup/features/setting/presentation/screens/layouts/profile/profile_layout.dart';
 import 'package:health_force_mockup/features/setting/presentation/view_models/food_settings_view_model.dart';
+import 'package:health_force_mockup/features/setting/presentation/view_models/kpi_settings_view_model.dart';
 import 'package:health_force_mockup/features/setting/presentation/view_models/sleep_settings_view_model.dart';
 import 'package:health_force_mockup/features/setting/presentation/view_models/training_plan_view_model.dart';
 import 'package:health_force_mockup/features/setting/presentation/view_models/training_week_view_model.dart';
@@ -24,6 +26,7 @@ class ProfileScreen extends ConsumerWidget {
     required this.onSleepSettingsOpened,
     required this.onFoodSettingsOpened,
     required this.onTrainingSettingsOpened,
+    required this.onKpiSettingsOpened,
     required this.onPlanOpened,
     required this.onBack,
   });
@@ -31,6 +34,7 @@ class ProfileScreen extends ConsumerWidget {
   final VoidCallback onSleepSettingsOpened;
   final VoidCallback onFoodSettingsOpened;
   final VoidCallback onTrainingSettingsOpened;
+  final VoidCallback onKpiSettingsOpened;
   final ValueChanged<TrainingPlanId> onPlanOpened;
   final VoidCallback onBack;
 
@@ -42,6 +46,7 @@ class ProfileScreen extends ConsumerWidget {
     final sleepSettings = ref.watch(sleepSettingsViewModelProvider).value;
     final foodSettings = ref.watch(foodSettingsViewModelProvider).value;
     final trainingWeek = ref.watch(trainingWeekViewModelProvider).value;
+    final kpiSettings = ref.watch(kpiSettingsViewModelProvider).value;
     final planSummaries = {
       for (final id in TrainingPlanId.values)
         id: switch (ref.watch(trainingPlanViewModelProvider(id)).value) {
@@ -64,10 +69,12 @@ class ProfileScreen extends ConsumerWidget {
         trainingSummary: trainingWeek == null
             ? null
             : formatTrainingWeek(trainingWeek),
+        kpiSummary: kpiSettings == null ? null : formatKpiSettings(kpiSettings),
         onSleepSettingsOpened: onSleepSettingsOpened,
         onFoodSettingsOpened: onFoodSettingsOpened,
         planSummaries: planSummaries,
         onTrainingSettingsOpened: onTrainingSettingsOpened,
+        onKpiSettingsOpened: onKpiSettingsOpened,
         onPlanOpened: onPlanOpened,
         onBack: onBack,
       ),

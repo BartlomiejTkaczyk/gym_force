@@ -5718,6 +5718,2075 @@ class NutritionIntakesCompanion extends UpdateCompanion<NutritionIntakeRow> {
   }
 }
 
+class $KpiSettingsTable extends KpiSettings
+    with TableInfo<$KpiSettingsTable, KpiSettingsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KpiSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> planStartDate =
+      GeneratedColumn<String>(
+        'plan_start_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($KpiSettingsTable.$converterplanStartDaten);
+  static const VerificationMeta _steadyWeightGramsMeta = const VerificationMeta(
+    'steadyWeightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> steadyWeightGrams = GeneratedColumn<int>(
+    'steady_weight_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _slightLossGramsMeta = const VerificationMeta(
+    'slightLossGrams',
+  );
+  @override
+  late final GeneratedColumn<int> slightLossGrams = GeneratedColumn<int>(
+    'slight_loss_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weightPeriodWeeksMeta = const VerificationMeta(
+    'weightPeriodWeeks',
+  );
+  @override
+  late final GeneratedColumn<int> weightPeriodWeeks = GeneratedColumn<int>(
+    'weight_period_weeks',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weighDaysMeta = const VerificationMeta(
+    'weighDays',
+  );
+  @override
+  late final GeneratedColumn<int> weighDays = GeneratedColumn<int>(
+    'weigh_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waistPeriodWeeksMeta = const VerificationMeta(
+    'waistPeriodWeeks',
+  );
+  @override
+  late final GeneratedColumn<int> waistPeriodWeeks = GeneratedColumn<int>(
+    'waist_period_weeks',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waistLossMinMmMeta = const VerificationMeta(
+    'waistLossMinMm',
+  );
+  @override
+  late final GeneratedColumn<int> waistLossMinMm = GeneratedColumn<int>(
+    'waist_loss_min_mm',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waistLossMaxMmMeta = const VerificationMeta(
+    'waistLossMaxMm',
+  );
+  @override
+  late final GeneratedColumn<int> waistLossMaxMm = GeneratedColumn<int>(
+    'waist_loss_max_mm',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waistEveryDaysMeta = const VerificationMeta(
+    'waistEveryDays',
+  );
+  @override
+  late final GeneratedColumn<int> waistEveryDays = GeneratedColumn<int>(
+    'waist_every_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _circumferenceGainMinMmMeta =
+      const VerificationMeta('circumferenceGainMinMm');
+  @override
+  late final GeneratedColumn<int> circumferenceGainMinMm = GeneratedColumn<int>(
+    'circumference_gain_min_mm',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _circumferenceGainMaxMmMeta =
+      const VerificationMeta('circumferenceGainMaxMm');
+  @override
+  late final GeneratedColumn<int> circumferenceGainMaxMm = GeneratedColumn<int>(
+    'circumference_gain_max_mm',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _circumferencePeriodWeeksMeta =
+      const VerificationMeta('circumferencePeriodWeeks');
+  @override
+  late final GeneratedColumn<int> circumferencePeriodWeeks =
+      GeneratedColumn<int>(
+        'circumference_period_weeks',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _circumferenceEveryDaysMeta =
+      const VerificationMeta('circumferenceEveryDays');
+  @override
+  late final GeneratedColumn<int> circumferenceEveryDays = GeneratedColumn<int>(
+    'circumference_every_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _showPreviousPhotosMeta =
+      const VerificationMeta('showPreviousPhotos');
+  @override
+  late final GeneratedColumn<bool> showPreviousPhotos = GeneratedColumn<bool>(
+    'show_previous_photos',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("show_previous_photos" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _photosEveryDaysMeta = const VerificationMeta(
+    'photosEveryDays',
+  );
+  @override
+  late final GeneratedColumn<int> photosEveryDays = GeneratedColumn<int>(
+    'photos_every_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    planStartDate,
+    steadyWeightGrams,
+    slightLossGrams,
+    weightPeriodWeeks,
+    weighDays,
+    waistPeriodWeeks,
+    waistLossMinMm,
+    waistLossMaxMm,
+    waistEveryDays,
+    circumferenceGainMinMm,
+    circumferenceGainMaxMm,
+    circumferencePeriodWeeks,
+    circumferenceEveryDays,
+    showPreviousPhotos,
+    photosEveryDays,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'kpi_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KpiSettingsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('steady_weight_grams')) {
+      context.handle(
+        _steadyWeightGramsMeta,
+        steadyWeightGrams.isAcceptableOrUnknown(
+          data['steady_weight_grams']!,
+          _steadyWeightGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_steadyWeightGramsMeta);
+    }
+    if (data.containsKey('slight_loss_grams')) {
+      context.handle(
+        _slightLossGramsMeta,
+        slightLossGrams.isAcceptableOrUnknown(
+          data['slight_loss_grams']!,
+          _slightLossGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_slightLossGramsMeta);
+    }
+    if (data.containsKey('weight_period_weeks')) {
+      context.handle(
+        _weightPeriodWeeksMeta,
+        weightPeriodWeeks.isAcceptableOrUnknown(
+          data['weight_period_weeks']!,
+          _weightPeriodWeeksMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_weightPeriodWeeksMeta);
+    }
+    if (data.containsKey('weigh_days')) {
+      context.handle(
+        _weighDaysMeta,
+        weighDays.isAcceptableOrUnknown(data['weigh_days']!, _weighDaysMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_weighDaysMeta);
+    }
+    if (data.containsKey('waist_period_weeks')) {
+      context.handle(
+        _waistPeriodWeeksMeta,
+        waistPeriodWeeks.isAcceptableOrUnknown(
+          data['waist_period_weeks']!,
+          _waistPeriodWeeksMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waistPeriodWeeksMeta);
+    }
+    if (data.containsKey('waist_loss_min_mm')) {
+      context.handle(
+        _waistLossMinMmMeta,
+        waistLossMinMm.isAcceptableOrUnknown(
+          data['waist_loss_min_mm']!,
+          _waistLossMinMmMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waistLossMinMmMeta);
+    }
+    if (data.containsKey('waist_loss_max_mm')) {
+      context.handle(
+        _waistLossMaxMmMeta,
+        waistLossMaxMm.isAcceptableOrUnknown(
+          data['waist_loss_max_mm']!,
+          _waistLossMaxMmMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waistLossMaxMmMeta);
+    }
+    if (data.containsKey('waist_every_days')) {
+      context.handle(
+        _waistEveryDaysMeta,
+        waistEveryDays.isAcceptableOrUnknown(
+          data['waist_every_days']!,
+          _waistEveryDaysMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waistEveryDaysMeta);
+    }
+    if (data.containsKey('circumference_gain_min_mm')) {
+      context.handle(
+        _circumferenceGainMinMmMeta,
+        circumferenceGainMinMm.isAcceptableOrUnknown(
+          data['circumference_gain_min_mm']!,
+          _circumferenceGainMinMmMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_circumferenceGainMinMmMeta);
+    }
+    if (data.containsKey('circumference_gain_max_mm')) {
+      context.handle(
+        _circumferenceGainMaxMmMeta,
+        circumferenceGainMaxMm.isAcceptableOrUnknown(
+          data['circumference_gain_max_mm']!,
+          _circumferenceGainMaxMmMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_circumferenceGainMaxMmMeta);
+    }
+    if (data.containsKey('circumference_period_weeks')) {
+      context.handle(
+        _circumferencePeriodWeeksMeta,
+        circumferencePeriodWeeks.isAcceptableOrUnknown(
+          data['circumference_period_weeks']!,
+          _circumferencePeriodWeeksMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_circumferencePeriodWeeksMeta);
+    }
+    if (data.containsKey('circumference_every_days')) {
+      context.handle(
+        _circumferenceEveryDaysMeta,
+        circumferenceEveryDays.isAcceptableOrUnknown(
+          data['circumference_every_days']!,
+          _circumferenceEveryDaysMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_circumferenceEveryDaysMeta);
+    }
+    if (data.containsKey('show_previous_photos')) {
+      context.handle(
+        _showPreviousPhotosMeta,
+        showPreviousPhotos.isAcceptableOrUnknown(
+          data['show_previous_photos']!,
+          _showPreviousPhotosMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_showPreviousPhotosMeta);
+    }
+    if (data.containsKey('photos_every_days')) {
+      context.handle(
+        _photosEveryDaysMeta,
+        photosEveryDays.isAcceptableOrUnknown(
+          data['photos_every_days']!,
+          _photosEveryDaysMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_photosEveryDaysMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  KpiSettingsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KpiSettingsRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      planStartDate: $KpiSettingsTable.$converterplanStartDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}plan_start_date'],
+        ),
+      ),
+      steadyWeightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}steady_weight_grams'],
+      )!,
+      slightLossGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slight_loss_grams'],
+      )!,
+      weightPeriodWeeks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weight_period_weeks'],
+      )!,
+      weighDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weigh_days'],
+      )!,
+      waistPeriodWeeks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}waist_period_weeks'],
+      )!,
+      waistLossMinMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}waist_loss_min_mm'],
+      )!,
+      waistLossMaxMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}waist_loss_max_mm'],
+      )!,
+      waistEveryDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}waist_every_days'],
+      )!,
+      circumferenceGainMinMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}circumference_gain_min_mm'],
+      )!,
+      circumferenceGainMaxMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}circumference_gain_max_mm'],
+      )!,
+      circumferencePeriodWeeks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}circumference_period_weeks'],
+      )!,
+      circumferenceEveryDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}circumference_every_days'],
+      )!,
+      showPreviousPhotos: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}show_previous_photos'],
+      )!,
+      photosEveryDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}photos_every_days'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $KpiSettingsTable createAlias(String alias) {
+    return $KpiSettingsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $converterplanStartDate =
+      const CalendarDateConverter();
+  static TypeConverter<DateTime?, String?> $converterplanStartDaten =
+      NullAwareTypeConverter.wrap($converterplanStartDate);
+}
+
+class KpiSettingsRow extends DataClass implements Insertable<KpiSettingsRow> {
+  /// Always 1: the app has one set of KPI settings.
+  final int id;
+
+  /// The day of the first measurements; null until the user sets it.
+  final DateTime? planStartDate;
+
+  /// How far the weight may move and still count as steady. 0.5 kg is 500.
+  final int steadyWeightGrams;
+
+  /// The loss up to which the weight counts as slightly lower.
+  final int slightLossGrams;
+
+  /// The weeks over which the weight is compared.
+  final int weightPeriodWeeks;
+
+  /// The days of the week to weigh on, as bits: Monday is bit 0.
+  final int weighDays;
+
+  /// The weeks over which the waist is compared.
+  final int waistPeriodWeeks;
+
+  /// The least the waist should lose in that time. 0.5 cm is 5.
+  final int waistLossMinMm;
+
+  /// The most the waist should lose in that time.
+  final int waistLossMaxMm;
+
+  /// The days between two measurements of the waist.
+  final int waistEveryDays;
+
+  /// The least the arm, the chest and the thigh should gain.
+  final int circumferenceGainMinMm;
+
+  /// The most the arm, the chest and the thigh should gain.
+  final int circumferenceGainMaxMm;
+
+  /// The weeks over which the arm, the chest and the thigh are compared.
+  final int circumferencePeriodWeeks;
+
+  /// The days between two measurements of the arm, the chest and the thigh.
+  final int circumferenceEveryDays;
+
+  /// Whether the earlier body photos show without being asked for.
+  final bool showPreviousPhotos;
+
+  /// The days between two sets of body photos.
+  final int photosEveryDays;
+  final DateTime updatedAt;
+  const KpiSettingsRow({
+    required this.id,
+    this.planStartDate,
+    required this.steadyWeightGrams,
+    required this.slightLossGrams,
+    required this.weightPeriodWeeks,
+    required this.weighDays,
+    required this.waistPeriodWeeks,
+    required this.waistLossMinMm,
+    required this.waistLossMaxMm,
+    required this.waistEveryDays,
+    required this.circumferenceGainMinMm,
+    required this.circumferenceGainMaxMm,
+    required this.circumferencePeriodWeeks,
+    required this.circumferenceEveryDays,
+    required this.showPreviousPhotos,
+    required this.photosEveryDays,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || planStartDate != null) {
+      map['plan_start_date'] = Variable<String>(
+        $KpiSettingsTable.$converterplanStartDaten.toSql(planStartDate),
+      );
+    }
+    map['steady_weight_grams'] = Variable<int>(steadyWeightGrams);
+    map['slight_loss_grams'] = Variable<int>(slightLossGrams);
+    map['weight_period_weeks'] = Variable<int>(weightPeriodWeeks);
+    map['weigh_days'] = Variable<int>(weighDays);
+    map['waist_period_weeks'] = Variable<int>(waistPeriodWeeks);
+    map['waist_loss_min_mm'] = Variable<int>(waistLossMinMm);
+    map['waist_loss_max_mm'] = Variable<int>(waistLossMaxMm);
+    map['waist_every_days'] = Variable<int>(waistEveryDays);
+    map['circumference_gain_min_mm'] = Variable<int>(circumferenceGainMinMm);
+    map['circumference_gain_max_mm'] = Variable<int>(circumferenceGainMaxMm);
+    map['circumference_period_weeks'] = Variable<int>(circumferencePeriodWeeks);
+    map['circumference_every_days'] = Variable<int>(circumferenceEveryDays);
+    map['show_previous_photos'] = Variable<bool>(showPreviousPhotos);
+    map['photos_every_days'] = Variable<int>(photosEveryDays);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  KpiSettingsCompanion toCompanion(bool nullToAbsent) {
+    return KpiSettingsCompanion(
+      id: Value(id),
+      planStartDate: planStartDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(planStartDate),
+      steadyWeightGrams: Value(steadyWeightGrams),
+      slightLossGrams: Value(slightLossGrams),
+      weightPeriodWeeks: Value(weightPeriodWeeks),
+      weighDays: Value(weighDays),
+      waistPeriodWeeks: Value(waistPeriodWeeks),
+      waistLossMinMm: Value(waistLossMinMm),
+      waistLossMaxMm: Value(waistLossMaxMm),
+      waistEveryDays: Value(waistEveryDays),
+      circumferenceGainMinMm: Value(circumferenceGainMinMm),
+      circumferenceGainMaxMm: Value(circumferenceGainMaxMm),
+      circumferencePeriodWeeks: Value(circumferencePeriodWeeks),
+      circumferenceEveryDays: Value(circumferenceEveryDays),
+      showPreviousPhotos: Value(showPreviousPhotos),
+      photosEveryDays: Value(photosEveryDays),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory KpiSettingsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KpiSettingsRow(
+      id: serializer.fromJson<int>(json['id']),
+      planStartDate: serializer.fromJson<DateTime?>(json['planStartDate']),
+      steadyWeightGrams: serializer.fromJson<int>(json['steadyWeightGrams']),
+      slightLossGrams: serializer.fromJson<int>(json['slightLossGrams']),
+      weightPeriodWeeks: serializer.fromJson<int>(json['weightPeriodWeeks']),
+      weighDays: serializer.fromJson<int>(json['weighDays']),
+      waistPeriodWeeks: serializer.fromJson<int>(json['waistPeriodWeeks']),
+      waistLossMinMm: serializer.fromJson<int>(json['waistLossMinMm']),
+      waistLossMaxMm: serializer.fromJson<int>(json['waistLossMaxMm']),
+      waistEveryDays: serializer.fromJson<int>(json['waistEveryDays']),
+      circumferenceGainMinMm: serializer.fromJson<int>(
+        json['circumferenceGainMinMm'],
+      ),
+      circumferenceGainMaxMm: serializer.fromJson<int>(
+        json['circumferenceGainMaxMm'],
+      ),
+      circumferencePeriodWeeks: serializer.fromJson<int>(
+        json['circumferencePeriodWeeks'],
+      ),
+      circumferenceEveryDays: serializer.fromJson<int>(
+        json['circumferenceEveryDays'],
+      ),
+      showPreviousPhotos: serializer.fromJson<bool>(json['showPreviousPhotos']),
+      photosEveryDays: serializer.fromJson<int>(json['photosEveryDays']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'planStartDate': serializer.toJson<DateTime?>(planStartDate),
+      'steadyWeightGrams': serializer.toJson<int>(steadyWeightGrams),
+      'slightLossGrams': serializer.toJson<int>(slightLossGrams),
+      'weightPeriodWeeks': serializer.toJson<int>(weightPeriodWeeks),
+      'weighDays': serializer.toJson<int>(weighDays),
+      'waistPeriodWeeks': serializer.toJson<int>(waistPeriodWeeks),
+      'waistLossMinMm': serializer.toJson<int>(waistLossMinMm),
+      'waistLossMaxMm': serializer.toJson<int>(waistLossMaxMm),
+      'waistEveryDays': serializer.toJson<int>(waistEveryDays),
+      'circumferenceGainMinMm': serializer.toJson<int>(circumferenceGainMinMm),
+      'circumferenceGainMaxMm': serializer.toJson<int>(circumferenceGainMaxMm),
+      'circumferencePeriodWeeks': serializer.toJson<int>(
+        circumferencePeriodWeeks,
+      ),
+      'circumferenceEveryDays': serializer.toJson<int>(circumferenceEveryDays),
+      'showPreviousPhotos': serializer.toJson<bool>(showPreviousPhotos),
+      'photosEveryDays': serializer.toJson<int>(photosEveryDays),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  KpiSettingsRow copyWith({
+    int? id,
+    Value<DateTime?> planStartDate = const Value.absent(),
+    int? steadyWeightGrams,
+    int? slightLossGrams,
+    int? weightPeriodWeeks,
+    int? weighDays,
+    int? waistPeriodWeeks,
+    int? waistLossMinMm,
+    int? waistLossMaxMm,
+    int? waistEveryDays,
+    int? circumferenceGainMinMm,
+    int? circumferenceGainMaxMm,
+    int? circumferencePeriodWeeks,
+    int? circumferenceEveryDays,
+    bool? showPreviousPhotos,
+    int? photosEveryDays,
+    DateTime? updatedAt,
+  }) => KpiSettingsRow(
+    id: id ?? this.id,
+    planStartDate: planStartDate.present
+        ? planStartDate.value
+        : this.planStartDate,
+    steadyWeightGrams: steadyWeightGrams ?? this.steadyWeightGrams,
+    slightLossGrams: slightLossGrams ?? this.slightLossGrams,
+    weightPeriodWeeks: weightPeriodWeeks ?? this.weightPeriodWeeks,
+    weighDays: weighDays ?? this.weighDays,
+    waistPeriodWeeks: waistPeriodWeeks ?? this.waistPeriodWeeks,
+    waistLossMinMm: waistLossMinMm ?? this.waistLossMinMm,
+    waistLossMaxMm: waistLossMaxMm ?? this.waistLossMaxMm,
+    waistEveryDays: waistEveryDays ?? this.waistEveryDays,
+    circumferenceGainMinMm:
+        circumferenceGainMinMm ?? this.circumferenceGainMinMm,
+    circumferenceGainMaxMm:
+        circumferenceGainMaxMm ?? this.circumferenceGainMaxMm,
+    circumferencePeriodWeeks:
+        circumferencePeriodWeeks ?? this.circumferencePeriodWeeks,
+    circumferenceEveryDays:
+        circumferenceEveryDays ?? this.circumferenceEveryDays,
+    showPreviousPhotos: showPreviousPhotos ?? this.showPreviousPhotos,
+    photosEveryDays: photosEveryDays ?? this.photosEveryDays,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  KpiSettingsRow copyWithCompanion(KpiSettingsCompanion data) {
+    return KpiSettingsRow(
+      id: data.id.present ? data.id.value : this.id,
+      planStartDate: data.planStartDate.present
+          ? data.planStartDate.value
+          : this.planStartDate,
+      steadyWeightGrams: data.steadyWeightGrams.present
+          ? data.steadyWeightGrams.value
+          : this.steadyWeightGrams,
+      slightLossGrams: data.slightLossGrams.present
+          ? data.slightLossGrams.value
+          : this.slightLossGrams,
+      weightPeriodWeeks: data.weightPeriodWeeks.present
+          ? data.weightPeriodWeeks.value
+          : this.weightPeriodWeeks,
+      weighDays: data.weighDays.present ? data.weighDays.value : this.weighDays,
+      waistPeriodWeeks: data.waistPeriodWeeks.present
+          ? data.waistPeriodWeeks.value
+          : this.waistPeriodWeeks,
+      waistLossMinMm: data.waistLossMinMm.present
+          ? data.waistLossMinMm.value
+          : this.waistLossMinMm,
+      waistLossMaxMm: data.waistLossMaxMm.present
+          ? data.waistLossMaxMm.value
+          : this.waistLossMaxMm,
+      waistEveryDays: data.waistEveryDays.present
+          ? data.waistEveryDays.value
+          : this.waistEveryDays,
+      circumferenceGainMinMm: data.circumferenceGainMinMm.present
+          ? data.circumferenceGainMinMm.value
+          : this.circumferenceGainMinMm,
+      circumferenceGainMaxMm: data.circumferenceGainMaxMm.present
+          ? data.circumferenceGainMaxMm.value
+          : this.circumferenceGainMaxMm,
+      circumferencePeriodWeeks: data.circumferencePeriodWeeks.present
+          ? data.circumferencePeriodWeeks.value
+          : this.circumferencePeriodWeeks,
+      circumferenceEveryDays: data.circumferenceEveryDays.present
+          ? data.circumferenceEveryDays.value
+          : this.circumferenceEveryDays,
+      showPreviousPhotos: data.showPreviousPhotos.present
+          ? data.showPreviousPhotos.value
+          : this.showPreviousPhotos,
+      photosEveryDays: data.photosEveryDays.present
+          ? data.photosEveryDays.value
+          : this.photosEveryDays,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KpiSettingsRow(')
+          ..write('id: $id, ')
+          ..write('planStartDate: $planStartDate, ')
+          ..write('steadyWeightGrams: $steadyWeightGrams, ')
+          ..write('slightLossGrams: $slightLossGrams, ')
+          ..write('weightPeriodWeeks: $weightPeriodWeeks, ')
+          ..write('weighDays: $weighDays, ')
+          ..write('waistPeriodWeeks: $waistPeriodWeeks, ')
+          ..write('waistLossMinMm: $waistLossMinMm, ')
+          ..write('waistLossMaxMm: $waistLossMaxMm, ')
+          ..write('waistEveryDays: $waistEveryDays, ')
+          ..write('circumferenceGainMinMm: $circumferenceGainMinMm, ')
+          ..write('circumferenceGainMaxMm: $circumferenceGainMaxMm, ')
+          ..write('circumferencePeriodWeeks: $circumferencePeriodWeeks, ')
+          ..write('circumferenceEveryDays: $circumferenceEveryDays, ')
+          ..write('showPreviousPhotos: $showPreviousPhotos, ')
+          ..write('photosEveryDays: $photosEveryDays, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    planStartDate,
+    steadyWeightGrams,
+    slightLossGrams,
+    weightPeriodWeeks,
+    weighDays,
+    waistPeriodWeeks,
+    waistLossMinMm,
+    waistLossMaxMm,
+    waistEveryDays,
+    circumferenceGainMinMm,
+    circumferenceGainMaxMm,
+    circumferencePeriodWeeks,
+    circumferenceEveryDays,
+    showPreviousPhotos,
+    photosEveryDays,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KpiSettingsRow &&
+          other.id == this.id &&
+          other.planStartDate == this.planStartDate &&
+          other.steadyWeightGrams == this.steadyWeightGrams &&
+          other.slightLossGrams == this.slightLossGrams &&
+          other.weightPeriodWeeks == this.weightPeriodWeeks &&
+          other.weighDays == this.weighDays &&
+          other.waistPeriodWeeks == this.waistPeriodWeeks &&
+          other.waistLossMinMm == this.waistLossMinMm &&
+          other.waistLossMaxMm == this.waistLossMaxMm &&
+          other.waistEveryDays == this.waistEveryDays &&
+          other.circumferenceGainMinMm == this.circumferenceGainMinMm &&
+          other.circumferenceGainMaxMm == this.circumferenceGainMaxMm &&
+          other.circumferencePeriodWeeks == this.circumferencePeriodWeeks &&
+          other.circumferenceEveryDays == this.circumferenceEveryDays &&
+          other.showPreviousPhotos == this.showPreviousPhotos &&
+          other.photosEveryDays == this.photosEveryDays &&
+          other.updatedAt == this.updatedAt);
+}
+
+class KpiSettingsCompanion extends UpdateCompanion<KpiSettingsRow> {
+  final Value<int> id;
+  final Value<DateTime?> planStartDate;
+  final Value<int> steadyWeightGrams;
+  final Value<int> slightLossGrams;
+  final Value<int> weightPeriodWeeks;
+  final Value<int> weighDays;
+  final Value<int> waistPeriodWeeks;
+  final Value<int> waistLossMinMm;
+  final Value<int> waistLossMaxMm;
+  final Value<int> waistEveryDays;
+  final Value<int> circumferenceGainMinMm;
+  final Value<int> circumferenceGainMaxMm;
+  final Value<int> circumferencePeriodWeeks;
+  final Value<int> circumferenceEveryDays;
+  final Value<bool> showPreviousPhotos;
+  final Value<int> photosEveryDays;
+  final Value<DateTime> updatedAt;
+  const KpiSettingsCompanion({
+    this.id = const Value.absent(),
+    this.planStartDate = const Value.absent(),
+    this.steadyWeightGrams = const Value.absent(),
+    this.slightLossGrams = const Value.absent(),
+    this.weightPeriodWeeks = const Value.absent(),
+    this.weighDays = const Value.absent(),
+    this.waistPeriodWeeks = const Value.absent(),
+    this.waistLossMinMm = const Value.absent(),
+    this.waistLossMaxMm = const Value.absent(),
+    this.waistEveryDays = const Value.absent(),
+    this.circumferenceGainMinMm = const Value.absent(),
+    this.circumferenceGainMaxMm = const Value.absent(),
+    this.circumferencePeriodWeeks = const Value.absent(),
+    this.circumferenceEveryDays = const Value.absent(),
+    this.showPreviousPhotos = const Value.absent(),
+    this.photosEveryDays = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  KpiSettingsCompanion.insert({
+    this.id = const Value.absent(),
+    this.planStartDate = const Value.absent(),
+    required int steadyWeightGrams,
+    required int slightLossGrams,
+    required int weightPeriodWeeks,
+    required int weighDays,
+    required int waistPeriodWeeks,
+    required int waistLossMinMm,
+    required int waistLossMaxMm,
+    required int waistEveryDays,
+    required int circumferenceGainMinMm,
+    required int circumferenceGainMaxMm,
+    required int circumferencePeriodWeeks,
+    required int circumferenceEveryDays,
+    required bool showPreviousPhotos,
+    required int photosEveryDays,
+    this.updatedAt = const Value.absent(),
+  }) : steadyWeightGrams = Value(steadyWeightGrams),
+       slightLossGrams = Value(slightLossGrams),
+       weightPeriodWeeks = Value(weightPeriodWeeks),
+       weighDays = Value(weighDays),
+       waistPeriodWeeks = Value(waistPeriodWeeks),
+       waistLossMinMm = Value(waistLossMinMm),
+       waistLossMaxMm = Value(waistLossMaxMm),
+       waistEveryDays = Value(waistEveryDays),
+       circumferenceGainMinMm = Value(circumferenceGainMinMm),
+       circumferenceGainMaxMm = Value(circumferenceGainMaxMm),
+       circumferencePeriodWeeks = Value(circumferencePeriodWeeks),
+       circumferenceEveryDays = Value(circumferenceEveryDays),
+       showPreviousPhotos = Value(showPreviousPhotos),
+       photosEveryDays = Value(photosEveryDays);
+  static Insertable<KpiSettingsRow> custom({
+    Expression<int>? id,
+    Expression<String>? planStartDate,
+    Expression<int>? steadyWeightGrams,
+    Expression<int>? slightLossGrams,
+    Expression<int>? weightPeriodWeeks,
+    Expression<int>? weighDays,
+    Expression<int>? waistPeriodWeeks,
+    Expression<int>? waistLossMinMm,
+    Expression<int>? waistLossMaxMm,
+    Expression<int>? waistEveryDays,
+    Expression<int>? circumferenceGainMinMm,
+    Expression<int>? circumferenceGainMaxMm,
+    Expression<int>? circumferencePeriodWeeks,
+    Expression<int>? circumferenceEveryDays,
+    Expression<bool>? showPreviousPhotos,
+    Expression<int>? photosEveryDays,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planStartDate != null) 'plan_start_date': planStartDate,
+      if (steadyWeightGrams != null) 'steady_weight_grams': steadyWeightGrams,
+      if (slightLossGrams != null) 'slight_loss_grams': slightLossGrams,
+      if (weightPeriodWeeks != null) 'weight_period_weeks': weightPeriodWeeks,
+      if (weighDays != null) 'weigh_days': weighDays,
+      if (waistPeriodWeeks != null) 'waist_period_weeks': waistPeriodWeeks,
+      if (waistLossMinMm != null) 'waist_loss_min_mm': waistLossMinMm,
+      if (waistLossMaxMm != null) 'waist_loss_max_mm': waistLossMaxMm,
+      if (waistEveryDays != null) 'waist_every_days': waistEveryDays,
+      if (circumferenceGainMinMm != null)
+        'circumference_gain_min_mm': circumferenceGainMinMm,
+      if (circumferenceGainMaxMm != null)
+        'circumference_gain_max_mm': circumferenceGainMaxMm,
+      if (circumferencePeriodWeeks != null)
+        'circumference_period_weeks': circumferencePeriodWeeks,
+      if (circumferenceEveryDays != null)
+        'circumference_every_days': circumferenceEveryDays,
+      if (showPreviousPhotos != null)
+        'show_previous_photos': showPreviousPhotos,
+      if (photosEveryDays != null) 'photos_every_days': photosEveryDays,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  KpiSettingsCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime?>? planStartDate,
+    Value<int>? steadyWeightGrams,
+    Value<int>? slightLossGrams,
+    Value<int>? weightPeriodWeeks,
+    Value<int>? weighDays,
+    Value<int>? waistPeriodWeeks,
+    Value<int>? waistLossMinMm,
+    Value<int>? waistLossMaxMm,
+    Value<int>? waistEveryDays,
+    Value<int>? circumferenceGainMinMm,
+    Value<int>? circumferenceGainMaxMm,
+    Value<int>? circumferencePeriodWeeks,
+    Value<int>? circumferenceEveryDays,
+    Value<bool>? showPreviousPhotos,
+    Value<int>? photosEveryDays,
+    Value<DateTime>? updatedAt,
+  }) {
+    return KpiSettingsCompanion(
+      id: id ?? this.id,
+      planStartDate: planStartDate ?? this.planStartDate,
+      steadyWeightGrams: steadyWeightGrams ?? this.steadyWeightGrams,
+      slightLossGrams: slightLossGrams ?? this.slightLossGrams,
+      weightPeriodWeeks: weightPeriodWeeks ?? this.weightPeriodWeeks,
+      weighDays: weighDays ?? this.weighDays,
+      waistPeriodWeeks: waistPeriodWeeks ?? this.waistPeriodWeeks,
+      waistLossMinMm: waistLossMinMm ?? this.waistLossMinMm,
+      waistLossMaxMm: waistLossMaxMm ?? this.waistLossMaxMm,
+      waistEveryDays: waistEveryDays ?? this.waistEveryDays,
+      circumferenceGainMinMm:
+          circumferenceGainMinMm ?? this.circumferenceGainMinMm,
+      circumferenceGainMaxMm:
+          circumferenceGainMaxMm ?? this.circumferenceGainMaxMm,
+      circumferencePeriodWeeks:
+          circumferencePeriodWeeks ?? this.circumferencePeriodWeeks,
+      circumferenceEveryDays:
+          circumferenceEveryDays ?? this.circumferenceEveryDays,
+      showPreviousPhotos: showPreviousPhotos ?? this.showPreviousPhotos,
+      photosEveryDays: photosEveryDays ?? this.photosEveryDays,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (planStartDate.present) {
+      map['plan_start_date'] = Variable<String>(
+        $KpiSettingsTable.$converterplanStartDaten.toSql(planStartDate.value),
+      );
+    }
+    if (steadyWeightGrams.present) {
+      map['steady_weight_grams'] = Variable<int>(steadyWeightGrams.value);
+    }
+    if (slightLossGrams.present) {
+      map['slight_loss_grams'] = Variable<int>(slightLossGrams.value);
+    }
+    if (weightPeriodWeeks.present) {
+      map['weight_period_weeks'] = Variable<int>(weightPeriodWeeks.value);
+    }
+    if (weighDays.present) {
+      map['weigh_days'] = Variable<int>(weighDays.value);
+    }
+    if (waistPeriodWeeks.present) {
+      map['waist_period_weeks'] = Variable<int>(waistPeriodWeeks.value);
+    }
+    if (waistLossMinMm.present) {
+      map['waist_loss_min_mm'] = Variable<int>(waistLossMinMm.value);
+    }
+    if (waistLossMaxMm.present) {
+      map['waist_loss_max_mm'] = Variable<int>(waistLossMaxMm.value);
+    }
+    if (waistEveryDays.present) {
+      map['waist_every_days'] = Variable<int>(waistEveryDays.value);
+    }
+    if (circumferenceGainMinMm.present) {
+      map['circumference_gain_min_mm'] = Variable<int>(
+        circumferenceGainMinMm.value,
+      );
+    }
+    if (circumferenceGainMaxMm.present) {
+      map['circumference_gain_max_mm'] = Variable<int>(
+        circumferenceGainMaxMm.value,
+      );
+    }
+    if (circumferencePeriodWeeks.present) {
+      map['circumference_period_weeks'] = Variable<int>(
+        circumferencePeriodWeeks.value,
+      );
+    }
+    if (circumferenceEveryDays.present) {
+      map['circumference_every_days'] = Variable<int>(
+        circumferenceEveryDays.value,
+      );
+    }
+    if (showPreviousPhotos.present) {
+      map['show_previous_photos'] = Variable<bool>(showPreviousPhotos.value);
+    }
+    if (photosEveryDays.present) {
+      map['photos_every_days'] = Variable<int>(photosEveryDays.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KpiSettingsCompanion(')
+          ..write('id: $id, ')
+          ..write('planStartDate: $planStartDate, ')
+          ..write('steadyWeightGrams: $steadyWeightGrams, ')
+          ..write('slightLossGrams: $slightLossGrams, ')
+          ..write('weightPeriodWeeks: $weightPeriodWeeks, ')
+          ..write('weighDays: $weighDays, ')
+          ..write('waistPeriodWeeks: $waistPeriodWeeks, ')
+          ..write('waistLossMinMm: $waistLossMinMm, ')
+          ..write('waistLossMaxMm: $waistLossMaxMm, ')
+          ..write('waistEveryDays: $waistEveryDays, ')
+          ..write('circumferenceGainMinMm: $circumferenceGainMinMm, ')
+          ..write('circumferenceGainMaxMm: $circumferenceGainMaxMm, ')
+          ..write('circumferencePeriodWeeks: $circumferencePeriodWeeks, ')
+          ..write('circumferenceEveryDays: $circumferenceEveryDays, ')
+          ..write('showPreviousPhotos: $showPreviousPhotos, ')
+          ..write('photosEveryDays: $photosEveryDays, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WeightMeasurementsTable extends WeightMeasurements
+    with TableInfo<$WeightMeasurementsTable, WeightMeasurementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WeightMeasurementsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String>
+  measurementDate = GeneratedColumn<String>(
+    'measurement_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<DateTime>($WeightMeasurementsTable.$convertermeasurementDate);
+  static const VerificationMeta _weightGramsMeta = const VerificationMeta(
+    'weightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> weightGrams = GeneratedColumn<int>(
+    'weight_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    measurementDate,
+    weightGrams,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'weight_measurements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WeightMeasurementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('weight_grams')) {
+      context.handle(
+        _weightGramsMeta,
+        weightGrams.isAcceptableOrUnknown(
+          data['weight_grams']!,
+          _weightGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_weightGramsMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {measurementDate};
+  @override
+  WeightMeasurementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WeightMeasurementRow(
+      measurementDate: $WeightMeasurementsTable.$convertermeasurementDate
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}measurement_date'],
+            )!,
+          ),
+      weightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weight_grams'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WeightMeasurementsTable createAlias(String alias) {
+    return $WeightMeasurementsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertermeasurementDate =
+      const CalendarDateConverter();
+}
+
+class WeightMeasurementRow extends DataClass
+    implements Insertable<WeightMeasurementRow> {
+  final DateTime measurementDate;
+
+  /// 71.3 kg is 71300.
+  final int weightGrams;
+  final DateTime updatedAt;
+  const WeightMeasurementRow({
+    required this.measurementDate,
+    required this.weightGrams,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['measurement_date'] = Variable<String>(
+        $WeightMeasurementsTable.$convertermeasurementDate.toSql(
+          measurementDate,
+        ),
+      );
+    }
+    map['weight_grams'] = Variable<int>(weightGrams);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  WeightMeasurementsCompanion toCompanion(bool nullToAbsent) {
+    return WeightMeasurementsCompanion(
+      measurementDate: Value(measurementDate),
+      weightGrams: Value(weightGrams),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory WeightMeasurementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WeightMeasurementRow(
+      measurementDate: serializer.fromJson<DateTime>(json['measurementDate']),
+      weightGrams: serializer.fromJson<int>(json['weightGrams']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'measurementDate': serializer.toJson<DateTime>(measurementDate),
+      'weightGrams': serializer.toJson<int>(weightGrams),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  WeightMeasurementRow copyWith({
+    DateTime? measurementDate,
+    int? weightGrams,
+    DateTime? updatedAt,
+  }) => WeightMeasurementRow(
+    measurementDate: measurementDate ?? this.measurementDate,
+    weightGrams: weightGrams ?? this.weightGrams,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  WeightMeasurementRow copyWithCompanion(WeightMeasurementsCompanion data) {
+    return WeightMeasurementRow(
+      measurementDate: data.measurementDate.present
+          ? data.measurementDate.value
+          : this.measurementDate,
+      weightGrams: data.weightGrams.present
+          ? data.weightGrams.value
+          : this.weightGrams,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WeightMeasurementRow(')
+          ..write('measurementDate: $measurementDate, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(measurementDate, weightGrams, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WeightMeasurementRow &&
+          other.measurementDate == this.measurementDate &&
+          other.weightGrams == this.weightGrams &&
+          other.updatedAt == this.updatedAt);
+}
+
+class WeightMeasurementsCompanion
+    extends UpdateCompanion<WeightMeasurementRow> {
+  final Value<DateTime> measurementDate;
+  final Value<int> weightGrams;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const WeightMeasurementsCompanion({
+    this.measurementDate = const Value.absent(),
+    this.weightGrams = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WeightMeasurementsCompanion.insert({
+    required DateTime measurementDate,
+    required int weightGrams,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : measurementDate = Value(measurementDate),
+       weightGrams = Value(weightGrams);
+  static Insertable<WeightMeasurementRow> custom({
+    Expression<String>? measurementDate,
+    Expression<int>? weightGrams,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (measurementDate != null) 'measurement_date': measurementDate,
+      if (weightGrams != null) 'weight_grams': weightGrams,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WeightMeasurementsCompanion copyWith({
+    Value<DateTime>? measurementDate,
+    Value<int>? weightGrams,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return WeightMeasurementsCompanion(
+      measurementDate: measurementDate ?? this.measurementDate,
+      weightGrams: weightGrams ?? this.weightGrams,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (measurementDate.present) {
+      map['measurement_date'] = Variable<String>(
+        $WeightMeasurementsTable.$convertermeasurementDate.toSql(
+          measurementDate.value,
+        ),
+      );
+    }
+    if (weightGrams.present) {
+      map['weight_grams'] = Variable<int>(weightGrams.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WeightMeasurementsCompanion(')
+          ..write('measurementDate: $measurementDate, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CircumferenceMeasurementsTable extends CircumferenceMeasurements
+    with
+        TableInfo<
+          $CircumferenceMeasurementsTable,
+          CircumferenceMeasurementRow
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CircumferenceMeasurementsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String>
+  measurementDate =
+      GeneratedColumn<String>(
+        'measurement_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>(
+        $CircumferenceMeasurementsTable.$convertermeasurementDate,
+      );
+  static const VerificationMeta _bodyPartMeta = const VerificationMeta(
+    'bodyPart',
+  );
+  @override
+  late final GeneratedColumn<String> bodyPart = GeneratedColumn<String>(
+    'body_part',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lengthMmMeta = const VerificationMeta(
+    'lengthMm',
+  );
+  @override
+  late final GeneratedColumn<int> lengthMm = GeneratedColumn<int>(
+    'length_mm',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    measurementDate,
+    bodyPart,
+    lengthMm,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'circumference_measurements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CircumferenceMeasurementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('body_part')) {
+      context.handle(
+        _bodyPartMeta,
+        bodyPart.isAcceptableOrUnknown(data['body_part']!, _bodyPartMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyPartMeta);
+    }
+    if (data.containsKey('length_mm')) {
+      context.handle(
+        _lengthMmMeta,
+        lengthMm.isAcceptableOrUnknown(data['length_mm']!, _lengthMmMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lengthMmMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {measurementDate, bodyPart};
+  @override
+  CircumferenceMeasurementRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CircumferenceMeasurementRow(
+      measurementDate: $CircumferenceMeasurementsTable.$convertermeasurementDate
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}measurement_date'],
+            )!,
+          ),
+      bodyPart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body_part'],
+      )!,
+      lengthMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}length_mm'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CircumferenceMeasurementsTable createAlias(String alias) {
+    return $CircumferenceMeasurementsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertermeasurementDate =
+      const CalendarDateConverter();
+}
+
+class CircumferenceMeasurementRow extends DataClass
+    implements Insertable<CircumferenceMeasurementRow> {
+  final DateTime measurementDate;
+
+  /// The name of the part measured: `waist`, `arm`, `chest` or `thigh`.
+  final String bodyPart;
+
+  /// 87.4 cm is 874.
+  final int lengthMm;
+  final DateTime updatedAt;
+  const CircumferenceMeasurementRow({
+    required this.measurementDate,
+    required this.bodyPart,
+    required this.lengthMm,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['measurement_date'] = Variable<String>(
+        $CircumferenceMeasurementsTable.$convertermeasurementDate.toSql(
+          measurementDate,
+        ),
+      );
+    }
+    map['body_part'] = Variable<String>(bodyPart);
+    map['length_mm'] = Variable<int>(lengthMm);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CircumferenceMeasurementsCompanion toCompanion(bool nullToAbsent) {
+    return CircumferenceMeasurementsCompanion(
+      measurementDate: Value(measurementDate),
+      bodyPart: Value(bodyPart),
+      lengthMm: Value(lengthMm),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CircumferenceMeasurementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CircumferenceMeasurementRow(
+      measurementDate: serializer.fromJson<DateTime>(json['measurementDate']),
+      bodyPart: serializer.fromJson<String>(json['bodyPart']),
+      lengthMm: serializer.fromJson<int>(json['lengthMm']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'measurementDate': serializer.toJson<DateTime>(measurementDate),
+      'bodyPart': serializer.toJson<String>(bodyPart),
+      'lengthMm': serializer.toJson<int>(lengthMm),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CircumferenceMeasurementRow copyWith({
+    DateTime? measurementDate,
+    String? bodyPart,
+    int? lengthMm,
+    DateTime? updatedAt,
+  }) => CircumferenceMeasurementRow(
+    measurementDate: measurementDate ?? this.measurementDate,
+    bodyPart: bodyPart ?? this.bodyPart,
+    lengthMm: lengthMm ?? this.lengthMm,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CircumferenceMeasurementRow copyWithCompanion(
+    CircumferenceMeasurementsCompanion data,
+  ) {
+    return CircumferenceMeasurementRow(
+      measurementDate: data.measurementDate.present
+          ? data.measurementDate.value
+          : this.measurementDate,
+      bodyPart: data.bodyPart.present ? data.bodyPart.value : this.bodyPart,
+      lengthMm: data.lengthMm.present ? data.lengthMm.value : this.lengthMm,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CircumferenceMeasurementRow(')
+          ..write('measurementDate: $measurementDate, ')
+          ..write('bodyPart: $bodyPart, ')
+          ..write('lengthMm: $lengthMm, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(measurementDate, bodyPart, lengthMm, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CircumferenceMeasurementRow &&
+          other.measurementDate == this.measurementDate &&
+          other.bodyPart == this.bodyPart &&
+          other.lengthMm == this.lengthMm &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CircumferenceMeasurementsCompanion
+    extends UpdateCompanion<CircumferenceMeasurementRow> {
+  final Value<DateTime> measurementDate;
+  final Value<String> bodyPart;
+  final Value<int> lengthMm;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CircumferenceMeasurementsCompanion({
+    this.measurementDate = const Value.absent(),
+    this.bodyPart = const Value.absent(),
+    this.lengthMm = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CircumferenceMeasurementsCompanion.insert({
+    required DateTime measurementDate,
+    required String bodyPart,
+    required int lengthMm,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : measurementDate = Value(measurementDate),
+       bodyPart = Value(bodyPart),
+       lengthMm = Value(lengthMm);
+  static Insertable<CircumferenceMeasurementRow> custom({
+    Expression<String>? measurementDate,
+    Expression<String>? bodyPart,
+    Expression<int>? lengthMm,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (measurementDate != null) 'measurement_date': measurementDate,
+      if (bodyPart != null) 'body_part': bodyPart,
+      if (lengthMm != null) 'length_mm': lengthMm,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CircumferenceMeasurementsCompanion copyWith({
+    Value<DateTime>? measurementDate,
+    Value<String>? bodyPart,
+    Value<int>? lengthMm,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CircumferenceMeasurementsCompanion(
+      measurementDate: measurementDate ?? this.measurementDate,
+      bodyPart: bodyPart ?? this.bodyPart,
+      lengthMm: lengthMm ?? this.lengthMm,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (measurementDate.present) {
+      map['measurement_date'] = Variable<String>(
+        $CircumferenceMeasurementsTable.$convertermeasurementDate.toSql(
+          measurementDate.value,
+        ),
+      );
+    }
+    if (bodyPart.present) {
+      map['body_part'] = Variable<String>(bodyPart.value);
+    }
+    if (lengthMm.present) {
+      map['length_mm'] = Variable<int>(lengthMm.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CircumferenceMeasurementsCompanion(')
+          ..write('measurementDate: $measurementDate, ')
+          ..write('bodyPart: $bodyPart, ')
+          ..write('lengthMm: $lengthMm, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProgressPhotosTable extends ProgressPhotos
+    with TableInfo<$ProgressPhotosTable, ProgressPhotoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProgressPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> photoDate =
+      GeneratedColumn<String>(
+        'photo_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($ProgressPhotosTable.$converterphotoDate);
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _imageMeta = const VerificationMeta('image');
+  @override
+  late final GeneratedColumn<Uint8List> image = GeneratedColumn<Uint8List>(
+    'image',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    photoDate,
+    position,
+    image,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'progress_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProgressPhotoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('image')) {
+      context.handle(
+        _imageMeta,
+        image.isAcceptableOrUnknown(data['image']!, _imageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_imageMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProgressPhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProgressPhotoRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      photoDate: $ProgressPhotosTable.$converterphotoDate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}photo_date'],
+        )!,
+      ),
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      image: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}image'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ProgressPhotosTable createAlias(String alias) {
+    return $ProgressPhotosTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $converterphotoDate =
+      const CalendarDateConverter();
+}
+
+class ProgressPhotoRow extends DataClass
+    implements Insertable<ProgressPhotoRow> {
+  /// A UUID.
+  final String id;
+
+  /// The day the photo belongs to.
+  final DateTime photoDate;
+
+  /// The place among the photos of that day, from 0.
+  final int position;
+
+  /// The picture, usually a JPEG.
+  final Uint8List image;
+  final DateTime updatedAt;
+  const ProgressPhotoRow({
+    required this.id,
+    required this.photoDate,
+    required this.position,
+    required this.image,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['photo_date'] = Variable<String>(
+        $ProgressPhotosTable.$converterphotoDate.toSql(photoDate),
+      );
+    }
+    map['position'] = Variable<int>(position);
+    map['image'] = Variable<Uint8List>(image);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ProgressPhotosCompanion toCompanion(bool nullToAbsent) {
+    return ProgressPhotosCompanion(
+      id: Value(id),
+      photoDate: Value(photoDate),
+      position: Value(position),
+      image: Value(image),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ProgressPhotoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProgressPhotoRow(
+      id: serializer.fromJson<String>(json['id']),
+      photoDate: serializer.fromJson<DateTime>(json['photoDate']),
+      position: serializer.fromJson<int>(json['position']),
+      image: serializer.fromJson<Uint8List>(json['image']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'photoDate': serializer.toJson<DateTime>(photoDate),
+      'position': serializer.toJson<int>(position),
+      'image': serializer.toJson<Uint8List>(image),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ProgressPhotoRow copyWith({
+    String? id,
+    DateTime? photoDate,
+    int? position,
+    Uint8List? image,
+    DateTime? updatedAt,
+  }) => ProgressPhotoRow(
+    id: id ?? this.id,
+    photoDate: photoDate ?? this.photoDate,
+    position: position ?? this.position,
+    image: image ?? this.image,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ProgressPhotoRow copyWithCompanion(ProgressPhotosCompanion data) {
+    return ProgressPhotoRow(
+      id: data.id.present ? data.id.value : this.id,
+      photoDate: data.photoDate.present ? data.photoDate.value : this.photoDate,
+      position: data.position.present ? data.position.value : this.position,
+      image: data.image.present ? data.image.value : this.image,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressPhotoRow(')
+          ..write('id: $id, ')
+          ..write('photoDate: $photoDate, ')
+          ..write('position: $position, ')
+          ..write('image: $image, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    photoDate,
+    position,
+    $driftBlobEquality.hash(image),
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProgressPhotoRow &&
+          other.id == this.id &&
+          other.photoDate == this.photoDate &&
+          other.position == this.position &&
+          $driftBlobEquality.equals(other.image, this.image) &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ProgressPhotosCompanion extends UpdateCompanion<ProgressPhotoRow> {
+  final Value<String> id;
+  final Value<DateTime> photoDate;
+  final Value<int> position;
+  final Value<Uint8List> image;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ProgressPhotosCompanion({
+    this.id = const Value.absent(),
+    this.photoDate = const Value.absent(),
+    this.position = const Value.absent(),
+    this.image = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProgressPhotosCompanion.insert({
+    required String id,
+    required DateTime photoDate,
+    required int position,
+    required Uint8List image,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       photoDate = Value(photoDate),
+       position = Value(position),
+       image = Value(image);
+  static Insertable<ProgressPhotoRow> custom({
+    Expression<String>? id,
+    Expression<String>? photoDate,
+    Expression<int>? position,
+    Expression<Uint8List>? image,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (photoDate != null) 'photo_date': photoDate,
+      if (position != null) 'position': position,
+      if (image != null) 'image': image,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProgressPhotosCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? photoDate,
+    Value<int>? position,
+    Value<Uint8List>? image,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ProgressPhotosCompanion(
+      id: id ?? this.id,
+      photoDate: photoDate ?? this.photoDate,
+      position: position ?? this.position,
+      image: image ?? this.image,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (photoDate.present) {
+      map['photo_date'] = Variable<String>(
+        $ProgressPhotosTable.$converterphotoDate.toSql(photoDate.value),
+      );
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (image.present) {
+      map['image'] = Variable<Uint8List>(image.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('photoDate: $photoDate, ')
+          ..write('position: $position, ')
+          ..write('image: $image, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5742,6 +7811,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $NutritionIntakesTable nutritionIntakes = $NutritionIntakesTable(
     this,
   );
+  late final $KpiSettingsTable kpiSettings = $KpiSettingsTable(this);
+  late final $WeightMeasurementsTable weightMeasurements =
+      $WeightMeasurementsTable(this);
+  late final $CircumferenceMeasurementsTable circumferenceMeasurements =
+      $CircumferenceMeasurementsTable(this);
+  late final $ProgressPhotosTable progressPhotos = $ProgressPhotosTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5761,6 +7836,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     supplementIntakes,
     waterIntakes,
     nutritionIntakes,
+    kpiSettings,
+    weightMeasurements,
+    circumferenceMeasurements,
+    progressPhotos,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -10263,6 +12342,1091 @@ typedef $$NutritionIntakesTableProcessedTableManager =
       NutritionIntakeRow,
       PrefetchHooks Function()
     >;
+typedef $$KpiSettingsTableCreateCompanionBuilder =
+    KpiSettingsCompanion Function({
+      Value<int> id,
+      Value<DateTime?> planStartDate,
+      required int steadyWeightGrams,
+      required int slightLossGrams,
+      required int weightPeriodWeeks,
+      required int weighDays,
+      required int waistPeriodWeeks,
+      required int waistLossMinMm,
+      required int waistLossMaxMm,
+      required int waistEveryDays,
+      required int circumferenceGainMinMm,
+      required int circumferenceGainMaxMm,
+      required int circumferencePeriodWeeks,
+      required int circumferenceEveryDays,
+      required bool showPreviousPhotos,
+      required int photosEveryDays,
+      Value<DateTime> updatedAt,
+    });
+typedef $$KpiSettingsTableUpdateCompanionBuilder =
+    KpiSettingsCompanion Function({
+      Value<int> id,
+      Value<DateTime?> planStartDate,
+      Value<int> steadyWeightGrams,
+      Value<int> slightLossGrams,
+      Value<int> weightPeriodWeeks,
+      Value<int> weighDays,
+      Value<int> waistPeriodWeeks,
+      Value<int> waistLossMinMm,
+      Value<int> waistLossMaxMm,
+      Value<int> waistEveryDays,
+      Value<int> circumferenceGainMinMm,
+      Value<int> circumferenceGainMaxMm,
+      Value<int> circumferencePeriodWeeks,
+      Value<int> circumferenceEveryDays,
+      Value<bool> showPreviousPhotos,
+      Value<int> photosEveryDays,
+      Value<DateTime> updatedAt,
+    });
+
+class $$KpiSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $KpiSettingsTable> {
+  $$KpiSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String>
+  get planStartDate => $composableBuilder(
+    column: $table.planStartDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get steadyWeightGrams => $composableBuilder(
+    column: $table.steadyWeightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get slightLossGrams => $composableBuilder(
+    column: $table.slightLossGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weightPeriodWeeks => $composableBuilder(
+    column: $table.weightPeriodWeeks,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weighDays => $composableBuilder(
+    column: $table.weighDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get waistPeriodWeeks => $composableBuilder(
+    column: $table.waistPeriodWeeks,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get waistLossMinMm => $composableBuilder(
+    column: $table.waistLossMinMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get waistLossMaxMm => $composableBuilder(
+    column: $table.waistLossMaxMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get waistEveryDays => $composableBuilder(
+    column: $table.waistEveryDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get circumferenceGainMinMm => $composableBuilder(
+    column: $table.circumferenceGainMinMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get circumferenceGainMaxMm => $composableBuilder(
+    column: $table.circumferenceGainMaxMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get circumferencePeriodWeeks => $composableBuilder(
+    column: $table.circumferencePeriodWeeks,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get circumferenceEveryDays => $composableBuilder(
+    column: $table.circumferenceEveryDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get showPreviousPhotos => $composableBuilder(
+    column: $table.showPreviousPhotos,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get photosEveryDays => $composableBuilder(
+    column: $table.photosEveryDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$KpiSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $KpiSettingsTable> {
+  $$KpiSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get planStartDate => $composableBuilder(
+    column: $table.planStartDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get steadyWeightGrams => $composableBuilder(
+    column: $table.steadyWeightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get slightLossGrams => $composableBuilder(
+    column: $table.slightLossGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weightPeriodWeeks => $composableBuilder(
+    column: $table.weightPeriodWeeks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weighDays => $composableBuilder(
+    column: $table.weighDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get waistPeriodWeeks => $composableBuilder(
+    column: $table.waistPeriodWeeks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get waistLossMinMm => $composableBuilder(
+    column: $table.waistLossMinMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get waistLossMaxMm => $composableBuilder(
+    column: $table.waistLossMaxMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get waistEveryDays => $composableBuilder(
+    column: $table.waistEveryDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get circumferenceGainMinMm => $composableBuilder(
+    column: $table.circumferenceGainMinMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get circumferenceGainMaxMm => $composableBuilder(
+    column: $table.circumferenceGainMaxMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get circumferencePeriodWeeks => $composableBuilder(
+    column: $table.circumferencePeriodWeeks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get circumferenceEveryDays => $composableBuilder(
+    column: $table.circumferenceEveryDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get showPreviousPhotos => $composableBuilder(
+    column: $table.showPreviousPhotos,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get photosEveryDays => $composableBuilder(
+    column: $table.photosEveryDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$KpiSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $KpiSettingsTable> {
+  $$KpiSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get planStartDate =>
+      $composableBuilder(
+        column: $table.planStartDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get steadyWeightGrams => $composableBuilder(
+    column: $table.steadyWeightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get slightLossGrams => $composableBuilder(
+    column: $table.slightLossGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weightPeriodWeeks => $composableBuilder(
+    column: $table.weightPeriodWeeks,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weighDays =>
+      $composableBuilder(column: $table.weighDays, builder: (column) => column);
+
+  GeneratedColumn<int> get waistPeriodWeeks => $composableBuilder(
+    column: $table.waistPeriodWeeks,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get waistLossMinMm => $composableBuilder(
+    column: $table.waistLossMinMm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get waistLossMaxMm => $composableBuilder(
+    column: $table.waistLossMaxMm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get waistEveryDays => $composableBuilder(
+    column: $table.waistEveryDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get circumferenceGainMinMm => $composableBuilder(
+    column: $table.circumferenceGainMinMm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get circumferenceGainMaxMm => $composableBuilder(
+    column: $table.circumferenceGainMaxMm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get circumferencePeriodWeeks => $composableBuilder(
+    column: $table.circumferencePeriodWeeks,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get circumferenceEveryDays => $composableBuilder(
+    column: $table.circumferenceEveryDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get showPreviousPhotos => $composableBuilder(
+    column: $table.showPreviousPhotos,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get photosEveryDays => $composableBuilder(
+    column: $table.photosEveryDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$KpiSettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $KpiSettingsTable,
+          KpiSettingsRow,
+          $$KpiSettingsTableFilterComposer,
+          $$KpiSettingsTableOrderingComposer,
+          $$KpiSettingsTableAnnotationComposer,
+          $$KpiSettingsTableCreateCompanionBuilder,
+          $$KpiSettingsTableUpdateCompanionBuilder,
+          (
+            KpiSettingsRow,
+            BaseReferences<_$AppDatabase, $KpiSettingsTable, KpiSettingsRow>,
+          ),
+          KpiSettingsRow,
+          PrefetchHooks Function()
+        > {
+  $$KpiSettingsTableTableManager(_$AppDatabase db, $KpiSettingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KpiSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KpiSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KpiSettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime?> planStartDate = const Value.absent(),
+                Value<int> steadyWeightGrams = const Value.absent(),
+                Value<int> slightLossGrams = const Value.absent(),
+                Value<int> weightPeriodWeeks = const Value.absent(),
+                Value<int> weighDays = const Value.absent(),
+                Value<int> waistPeriodWeeks = const Value.absent(),
+                Value<int> waistLossMinMm = const Value.absent(),
+                Value<int> waistLossMaxMm = const Value.absent(),
+                Value<int> waistEveryDays = const Value.absent(),
+                Value<int> circumferenceGainMinMm = const Value.absent(),
+                Value<int> circumferenceGainMaxMm = const Value.absent(),
+                Value<int> circumferencePeriodWeeks = const Value.absent(),
+                Value<int> circumferenceEveryDays = const Value.absent(),
+                Value<bool> showPreviousPhotos = const Value.absent(),
+                Value<int> photosEveryDays = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => KpiSettingsCompanion(
+                id: id,
+                planStartDate: planStartDate,
+                steadyWeightGrams: steadyWeightGrams,
+                slightLossGrams: slightLossGrams,
+                weightPeriodWeeks: weightPeriodWeeks,
+                weighDays: weighDays,
+                waistPeriodWeeks: waistPeriodWeeks,
+                waistLossMinMm: waistLossMinMm,
+                waistLossMaxMm: waistLossMaxMm,
+                waistEveryDays: waistEveryDays,
+                circumferenceGainMinMm: circumferenceGainMinMm,
+                circumferenceGainMaxMm: circumferenceGainMaxMm,
+                circumferencePeriodWeeks: circumferencePeriodWeeks,
+                circumferenceEveryDays: circumferenceEveryDays,
+                showPreviousPhotos: showPreviousPhotos,
+                photosEveryDays: photosEveryDays,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime?> planStartDate = const Value.absent(),
+                required int steadyWeightGrams,
+                required int slightLossGrams,
+                required int weightPeriodWeeks,
+                required int weighDays,
+                required int waistPeriodWeeks,
+                required int waistLossMinMm,
+                required int waistLossMaxMm,
+                required int waistEveryDays,
+                required int circumferenceGainMinMm,
+                required int circumferenceGainMaxMm,
+                required int circumferencePeriodWeeks,
+                required int circumferenceEveryDays,
+                required bool showPreviousPhotos,
+                required int photosEveryDays,
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => KpiSettingsCompanion.insert(
+                id: id,
+                planStartDate: planStartDate,
+                steadyWeightGrams: steadyWeightGrams,
+                slightLossGrams: slightLossGrams,
+                weightPeriodWeeks: weightPeriodWeeks,
+                weighDays: weighDays,
+                waistPeriodWeeks: waistPeriodWeeks,
+                waistLossMinMm: waistLossMinMm,
+                waistLossMaxMm: waistLossMaxMm,
+                waistEveryDays: waistEveryDays,
+                circumferenceGainMinMm: circumferenceGainMinMm,
+                circumferenceGainMaxMm: circumferenceGainMaxMm,
+                circumferencePeriodWeeks: circumferencePeriodWeeks,
+                circumferenceEveryDays: circumferenceEveryDays,
+                showPreviousPhotos: showPreviousPhotos,
+                photosEveryDays: photosEveryDays,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KpiSettingsTable, KpiSettingsRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $KpiSettingsTable,
+                    KpiSettingsRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$KpiSettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $KpiSettingsTable,
+      KpiSettingsRow,
+      $$KpiSettingsTableFilterComposer,
+      $$KpiSettingsTableOrderingComposer,
+      $$KpiSettingsTableAnnotationComposer,
+      $$KpiSettingsTableCreateCompanionBuilder,
+      $$KpiSettingsTableUpdateCompanionBuilder,
+      (
+        KpiSettingsRow,
+        BaseReferences<_$AppDatabase, $KpiSettingsTable, KpiSettingsRow>,
+      ),
+      KpiSettingsRow,
+      PrefetchHooks Function()
+    >;
+typedef $$WeightMeasurementsTableCreateCompanionBuilder =
+    WeightMeasurementsCompanion Function({
+      required DateTime measurementDate,
+      required int weightGrams,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$WeightMeasurementsTableUpdateCompanionBuilder =
+    WeightMeasurementsCompanion Function({
+      Value<DateTime> measurementDate,
+      Value<int> weightGrams,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$WeightMeasurementsTableFilterComposer
+    extends Composer<_$AppDatabase, $WeightMeasurementsTable> {
+  $$WeightMeasurementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String>
+  get measurementDate => $composableBuilder(
+    column: $table.measurementDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WeightMeasurementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WeightMeasurementsTable> {
+  $$WeightMeasurementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get measurementDate => $composableBuilder(
+    column: $table.measurementDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WeightMeasurementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WeightMeasurementsTable> {
+  $$WeightMeasurementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<DateTime, String> get measurementDate =>
+      $composableBuilder(
+        column: $table.measurementDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$WeightMeasurementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WeightMeasurementsTable,
+          WeightMeasurementRow,
+          $$WeightMeasurementsTableFilterComposer,
+          $$WeightMeasurementsTableOrderingComposer,
+          $$WeightMeasurementsTableAnnotationComposer,
+          $$WeightMeasurementsTableCreateCompanionBuilder,
+          $$WeightMeasurementsTableUpdateCompanionBuilder,
+          (
+            WeightMeasurementRow,
+            BaseReferences<
+              _$AppDatabase,
+              $WeightMeasurementsTable,
+              WeightMeasurementRow
+            >,
+          ),
+          WeightMeasurementRow,
+          PrefetchHooks Function()
+        > {
+  $$WeightMeasurementsTableTableManager(
+    _$AppDatabase db,
+    $WeightMeasurementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WeightMeasurementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WeightMeasurementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WeightMeasurementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> measurementDate = const Value.absent(),
+                Value<int> weightGrams = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WeightMeasurementsCompanion(
+                measurementDate: measurementDate,
+                weightGrams: weightGrams,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required DateTime measurementDate,
+                required int weightGrams,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WeightMeasurementsCompanion.insert(
+                measurementDate: measurementDate,
+                weightGrams: weightGrams,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WeightMeasurementsTable, WeightMeasurementRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WeightMeasurementsTable,
+                    WeightMeasurementRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WeightMeasurementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WeightMeasurementsTable,
+      WeightMeasurementRow,
+      $$WeightMeasurementsTableFilterComposer,
+      $$WeightMeasurementsTableOrderingComposer,
+      $$WeightMeasurementsTableAnnotationComposer,
+      $$WeightMeasurementsTableCreateCompanionBuilder,
+      $$WeightMeasurementsTableUpdateCompanionBuilder,
+      (
+        WeightMeasurementRow,
+        BaseReferences<
+          _$AppDatabase,
+          $WeightMeasurementsTable,
+          WeightMeasurementRow
+        >,
+      ),
+      WeightMeasurementRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CircumferenceMeasurementsTableCreateCompanionBuilder =
+    CircumferenceMeasurementsCompanion Function({
+      required DateTime measurementDate,
+      required String bodyPart,
+      required int lengthMm,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$CircumferenceMeasurementsTableUpdateCompanionBuilder =
+    CircumferenceMeasurementsCompanion Function({
+      Value<DateTime> measurementDate,
+      Value<String> bodyPart,
+      Value<int> lengthMm,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$CircumferenceMeasurementsTableFilterComposer
+    extends Composer<_$AppDatabase, $CircumferenceMeasurementsTable> {
+  $$CircumferenceMeasurementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String>
+  get measurementDate => $composableBuilder(
+    column: $table.measurementDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get bodyPart => $composableBuilder(
+    column: $table.bodyPart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lengthMm => $composableBuilder(
+    column: $table.lengthMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CircumferenceMeasurementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CircumferenceMeasurementsTable> {
+  $$CircumferenceMeasurementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get measurementDate => $composableBuilder(
+    column: $table.measurementDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bodyPart => $composableBuilder(
+    column: $table.bodyPart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lengthMm => $composableBuilder(
+    column: $table.lengthMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CircumferenceMeasurementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CircumferenceMeasurementsTable> {
+  $$CircumferenceMeasurementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<DateTime, String> get measurementDate =>
+      $composableBuilder(
+        column: $table.measurementDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get bodyPart =>
+      $composableBuilder(column: $table.bodyPart, builder: (column) => column);
+
+  GeneratedColumn<int> get lengthMm =>
+      $composableBuilder(column: $table.lengthMm, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$CircumferenceMeasurementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CircumferenceMeasurementsTable,
+          CircumferenceMeasurementRow,
+          $$CircumferenceMeasurementsTableFilterComposer,
+          $$CircumferenceMeasurementsTableOrderingComposer,
+          $$CircumferenceMeasurementsTableAnnotationComposer,
+          $$CircumferenceMeasurementsTableCreateCompanionBuilder,
+          $$CircumferenceMeasurementsTableUpdateCompanionBuilder,
+          (
+            CircumferenceMeasurementRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CircumferenceMeasurementsTable,
+              CircumferenceMeasurementRow
+            >,
+          ),
+          CircumferenceMeasurementRow,
+          PrefetchHooks Function()
+        > {
+  $$CircumferenceMeasurementsTableTableManager(
+    _$AppDatabase db,
+    $CircumferenceMeasurementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CircumferenceMeasurementsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$CircumferenceMeasurementsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$CircumferenceMeasurementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> measurementDate = const Value.absent(),
+                Value<String> bodyPart = const Value.absent(),
+                Value<int> lengthMm = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CircumferenceMeasurementsCompanion(
+                measurementDate: measurementDate,
+                bodyPart: bodyPart,
+                lengthMm: lengthMm,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required DateTime measurementDate,
+                required String bodyPart,
+                required int lengthMm,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CircumferenceMeasurementsCompanion.insert(
+                measurementDate: measurementDate,
+                bodyPart: bodyPart,
+                lengthMm: lengthMm,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $CircumferenceMeasurementsTable,
+                    CircumferenceMeasurementRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CircumferenceMeasurementsTable,
+                    CircumferenceMeasurementRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CircumferenceMeasurementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CircumferenceMeasurementsTable,
+      CircumferenceMeasurementRow,
+      $$CircumferenceMeasurementsTableFilterComposer,
+      $$CircumferenceMeasurementsTableOrderingComposer,
+      $$CircumferenceMeasurementsTableAnnotationComposer,
+      $$CircumferenceMeasurementsTableCreateCompanionBuilder,
+      $$CircumferenceMeasurementsTableUpdateCompanionBuilder,
+      (
+        CircumferenceMeasurementRow,
+        BaseReferences<
+          _$AppDatabase,
+          $CircumferenceMeasurementsTable,
+          CircumferenceMeasurementRow
+        >,
+      ),
+      CircumferenceMeasurementRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ProgressPhotosTableCreateCompanionBuilder =
+    ProgressPhotosCompanion Function({
+      required String id,
+      required DateTime photoDate,
+      required int position,
+      required Uint8List image,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ProgressPhotosTableUpdateCompanionBuilder =
+    ProgressPhotosCompanion Function({
+      Value<String> id,
+      Value<DateTime> photoDate,
+      Value<int> position,
+      Value<Uint8List> image,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$ProgressPhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get photoDate =>
+      $composableBuilder(
+        column: $table.photoDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get image => $composableBuilder(
+    column: $table.image,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProgressPhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoDate => $composableBuilder(
+    column: $table.photoDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get image => $composableBuilder(
+    column: $table.image,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProgressPhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get photoDate =>
+      $composableBuilder(column: $table.photoDate, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get image =>
+      $composableBuilder(column: $table.image, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$ProgressPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProgressPhotosTable,
+          ProgressPhotoRow,
+          $$ProgressPhotosTableFilterComposer,
+          $$ProgressPhotosTableOrderingComposer,
+          $$ProgressPhotosTableAnnotationComposer,
+          $$ProgressPhotosTableCreateCompanionBuilder,
+          $$ProgressPhotosTableUpdateCompanionBuilder,
+          (
+            ProgressPhotoRow,
+            BaseReferences<
+              _$AppDatabase,
+              $ProgressPhotosTable,
+              ProgressPhotoRow
+            >,
+          ),
+          ProgressPhotoRow,
+          PrefetchHooks Function()
+        > {
+  $$ProgressPhotosTableTableManager(
+    _$AppDatabase db,
+    $ProgressPhotosTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProgressPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProgressPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProgressPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> photoDate = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<Uint8List> image = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressPhotosCompanion(
+                id: id,
+                photoDate: photoDate,
+                position: position,
+                image: image,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime photoDate,
+                required int position,
+                required Uint8List image,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressPhotosCompanion.insert(
+                id: id,
+                photoDate: photoDate,
+                position: position,
+                image: image,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProgressPhotosTable, ProgressPhotoRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProgressPhotosTable,
+                    ProgressPhotoRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProgressPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProgressPhotosTable,
+      ProgressPhotoRow,
+      $$ProgressPhotosTableFilterComposer,
+      $$ProgressPhotosTableOrderingComposer,
+      $$ProgressPhotosTableAnnotationComposer,
+      $$ProgressPhotosTableCreateCompanionBuilder,
+      $$ProgressPhotosTableUpdateCompanionBuilder,
+      (
+        ProgressPhotoRow,
+        BaseReferences<_$AppDatabase, $ProgressPhotosTable, ProgressPhotoRow>,
+      ),
+      ProgressPhotoRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10298,4 +13462,15 @@ class $AppDatabaseManager {
       $$WaterIntakesTableTableManager(_db, _db.waterIntakes);
   $$NutritionIntakesTableTableManager get nutritionIntakes =>
       $$NutritionIntakesTableTableManager(_db, _db.nutritionIntakes);
+  $$KpiSettingsTableTableManager get kpiSettings =>
+      $$KpiSettingsTableTableManager(_db, _db.kpiSettings);
+  $$WeightMeasurementsTableTableManager get weightMeasurements =>
+      $$WeightMeasurementsTableTableManager(_db, _db.weightMeasurements);
+  $$CircumferenceMeasurementsTableTableManager get circumferenceMeasurements =>
+      $$CircumferenceMeasurementsTableTableManager(
+        _db,
+        _db.circumferenceMeasurements,
+      );
+  $$ProgressPhotosTableTableManager get progressPhotos =>
+      $$ProgressPhotosTableTableManager(_db, _db.progressPhotos);
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_force_mockup/app/day_areas.dart';
@@ -6,7 +7,7 @@ import 'package:health_force_mockup/dev/sample_data.dart';
 import 'package:health_force_mockup/shared/database/app_database_provider.dart';
 import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
 import 'package:health_force_mockup/shared/logging/app_log.dart';
-import 'package:talker_riverpod_logger/talker_riverpod_logger.dart';
+import 'package:health_force_mockup/shared/logging/app_provider_observer.dart';
 
 /// Prepares what the app needs before the first frame and starts the UI.
 Future<void> bootstrap() async {
@@ -14,15 +15,11 @@ Future<void> bootstrap() async {
   appLog.info('Application started');
 
   final container = ProviderContainer(
-    observers: [
-      TalkerRiverpodObserver(
-        talker: appLog,
-        settings: const TalkerRiverpodLoggerSettings(),
-      ),
-    ],
+    observers: const [AppProviderObserver()],
     overrides: [dayAreasProvider.overrideWithValue(appDayAreas)],
   );
-  await _writeSampleData(container);
+  // A developer's run only: a release build starts with what the user stored.
+  if (kDebugMode) await _writeSampleData(container);
 
   runApp(
     UncontrolledProviderScope(
@@ -32,8 +29,8 @@ Future<void> bootstrap() async {
   );
 }
 
-/// Development tool: the app cannot enter its data yet, so sample data stands
-/// in. The app starts even if it fails.
+/// Development tool: sample data to look at in a debug run. The app starts
+/// even if it fails.
 Future<void> _writeSampleData(ProviderContainer container) async {
   try {
     await writeSampleData(container.read(appDatabaseProvider));

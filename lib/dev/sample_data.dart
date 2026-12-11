@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:health_force_mockup/dev/sample_photos.dart';
 import 'package:health_force_mockup/shared/database/app_database.dart';
 import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
 import 'package:uuid/uuid.dart';
@@ -20,7 +21,122 @@ Future<void> writeSampleData(AppDatabase database) async {
   // Only with the sample plans written now: plans of the user's own get no
   // made-up results.
   if (exercises.isNotEmpty) await _writeSampleTrainings(database, exercises);
+  await _writeSampleMeasurements(database);
 }
+
+/// Six weeks of body measurements up to today, with the KPI plan started on
+/// their first day; unless the KPI settings were changed or anything was
+/// measured.
+///
+/// The weight comes every second day, the circumferences once a week, and
+/// two drawn body photos every second week.
+Future<void> _writeSampleMeasurements(AppDatabase database) async {
+  final settings = await database.select(database.kpiSettings).get();
+  final weights = await (database.select(
+    database.weightMeasurements,
+  )..limit(1)).get();
+  final circumferences = await (database.select(
+    database.circumferenceMeasurements,
+  )..limit(1)).get();
+  final photos =
+      await (database.selectOnly(database.progressPhotos)
+            ..addColumns([database.progressPhotos.id])
+            ..limit(1))
+          .get();
+  if (settings.isNotEmpty ||
+      weights.isNotEmpty ||
+      circumferences.isNotEmpty ||
+      photos.isNotEmpty) {
+    return;
+  }
+
+  final now = DateTime.now();
+  final start = DateTime(now.year, now.month, now.day - _samplePlanDays);
+  DateTime dayOf(int days) =>
+      DateTime(start.year, start.month, start.day + days);
+
+  await database.batch((batch) {
+    batch.insert(
+      database.kpiSettings,
+      // The rest as the settings are until the user changes them.
+      KpiSettingsCompanion.insert(
+        planStartDate: Value(start),
+        steadyWeightGrams: 500,
+        slightLossGrams: 1000,
+        weightPeriodWeeks: 4,
+        // Monday, Wednesday, Friday and Sunday; Monday is bit 0.
+        weighDays: 1 | 1 << 2 | 1 << 4 | 1 << 6,
+        waistPeriodWeeks: 4,
+        waistLossMinMm: 5,
+        waistLossMaxMm: 20,
+        waistEveryDays: 14,
+        circumferenceGainMinMm: 5,
+        circumferenceGainMaxMm: 10,
+        circumferencePeriodWeeks: 12,
+        circumferenceEveryDays: 28,
+        showPreviousPhotos: false,
+        photosEveryDays: 14,
+      ),
+    );
+    for (final (index, kg) in _sampleWeightsKg.indexed) {
+      batch.insert(
+        database.weightMeasurements,
+        WeightMeasurementsCompanion.insert(
+          measurementDate: dayOf(index * 2),
+          weightGrams: (kg * 1000).round(),
+        ),
+      );
+    }
+    for (final MapEntry(key: part, value: lengths)
+        in _sampleCircumferencesCm.entries) {
+      for (final (week, cm) in lengths.indexed) {
+        batch.insert(
+          database.circumferenceMeasurements,
+          CircumferenceMeasurementsCompanion.insert(
+            measurementDate: dayOf(week * 7),
+            bodyPart: part,
+            lengthMm: (cm * 10).round(),
+          ),
+        );
+      }
+    }
+    for (var days = 0; days <= _samplePlanDays; days += 14) {
+      for (final (position, image) in [
+        sampleFrontPhoto,
+        sampleSidePhoto,
+      ].indexed) {
+        batch.insert(
+          database.progressPhotos,
+          ProgressPhotosCompanion.insert(
+            id: const Uuid().v4(),
+            photoDate: dayOf(days),
+            position: position,
+            image: image,
+          ),
+        );
+      }
+    }
+  });
+}
+
+/// The sample KPI plan started this many days before today: today is the
+/// first day of its week 7.
+const _samplePlanDays = 42;
+
+/// The sample weigh-ins, every second day from the start of the plan.
+const _sampleWeightsKg = [
+  72.4, 72.2, 72.6, 72.1, 72.3, 72.0, 71.9, 72.1, 71.8, 71.7, 71.9, //
+  71.6, 71.5, 71.7, 71.6, 71.8, 71.4, 71.3, 71.5, 71.2, 71.1,
+];
+
+/// The sample circumferences of each body part, once a week from the start
+/// of the plan.
+const _sampleCircumferencesCm = {
+  'waist': [87.4, 86.6, 85.9, 84.9, 83.8, 82.7],
+  'arm': [31.5, 31.6, 31.4, 31.6, 31.5, 31.8],
+  'chest': [96.0, 95.8, 95.6, 95.5, 95.1, 94.7],
+  'thigh': [56.0, 55.8, 55.5, 55.1, 54.6, 54.0],
+};
 
 /// Six trainings done in the two weeks before this one, A and B in turn,
 /// with every set of [exercises] saved; unless any training was logged

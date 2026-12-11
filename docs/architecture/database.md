@@ -29,15 +29,15 @@ Wiersze Drifta nie wychodzą poza infrastrukturę: repozytorium zwraca encje.
 | Dane | Zapis | Przykład |
 |---|---|---|
 | Element listy | `id`: tekst, UUID tworzony w aplikacji | suplement, ćwiczenie |
-| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Snu i Jedzenia |
+| Tabela z jednym wierszem | `id`: liczba, zawsze 1 (`CHECK (id = 1)`) | profil, ustawienia Snu, Jedzenia i KPI |
 | Chwila w czasie | `DateTime` Drifta, sufiks `At` | `updatedAt` |
 | Data kalendarzowa | tekst `RRRR-MM-DD`, sufiks `Date`, przez `CalendarDateConverter` | `weekStartDate` |
 | Godzina dnia | minuty od północy, sufiks `MinuteOfDay` | 18:00 → `1080` |
 | Dzień tygodnia | liczba 1–7 jak `DateTime.weekday`, poniedziałek to 1 | `weekday` |
 | Zbiór dni tygodnia | maska bitów, poniedziałek to bit 0 | pn., śr., pt. → `0b10101` |
-| Ułamek | liczba całkowita w mniejszej jednostce, jednostka w nazwie | 0,5 kg → `toleranceGrams = 500` |
+| Ułamek | liczba całkowita w mniejszej jednostce, jednostka w nazwie | 0,5 kg → `toleranceGrams = 500`, 82,7 cm → `lengthMm = 827` |
 | Zamknięty zestaw wartości | nazwa wartości enuma (`textEnum`) | `'scoop'` |
-| Zdjęcie | `BlobColumn`, obraz zmniejszony przy wyborze | zdjęcie ćwiczenia |
+| Zdjęcie | `BlobColumn`, obraz zmniejszony przy wyborze | zdjęcie ćwiczenia, zdjęcie sylwetki |
 | Kolejność na liście | `position`: liczba | — |
 
 - UUID nie zderza się z rekordami z innego urządzenia przy synchronizacji.
@@ -75,6 +75,10 @@ z planu znikają z tabeli. Plan bez wiersza nie ma jeszcze partii mięśni ani
 ćwiczeń. Zdjęcia ćwiczeń (`exercise_photos`, najwyżej 6 na ćwiczenie)
 zapisujemy tak samo; zdjęcie podmienione na inne dostaje nowe `id`, więc raz
 wczytany obraz się nie zmienia.
+
+Start planu KPI (`planStartDate` w `kpi_settings`) jest pusty, dopóki
+użytkownik go nie ustawi. Od niego liczą się tygodnie planu i terminy
+podsumowań.
 
 ## Wpisy dnia
 
@@ -116,6 +120,13 @@ traci wiersz, a z nim serie. Ćwiczenie usunięte z planu zabiera swoje serie.
 „Poprzednie treningi” ćwiczenia to trzy ostatnie wcześniejsze treningi,
 w których zapisano choć jedną jego serię, bez względu na los treningu.
 
+Pomiary ciała zapisujemy z dniem pomiaru. Waga (`weight_measurements`) ma
+jeden wiersz na dzień, a obwody (`circumference_measurements`) jeden wiersz
+na dzień i część ciała (`waist`, `arm`, `chest`, `thigh`). Ponowny zapis
+w tym samym dniu nadpisuje wartość. Zdjęcia sylwetki (`progress_photos`) mają
+klucz UUID, datę dnia i kolejność w tym dniu: kolejne zdjęcia dnia dopisują
+się na końcu, a usunięcie zdjęcia usuwa jego wiersz.
+
 ## Migracje
 
 `AppDatabase.schemaVersion` to wersja schematu. Każda zmiana schematu
@@ -139,4 +150,5 @@ na `AppError` i logują go raz.
 
 `lib/dev/sample_data.dart` zapisuje dane przykładowe tam, gdzie nic jeszcze
 nie ma. Istniejących danych nie nadpisuje. Bootstrap wywołuje go przed
-startem UI.
+startem UI, tylko w buildzie debug (`kDebugMode`); wydanie startuje z tym,
+co zapisał użytkownik.

@@ -103,3 +103,7 @@ Przekazanie istniejącego błędu lub pokazanie komunikatu nie loguje go ponowni
 Nie logujemy walidacji i anulowania jako awarii.
 Logi nie zawierają danych zdrowotnych użytkownika, np. pomiarów,
 danych o śnie i zdjęć, ani haseł i tokenów.
+
+Obserwator Riverpoda loguje tylko typy stanów i błędów providerów, bez ich
+wartości. Zapis zdjęcia loguje jego `id`, rozmiar i początek skrótu SHA-256,
+nigdy sam obraz.

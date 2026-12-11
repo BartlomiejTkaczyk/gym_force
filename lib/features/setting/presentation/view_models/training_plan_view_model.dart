@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:health_force_mockup/core/changes/change_queue.dart';
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/setting/di/training_plan_repository_provider.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
@@ -8,12 +9,19 @@ import 'package:uuid/uuid.dart';
 
 part 'training_plan_view_model.g.dart';
 
-/// The training plan [id] and its changes. Each change is stored at once.
+/// The training plan [id] and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 @riverpod
 class TrainingPlanViewModel extends _$TrainingPlanViewModel {
+  late final _changes = ChangeQueue<TrainingPlan>(
+    show: (plan) {
+      if (ref.mounted) state = AsyncData(plan);
+    },
+  );
+
   @override
   Stream<TrainingPlan> build(TrainingPlanId id) =>
-      ref.watch(trainingPlanRepositoryProvider).watch(id);
+      ref.watch(trainingPlanRepositoryProvider).watch(id).map(_changes.read);
 
   Future<Result<void>> changeFocus(String focus) =>
       _change((plan) => plan.withFocus(focus));
@@ -76,28 +84,17 @@ class TrainingPlanViewModel extends _$TrainingPlanViewModel {
     );
   }
 
-  /// Shows the change at once, so quick taps and typing build on each other,
-  /// and stores it. If storing fails, the plan goes back to what it was.
-  ///
-  /// A change with [newImages] is shown only once stored, when the plan is
-  /// read again: a photo on screen always has its picture to read.
+  /// A change with [newImages] is shown only once stored: a photo on screen
+  /// always has its picture to read.
   Future<Result<void>> _change(
     TrainingPlan Function(TrainingPlan plan) change, {
     Map<String, Uint8List> newImages = const {},
-  }) async {
-    final current = state.value;
-    // Nothing to change before the plan is read.
-    if (current == null) return const Ok(null);
-
-    final changed = change(current);
-    final waitForStore = newImages.isNotEmpty;
-    if (!waitForStore) state = AsyncData(changed);
-    final result = await ref
-        .read(trainingPlanRepositoryProvider)
-        .save(changed, newImages: newImages);
-    if (result is Err<void> && !waitForStore && ref.mounted) {
-      state = AsyncData(current);
-    }
-    return result;
+  }) {
+    final repository = ref.read(trainingPlanRepositoryProvider);
+    return _changes.add(
+      change,
+      store: (plan) => repository.save(plan, newImages: newImages),
+      showAtOnce: newImages.isEmpty,
+    );
   }
 }

@@ -5,6 +5,8 @@ import 'package:health_force_mockup/features/setting/domain/repositories/trainin
 import 'package:health_force_mockup/features/setting/infrastructure/mappers/training_plan_row_mapper.dart';
 import 'package:health_force_mockup/shared/database/app_database.dart';
 import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:health_force_mockup/shared/logging/image_fingerprint.dart';
 
 /// Keeps the training plans in the local database.
 class DriftTrainingPlanRepository implements TrainingPlanRepository {
@@ -67,8 +69,10 @@ class DriftTrainingPlanRepository implements TrainingPlanRepository {
   Future<Result<void>> save(
     TrainingPlan plan, {
     Map<String, Uint8List> newImages = const {},
-  }) => runDrift(
-    () => _database.transaction(() async {
+  }) => runDrift(() async {
+    final stored = <String, Uint8List>{};
+
+    await _database.transaction(() async {
       final now = DateTime.now();
       final exercises = _database.planExercises;
       final photos = _database.exercisePhotos;
@@ -104,6 +108,7 @@ class DriftTrainingPlanRepository implements TrainingPlanRepository {
           for (final (position, photo) in exercise.photos.indexed) {
             final image = newImages[photo.id];
             if (image != null) {
+              stored[photo.id] = image;
               batch.insert(
                 photos,
                 photo.toNewRow(
@@ -125,8 +130,13 @@ class DriftTrainingPlanRepository implements TrainingPlanRepository {
           }
         }
       });
-    }),
-  );
+    });
+
+    // The id and a fingerprint only: the picture stays out of the log.
+    for (final MapEntry(key: id, value: image) in stored.entries) {
+      appLog.info('Exercise photo stored: $id, ${imageFingerprint(image)}');
+    }
+  });
 
   @override
   Future<Result<Uint8List?>> readPhotoImage(String photoId) => runDrift(() {

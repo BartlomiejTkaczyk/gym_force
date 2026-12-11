@@ -9,18 +9,18 @@ part of 'day_supplements_view_model.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The supplements of [date] and which were taken. A change is shown at
-/// once and stored; if storing fails, it is taken back.
+/// once and stored in turn; see [ChangeQueue].
 
 @ProviderFor(DaySupplementsViewModel)
 final daySupplementsViewModelProvider = DaySupplementsViewModelFamily._();
 
 /// The supplements of [date] and which were taken. A change is shown at
-/// once and stored; if storing fails, it is taken back.
+/// once and stored in turn; see [ChangeQueue].
 final class DaySupplementsViewModelProvider
     extends
         $StreamNotifierProvider<DaySupplementsViewModel, List<DaySupplement>> {
   /// The supplements of [date] and which were taken. A change is shown at
-  /// once and stored; if storing fails, it is taken back.
+  /// once and stored in turn; see [ChangeQueue].
   DaySupplementsViewModelProvider._({
     required DaySupplementsViewModelFamily super.from,
     required DateTime super.argument,
@@ -59,10 +59,10 @@ final class DaySupplementsViewModelProvider
 }
 
 String _$daySupplementsViewModelHash() =>
-    r'b1069cbd9fdf402b0c6a237d599a1b73db5f005d';
+    r'28217b91ae6625f3d115f0a631a671187a1fae90';
 
 /// The supplements of [date] and which were taken. A change is shown at
-/// once and stored; if storing fails, it is taken back.
+/// once and stored in turn; see [ChangeQueue].
 
 final class DaySupplementsViewModelFamily extends $Family
     with
@@ -83,7 +83,7 @@ final class DaySupplementsViewModelFamily extends $Family
       );
 
   /// The supplements of [date] and which were taken. A change is shown at
-  /// once and stored; if storing fails, it is taken back.
+  /// once and stored in turn; see [ChangeQueue].
 
   DaySupplementsViewModelProvider call(DateTime date) =>
       DaySupplementsViewModelProvider._(argument: date, from: this);
@@ -93,7 +93,7 @@ final class DaySupplementsViewModelFamily extends $Family
 }
 
 /// The supplements of [date] and which were taken. A change is shown at
-/// once and stored; if storing fails, it is taken back.
+/// once and stored in turn; see [ChangeQueue].
 
 abstract class _$DaySupplementsViewModel
     extends $StreamNotifier<List<DaySupplement>> {

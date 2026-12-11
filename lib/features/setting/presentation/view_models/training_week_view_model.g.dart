@@ -9,17 +9,20 @@ part of 'training_week_view_model.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The training plan of the current week and its changes. Each change is
-/// stored at once; a new week starts with the plan of the last one.
+/// shown at once and stored in turn, see [ChangeQueue]; a new week starts
+/// with the plan of the last one.
 
 @ProviderFor(TrainingWeekViewModel)
 final trainingWeekViewModelProvider = TrainingWeekViewModelProvider._();
 
 /// The training plan of the current week and its changes. Each change is
-/// stored at once; a new week starts with the plan of the last one.
+/// shown at once and stored in turn, see [ChangeQueue]; a new week starts
+/// with the plan of the last one.
 final class TrainingWeekViewModelProvider
     extends $StreamNotifierProvider<TrainingWeekViewModel, TrainingWeek> {
   /// The training plan of the current week and its changes. Each change is
-  /// stored at once; a new week starts with the plan of the last one.
+  /// shown at once and stored in turn, see [ChangeQueue]; a new week starts
+  /// with the plan of the last one.
   TrainingWeekViewModelProvider._()
     : super(
         from: null,
@@ -40,10 +43,11 @@ final class TrainingWeekViewModelProvider
 }
 
 String _$trainingWeekViewModelHash() =>
-    r'6c561eb3697f9514d07ddf45fe1ed4bc8de7a066';
+    r'88cfe2a2cfa5a85561cd11570094a696f12988a1';
 
 /// The training plan of the current week and its changes. Each change is
-/// stored at once; a new week starts with the plan of the last one.
+/// shown at once and stored in turn, see [ChangeQueue]; a new week starts
+/// with the plan of the last one.
 
 abstract class _$TrainingWeekViewModel extends $StreamNotifier<TrainingWeek> {
   Stream<TrainingWeek> build();

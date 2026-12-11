@@ -11,8 +11,7 @@ import 'package:material_ui/material_ui.dart';
 /// The composition of Profile: the card with the user's name, the settings of
 /// each Area and the training plans.
 ///
-/// A settings row shows its summary once the settings are read. The rows
-/// whose screens do not exist yet show no value and open nothing.
+/// A settings row shows its summary once the settings are read.
 class ProfileLayout extends StatelessWidget {
   const ProfileLayout({
     super.key,
@@ -21,10 +20,12 @@ class ProfileLayout extends StatelessWidget {
     required this.sleepSummary,
     required this.foodSummary,
     required this.trainingSummary,
+    required this.kpiSummary,
     required this.planSummaries,
     required this.onSleepSettingsOpened,
     required this.onFoodSettingsOpened,
     required this.onTrainingSettingsOpened,
+    required this.onKpiSettingsOpened,
     required this.onPlanOpened,
     required this.onBack,
   });
@@ -43,11 +44,15 @@ class ProfileLayout extends StatelessWidget {
   /// read.
   final String? trainingSummary;
 
+  /// The KPI settings in one line; null until they are read.
+  final String? kpiSummary;
+
   /// Each plan in one line; a plan not read yet has no line.
   final Map<TrainingPlanId, String?> planSummaries;
   final VoidCallback onSleepSettingsOpened;
   final VoidCallback onFoodSettingsOpened;
   final VoidCallback onTrainingSettingsOpened;
+  final VoidCallback onKpiSettingsOpened;
   final ValueChanged<TrainingPlanId> onPlanOpened;
   final VoidCallback onBack;
 
@@ -99,13 +104,15 @@ class ProfileLayout extends StatelessWidget {
                     value: trainingSummary,
                     onTap: onTrainingSettingsOpened,
                   ),
-                  const LinkRow(
-                    icon: RowIcon(
+                  LinkRow(
+                    icon: const RowIcon(
                       icon: Icons.speed,
                       background: Color(0xFFC8DCD5),
                       foreground: Color(0xFF2E5148),
                     ),
                     label: 'KPI',
+                    value: kpiSummary,
+                    onTap: onKpiSettingsOpened,
                   ),
                 ],
               ),

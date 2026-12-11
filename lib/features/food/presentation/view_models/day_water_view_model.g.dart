@@ -8,18 +8,18 @@ part of 'day_water_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The water of [date]. A change is shown at once and stored; if storing
-/// fails, it is taken back.
+/// The water of [date]. A change is shown at once and stored in turn; see
+/// [ChangeQueue].
 
 @ProviderFor(DayWaterViewModel)
 final dayWaterViewModelProvider = DayWaterViewModelFamily._();
 
-/// The water of [date]. A change is shown at once and stored; if storing
-/// fails, it is taken back.
+/// The water of [date]. A change is shown at once and stored in turn; see
+/// [ChangeQueue].
 final class DayWaterViewModelProvider
     extends $StreamNotifierProvider<DayWaterViewModel, DayWater> {
-  /// The water of [date]. A change is shown at once and stored; if storing
-  /// fails, it is taken back.
+  /// The water of [date]. A change is shown at once and stored in turn; see
+  /// [ChangeQueue].
   DayWaterViewModelProvider._({
     required DayWaterViewModelFamily super.from,
     required DateTime super.argument,
@@ -56,10 +56,10 @@ final class DayWaterViewModelProvider
   }
 }
 
-String _$dayWaterViewModelHash() => r'6982f2fa6941600975b15283d92af93e4953e742';
+String _$dayWaterViewModelHash() => r'7c0278f74e57bc999c9297a3f2d8f8f4a251b564';
 
-/// The water of [date]. A change is shown at once and stored; if storing
-/// fails, it is taken back.
+/// The water of [date]. A change is shown at once and stored in turn; see
+/// [ChangeQueue].
 
 final class DayWaterViewModelFamily extends $Family
     with
@@ -79,8 +79,8 @@ final class DayWaterViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The water of [date]. A change is shown at once and stored; if storing
-  /// fails, it is taken back.
+  /// The water of [date]. A change is shown at once and stored in turn; see
+  /// [ChangeQueue].
 
   DayWaterViewModelProvider call(DateTime date) =>
       DayWaterViewModelProvider._(argument: date, from: this);
@@ -89,8 +89,8 @@ final class DayWaterViewModelFamily extends $Family
   String toString() => r'dayWaterViewModelProvider';
 }
 
-/// The water of [date]. A change is shown at once and stored; if storing
-/// fails, it is taken back.
+/// The water of [date]. A change is shown at once and stored in turn; see
+/// [ChangeQueue].
 
 abstract class _$DayWaterViewModel extends $StreamNotifier<DayWater> {
   late final _$args = ref.$arg as DateTime;

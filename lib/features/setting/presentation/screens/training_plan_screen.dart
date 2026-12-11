@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:health_force_mockup/core/result/result.dart';
 import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
@@ -50,15 +52,33 @@ class TrainingPlanScreen extends HookConsumerWidget {
       await store(viewModel.removeExercise(exercise.id));
     }
 
+    // The picked photos; none when cancelled, or when the gallery failed,
+    // which is said.
+    Future<List<Uint8List>> pick(int limit) async {
+      switch (await pickPhotos(limit: limit)) {
+        case Ok(value: final images):
+          return images;
+        case Err():
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Nie udało się wczytać zdjęć z galerii.'),
+              ),
+            );
+          }
+          return const [];
+      }
+    }
+
     Future<void> addPhotos(PlanExercise exercise) async {
       if (exercise.photosLeft < 1) return;
-      final images = await pickPhotos(limit: exercise.photosLeft);
+      final images = await pick(exercise.photosLeft);
       if (images.isEmpty) return;
       await store(viewModel.addPhotos(exercise.id, images));
     }
 
     Future<void> replacePhoto(String exerciseId, String photoId) async {
-      final images = await pickPhotos(limit: 1);
+      final images = await pick(1);
       if (images.isEmpty) return;
       await store(viewModel.replacePhoto(exerciseId, photoId, images.first));
     }

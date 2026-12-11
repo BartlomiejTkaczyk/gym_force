@@ -8,15 +8,18 @@ part of 'supplements_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The list of supplements and its changes. Each change is stored at once.
+/// The list of supplements and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 @ProviderFor(SupplementsViewModel)
 final supplementsViewModelProvider = SupplementsViewModelProvider._();
 
-/// The list of supplements and its changes. Each change is stored at once.
+/// The list of supplements and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 final class SupplementsViewModelProvider
     extends $StreamNotifierProvider<SupplementsViewModel, List<Supplement>> {
-  /// The list of supplements and its changes. Each change is stored at once.
+  /// The list of supplements and its changes. Each change is shown at once and
+  /// stored in turn; see [ChangeQueue].
   SupplementsViewModelProvider._()
     : super(
         from: null,
@@ -37,9 +40,10 @@ final class SupplementsViewModelProvider
 }
 
 String _$supplementsViewModelHash() =>
-    r'a0fe217f9bdd84e8c6bfd4b065d229d99f701164';
+    r'8dc3f0eb3547f5816ced75b39220016db96c0c81';
 
-/// The list of supplements and its changes. Each change is stored at once.
+/// The list of supplements and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 abstract class _$SupplementsViewModel
     extends $StreamNotifier<List<Supplement>> {

@@ -8,15 +8,18 @@ part of 'training_plan_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The training plan [id] and its changes. Each change is stored at once.
+/// The training plan [id] and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 @ProviderFor(TrainingPlanViewModel)
 final trainingPlanViewModelProvider = TrainingPlanViewModelFamily._();
 
-/// The training plan [id] and its changes. Each change is stored at once.
+/// The training plan [id] and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 final class TrainingPlanViewModelProvider
     extends $StreamNotifierProvider<TrainingPlanViewModel, TrainingPlan> {
-  /// The training plan [id] and its changes. Each change is stored at once.
+  /// The training plan [id] and its changes. Each change is shown at once and
+  /// stored in turn; see [ChangeQueue].
   TrainingPlanViewModelProvider._({
     required TrainingPlanViewModelFamily super.from,
     required TrainingPlanId super.argument,
@@ -54,9 +57,10 @@ final class TrainingPlanViewModelProvider
 }
 
 String _$trainingPlanViewModelHash() =>
-    r'ef4efa22e8e204422e28b7dfb6e498859bf5ee20';
+    r'287ce52dfa93d3613a0db9820d8db1cd3f4302a5';
 
-/// The training plan [id] and its changes. Each change is stored at once.
+/// The training plan [id] and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 final class TrainingPlanViewModelFamily extends $Family
     with
@@ -76,7 +80,8 @@ final class TrainingPlanViewModelFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The training plan [id] and its changes. Each change is stored at once.
+  /// The training plan [id] and its changes. Each change is shown at once and
+  /// stored in turn; see [ChangeQueue].
 
   TrainingPlanViewModelProvider call(TrainingPlanId id) =>
       TrainingPlanViewModelProvider._(argument: id, from: this);
@@ -85,7 +90,8 @@ final class TrainingPlanViewModelFamily extends $Family
   String toString() => r'trainingPlanViewModelProvider';
 }
 
-/// The training plan [id] and its changes. Each change is stored at once.
+/// The training plan [id] and its changes. Each change is shown at once and
+/// stored in turn; see [ChangeQueue].
 
 abstract class _$TrainingPlanViewModel extends $StreamNotifier<TrainingPlan> {
   late final _$args = ref.$arg as TrainingPlanId;

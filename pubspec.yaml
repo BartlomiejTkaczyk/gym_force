@@ -47,7 +47,8 @@ dependencies:
   shared_preferences: ^2.5.6
   talker: ^5.3.0
   talker_flutter: ^5.3.0
-  talker_riverpod_logger: ^5.3.0
+  # SHA-256 of a stored picture, logged in place of its bytes.
+  crypto: ^3.0.8
   image_picker: ^1.2.4
   url_launcher: ^6.3.3
 

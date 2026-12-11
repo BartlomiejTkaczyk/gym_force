@@ -1,0 +1,14 @@
+workflows:
+  ios-debug:
+    name: Gym Force iOS (unsigned debug)
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.47.5
+      xcode: latest
+    scripts:
+      - name: Install Flutter dependencies
+        script: flutter pub get --enforce-lockfile
+      - name: Build unsigned iOS app
+        script: flutter build ios --debug --no-codesign --no-pub
+    artifacts:
+      - build/ios/iphoneos/*.app

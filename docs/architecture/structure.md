@@ -189,6 +189,10 @@ Pebble obserwuje provider statusu. Akcja w Tile zapisuje dane przez
 ViewModel Area, a status przelicza się sam. Tile nie przekazuje zmian
 do Home przez callback.
 
+Dzień sprzed daty startu z profilu (`shared/profile/`) nie jest oceniany.
+Pebbles tego dnia mają status „nic do zrobienia”, a Home nie pyta Areas
+o ich status. Bez daty startu oceniany jest każdy dzień.
+
 Regułę statusu trzymamy w domenie Area, a jej provider
 w `presentation/providers/`.
 

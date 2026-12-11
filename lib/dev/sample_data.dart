@@ -7,12 +7,21 @@ import 'package:uuid/uuid.dart';
 /// Stores sample data where nothing is stored yet; existing data stays as it
 /// is. The app has no way to enter this data yet.
 Future<void> writeSampleData(AppDatabase database) async {
+  final lastMorning = _lastSampleMorning(DateTime.now());
   await database
       .into(database.userProfiles)
       .insert(
         UserProfilesCompanion.insert(
           firstName: 'Bartłomiej',
           lastName: 'Tkaczyk',
+          // The day the first sample night ends.
+          startDate: Value(
+            DateTime(
+              lastMorning.year,
+              lastMorning.month,
+              lastMorning.day - _sampleNights.first.$1,
+            ),
+          ),
         ),
         // The profile has one row; an existing one wins.
         mode: InsertMode.insertOrIgnore,
@@ -22,7 +31,59 @@ Future<void> writeSampleData(AppDatabase database) async {
   // made-up results.
   if (exercises.isNotEmpty) await _writeSampleTrainings(database, exercises);
   await _writeSampleMeasurements(database);
+  await _writeSampleNights(database, lastMorning);
 }
+
+/// The day the last sample night ends at 6:50: today, or yesterday when it is
+/// not 6:50 yet.
+DateTime _lastSampleMorning(DateTime now) {
+  final day = now.hour * 60 + now.minute < 410 ? now.day - 1 : now.day;
+  return DateTime(now.year, now.month, day);
+}
+
+/// The last seven nights, rated, and last night, not rated yet, unless any
+/// night is stored already. Last night ends on [lastMorning].
+Future<void> _writeSampleNights(
+  AppDatabase database,
+  DateTime lastMorning,
+) async {
+  final stored = await (database.select(database.nights)..limit(1)).get();
+  if (stored.isNotEmpty) return;
+
+  DateTime at(int daysAgo, int minutes) => DateTime(
+    lastMorning.year,
+    lastMorning.month,
+    lastMorning.day - daysAgo,
+  ).add(Duration(minutes: minutes));
+
+  await database.batch((batch) {
+    batch.insertAll(database.nights, [
+      for (final (daysAgo, asleep, woke, rating) in _sampleNights)
+        NightsCompanion.insert(
+          id: const Uuid().v4(),
+          // "Zaczynam sen" 15 minutes before falling asleep, the usual time
+          // to fall asleep.
+          markedAt: at(daysAgo, asleep - 15),
+          wokeAt: Value(at(daysAgo, woke)),
+          rating: Value(rating),
+        ),
+    ]);
+  });
+}
+
+/// Each night, oldest first: days before last night's morning, falling
+/// asleep and waking up as minutes from that morning's midnight (-10 is 23:50
+/// the evening before), and how it felt.
+const _sampleNights = [
+  (7, -10, 7 * 60 + 20, 'good'),
+  (6, 10, 8 * 60 + 25, 'good'),
+  (5, -25, 6 * 60 + 45, 'normal'),
+  (4, 40, 6 * 60 + 50, 'bad'),
+  (3, -40, 7 * 60, 'good'),
+  (2, -15, 6 * 60 + 55, 'normal'),
+  (1, 5, 7 * 60 + 10, 'good'),
+  (0, -30, 6 * 60 + 50, null),
+];
 
 /// Six weeks of body measurements up to today, with the KPI plan started on
 /// their first day; unless the KPI settings were changed or anything was

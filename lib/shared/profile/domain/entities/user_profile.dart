@@ -8,6 +8,10 @@ abstract class UserProfile with _$UserProfile {
   const factory UserProfile({
     required String firstName,
     required String lastName,
+
+    /// The day the user started working on themselves, at midnight; null
+    /// until it is set.
+    DateTime? startDate,
   }) = _UserProfile;
 
   const UserProfile._();
@@ -19,4 +23,11 @@ abstract class UserProfile with _$UserProfile {
       .map((name) => String.fromCharCode(name.runes.first))
       .join()
       .toUpperCase();
+
+  /// Whether [day] comes before [startDate]. Such a day is not rated: there
+  /// was nothing to do on it.
+  bool isBeforeStart(DateTime day) {
+    final start = startDate;
+    return start != null && day.isBefore(start);
+  }
 }

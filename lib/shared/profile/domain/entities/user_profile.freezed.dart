@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserProfile {
 
- String get firstName; String get lastName;
+ String get firstName; String get lastName;/// The day the user started working on themselves, at midnight; null
+/// until it is set.
+ DateTime? get startDate;
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +29,20 @@ $UserProfileCopyWith<UserProfile> get copyWith => _$UserProfileCopyWithImpl<User
 @override
 bool operator ==(Object other) {
   final _this = this as UserProfile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.startDate, _this.startDate) || other.startDate == _this.startDate));
 }
 
 
 @override
 int get hashCode {
   final _this = this as UserProfile;
-  return Object.hash(runtimeType,_this.firstName,_this.lastName);
+  return Object.hash(runtimeType,_this.firstName,_this.lastName,_this.startDate);
 }
 
 @override
 String toString() {
   final _this = this as UserProfile;
-  return 'UserProfile(firstName: ${_this.firstName}, lastName: ${_this.lastName})';
+  return 'UserProfile(firstName: ${_this.firstName}, lastName: ${_this.lastName}, startDate: ${_this.startDate})';
 }
 
 
@@ -51,7 +53,7 @@ abstract mixin class $UserProfileCopyWith<$Res>  {
   factory $UserProfileCopyWith(UserProfile value, $Res Function(UserProfile) _then) = _$UserProfileCopyWithImpl;
 @useResult
 $Res call({
- String firstName, String lastName
+ String firstName, String lastName, DateTime? startDate
 });
 
 
@@ -68,11 +70,12 @@ class _$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? lastName = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? lastName = null,Object? startDate = freezed,}) {
   return _then(UserProfile(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String,
+as String,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -157,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  String lastName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  String lastName,  DateTime? startDate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.firstName,_that.lastName);case _:
+return $default(_that.firstName,_that.lastName,_that.startDate);case _:
   return orElse();
 
 }
@@ -178,10 +181,10 @@ return $default(_that.firstName,_that.lastName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  String lastName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  String lastName,  DateTime? startDate)  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile():
-return $default(_that.firstName,_that.lastName);case _:
+return $default(_that.firstName,_that.lastName,_that.startDate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +201,10 @@ return $default(_that.firstName,_that.lastName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  String lastName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  String lastName,  DateTime? startDate)?  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.firstName,_that.lastName);case _:
+return $default(_that.firstName,_that.lastName,_that.startDate);case _:
   return null;
 
 }
@@ -213,11 +216,14 @@ return $default(_that.firstName,_that.lastName);case _:
 
 
 class _UserProfile extends UserProfile {
-  const _UserProfile({required this.firstName, required this.lastName}): super._();
+  const _UserProfile({required this.firstName, required this.lastName, this.startDate}): super._();
   
 
 @override final  String firstName;
 @override final  String lastName;
+/// The day the user started working on themselves, at midnight; null
+/// until it is set.
+@override final  DateTime? startDate;
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
@@ -229,18 +235,18 @@ _$UserProfileCopyWith<_UserProfile> get copyWith => __$UserProfileCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.startDate, startDate) || other.startDate == startDate));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,firstName,lastName);
+    return Object.hash(runtimeType,firstName,lastName,startDate);
 }
 
 @override
 String toString() {
-    return 'UserProfile(firstName: $firstName, lastName: $lastName)';
+    return 'UserProfile(firstName: $firstName, lastName: $lastName, startDate: $startDate)';
 }
 
 
@@ -251,7 +257,7 @@ abstract mixin class _$UserProfileCopyWith<$Res> implements $UserProfileCopyWith
   factory _$UserProfileCopyWith(_UserProfile value, $Res Function(_UserProfile) _then) = __$UserProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String firstName, String lastName
+ String firstName, String lastName, DateTime? startDate
 });
 
 
@@ -268,11 +274,12 @@ class __$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? lastName = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? lastName = null,Object? startDate = freezed,}) {
   return _then(_UserProfile(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String,
+as String,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

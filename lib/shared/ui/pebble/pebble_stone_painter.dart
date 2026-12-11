@@ -2,8 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_look.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_motion.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_motion.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 
 /// The shader that draws the stone of one Pebble; see `pebble_stone.frag`.
@@ -16,7 +16,7 @@ class PebbleStoneShader {
   /// The compiled program, shared by all Pebbles.
   static final Future<ui.FragmentProgram>
   program = ui.FragmentProgram.fromAsset(
-    'lib/features/home/presentation/screens/widgets/pebble/pebble_stone.frag',
+    'lib/shared/ui/pebble/pebble_stone.frag',
   );
 
   final ui.FragmentShader _shader;

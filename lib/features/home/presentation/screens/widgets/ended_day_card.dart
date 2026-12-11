@@ -12,11 +12,16 @@ class EndedDayCard extends StatelessWidget {
     super.key,
     required this.area,
     required this.date,
+    this.beforeStart = false,
     required this.onTodayOpened,
   });
 
   final DayArea area;
   final DateTime date;
+
+  /// Whether [date] comes before the user's start. The day was not rated:
+  /// the Pebble shows that there was nothing to do.
+  final bool beforeStart;
 
   /// Called when "Wróć do dziś" is tapped.
   final VoidCallback onTodayOpened;
@@ -28,7 +33,13 @@ class EndedDayCard extends StatelessWidget {
       children: [
         // The Area's name and status are just over the card.
         ExcludeSemantics(
-          child: Pebble(area: area, date: date, size: 88, frozen: true),
+          child: Pebble(
+            area: area,
+            date: date,
+            size: 88,
+            frozen: true,
+            beforeStart: beforeStart,
+          ),
         ),
         const SizedBox(height: 16),
         Text(

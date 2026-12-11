@@ -22,7 +22,8 @@ const _barRoom = 96.0;
 /// the Pebbles of all Areas, which switches between them.
 ///
 /// A day before [today] is over: its Pebbles are frozen, and instead of its
-/// Tiles an Area shows how the day ended.
+/// Tiles an Area shows how the day ended. A day before the user's start was
+/// not rated: its Pebbles show that there was nothing to do.
 class HomeLayout extends HookWidget {
   const HomeLayout({
     super.key,
@@ -62,6 +63,7 @@ class HomeLayout extends HookWidget {
   Widget build(BuildContext context) {
     final selectedArea = this.selectedArea;
     final isToday = DateUtils.isSameDay(selectedDate, today);
+    final beforeStart = profile?.isBeforeStart(selectedDate) ?? false;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     // The bar keeps off the edge of a screen that has no inset of its own.
     final bottomInset = math.max(MediaQuery.paddingOf(context).bottom, 20.0);
@@ -115,6 +117,7 @@ class HomeLayout extends HookWidget {
                     area: selectedArea,
                     date: selectedDate,
                     frozen: !isToday,
+                    beforeStart: beforeStart,
                   ),
                   const SizedBox(height: 12),
                   if (isToday)
@@ -123,6 +126,7 @@ class HomeLayout extends HookWidget {
                     EndedDayCard(
                       area: selectedArea,
                       date: selectedDate,
+                      beforeStart: beforeStart,
                       onTodayOpened: () => onDateSelected(today),
                     ),
                 ],
@@ -140,6 +144,7 @@ class HomeLayout extends HookWidget {
               selected: selectedArea,
               date: selectedDate,
               frozen: !isToday,
+              beforeStart: beforeStart,
               // A tap on the selected Area takes it back to its top.
               onAreaTapped: (area) => area == selectedArea
                   ? scrollToTop()

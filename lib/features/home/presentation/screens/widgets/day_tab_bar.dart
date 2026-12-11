@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_look.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
 import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
@@ -22,6 +22,7 @@ class DayTabBar extends StatelessWidget {
     required this.selected,
     required this.date,
     this.frozen = false,
+    this.beforeStart = false,
     required this.onAreaTapped,
   });
 
@@ -34,6 +35,10 @@ class DayTabBar extends StatelessWidget {
 
   /// Whether the day is over: its Pebbles stand still under ice.
   final bool frozen;
+
+  /// Whether [date] comes before the user's start. The day was not rated:
+  /// the Pebbles show that there was nothing to do.
+  final bool beforeStart;
 
   /// Called with the Area of the tab that was tapped, the selected one too.
   final ValueChanged<DayArea> onAreaTapped;
@@ -115,6 +120,7 @@ class DayTabBar extends StatelessWidget {
                               area: area,
                               date: date,
                               frozen: frozen,
+                              beforeStart: beforeStart,
                               selected: area == selected,
                               onTap: () => onAreaTapped(area),
                             ),
@@ -139,6 +145,7 @@ class _Tab extends ConsumerWidget {
     required this.area,
     required this.date,
     required this.frozen,
+    required this.beforeStart,
     required this.selected,
     required this.onTap,
   });
@@ -146,13 +153,16 @@ class _Tab extends ConsumerWidget {
   final DayArea area;
   final DateTime date;
   final bool frozen;
+  final bool beforeStart;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Null while the status is not known.
-    final status = ref.watch(area.statusProvider(date)).value;
+    final status = beforeStart
+        ? DayAreaStatus.none
+        : ref.watch(area.statusProvider(date)).value;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return Semantics(
@@ -179,7 +189,13 @@ class _Tab extends ConsumerWidget {
                   clipBehavior: Clip.none,
                   alignment: Alignment.center,
                   children: [
-                    Pebble(area: area, date: date, size: 36, frozen: frozen),
+                    Pebble(
+                      area: area,
+                      date: date,
+                      size: 36,
+                      frozen: frozen,
+                      beforeStart: beforeStart,
+                    ),
                     if (status != null)
                       Positioned(
                         right: -2,

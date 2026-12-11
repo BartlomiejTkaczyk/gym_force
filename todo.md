@@ -46,8 +46,9 @@ do `structure.md`.
   i `userProfileRepositoryProvider`
 - [x] `shared/database/tables/` — pierwsza tabela `user_profiles`; schemat
   w wersji 2 (`docs/architecture/database.md`)
-- [x] `shared/ui/` — `GlassCard`, `AppBackground`, `ScreenHeader`
-  i elementy ekranów ustawień (`settings/`)
+- [x] `shared/ui/` — `GlassCard`, `AppBackground`, `ScreenHeader`,
+  elementy ekranów ustawień (`settings/`) i kamień kamyka (`pebble/`,
+  używa go też przełącznik oceny nocy w Area Sen)
 
 ## `app/`
 
@@ -55,8 +56,7 @@ do `structure.md`.
 - [x] `app/bootstrap.dart` — `ProviderScope`, obserwator Riverpoda, przekazanie
   listy Areas (`structure.md`, „Dependency injection" i „Rejestracja Areas").
   Bazy nie otwiera: Drift robi to przy pierwszym użyciu providera.
-- [x] `app/day_areas.dart` — lista Areas w kolejności Pebbles; na razie
-  przykładowe Areas z `lib/dev/sample_day_areas.dart`
+- [x] `app/day_areas.dart` — lista Areas w kolejności Pebbles
 - [x] `app/health_force_app.dart` — `MaterialApp` z routerem
   (`structure.md`, tabela folderów)
 - [x] `app/routing/app_router.dart` i `routes.dart` — `/home` i `/home/<areaId>`
@@ -73,9 +73,9 @@ do `structure.md`.
   Tiles wybranego Area
 - [x] Widget `Pebble` — znacznik statusu Area
   (`naming.md`, słownik; `error-handling.md`, „Błędy na Home")
-  - [x] wygląd sześciu statusów i lodu minionego dnia —
-    `screens/widgets/pebble/`; podgląd na przykładowych danych:
-    `lib/dev/pebble_preview.dart`
+  - [x] wygląd sześciu statusów i lodu minionego dnia — kamień
+    w `shared/ui/pebble/`, podpis w `screens/widgets/pebble/`; podgląd
+    na przykładowych danych: `lib/dev/pebble_preview.dart`
   - [x] obserwuje status swojego Area; czarna kropka przy błędzie
 - [ ] Czcionki z makiety (Inter Tight, Instrument Serif) — na razie domyślna
 

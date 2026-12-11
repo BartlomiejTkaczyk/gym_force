@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_stone.dart';
 import 'package:health_force_mockup/shared/day_areas/day_area.dart';
 import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:health_force_mockup/shared/ui/pebble/pebble_stone.dart';
 
 /// The marker of an Area on Home: a stone, [size] wide, that shows the
 /// Area's status on [date].
@@ -16,6 +16,7 @@ class Pebble extends ConsumerWidget {
     required this.date,
     this.size = 62,
     this.frozen = false,
+    this.beforeStart = false,
   });
 
   final DayArea area;
@@ -27,9 +28,15 @@ class Pebble extends ConsumerWidget {
   /// Whether the day is over. The Pebble then stands still under ice.
   final bool frozen;
 
+  /// Whether [date] comes before the user's start. The day was not rated:
+  /// the Pebble shows that there was nothing to do, without asking the Area.
+  final bool beforeStart;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(area.statusProvider(date));
+    final status = beforeStart
+        ? const AsyncData(DayAreaStatus.none)
+        : ref.watch(area.statusProvider(date));
     // A status that was read once stays on screen while it is read again.
     final known = status.value;
 

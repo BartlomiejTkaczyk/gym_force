@@ -32,6 +32,7 @@ part 'app_database.g.dart';
     WeightMeasurements,
     CircumferenceMeasurements,
     ProgressPhotos,
+    Nights,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -39,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -79,6 +80,11 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(weightMeasurements);
         await migrator.createTable(circumferenceMeasurements);
         await migrator.createTable(progressPhotos);
+      }
+      if (from < 15) await migrator.createTable(nights);
+      // A profile table made above already has the column.
+      if (from >= 2 && from < 16) {
+        await migrator.addColumn(userProfiles, userProfiles.startDate);
       }
     },
     // SQLite ignores foreign keys unless asked to check them.

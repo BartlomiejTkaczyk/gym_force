@@ -75,4 +75,4 @@ flutter:
   uses-material-design: true
 
   shaders:
-    - lib/features/home/presentation/screens/widgets/pebble/pebble_stone.frag
+    - lib/shared/ui/pebble/pebble_stone.frag

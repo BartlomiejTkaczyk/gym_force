@@ -57,6 +57,11 @@ Repozytorium ustawia ją przy każdym zapisie.
 Ustawienia trzymamy jako obecne wartości: zmiana nadpisuje wiersz. Reguły
 statusów korzystają z obecnych ustawień także dla minionych dni.
 
+Profil (`user_profiles`) ma datę startu (`startDate`), od której użytkownik
+pracuje nad sobą. Ustawia się ją na ekranie Profilu; do tego czasu kolumna
+jest pusta. Znaczenie daty dla Home opisuje
+[structure.md](structure.md#kontrakt-area).
+
 Ustawienia wszystkich Areas zapisuje feature `features/setting/`. Feature,
 który potrzebuje ustawienia, czyta jego tabelę własnym repozytorium.
 Feature’y nie importują się nawzajem i nie przekazują sobie ustawień przez
@@ -126,6 +131,16 @@ na dzień i część ciała (`waist`, `arm`, `chest`, `thigh`). Ponowny zapis
 w tym samym dniu nadpisuje wartość. Zdjęcia sylwetki (`progress_photos`) mają
 klucz UUID, datę dnia i kolejność w tym dniu: kolejne zdjęcia dnia dopisują
 się na końcu, a usunięcie zdjęcia usuwa jego wiersz.
+
+Noce (`nights`) mają po jednym wierszu, od „Zaczynam sen” (`markedAt`) do
+„Wstaję” (`wokeAt`). Noc w toku nie ma `wokeAt`. Noc należy do dnia,
+w którym użytkownik się obudził, dlatego tabela nie ma kolumny z datą: dzień
+wynika z `wokeAt`. „Anuluj” usuwa wiersz, a „Jeszcze śpię” czyści `wokeAt`.
+Noc w toku 20 godzin po „Zaczynam sen” uznajemy za zapomnianą i usuwamy jej
+wiersz, tak jak po „Anuluj”.
+Godzinę zaśnięcia wpisaną ręcznie zapisujemy w `typedAsleepAt`. Bez niej
+liczymy ją od `markedAt` z czasem zasypiania z obecnych ustawień Snu; z tych
+ustawień pochodzi też cel snu.
 
 ## Migracje
 

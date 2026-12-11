@@ -12,6 +12,7 @@ class AreaHeader extends ConsumerWidget {
     required this.area,
     required this.date,
     this.frozen = false,
+    this.beforeStart = false,
   });
 
   final DayArea area;
@@ -20,10 +21,16 @@ class AreaHeader extends ConsumerWidget {
   /// Whether the day is over. The status is then worded as a result.
   final bool frozen;
 
+  /// Whether [date] comes before the user's start. The day was not rated:
+  /// there was nothing to do.
+  final bool beforeStart;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Null while the status is not known. Only the name is shown then.
-    final status = ref.watch(area.statusProvider(date)).value;
+    final status = beforeStart
+        ? DayAreaStatus.none
+        : ref.watch(area.statusProvider(date)).value;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

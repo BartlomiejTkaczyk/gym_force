@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_nutrition.dart';
-import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_nutrition.dart';
+import 'package:gym_force/features/food/domain/entities/nutrition_amounts.dart';
 
 /// The calories and macros of a day: what was eaten and the goal from the
 /// settings.

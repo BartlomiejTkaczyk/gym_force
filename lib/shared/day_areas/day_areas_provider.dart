@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'day_areas_provider.g.dart';

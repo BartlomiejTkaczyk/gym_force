@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/core/result/result.dart';
+import 'package:gym_force/core/result/result.dart';
 
 /// Stores the changes of one value, such as a settings screen or the water
 /// of a day, one after another.

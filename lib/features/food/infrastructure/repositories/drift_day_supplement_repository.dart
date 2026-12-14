@@ -1,11 +1,11 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_supplement.dart';
-import 'package:health_force_mockup/features/food/domain/repositories/day_supplement_repository.dart';
-import 'package:health_force_mockup/features/food/infrastructure/mappers/day_supplement_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_supplement.dart';
+import 'package:gym_force/features/food/domain/repositories/day_supplement_repository.dart';
+import 'package:gym_force/features/food/infrastructure/mappers/day_supplement_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads the supplements and keeps which were taken in the local database.
 class DriftDaySupplementRepository implements DaySupplementRepository {

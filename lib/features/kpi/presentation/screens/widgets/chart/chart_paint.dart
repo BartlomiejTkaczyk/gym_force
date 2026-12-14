@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 
 /// A line draws itself in this long.
 const chartDrawMs = 900.0;

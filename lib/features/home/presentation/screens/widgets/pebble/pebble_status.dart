@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The icon of [status]. It goes with the colour of a Pebble, which never

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
 
 part 'night_state.freezed.dart';
 

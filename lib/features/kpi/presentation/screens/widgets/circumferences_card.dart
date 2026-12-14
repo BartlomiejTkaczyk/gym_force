@@ -1,13 +1,13 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/card_head.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/legend_chip.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/circumferences_chart.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/card_head.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/legend_chip.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_chart.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Obwody on the full view of KPI: the waist, the arm, the chest and the

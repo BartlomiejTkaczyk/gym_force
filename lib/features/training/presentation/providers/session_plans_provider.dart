@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/training/di/training_session_repository_provider.dart';
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/di/training_session_repository_provider.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'session_plans_provider.g.dart';

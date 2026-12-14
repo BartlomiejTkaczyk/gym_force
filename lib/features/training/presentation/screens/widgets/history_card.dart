@@ -1,10 +1,10 @@
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
-import 'package:health_force_mockup/features/training/presentation/formatters/session_format.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_card_header.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_card_header.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Poprzednie treningi": the last three times the exercise was done,

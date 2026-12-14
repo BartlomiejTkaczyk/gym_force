@@ -1,7 +1,7 @@
-import 'package:health_force_mockup/core/changes/change_queue.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/di/kpi_settings_repository_provider.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/kpi_settings.dart';
+import 'package:gym_force/core/changes/change_queue.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/di/kpi_settings_repository_provider.dart';
+import 'package:gym_force/features/setting/domain/entities/kpi_settings.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'kpi_settings_view_model.g.dart';

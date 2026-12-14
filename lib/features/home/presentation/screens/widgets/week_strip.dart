@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_goals.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/day_goals.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _dayLabels = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];

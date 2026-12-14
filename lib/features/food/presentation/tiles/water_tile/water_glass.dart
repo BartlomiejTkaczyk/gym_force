@@ -1,6 +1,6 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/water_tile/water_colors.dart';
-import 'package:health_force_mockup/shared/ui/svg_path.dart';
+import 'package:gym_force/features/food/presentation/tiles/water_tile/water_colors.dart';
+import 'package:gym_force/shared/ui/svg_path.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One glass of the goal, as a button: a tap fills the glasses up to it.

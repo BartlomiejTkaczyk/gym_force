@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/di/training_plan_repository_provider.dart';
-import 'package:health_force_mockup/features/setting/di/training_plans_reader_provider.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plans_import.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/di/training_plan_repository_provider.dart';
+import 'package:gym_force/features/setting/di/training_plans_reader_provider.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plans_import.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'training_plans_import_view_model.g.dart';

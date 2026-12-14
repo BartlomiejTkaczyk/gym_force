@@ -1,15 +1,15 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_water.dart';
-import 'package:health_force_mockup/features/food/presentation/view_models/day_water_view_model.dart';
-import 'package:health_force_mockup/features/food/presentation/formatters/food_day_format.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/water_tile/water_amount_picker.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/water_tile/water_colors.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/water_tile/water_glass.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
-import 'package:health_force_mockup/shared/ui/tile_card.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_water.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_water_view_model.dart';
+import 'package:gym_force/features/food/presentation/formatters/food_day_format.dart';
+import 'package:gym_force/features/food/presentation/tiles/water_tile/water_amount_picker.dart';
+import 'package:gym_force/features/food/presentation/tiles/water_tile/water_colors.dart';
+import 'package:gym_force/features/food/presentation/tiles/water_tile/water_glass.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

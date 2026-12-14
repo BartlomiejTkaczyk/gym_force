@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The card at the top of Profile: the user's initials and name.

@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:health_force_mockup/features/kpi/domain/entities/training_history.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_history.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 
 /// An exercise on one training day, as the Siła card shows it.
 class StrengthPoint {

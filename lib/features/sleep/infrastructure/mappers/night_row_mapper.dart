@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/domain/enums/sleep_rating.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
+import 'package:gym_force/shared/database/app_database.dart';
 
 /// Turns a stored night into the domain model.
 extension NightRowMapper on NightRow {

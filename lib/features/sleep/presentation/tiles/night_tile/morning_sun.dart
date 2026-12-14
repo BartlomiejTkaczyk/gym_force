@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
 
 /// The morning's sun: a disc of light, no rays. While it is the "Wstaję"
 /// button the word stands in its upper half, the half that is up, and a ring

@@ -1,11 +1,11 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_nutrition.dart';
-import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
-import 'package:health_force_mockup/features/food/domain/repositories/day_nutrition_repository.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_nutrition.dart';
+import 'package:gym_force/features/food/domain/entities/nutrition_amounts.dart';
+import 'package:gym_force/features/food/domain/repositories/day_nutrition_repository.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads the calorie and macro goals from the food settings and keeps what
 /// was eaten in the local database.

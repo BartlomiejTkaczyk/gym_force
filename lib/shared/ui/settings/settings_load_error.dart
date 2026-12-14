@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shown in place of a settings screen's content when its settings could not

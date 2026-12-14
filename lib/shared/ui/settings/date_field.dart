@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 

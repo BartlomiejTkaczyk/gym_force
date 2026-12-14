@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/setting/domain/entities/food_settings.dart';
-import 'package:health_force_mockup/features/setting/presentation/formatters/food_formats.dart';
+import 'package:gym_force/features/setting/domain/entities/food_settings.dart';
+import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
 
 /// The food settings in one line, e.g. "2200 kcal · 140 g białka · 8 szklanek
 /// wody".

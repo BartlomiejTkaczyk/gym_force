@@ -1,11 +1,11 @@
-import 'package:health_force_mockup/features/setting/domain/entities/sleep_settings.dart';
-import 'package:health_force_mockup/features/setting/presentation/formatters/sleep_settings_format.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
-import 'package:health_force_mockup/shared/ui/settings/number_stepper.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_group.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_load_error.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_row.dart';
+import 'package:gym_force/features/setting/domain/entities/sleep_settings.dart';
+import 'package:gym_force/features/setting/presentation/formatters/sleep_settings_format.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
+import 'package:gym_force/shared/ui/settings/number_stepper.dart';
+import 'package:gym_force/shared/ui/settings/settings_group.dart';
+import 'package:gym_force/shared/ui/settings/settings_load_error.dart';
+import 'package:gym_force/shared/ui/settings/settings_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of the sleep settings: the sleep goal and the time it

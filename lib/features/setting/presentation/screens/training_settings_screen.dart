@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/layouts/training_settings/training_settings_layout.dart';
-import 'package:health_force_mockup/features/setting/presentation/view_models/training_week_view_model.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/presentation/screens/layouts/training_settings/training_settings_layout.dart';
+import 'package:gym_force/features/setting/presentation/view_models/training_week_view_model.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The training settings, opened from Profile: the plan of the current week.

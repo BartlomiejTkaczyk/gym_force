@@ -1,8 +1,8 @@
-import 'package:health_force_mockup/features/kpi/presentation/providers/progress_photo_image_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/app_dialog.dart';
-import 'package:health_force_mockup/shared/ui/cover_sized_memory_image.dart';
-import 'package:health_force_mockup/shared/ui/remove_dialog.dart';
+import 'package:gym_force/features/kpi/presentation/providers/progress_photo_image_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/app_dialog.dart';
+import 'package:gym_force/shared/ui/cover_sized_memory_image.dart';
+import 'package:gym_force/shared/ui/remove_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

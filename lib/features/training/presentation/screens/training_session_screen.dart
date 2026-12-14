@@ -1,19 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
-import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/presentation/providers/session_plans_provider.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/layouts/training_choice/training_choice_layout.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/layouts/training_session/training_session_layout.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/finish_dialog.dart';
-import 'package:health_force_mockup/features/training/presentation/view_models/training_session_view_model.dart';
-import 'package:health_force_mockup/features/training/presentation/view_models/week_plan_view_model.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/presentation/providers/session_plans_provider.dart';
+import 'package:gym_force/features/training/presentation/screens/layouts/training_choice/training_choice_layout.dart';
+import 'package:gym_force/features/training/presentation/screens/layouts/training_session/training_session_layout.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/finish_dialog.dart';
+import 'package:gym_force/features/training/presentation/view_models/training_session_view_model.dart';
+import 'package:gym_force/features/training/presentation/view_models/week_plan_view_model.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

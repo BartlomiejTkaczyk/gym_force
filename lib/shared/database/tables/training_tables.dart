@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/tables/plan_tables.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/tables/plan_tables.dart';
 
 /// The training plan of each week that was set. A week without a row follows
 /// the latest week set before it.

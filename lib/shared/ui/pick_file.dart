@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
 
 /// Lets the user pick one file with one of the [extensions], e.g. `['zip']`,
 /// and gives its contents; null when the user cancels.

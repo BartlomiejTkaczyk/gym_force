@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/core/errors/app_error.dart';
+import 'package:gym_force/core/errors/app_error.dart';
 
 /// Outcome of an operation that can fail in an expected way.
 sealed class Result<T> {

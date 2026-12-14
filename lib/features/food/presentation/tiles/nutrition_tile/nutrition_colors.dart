@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/food_art.dart';
+import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/food_art.dart';
 
 /// A macro on "Kalorie i makro": its name, its colour, the pale colour of
 /// its track, and the food that stands for it on the plate.

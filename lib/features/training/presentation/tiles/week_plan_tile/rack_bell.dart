@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How a kettlebell shows its training.

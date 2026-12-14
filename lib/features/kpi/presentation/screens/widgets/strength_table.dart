@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/strength_plan_name.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/strength_series.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_plan_name.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_series.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Siła as tables: one per plan, an exercise per row, its trainings newest

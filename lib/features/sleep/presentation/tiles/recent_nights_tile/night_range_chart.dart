@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 
 /// One night in the chart: a column from [from] to [to], in minutes since
 /// noon.

@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_week.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
+import 'package:gym_force/features/setting/domain/entities/training_week.dart';
+import 'package:gym_force/shared/database/app_database.dart';
 
 /// Turns a stored week into the domain model.
 extension TrainingWeekRowMapper on WeeklyTrainingScheduleRow {

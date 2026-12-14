@@ -1,11 +1,11 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/training_progress.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/providers/training_history_provider.dart';
-import 'package:health_force_mockup/features/kpi/presentation/tiles/training_progress_tile/progress_pebble.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
-import 'package:health_force_mockup/shared/ui/tile_card.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_progress.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/providers/training_history_provider.dart';
+import 'package:gym_force/features/kpi/presentation/tiles/training_progress_tile/progress_pebble.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

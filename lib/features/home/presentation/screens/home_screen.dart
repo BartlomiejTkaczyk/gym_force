@@ -1,10 +1,10 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/home/presentation/providers/user_profile_provider.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/layouts/home/home_layout.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_goals.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/home/presentation/providers/user_profile_provider.dart';
+import 'package:gym_force/features/home/presentation/screens/layouts/home/home_layout.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/day_goals.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

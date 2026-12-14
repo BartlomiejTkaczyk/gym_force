@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/setting/presentation/formatters/food_formats.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the water settings add up to: the water to drink in a day.

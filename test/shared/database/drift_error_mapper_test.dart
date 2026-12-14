@@ -8,9 +8,9 @@ import 'package:drift/drift.dart'
 import 'package:drift/isolate.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_error_mapper.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_error_mapper.dart';
 
 void main() {
   AppDatabase openInMemory() {

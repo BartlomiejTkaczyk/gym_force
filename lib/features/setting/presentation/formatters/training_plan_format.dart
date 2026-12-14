@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
 
 /// The plan in one line, e.g. "Nogi, plecy, klatka · 5 ćwiczeń".
 String formatTrainingPlan(TrainingPlan plan) {

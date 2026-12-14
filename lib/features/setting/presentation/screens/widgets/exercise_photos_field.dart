@@ -1,7 +1,7 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/features/setting/presentation/providers/exercise_photo_image_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/presentation/providers/exercise_photo_image_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

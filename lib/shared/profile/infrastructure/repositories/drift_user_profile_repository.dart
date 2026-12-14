@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
-import 'package:health_force_mockup/shared/profile/domain/repositories/user_profile_repository.dart';
-import 'package:health_force_mockup/shared/profile/infrastructure/mappers/user_profile_row_mapper.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/shared/profile/domain/repositories/user_profile_repository.dart';
+import 'package:gym_force/shared/profile/infrastructure/mappers/user_profile_row_mapper.dart';
 
 /// Keeps the profile in the local database.
 class DriftUserProfileRepository implements UserProfileRepository {

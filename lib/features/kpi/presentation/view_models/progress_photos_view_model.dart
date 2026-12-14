@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/kpi/di/progress_photo_repository_provider.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/progress_photo.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/kpi/di/progress_photo_repository_provider.dart';
+import 'package:gym_force/features/kpi/domain/entities/progress_photo.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'progress_photos_view_model.g.dart';

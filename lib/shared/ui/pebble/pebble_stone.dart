@@ -4,11 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_ice.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_motion.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_stone_painter.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_ice.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_motion.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_stone_painter.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 
 /// How long a Pebble eases into a new status.
 const _changeDuration = Duration(milliseconds: 700);

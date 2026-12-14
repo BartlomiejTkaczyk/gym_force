@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/food/domain/entities/food_day.dart';
-import 'package:health_force_mockup/features/food/domain/enums/food_day_status.dart';
-import 'package:health_force_mockup/features/food/presentation/view_models/day_nutrition_view_model.dart';
-import 'package:health_force_mockup/features/food/presentation/view_models/day_supplements_view_model.dart';
-import 'package:health_force_mockup/features/food/presentation/view_models/day_water_view_model.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/features/food/domain/entities/food_day.dart';
+import 'package:gym_force/features/food/domain/enums/food_day_status.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_nutrition_view_model.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_supplements_view_model.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_water_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'food_status_provider.g.dart';

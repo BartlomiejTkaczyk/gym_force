@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_art.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/time_format.dart';
+import 'package:gym_force/shared/supplements/supplement_art.dart';
+import 'package:gym_force/shared/supplements/supplement_color.dart';
+import 'package:gym_force/shared/supplements/supplement_palette.dart';
+import 'package:gym_force/shared/supplements/supplement_shape.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One supplement: its drawing over a shadow, a check in the corner, the

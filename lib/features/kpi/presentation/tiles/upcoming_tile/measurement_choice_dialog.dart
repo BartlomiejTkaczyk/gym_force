@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/features/kpi/domain/enums/measurement_kind.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/app_dialog.dart';
+import 'package:gym_force/features/kpi/domain/enums/measurement_kind.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/app_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Asks what the user is measuring: "Co mierzysz?" with a row per choice.

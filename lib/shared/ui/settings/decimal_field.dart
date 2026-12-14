@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/tenths.dart';
-import 'package:health_force_mockup/shared/ui/settings/field_box.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/tenths.dart';
+import 'package:gym_force/shared/ui/settings/field_box.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A number with one decimal place typed in, with its [unit] after it. It

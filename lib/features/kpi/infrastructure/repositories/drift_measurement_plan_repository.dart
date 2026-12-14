@@ -1,7 +1,7 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/measurement_plan.dart';
-import 'package:health_force_mockup/features/kpi/domain/repositories/measurement_plan_repository.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/features/kpi/domain/entities/measurement_plan.dart';
+import 'package:gym_force/features/kpi/domain/repositories/measurement_plan_repository.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads the measurement plan from the KPI settings in the local database.
 class DriftMeasurementPlanRepository implements MeasurementPlanRepository {

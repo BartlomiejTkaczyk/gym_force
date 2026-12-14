@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
 
 part 'circumference_measurement.freezed.dart';
 

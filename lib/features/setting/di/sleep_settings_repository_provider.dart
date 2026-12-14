@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/features/setting/domain/repositories/sleep_settings_repository.dart';
-import 'package:health_force_mockup/features/setting/infrastructure/repositories/drift_sleep_settings_repository.dart';
-import 'package:health_force_mockup/shared/database/app_database_provider.dart';
+import 'package:gym_force/features/setting/domain/repositories/sleep_settings_repository.dart';
+import 'package:gym_force/features/setting/infrastructure/repositories/drift_sleep_settings_repository.dart';
+import 'package:gym_force/shared/database/app_database_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sleep_settings_repository_provider.g.dart';

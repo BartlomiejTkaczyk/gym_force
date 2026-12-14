@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/arc_drag.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/slider_knob.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/use_glide.dart';
+import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/arc_drag.dart';
+import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
+import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/slider_knob.dart';
+import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/use_glide.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The plate seen from above. Around its rim an orange ring for the

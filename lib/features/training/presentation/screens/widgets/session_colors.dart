@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 
 /// The colours of a rating: [mark] for its dot and icon, [light] and [ink]
 /// for the chosen one.

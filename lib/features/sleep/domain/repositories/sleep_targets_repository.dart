@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_targets.dart';
+import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
 
 /// The sleep goal and the usual time to fall asleep, from the sleep settings.
 abstract interface class SleepTargetsRepository {

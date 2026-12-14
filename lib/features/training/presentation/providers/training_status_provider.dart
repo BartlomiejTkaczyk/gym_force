@@ -1,8 +1,8 @@
-import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/presentation/view_models/week_plan_view_model.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/presentation/view_models/week_plan_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'training_status_provider.g.dart';

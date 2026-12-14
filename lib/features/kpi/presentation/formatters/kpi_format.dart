@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/measurement_kind.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/domain/enums/measurement_kind.dart';
 import 'package:intl/intl.dart';
 
 final _decimal = NumberFormat('0.##', 'pl');

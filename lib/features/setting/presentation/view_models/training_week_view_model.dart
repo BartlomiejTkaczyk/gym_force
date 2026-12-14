@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderListenableSelect;
-import 'package:health_force_mockup/core/changes/change_queue.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/di/training_week_repository_provider.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_week.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
+import 'package:gym_force/core/changes/change_queue.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/di/training_week_repository_provider.dart';
+import 'package:gym_force/features/setting/domain/entities/training_week.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'training_week_view_model.g.dart';

@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
+import 'package:gym_force/features/food/domain/entities/nutrition_amounts.dart';
+import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
 
 /// The grams of each macro, looked up by the Tile's [Macro].
 extension MacroAmounts on NutritionAmounts {

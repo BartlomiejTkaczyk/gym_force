@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 
 /// The Tiles of [area], one under another, in the order the Area gives them.
 ///

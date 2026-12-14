@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/kpi/di/training_history_repository_provider.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/training_history.dart';
+import 'package:gym_force/features/kpi/di/training_history_repository_provider.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_history.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'training_history_provider.g.dart';

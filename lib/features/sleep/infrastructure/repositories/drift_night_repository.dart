@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/domain/repositories/night_repository.dart';
-import 'package:health_force_mockup/features/sleep/infrastructure/mappers/night_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/repositories/night_repository.dart';
+import 'package:gym_force/features/sleep/infrastructure/mappers/night_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Keeps the user's nights in the local database.
 class DriftNightRepository implements NightRepository {

@@ -1,15 +1,15 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/domain/repositories/training_session_repository.dart';
-import 'package:health_force_mockup/features/training/infrastructure/mappers/training_session_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/domain/repositories/training_session_repository.dart';
+import 'package:gym_force/features/training/infrastructure/mappers/training_session_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads what is done in the trainings from the local database and keeps
 /// it there. The plans come from the tables the training settings use.

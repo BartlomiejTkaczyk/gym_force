@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/food_settings.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/food_settings.dart';
 
 /// Access to the food settings.
 abstract interface class FoodSettingsRepository {

@@ -1,20 +1,20 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/exercise_gallery.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/exercise_tiles.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/history_card.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/how_to.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_bar.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/today_card.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/exercise_gallery.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/exercise_tiles.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/history_card.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/how_to.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_bar.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/today_card.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The training going on: the exercises as small tiles and the open

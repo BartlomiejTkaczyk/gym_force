@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plans_import.dart';
-import 'package:health_force_mockup/features/setting/domain/errors/training_plans_file_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plans_import.dart';
+import 'package:gym_force/features/setting/domain/errors/training_plans_file_error.dart';
 
 /// Reads training plans from a file the user picked.
 abstract interface class TrainingPlansReader {

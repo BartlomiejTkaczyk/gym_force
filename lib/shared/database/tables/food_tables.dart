@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
 
 /// The food settings: the daily goals and the water. Holds one row at most;
 /// until the first change there is none.

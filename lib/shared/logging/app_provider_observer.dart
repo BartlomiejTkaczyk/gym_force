@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
 
 /// Logs what happens to the providers as text only: the provider, what
 /// happened and the type of its state or error, e.g.

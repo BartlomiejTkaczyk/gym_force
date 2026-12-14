@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/plan_progress.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/kpi/domain/entities/plan_progress.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The twelve weeks of the plan as pills, in three groups of four (a

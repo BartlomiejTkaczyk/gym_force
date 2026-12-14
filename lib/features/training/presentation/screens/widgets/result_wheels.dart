@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/training/presentation/formatters/session_format.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The two wheels a set's result is picked on, kilograms and repetitions,

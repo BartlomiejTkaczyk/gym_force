@@ -1,10 +1,10 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/presentation/formatters/session_format.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/result_wheels.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/step_panel.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/result_wheels.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/step_panel.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The result of the set to do: kilograms and repetitions picked on the

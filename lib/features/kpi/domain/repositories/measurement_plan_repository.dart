@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/measurement_plan.dart';
+import 'package:gym_force/features/kpi/domain/entities/measurement_plan.dart';
 
 /// What the KPI settings say about when to measure.
 abstract interface class MeasurementPlanRepository {

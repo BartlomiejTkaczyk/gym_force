@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/shared/ui/svg_path.dart';
+import 'package:gym_force/shared/ui/svg_path.dart';
 
 /// The foods that stand for the macros on the plate: a fish for protein,
 /// butter for fat, a slice of bread for carbs. Seen from above, each drawn

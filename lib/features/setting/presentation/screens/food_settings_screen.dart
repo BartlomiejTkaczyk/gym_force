@@ -1,10 +1,10 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/layouts/food_settings/food_settings_layout.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/supplement_look_dialog.dart';
-import 'package:health_force_mockup/features/setting/presentation/view_models/food_settings_view_model.dart';
-import 'package:health_force_mockup/features/setting/presentation/view_models/supplements_view_model.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/presentation/screens/layouts/food_settings/food_settings_layout.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/supplement_look_dialog.dart';
+import 'package:gym_force/features/setting/presentation/view_models/food_settings_view_model.dart';
+import 'package:gym_force/features/setting/presentation/view_models/supplements_view_model.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

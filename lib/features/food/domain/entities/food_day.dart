@@ -1,7 +1,7 @@
-import 'package:health_force_mockup/features/food/domain/entities/day_nutrition.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_supplement.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_water.dart';
-import 'package:health_force_mockup/features/food/domain/enums/food_day_status.dart';
+import 'package:gym_force/features/food/domain/entities/day_nutrition.dart';
+import 'package:gym_force/features/food/domain/entities/day_supplement.dart';
+import 'package:gym_force/features/food/domain/entities/day_water.dart';
+import 'package:gym_force/features/food/domain/enums/food_day_status.dart';
 
 /// One day in Jedzenie: its supplements, its water and its calories, and
 /// the rule for where the day stands.

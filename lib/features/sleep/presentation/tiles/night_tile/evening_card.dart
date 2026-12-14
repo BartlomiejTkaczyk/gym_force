@@ -3,14 +3,14 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_targets.dart';
-import 'package:health_force_mockup/features/sleep/presentation/formatters/sleep_formats.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/moon_orbit.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/night_stars.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/real_moon.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
+import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/moon_orbit.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_stars.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/real_moon.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
 
 /// The evening: the night sky with the moon alone in the middle of it and
 /// "Zaczynam sen".

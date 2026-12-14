@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/area_header.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/area_tiles.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_goals.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_tab_bar.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/ended_day_card.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/home_header.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/week_strip.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/area_header.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/area_tiles.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/day_goals.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/day_tab_bar.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/ended_day_card.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/home_header.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/week_strip.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The room the bar of Pebbles takes over the bottom of the screen: its

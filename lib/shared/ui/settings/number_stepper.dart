@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/values/stepped_range.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/core/values/stepped_range.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// − and + buttons around a value. Each tap changes the value by one step of

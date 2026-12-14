@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:health_force_mockup/shared/ui/svg_path.dart';
+import 'package:gym_force/shared/ui/svg_path.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The colours a kettlebell comes in: the body from its lit side ([light])

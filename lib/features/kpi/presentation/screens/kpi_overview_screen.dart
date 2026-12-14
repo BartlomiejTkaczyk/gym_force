@@ -1,12 +1,12 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/kpi/presentation/providers/measurement_plan_provider.dart';
-import 'package:health_force_mockup/features/kpi/presentation/providers/training_history_provider.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/layouts/kpi_overview/kpi_overview_layout.dart';
-import 'package:health_force_mockup/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
-import 'package:health_force_mockup/features/kpi/presentation/view_models/progress_photos_view_model.dart';
-import 'package:health_force_mockup/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/kpi/presentation/providers/measurement_plan_provider.dart';
+import 'package:gym_force/features/kpi/presentation/providers/training_history_provider.dart';
+import 'package:gym_force/features/kpi/presentation/screens/layouts/kpi_overview/kpi_overview_layout.dart';
+import 'package:gym_force/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
+import 'package:gym_force/features/kpi/presentation/view_models/progress_photos_view_model.dart';
+import 'package:gym_force/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

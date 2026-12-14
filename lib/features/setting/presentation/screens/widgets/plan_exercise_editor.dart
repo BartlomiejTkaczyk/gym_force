@@ -1,10 +1,10 @@
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/features/setting/presentation/formatters/training_plan_format.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/exercise_photos_field.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/settings/number_stepper.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_text_area.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_text_field.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/presentation/formatters/training_plan_format.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/exercise_photos_field.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/settings/number_stepper.dart';
+import 'package:gym_force/shared/ui/settings/settings_text_area.dart';
+import 'package:gym_force/shared/ui/settings/settings_text_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One exercise of a plan: a row with its number, name, sets and

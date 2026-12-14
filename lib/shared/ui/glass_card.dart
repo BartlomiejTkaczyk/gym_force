@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 
 /// A card: a warm white surface with a thin edge and a soft, wide shadow.
 /// What is in it is cut to its rounded corners.

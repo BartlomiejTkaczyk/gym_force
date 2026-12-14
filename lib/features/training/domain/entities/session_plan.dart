@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 
 part 'session_plan.freezed.dart';
 

@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/training/presentation/providers/session_photo_image_provider.dart';
+import 'package:gym_force/features/training/presentation/providers/session_photo_image_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

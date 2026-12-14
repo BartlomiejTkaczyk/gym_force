@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
 
 /// The user's nights. A night belongs to the day the user woke up.
 abstract interface class NightRepository {

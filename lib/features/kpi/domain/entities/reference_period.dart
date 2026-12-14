@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 
 /// A stretch of time whose measurements are read against one of them, the
 /// [reference].

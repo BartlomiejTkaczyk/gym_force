@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/training_history.dart';
-import 'package:health_force_mockup/features/kpi/domain/repositories/training_history_repository.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_history.dart';
+import 'package:gym_force/features/kpi/domain/repositories/training_history_repository.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads the trainings done and missed from the training logs in the local
 /// database.

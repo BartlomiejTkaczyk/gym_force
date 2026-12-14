@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/core/errors/app_error.dart';
+import 'package:gym_force/core/errors/app_error.dart';
 
 /// What is wrong with a file of training plans.
 enum TrainingPlansFileProblem {

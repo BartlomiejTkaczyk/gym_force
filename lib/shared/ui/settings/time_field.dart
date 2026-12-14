@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/time_format.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A clock time that opens the time picker when tapped.

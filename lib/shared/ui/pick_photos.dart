@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
 import 'package:image_picker/image_picker.dart';
 
 /// Lets the user pick up to [limit] photos from the gallery. Each comes back

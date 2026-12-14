@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/di/night_repository_provider.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/domain/enums/sleep_rating.dart';
-import 'package:health_force_mockup/features/sleep/domain/repositories/night_repository.dart';
-import 'package:health_force_mockup/features/sleep/presentation/states/night_state.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/sleep/di/night_repository_provider.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
+import 'package:gym_force/features/sleep/domain/repositories/night_repository.dart';
+import 'package:gym_force/features/sleep/presentation/states/night_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 

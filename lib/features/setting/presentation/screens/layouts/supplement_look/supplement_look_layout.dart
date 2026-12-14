@@ -1,9 +1,9 @@
-import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_art.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/setting/domain/entities/supplement.dart';
+import 'package:gym_force/shared/supplements/supplement_color.dart';
+import 'package:gym_force/shared/supplements/supplement_shape.dart';
+import 'package:gym_force/shared/supplements/supplement_art.dart';
+import 'package:gym_force/shared/supplements/supplement_palette.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of the choice of how a supplement looks: the supplement

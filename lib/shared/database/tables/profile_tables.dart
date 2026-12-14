@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
 
 /// The profile of the app's user. Holds one row at most.
 @DataClassName('UserProfileRow')

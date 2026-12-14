@@ -1,12 +1,12 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
-import 'package:health_force_mockup/features/training/domain/repositories/week_plan_repository.dart';
-import 'package:health_force_mockup/features/training/infrastructure/mappers/week_plan_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/features/training/domain/repositories/week_plan_repository.dart';
+import 'package:gym_force/features/training/infrastructure/mappers/week_plan_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads the trainings of the weeks from the local database and keeps them
 /// there: the plan of a week in the tables the training settings use, and

@@ -1,15 +1,15 @@
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
-import 'package:health_force_mockup/features/training/presentation/formatters/session_format.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/rating_picker.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/rest_panel.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_card_header.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/set_entry.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/rating_picker.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/rest_panel.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_card_header.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/set_entry.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Dzisiaj": the exercise step by step, set, rest, set and so on, joined

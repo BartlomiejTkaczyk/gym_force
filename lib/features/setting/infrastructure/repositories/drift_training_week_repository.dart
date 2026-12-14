@@ -1,11 +1,11 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_week.dart';
-import 'package:health_force_mockup/features/setting/domain/repositories/training_week_repository.dart';
-import 'package:health_force_mockup/features/setting/infrastructure/mappers/training_week_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/training_week.dart';
+import 'package:gym_force/features/setting/domain/repositories/training_week_repository.dart';
+import 'package:gym_force/features/setting/infrastructure/mappers/training_week_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Keeps the training plans of the weeks in the local database.
 class DriftTrainingWeekRepository implements TrainingWeekRepository {

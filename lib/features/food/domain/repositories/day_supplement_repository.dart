@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_supplement.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_supplement.dart';
 
 /// The supplements of a day and which of them were taken.
 abstract interface class DaySupplementRepository {

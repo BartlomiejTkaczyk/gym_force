@@ -3,7 +3,7 @@ import 'package:drift/drift.dart' show CouldNotRollBackException;
 // exports DriftRemoteException.
 // ignore: experimental_member_use
 import 'package:drift/remote.dart' show DriftRemoteException;
-import 'package:health_force_mockup/core/errors/app_error.dart';
+import 'package:gym_force/core/errors/app_error.dart';
 import 'package:sqlite3/common.dart' show SqlError, SqliteException;
 
 /// Maps an exception caught around a database call to an [AppError].

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
 
 const _tau = 2 * math.pi;
 

@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/shared/database/drift_error_mapper.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/database/drift_error_mapper.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
 
 /// Runs a database [operation] and returns its value as [Ok], or the error
 /// mapped to an [AppError] as [Err].

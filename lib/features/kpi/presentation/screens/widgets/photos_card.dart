@@ -1,17 +1,17 @@
 import 'dart:math' as math;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/progress_photo.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/card_head.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/photo_picture.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/photos_timeline.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/photos_veil.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/swap_in.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/kpi/domain/entities/progress_photo.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/card_head.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/photo_picture.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/photos_timeline.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/photos_veil.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/swap_in.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Zdjęcia sylwetki on the full view of KPI: the photos by session, a

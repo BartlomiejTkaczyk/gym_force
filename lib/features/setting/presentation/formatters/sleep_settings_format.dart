@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/setting/domain/entities/sleep_settings.dart';
+import 'package:gym_force/features/setting/domain/entities/sleep_settings.dart';
 
 /// Minutes as shown in the sleep settings, e.g. "8 h", "7 h 45 min",
 /// "15 min".

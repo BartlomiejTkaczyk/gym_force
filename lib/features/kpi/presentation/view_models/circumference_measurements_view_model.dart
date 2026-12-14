@@ -1,7 +1,7 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/kpi/di/body_measurement_repository_provider.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/kpi/di/body_measurement_repository_provider.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'circumference_measurements_view_model.g.dart';

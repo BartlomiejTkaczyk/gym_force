@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_water.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_water.dart';
 
 /// The water of a day: how much was drunk and the goal from the settings.
 abstract interface class DayWaterRepository {

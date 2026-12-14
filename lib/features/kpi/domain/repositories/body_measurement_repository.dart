@@ -1,7 +1,7 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/weight_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/entities/weight_measurement.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
 
 /// The weigh-ins and the circumferences measured.
 abstract interface class BodyMeasurementRepository {

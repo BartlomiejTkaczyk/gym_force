@@ -1,11 +1,11 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/presentation/view_models/week_plan_view_model.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/time_format.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/presentation/view_models/week_plan_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

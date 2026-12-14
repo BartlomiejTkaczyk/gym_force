@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_targets.dart';
-import 'package:health_force_mockup/features/sleep/presentation/providers/night_ended_on_provider.dart';
-import 'package:health_force_mockup/features/sleep/presentation/providers/sleep_targets_provider.dart';
-import 'package:health_force_mockup/features/sleep/presentation/states/night_state.dart';
-import 'package:health_force_mockup/features/sleep/presentation/view_models/night_view_model.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
+import 'package:gym_force/features/sleep/presentation/providers/night_ended_on_provider.dart';
+import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_provider.dart';
+import 'package:gym_force/features/sleep/presentation/states/night_state.dart';
+import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sleep_status_provider.g.dart';

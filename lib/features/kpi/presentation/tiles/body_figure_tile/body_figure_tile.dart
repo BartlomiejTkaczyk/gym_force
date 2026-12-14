@@ -1,11 +1,11 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/weight_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/providers/measurement_plan_provider.dart';
-import 'package:health_force_mockup/features/kpi/presentation/tiles/body_figure_tile/body_figure_painter.dart';
-import 'package:health_force_mockup/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
-import 'package:health_force_mockup/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/entities/weight_measurement.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/providers/measurement_plan_provider.dart';
+import 'package:gym_force/features/kpi/presentation/tiles/body_figure_tile/body_figure_painter.dart';
+import 'package:gym_force/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
+import 'package:gym_force/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

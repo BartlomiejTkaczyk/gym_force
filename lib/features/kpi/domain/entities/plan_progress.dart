@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 
 /// Where a day falls in the 12-week plan that starts on [startDate].
 class PlanProgress {

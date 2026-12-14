@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/sleep/presentation/formatters/sleep_formats.dart';
+import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 
 /// Colours of the night card.
 abstract final class SkyColors {

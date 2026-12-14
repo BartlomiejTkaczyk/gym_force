@@ -1,7 +1,7 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/measurement_plan.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/plan_progress.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/measurement_kind.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/domain/entities/measurement_plan.dart';
+import 'package:gym_force/features/kpi/domain/entities/plan_progress.dart';
+import 'package:gym_force/features/kpi/domain/enums/measurement_kind.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 
 /// The measurements to take on one day; or, when [isLate], all those whose
 /// day has passed.

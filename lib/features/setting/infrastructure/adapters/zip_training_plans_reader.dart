@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plans_import.dart';
-import 'package:health_force_mockup/features/setting/domain/errors/training_plans_file_error.dart';
-import 'package:health_force_mockup/features/setting/domain/ports/training_plans_reader.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plans_import.dart';
+import 'package:gym_force/features/setting/domain/errors/training_plans_file_error.dart';
+import 'package:gym_force/features/setting/domain/ports/training_plans_reader.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
 import 'package:uuid/uuid.dart';
 
 /// Reads training plans from a ZIP archive: `plans.json` and the photos it

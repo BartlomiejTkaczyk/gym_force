@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
 
 part 'week_plan.freezed.dart';
 

@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/progress_photo.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/photo_picture.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/kpi/domain/entities/progress_photo.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/photo_picture.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "tydzień 3" for a day of the plan that starts on [planStartDate],

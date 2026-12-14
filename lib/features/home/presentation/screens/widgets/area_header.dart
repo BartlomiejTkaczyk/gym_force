@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The line over what the selected Area shows: its name and, on the right,

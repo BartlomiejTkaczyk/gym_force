@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Seven buttons, Monday first. A tap adds the day or takes it away.

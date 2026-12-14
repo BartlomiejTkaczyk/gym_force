@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 
 /// Shown in place of a Sleep Tile when its nights or the sleep settings could
 /// not be read, with a way to try again.

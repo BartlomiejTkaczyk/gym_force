@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/rating_icon.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/rating_icon.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How a set felt: three coloured icons; the chosen one grows and shows

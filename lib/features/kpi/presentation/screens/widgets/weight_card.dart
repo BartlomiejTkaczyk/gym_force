@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/reference_period.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/weight_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/card_head.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_box.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/kpi/domain/entities/reference_period.dart';
+import 'package:gym_force/features/kpi/domain/entities/weight_measurement.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/card_head.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_box.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Waga on the full view of KPI: a dot per weigh-in, joined by a line, on a

@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/features/setting/domain/entities/kpi_settings.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
+import 'package:gym_force/features/setting/domain/entities/kpi_settings.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:intl/intl.dart';
 
 final _decimal = NumberFormat('0.#', 'pl');

@@ -1,11 +1,11 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/weight_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
-import 'package:health_force_mockup/features/kpi/domain/repositories/body_measurement_repository.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/entities/weight_measurement.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/domain/repositories/body_measurement_repository.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Keeps the weigh-ins and the circumferences in the local database.
 class DriftBodyMeasurementRepository implements BodyMeasurementRepository {

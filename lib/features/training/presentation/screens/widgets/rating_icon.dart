@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
-import 'package:health_force_mockup/shared/ui/svg_path.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/shared/ui/svg_path.dart';
 
 /// The drawing of a rating: a feather for Prosta, a target for
 /// Odpowiednia, an anvil for Za ciężka. Outlined, on a 24-point grid.

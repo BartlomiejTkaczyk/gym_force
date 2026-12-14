@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/errors/app_error.dart';
-import 'package:health_force_mockup/features/setting/domain/errors/training_plans_file_error.dart';
+import 'package:gym_force/core/errors/app_error.dart';
+import 'package:gym_force/features/setting/domain/errors/training_plans_file_error.dart';
 
 /// What to tell the user when importing training plans failed with [error].
 String trainingPlansImportMessage(AppError error) {

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/core/values/stepped_range.dart';
+import 'package:gym_force/core/values/stepped_range.dart';
 
 part 'training_week.freezed.dart';
 

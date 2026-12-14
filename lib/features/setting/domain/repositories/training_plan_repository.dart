@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 
 /// Access to the training plans A and B.
 abstract interface class TrainingPlanRepository {

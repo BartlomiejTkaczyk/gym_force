@@ -1,14 +1,14 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_targets.dart';
-import 'package:health_force_mockup/features/sleep/domain/enums/sleep_rating.dart';
-import 'package:health_force_mockup/features/sleep/presentation/formatters/sleep_formats.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/moon_switch.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/morning_sun.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
+import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
+import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/moon_switch.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/morning_sun.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The morning: a sunrise.

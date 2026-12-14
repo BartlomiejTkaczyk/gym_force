@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_dialog.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_dialog.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Zakończyć trening?", asked when [setsLeft] sets are still to do.

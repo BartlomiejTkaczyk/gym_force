@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/kpi/domain/entities/training_history.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_history.dart';
 
 /// How a training went against the one before it of the same plan.
 enum TrainingProgressKind {

@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/kpi_settings.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
+import 'package:gym_force/features/setting/domain/entities/kpi_settings.dart';
+import 'package:gym_force/shared/database/app_database.dart';
 
 /// Turns stored KPI settings into the domain model.
 extension KpiSettingsRowMapper on KpiSettingsRow {

@@ -1,14 +1,14 @@
-import 'package:health_force_mockup/features/setting/domain/entities/training_week.dart';
-import 'package:health_force_mockup/features/setting/presentation/formatters/training_week_format.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/formatters/weekday_names.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
-import 'package:health_force_mockup/shared/ui/settings/number_stepper.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_group.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_load_error.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_row.dart';
-import 'package:health_force_mockup/shared/ui/settings/time_field.dart';
-import 'package:health_force_mockup/shared/ui/settings/weekday_picker.dart';
+import 'package:gym_force/features/setting/domain/entities/training_week.dart';
+import 'package:gym_force/features/setting/presentation/formatters/training_week_format.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
+import 'package:gym_force/shared/ui/settings/number_stepper.dart';
+import 'package:gym_force/shared/ui/settings/settings_group.dart';
+import 'package:gym_force/shared/ui/settings/settings_load_error.dart';
+import 'package:gym_force/shared/ui/settings/settings_row.dart';
+import 'package:gym_force/shared/ui/settings/time_field.dart';
+import 'package:gym_force/shared/ui/settings/weekday_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of the training settings: the plan of the current week,

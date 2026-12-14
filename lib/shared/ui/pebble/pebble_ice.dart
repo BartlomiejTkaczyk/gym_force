@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_look.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_motion.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_motion.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 
 /// How far the ice reaches beyond the stone on every side, as a fraction of
 /// the stone's width.

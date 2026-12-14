@@ -1,10 +1,10 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/photo_placeholder.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_colors.dart';
-import 'package:health_force_mockup/features/training/presentation/screens/widgets/session_photo_image.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/photo_placeholder.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/features/training/presentation/screens/widgets/session_photo_image.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Ćwiczenia": the exercises of the training side by side, each with its

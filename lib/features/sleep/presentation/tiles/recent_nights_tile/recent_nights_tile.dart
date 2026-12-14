@@ -1,16 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/sleep_targets.dart';
-import 'package:health_force_mockup/features/sleep/presentation/formatters/sleep_formats.dart';
-import 'package:health_force_mockup/features/sleep/presentation/providers/sleep_targets_provider.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/common/nights_load_error.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/recent_nights_tile/night_range_chart.dart';
-import 'package:health_force_mockup/features/sleep/presentation/view_models/night_view_model.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/plural.dart';
-import 'package:health_force_mockup/shared/ui/formatters/weekday_names.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
+import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
+import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_provider.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/common/nights_load_error.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/recent_nights_tile/night_range_chart.dart';
+import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 
 /// The last nights on the clock: a column from falling asleep to waking up
 /// for each, so both how long and how regularly the user slept show. The

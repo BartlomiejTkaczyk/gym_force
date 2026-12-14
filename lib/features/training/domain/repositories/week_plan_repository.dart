@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
 
 /// The trainings of the weeks: on which days they are and what became of
 /// them.

@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/features/setting/domain/entities/training_week.dart';
-import 'package:health_force_mockup/shared/ui/formatters/time_format.dart';
-import 'package:health_force_mockup/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/features/setting/domain/entities/training_week.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
 
 /// The days of the week starting on [start], e.g. "7–13 grudnia" or

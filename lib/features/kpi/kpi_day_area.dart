@@ -1,9 +1,9 @@
-import 'package:health_force_mockup/features/kpi/presentation/providers/kpi_status_provider.dart';
-import 'package:health_force_mockup/features/kpi/presentation/tiles/body_figure_tile/body_figure_tile.dart';
-import 'package:health_force_mockup/features/kpi/presentation/tiles/overview_link_tile.dart';
-import 'package:health_force_mockup/features/kpi/presentation/tiles/training_progress_tile/training_progress_tile.dart';
-import 'package:health_force_mockup/features/kpi/presentation/tiles/upcoming_tile/upcoming_tile.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/features/kpi/presentation/providers/kpi_status_provider.dart';
+import 'package:gym_force/features/kpi/presentation/tiles/body_figure_tile/body_figure_tile.dart';
+import 'package:gym_force/features/kpi/presentation/tiles/overview_link_tile.dart';
+import 'package:gym_force/features/kpi/presentation/tiles/training_progress_tile/training_progress_tile.dart';
+import 'package:gym_force/features/kpi/presentation/tiles/upcoming_tile/upcoming_tile.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// KPI on Home: its Pebble and four Tiles – the way to the full view, the

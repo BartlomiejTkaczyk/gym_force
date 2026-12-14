@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The heading of a card on the full view of KPI: its icon on a tile, the

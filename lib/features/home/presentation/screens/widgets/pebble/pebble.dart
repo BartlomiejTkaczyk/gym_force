@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/pebble/pebble_stone.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/pebble/pebble_stone.dart';
 
 /// The marker of an Area on Home: a stone, [size] wide, that shows the
 /// Area's status on [date].

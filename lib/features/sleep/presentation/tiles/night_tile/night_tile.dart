@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/sleep/domain/entities/night.dart';
-import 'package:health_force_mockup/features/sleep/presentation/providers/sleep_targets_provider.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/common/nights_load_error.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/evening_card.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/morning_card.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
-import 'package:health_force_mockup/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/sleep/domain/entities/night.dart';
+import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_provider.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/common/nights_load_error.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/evening_card.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/morning_card.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
+import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

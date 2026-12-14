@@ -1,9 +1,9 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/kpi_settings.dart';
-import 'package:health_force_mockup/features/setting/domain/repositories/kpi_settings_repository.dart';
-import 'package:health_force_mockup/features/setting/infrastructure/mappers/kpi_settings_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/kpi_settings.dart';
+import 'package:gym_force/features/setting/domain/repositories/kpi_settings_repository.dart';
+import 'package:gym_force/features/setting/infrastructure/mappers/kpi_settings_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Keeps the KPI settings in the local database.
 class DriftKpiSettingsRepository implements KpiSettingsRepository {

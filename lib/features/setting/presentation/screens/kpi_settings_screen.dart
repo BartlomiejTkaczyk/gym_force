@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/layouts/kpi_settings/kpi_settings_layout.dart';
-import 'package:health_force_mockup/features/setting/presentation/view_models/kpi_settings_view_model.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/presentation/screens/layouts/kpi_settings/kpi_settings_layout.dart';
+import 'package:gym_force/features/setting/presentation/view_models/kpi_settings_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The KPI settings, opened from Profile. Each change is stored at once.

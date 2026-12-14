@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a training can be set to, in the order of the buttons.

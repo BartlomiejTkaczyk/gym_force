@@ -1,19 +1,19 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/plan_progress.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/progress_photo.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/training_history.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/weight_measurement.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/circumferences_card.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/measure_tabs.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/photos_card.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/plan_weeks.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/strength_card.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/weight_card.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/entities/plan_progress.dart';
+import 'package:gym_force/features/kpi/domain/entities/progress_photo.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_history.dart';
+import 'package:gym_force/features/kpi/domain/entities/weight_measurement.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_card.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/measure_tabs.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/photos_card.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/plan_weeks.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_card.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/weight_card.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the full view of KPI shows: the measurements, the trainings and

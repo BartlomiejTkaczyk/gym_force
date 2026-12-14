@@ -1,12 +1,12 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/training_history.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/card_head.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/slide_segmented.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/strength_chart.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/strength_series.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/strength_table.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/swap_in.dart';
-import 'package:health_force_mockup/shared/ui/glass_card.dart';
+import 'package:gym_force/features/kpi/domain/entities/training_history.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/card_head.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/slide_segmented.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_chart.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_series.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_table.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/swap_in.dart';
+import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How Siła shows the results.

@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/training/domain/entities/session_plan.dart';
-import 'package:health_force_mockup/features/training/domain/entities/training_session.dart';
-import 'package:health_force_mockup/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/session_plan.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 
 /// What is done in the trainings: the plan chosen for each, the sets saved
 /// in it, and the plans to choose from.

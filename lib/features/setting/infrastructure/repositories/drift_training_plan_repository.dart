@@ -1,12 +1,12 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/features/setting/domain/repositories/training_plan_repository.dart';
-import 'package:health_force_mockup/features/setting/infrastructure/mappers/training_plan_row_mapper.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/drift_errors.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
-import 'package:health_force_mockup/shared/logging/image_fingerprint.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/domain/repositories/training_plan_repository.dart';
+import 'package:gym_force/features/setting/infrastructure/mappers/training_plan_row_mapper.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/drift_errors.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
+import 'package:gym_force/shared/logging/image_fingerprint.dart';
 
 /// Keeps the training plans in the local database.
 class DriftTrainingPlanRepository implements TrainingPlanRepository {

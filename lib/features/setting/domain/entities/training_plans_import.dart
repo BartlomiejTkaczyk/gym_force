@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 
 /// Training plans read from a file, ready to replace the stored plans with
 /// the same letters.

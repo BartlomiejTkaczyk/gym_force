@@ -3,16 +3,16 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/circumference_measurement.dart';
-import 'package:health_force_mockup/features/kpi/domain/entities/reference_period.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
-import 'package:health_force_mockup/features/kpi/presentation/formatters/kpi_format.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_box.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/features/kpi/domain/entities/circumference_measurement.dart';
+import 'package:gym_force/features/kpi/domain/entities/reference_period.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_box.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The measurements of one body part on the chart of the circumferences,

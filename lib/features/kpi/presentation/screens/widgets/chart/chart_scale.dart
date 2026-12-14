@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/kpi/domain/values/calendar_day.dart';
+import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 
 /// Round steps for an axis from [low] to [high], about [count] of them;
 /// [sizes] are the steps to pick from, smallest first.

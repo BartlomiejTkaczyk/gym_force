@@ -1,10 +1,10 @@
-import 'package:health_force_mockup/features/setting/domain/entities/supplement.dart';
-import 'package:health_force_mockup/features/setting/presentation/formatters/food_formats.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_art.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/settings/field_box.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_text_field.dart';
+import 'package:gym_force/features/setting/domain/entities/supplement.dart';
+import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
+import 'package:gym_force/shared/supplements/supplement_art.dart';
+import 'package:gym_force/shared/supplements/supplement_palette.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/settings/field_box.dart';
+import 'package:gym_force/shared/ui/settings/settings_text_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One supplement in the food settings: its picture, name and dose and a way

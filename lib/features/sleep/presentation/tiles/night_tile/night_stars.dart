@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
-import 'package:health_force_mockup/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
 
 /// The faint field of tiny stars over the whole evening card: three layers
 /// that twinkle apart. The stars stand in the same places every time.

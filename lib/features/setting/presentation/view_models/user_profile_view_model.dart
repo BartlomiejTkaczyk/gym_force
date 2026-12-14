@@ -1,6 +1,6 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/shared/profile/di/user_profile_repository_provider.dart';
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/profile/di/user_profile_repository_provider.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'user_profile_view_model.g.dart';

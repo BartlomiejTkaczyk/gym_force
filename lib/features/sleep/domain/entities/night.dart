@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/sleep/domain/enums/sleep_rating.dart';
+import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
 
 part 'night.freezed.dart';
 

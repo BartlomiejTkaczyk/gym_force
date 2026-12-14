@@ -1,4 +1,4 @@
-import 'package:health_force_mockup/features/home/presentation/screens/widgets/day_goals.dart';
+import 'package:gym_force/features/home/presentation/screens/widgets/day_goals.dart';
 
 /// Made-up goals of [date] for the week on Home. They follow nothing the
 /// user does: they stand in until the Areas tell how their goals went.

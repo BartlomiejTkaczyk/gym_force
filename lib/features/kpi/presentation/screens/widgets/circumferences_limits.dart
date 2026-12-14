@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:health_force_mockup/features/kpi/domain/enums/body_part.dart';
-import 'package:health_force_mockup/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
+import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
+import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
 
 /// The limits on the chart of the circumferences: how far a body part may
 /// be from its reference measurement, in centimetres.

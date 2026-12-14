@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/features/training/domain/entities/week_plan.dart';
-import 'package:health_force_mockup/features/training/domain/enums/week_training_status.dart';
-import 'package:health_force_mockup/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
-import 'package:health_force_mockup/features/training/presentation/tiles/week_plan_tile/rack_bell.dart';
-import 'package:health_force_mockup/features/training/presentation/tiles/week_plan_tile/status_choice.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
+import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/rack_bell.dart';
+import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/status_choice.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The stage, from its top: the mat with the bells that have no day yet,

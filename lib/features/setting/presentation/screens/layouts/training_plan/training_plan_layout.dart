@@ -1,12 +1,12 @@
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/plan_exercise_editor.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
-import 'package:health_force_mockup/shared/ui/settings/add_row.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_group.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_load_error.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_row.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_text_field.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/plan_exercise_editor.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
+import 'package:gym_force/shared/ui/settings/add_row.dart';
+import 'package:gym_force/shared/ui/settings/settings_group.dart';
+import 'package:gym_force/shared/ui/settings/settings_load_error.dart';
+import 'package:gym_force/shared/ui/settings/settings_row.dart';
+import 'package:gym_force/shared/ui/settings/settings_text_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of a training plan: its muscle groups and its exercises

@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/shared/database/app_database.dart';
 
 /// Turns a stored plan into the domain model.
 extension TrainingPlanRowMapper on TrainingPlanRow {

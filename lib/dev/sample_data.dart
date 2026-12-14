@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
-import 'package:health_force_mockup/dev/sample_photos.dart';
-import 'package:health_force_mockup/shared/database/app_database.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/dev/sample_photos.dart';
+import 'package:gym_force/shared/database/app_database.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
 import 'package:uuid/uuid.dart';
 
 /// Stores sample data where nothing is stored yet; existing data stays as it

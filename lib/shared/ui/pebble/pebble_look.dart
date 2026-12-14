@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
 
 /// How a Pebble moves.
 enum PebbleMotionKind {

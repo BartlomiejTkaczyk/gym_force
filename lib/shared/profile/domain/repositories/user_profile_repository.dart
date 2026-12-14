@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 
 /// Access to the user's profile.
 abstract interface class UserProfileRepository {

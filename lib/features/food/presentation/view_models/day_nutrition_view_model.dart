@@ -1,8 +1,8 @@
-import 'package:health_force_mockup/core/changes/change_queue.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/di/day_nutrition_repository_provider.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_nutrition.dart';
-import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
+import 'package:gym_force/core/changes/change_queue.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/di/day_nutrition_repository_provider.dart';
+import 'package:gym_force/features/food/domain/entities/day_nutrition.dart';
+import 'package:gym_force/features/food/domain/entities/nutrition_amounts.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'day_nutrition_view_model.g.dart';

@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/layouts/supplement_look/supplement_look_layout.dart';
-import 'package:health_force_mockup/features/setting/presentation/view_models/supplements_view_model.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/setting/presentation/screens/layouts/supplement_look/supplement_look_layout.dart';
+import 'package:gym_force/features/setting/presentation/view_models/supplements_view_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens the choice of how the supplement with [supplementId] looks. Each

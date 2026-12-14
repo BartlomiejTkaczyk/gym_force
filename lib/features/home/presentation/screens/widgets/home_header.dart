@@ -1,5 +1,5 @@
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The top of Home: a greeting by name and, on the right, the user's avatar.

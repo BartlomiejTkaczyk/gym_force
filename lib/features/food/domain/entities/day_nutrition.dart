@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_force_mockup/features/food/domain/entities/nutrition_amounts.dart';
+import 'package:gym_force/features/food/domain/entities/nutrition_amounts.dart';
 
 part 'day_nutrition.freezed.dart';
 

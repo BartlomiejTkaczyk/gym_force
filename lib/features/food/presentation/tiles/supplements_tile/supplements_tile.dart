@@ -1,14 +1,14 @@
-import 'package:health_force_mockup/core/result/result.dart';
-import 'package:health_force_mockup/features/food/domain/entities/day_supplement.dart';
-import 'package:health_force_mockup/features/food/presentation/view_models/day_supplements_view_model.dart';
-import 'package:health_force_mockup/features/food/presentation/tiles/supplements_tile/supplement_card.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_art.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_color.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_palette.dart';
-import 'package:health_force_mockup/shared/supplements/supplement_shape.dart';
-import 'package:health_force_mockup/shared/clock/today_provider.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/tile_card.dart';
+import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/food/domain/entities/day_supplement.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_supplements_view_model.dart';
+import 'package:gym_force/features/food/presentation/tiles/supplements_tile/supplement_card.dart';
+import 'package:gym_force/shared/supplements/supplement_art.dart';
+import 'package:gym_force/shared/supplements/supplement_color.dart';
+import 'package:gym_force/shared/supplements/supplement_palette.dart';
+import 'package:gym_force/shared/supplements/supplement_shape.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

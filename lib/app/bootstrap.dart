@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_force_mockup/app/day_areas.dart';
-import 'package:health_force_mockup/app/health_force_app.dart';
-import 'package:health_force_mockup/dev/sample_data.dart';
-import 'package:health_force_mockup/shared/database/app_database_provider.dart';
-import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
-import 'package:health_force_mockup/shared/logging/app_log.dart';
-import 'package:health_force_mockup/shared/logging/app_provider_observer.dart';
+import 'package:gym_force/app/day_areas.dart';
+import 'package:gym_force/app/gym_force_app.dart';
+import 'package:gym_force/dev/sample_data.dart';
+import 'package:gym_force/shared/database/app_database_provider.dart';
+import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
+import 'package:gym_force/shared/logging/app_log.dart';
+import 'package:gym_force/shared/logging/app_provider_observer.dart';
 
 /// Prepares what the app needs before the first frame and starts the UI.
 Future<void> bootstrap() async {
@@ -22,10 +22,7 @@ Future<void> bootstrap() async {
   if (kDebugMode) await _writeSampleData(container);
 
   runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: const HealthForceApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const GymForceApp()),
   );
 }
 

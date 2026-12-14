@@ -1,6 +1,6 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/settings/field_box.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/settings/field_box.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A line of text typed in, e.g. a name or a dose. Takes the width it is

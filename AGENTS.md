@@ -2,7 +2,7 @@
 
 Guidance for Codex when working in this repository.
 
-## What is Health Force
+## What is Gym Force
 
 A Flutter app that helps the user reach their results at the gym. It tracks
 training, sleep, food and body measurements (KPI) day by day.

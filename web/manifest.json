@@ -1,6 +1,6 @@
 {
-    "name": "health_force_mockup",
-    "short_name": "health_force_mockup",
+    "name": "Gym Force",
+    "short_name": "Gym Force",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

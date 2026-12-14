@@ -57,7 +57,7 @@ do `structure.md`.
   listy Areas (`structure.md`, „Dependency injection" i „Rejestracja Areas").
   Bazy nie otwiera: Drift robi to przy pierwszym użyciu providera.
 - [x] `app/day_areas.dart` — lista Areas w kolejności Pebbles
-- [x] `app/health_force_app.dart` — `MaterialApp` z routerem
+- [x] `app/gym_force_app.dart` — `MaterialApp` z routerem
   (`structure.md`, tabela folderów)
 - [x] `app/routing/app_router.dart` i `routes.dart` — `/home` i `/home/<areaId>`
   (`structure.md`, tabela folderów)

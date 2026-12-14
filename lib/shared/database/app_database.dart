@@ -1,12 +1,12 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:health_force_mockup/shared/database/converters/calendar_date_converter.dart';
-import 'package:health_force_mockup/shared/database/tables/food_tables.dart';
-import 'package:health_force_mockup/shared/database/tables/kpi_tables.dart';
-import 'package:health_force_mockup/shared/database/tables/plan_tables.dart';
-import 'package:health_force_mockup/shared/database/tables/profile_tables.dart';
-import 'package:health_force_mockup/shared/database/tables/sleep_tables.dart';
-import 'package:health_force_mockup/shared/database/tables/training_tables.dart';
+import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/database/tables/food_tables.dart';
+import 'package:gym_force/shared/database/tables/kpi_tables.dart';
+import 'package:gym_force/shared/database/tables/plan_tables.dart';
+import 'package:gym_force/shared/database/tables/profile_tables.dart';
+import 'package:gym_force/shared/database/tables/sleep_tables.dart';
+import 'package:gym_force/shared/database/tables/training_tables.dart';
 import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';

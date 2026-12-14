@@ -1,13 +1,13 @@
-import 'package:health_force_mockup/features/setting/domain/entities/training_plan.dart';
-import 'package:health_force_mockup/features/setting/presentation/screens/widgets/profile_card.dart';
-import 'package:health_force_mockup/shared/profile/domain/entities/user_profile.dart';
-import 'package:health_force_mockup/shared/theme/app_colors.dart';
-import 'package:health_force_mockup/shared/ui/app_background.dart';
-import 'package:health_force_mockup/shared/ui/screen_header.dart';
-import 'package:health_force_mockup/shared/ui/settings/date_field.dart';
-import 'package:health_force_mockup/shared/ui/settings/link_row.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_group.dart';
-import 'package:health_force_mockup/shared/ui/settings/settings_row.dart';
+import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/profile_card.dart';
+import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
+import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/screen_header.dart';
+import 'package:gym_force/shared/ui/settings/date_field.dart';
+import 'package:gym_force/shared/ui/settings/link_row.dart';
+import 'package:gym_force/shared/ui/settings/settings_group.dart';
+import 'package:gym_force/shared/ui/settings/settings_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of Profile: the card with the user's name, the day the

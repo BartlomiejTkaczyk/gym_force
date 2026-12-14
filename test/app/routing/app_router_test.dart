@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:health_force_mockup/app/health_force_app.dart';
-import 'package:health_force_mockup/app/routing/app_router.dart';
-import 'package:health_force_mockup/features/home/presentation/screens/home_screen.dart';
-import 'package:health_force_mockup/shared/day_areas/day_area.dart';
-import 'package:health_force_mockup/shared/day_areas/day_areas_provider.dart';
+import 'package:gym_force/app/gym_force_app.dart';
+import 'package:gym_force/app/routing/app_router.dart';
+import 'package:gym_force/features/home/presentation/screens/home_screen.dart';
+import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 final _sleepStatusProvider = FutureProvider<DayAreaStatus>(
@@ -32,7 +32,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const HealthForceApp(),
+        child: const GymForceApp(),
       ),
     );
     await tester.pumpAndSettle();

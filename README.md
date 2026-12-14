@@ -1,4 +1,4 @@
-# Health Force
+# Gym Force
 
 Aplikacja mobilna we Flutterze, która pomaga osiągać wyniki na siłowni.
 Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.

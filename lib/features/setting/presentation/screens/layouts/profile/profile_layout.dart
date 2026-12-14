@@ -11,8 +11,8 @@ import 'package:gym_force/shared/ui/settings/settings_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of Profile: the card with the user's name, the day the
-/// user started working on themselves, the settings of each Area and the
-/// training plans.
+/// user started working on themselves, the settings of each Area, the
+/// training plans and the account.
 ///
 /// A settings row shows its summary once the settings are read.
 class ProfileLayout extends StatelessWidget {
@@ -33,6 +33,9 @@ class ProfileLayout extends StatelessWidget {
     required this.onKpiSettingsOpened,
     required this.onPlanOpened,
     required this.onPlansImported,
+    this.accountShown = false,
+    this.accountEmail,
+    this.onAccountOpened,
     required this.onBack,
   });
 
@@ -67,6 +70,14 @@ class ProfileLayout extends StatelessWidget {
 
   /// Imports the plans from a file; null while an import is running.
   final VoidCallback? onPlansImported;
+
+  /// Whether the app can sign in to an account. Without it nothing about
+  /// the account shows.
+  final bool accountShown;
+
+  /// The address of the account signed in; null while signed out.
+  final String? accountEmail;
+  final VoidCallback? onAccountOpened;
   final VoidCallback onBack;
 
   @override
@@ -174,6 +185,25 @@ class ProfileLayout extends StatelessWidget {
                   ),
                 ],
               ),
+              if (accountShown)
+                SettingsGroup(
+                  title: 'Konto',
+                  note:
+                      'Kopia danych na serwerze i te same dane na każdym '
+                      'Twoim urządzeniu.',
+                  children: [
+                    LinkRow(
+                      icon: const RowIcon(
+                        icon: Icons.cloud_outlined,
+                        background: AppColors.sageLight,
+                        foreground: AppColors.sageInk,
+                      ),
+                      label: accountEmail == null ? 'Zaloguj się' : 'Konto',
+                      value: accountEmail ?? 'Nie zalogowano',
+                      onTap: onAccountOpened,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

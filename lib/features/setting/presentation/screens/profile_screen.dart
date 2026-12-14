@@ -10,7 +10,9 @@ import 'package:gym_force/features/setting/presentation/formatters/sleep_setting
 import 'package:gym_force/features/setting/presentation/formatters/training_plan_format.dart';
 import 'package:gym_force/features/setting/presentation/formatters/training_week_format.dart';
 import 'package:gym_force/features/setting/presentation/mappers/training_plans_import_message.dart';
+import 'package:gym_force/features/setting/presentation/providers/account_available_provider.dart';
 import 'package:gym_force/features/setting/presentation/screens/layouts/profile/profile_layout.dart';
+import 'package:gym_force/features/setting/presentation/view_models/account_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/food_settings_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/kpi_settings_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/sleep_settings_view_model.dart';
@@ -28,8 +30,9 @@ import 'package:material_ui/material_ui.dart';
 /// Profile: who the user is, since when they work on themselves, and the way
 /// to the settings of each Area and to the training plans.
 ///
-/// The callbacks open the settings screens and the plans; [onBack] leaves
-/// the screen. The plans can also be imported here from a ZIP file.
+/// The callbacks open the settings screens, the plans and the account;
+/// [onBack] leaves the screen. The plans can also be imported here from a
+/// ZIP file.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({
     super.key,
@@ -38,6 +41,7 @@ class ProfileScreen extends ConsumerWidget {
     required this.onTrainingSettingsOpened,
     required this.onKpiSettingsOpened,
     required this.onPlanOpened,
+    required this.onAccountOpened,
     required this.onBack,
   });
 
@@ -46,6 +50,7 @@ class ProfileScreen extends ConsumerWidget {
   final VoidCallback onTrainingSettingsOpened;
   final VoidCallback onKpiSettingsOpened;
   final ValueChanged<TrainingPlanId> onPlanOpened;
+  final VoidCallback onAccountOpened;
   final VoidCallback onBack;
 
   @override
@@ -147,6 +152,9 @@ class ProfileScreen extends ConsumerWidget {
         onKpiSettingsOpened: onKpiSettingsOpened,
         onPlanOpened: onPlanOpened,
         onPlansImported: importing ? null : importPlans,
+        accountShown: ref.watch(accountAvailableProvider),
+        accountEmail: ref.watch(accountViewModelProvider).value?.email,
+        onAccountOpened: onAccountOpened,
         onBack: onBack,
       ),
     );

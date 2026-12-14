@@ -35,6 +35,11 @@ dependencies:
   # Defines SqliteException, which the Drift error mapper recognises.
   sqlite3: ^3.5.2
 
+  # Account and synchronisation
+  supabase_flutter: ^2.18.5
+  # Defines ClientException, which the Supabase error mapper recognises.
+  http: ^1.7.0
+
   # UI
   cupertino_icons: ^1.0.8
   fl_chart: ^1.3.2

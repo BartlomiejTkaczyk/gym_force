@@ -8271,6 +8271,687 @@ class NightsCompanion extends UpdateCompanion<NightRow> {
   }
 }
 
+class $SyncStatesTable extends SyncStates
+    with TableInfo<$SyncStatesTable, SyncStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _applyingRemoteMeta = const VerificationMeta(
+    'applyingRemote',
+  );
+  @override
+  late final GeneratedColumn<bool> applyingRemote = GeneratedColumn<bool>(
+    'applying_remote',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("applying_remote" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _pulledSeqMeta = const VerificationMeta(
+    'pulledSeq',
+  );
+  @override
+  late final GeneratedColumn<int> pulledSeq = GeneratedColumn<int>(
+    'pulled_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _syncedAtMeta = const VerificationMeta(
+    'syncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> syncedAt = GeneratedColumn<DateTime>(
+    'synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    accountId,
+    applyingRemote,
+    pulledSeq,
+    syncedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_states';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncStateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('applying_remote')) {
+      context.handle(
+        _applyingRemoteMeta,
+        applyingRemote.isAcceptableOrUnknown(
+          data['applying_remote']!,
+          _applyingRemoteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pulled_seq')) {
+      context.handle(
+        _pulledSeqMeta,
+        pulledSeq.isAcceptableOrUnknown(data['pulled_seq']!, _pulledSeqMeta),
+      );
+    }
+    if (data.containsKey('synced_at')) {
+      context.handle(
+        _syncedAtMeta,
+        syncedAt.isAcceptableOrUnknown(data['synced_at']!, _syncedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncStateRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      applyingRemote: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}applying_remote'],
+      )!,
+      pulledSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pulled_seq'],
+      )!,
+      syncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}synced_at'],
+      ),
+    );
+  }
+
+  @override
+  $SyncStatesTable createAlias(String alias) {
+    return $SyncStatesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
+  /// Always 1: the device is bound to one account at a time.
+  final int id;
+
+  /// The account the rows are exchanged with. It stays after signing out, so
+  /// what changes meanwhile goes to it later.
+  final String accountId;
+
+  /// True only inside the transaction that stores rows taken from the
+  /// server: the change triggers stay quiet then.
+  final bool applyingRemote;
+
+  /// The server's number of the latest change taken from it.
+  final int pulledSeq;
+
+  /// When the last exchange ended well; null before the first one.
+  final DateTime? syncedAt;
+  const SyncStateRow({
+    required this.id,
+    required this.accountId,
+    required this.applyingRemote,
+    required this.pulledSeq,
+    this.syncedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['account_id'] = Variable<String>(accountId);
+    map['applying_remote'] = Variable<bool>(applyingRemote);
+    map['pulled_seq'] = Variable<int>(pulledSeq);
+    if (!nullToAbsent || syncedAt != null) {
+      map['synced_at'] = Variable<DateTime>(syncedAt);
+    }
+    return map;
+  }
+
+  SyncStatesCompanion toCompanion(bool nullToAbsent) {
+    return SyncStatesCompanion(
+      id: Value(id),
+      accountId: Value(accountId),
+      applyingRemote: Value(applyingRemote),
+      pulledSeq: Value(pulledSeq),
+      syncedAt: syncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syncedAt),
+    );
+  }
+
+  factory SyncStateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncStateRow(
+      id: serializer.fromJson<int>(json['id']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      applyingRemote: serializer.fromJson<bool>(json['applyingRemote']),
+      pulledSeq: serializer.fromJson<int>(json['pulledSeq']),
+      syncedAt: serializer.fromJson<DateTime?>(json['syncedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'accountId': serializer.toJson<String>(accountId),
+      'applyingRemote': serializer.toJson<bool>(applyingRemote),
+      'pulledSeq': serializer.toJson<int>(pulledSeq),
+      'syncedAt': serializer.toJson<DateTime?>(syncedAt),
+    };
+  }
+
+  SyncStateRow copyWith({
+    int? id,
+    String? accountId,
+    bool? applyingRemote,
+    int? pulledSeq,
+    Value<DateTime?> syncedAt = const Value.absent(),
+  }) => SyncStateRow(
+    id: id ?? this.id,
+    accountId: accountId ?? this.accountId,
+    applyingRemote: applyingRemote ?? this.applyingRemote,
+    pulledSeq: pulledSeq ?? this.pulledSeq,
+    syncedAt: syncedAt.present ? syncedAt.value : this.syncedAt,
+  );
+  SyncStateRow copyWithCompanion(SyncStatesCompanion data) {
+    return SyncStateRow(
+      id: data.id.present ? data.id.value : this.id,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      applyingRemote: data.applyingRemote.present
+          ? data.applyingRemote.value
+          : this.applyingRemote,
+      pulledSeq: data.pulledSeq.present ? data.pulledSeq.value : this.pulledSeq,
+      syncedAt: data.syncedAt.present ? data.syncedAt.value : this.syncedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateRow(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('applyingRemote: $applyingRemote, ')
+          ..write('pulledSeq: $pulledSeq, ')
+          ..write('syncedAt: $syncedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, accountId, applyingRemote, pulledSeq, syncedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncStateRow &&
+          other.id == this.id &&
+          other.accountId == this.accountId &&
+          other.applyingRemote == this.applyingRemote &&
+          other.pulledSeq == this.pulledSeq &&
+          other.syncedAt == this.syncedAt);
+}
+
+class SyncStatesCompanion extends UpdateCompanion<SyncStateRow> {
+  final Value<int> id;
+  final Value<String> accountId;
+  final Value<bool> applyingRemote;
+  final Value<int> pulledSeq;
+  final Value<DateTime?> syncedAt;
+  const SyncStatesCompanion({
+    this.id = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.applyingRemote = const Value.absent(),
+    this.pulledSeq = const Value.absent(),
+    this.syncedAt = const Value.absent(),
+  });
+  SyncStatesCompanion.insert({
+    this.id = const Value.absent(),
+    required String accountId,
+    this.applyingRemote = const Value.absent(),
+    this.pulledSeq = const Value.absent(),
+    this.syncedAt = const Value.absent(),
+  }) : accountId = Value(accountId);
+  static Insertable<SyncStateRow> custom({
+    Expression<int>? id,
+    Expression<String>? accountId,
+    Expression<bool>? applyingRemote,
+    Expression<int>? pulledSeq,
+    Expression<DateTime>? syncedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (accountId != null) 'account_id': accountId,
+      if (applyingRemote != null) 'applying_remote': applyingRemote,
+      if (pulledSeq != null) 'pulled_seq': pulledSeq,
+      if (syncedAt != null) 'synced_at': syncedAt,
+    });
+  }
+
+  SyncStatesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? accountId,
+    Value<bool>? applyingRemote,
+    Value<int>? pulledSeq,
+    Value<DateTime?>? syncedAt,
+  }) {
+    return SyncStatesCompanion(
+      id: id ?? this.id,
+      accountId: accountId ?? this.accountId,
+      applyingRemote: applyingRemote ?? this.applyingRemote,
+      pulledSeq: pulledSeq ?? this.pulledSeq,
+      syncedAt: syncedAt ?? this.syncedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (applyingRemote.present) {
+      map['applying_remote'] = Variable<bool>(applyingRemote.value);
+    }
+    if (pulledSeq.present) {
+      map['pulled_seq'] = Variable<int>(pulledSeq.value);
+    }
+    if (syncedAt.present) {
+      map['synced_at'] = Variable<DateTime>(syncedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStatesCompanion(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('applyingRemote: $applyingRemote, ')
+          ..write('pulledSeq: $pulledSeq, ')
+          ..write('syncedAt: $syncedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncChangesTable extends SyncChanges
+    with TableInfo<$SyncChangesTable, SyncChangeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncChangesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _changedTableMeta = const VerificationMeta(
+    'changedTable',
+  );
+  @override
+  late final GeneratedColumn<String> changedTable = GeneratedColumn<String>(
+    'changed_table',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rowKeyMeta = const VerificationMeta('rowKey');
+  @override
+  late final GeneratedColumn<String> rowKey = GeneratedColumn<String>(
+    'row_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> changedAt = GeneratedColumn<DateTime>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, changedTable, rowKey, changedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_changes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncChangeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('changed_table')) {
+      context.handle(
+        _changedTableMeta,
+        changedTable.isAcceptableOrUnknown(
+          data['changed_table']!,
+          _changedTableMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_changedTableMeta);
+    }
+    if (data.containsKey('row_key')) {
+      context.handle(
+        _rowKeyMeta,
+        rowKey.isAcceptableOrUnknown(data['row_key']!, _rowKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowKeyMeta);
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_changedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {changedTable, rowKey},
+  ];
+  @override
+  SyncChangeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncChangeRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      changedTable: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}changed_table'],
+      )!,
+      rowKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}row_key'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}changed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncChangesTable createAlias(String alias) {
+    return $SyncChangesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncChangeRow extends DataClass implements Insertable<SyncChangeRow> {
+  /// Never given twice: a row changed again gets a new entry, so sending
+  /// the older state does not clear the newer change.
+  final int id;
+
+  /// The SQL name of the table the row is in.
+  final String changedTable;
+
+  /// The row's primary key as a JSON array, in the order of the key columns.
+  final String rowKey;
+
+  /// When the row last changed. For a row that is gone, when it was deleted.
+  final DateTime changedAt;
+  const SyncChangeRow({
+    required this.id,
+    required this.changedTable,
+    required this.rowKey,
+    required this.changedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['changed_table'] = Variable<String>(changedTable);
+    map['row_key'] = Variable<String>(rowKey);
+    map['changed_at'] = Variable<DateTime>(changedAt);
+    return map;
+  }
+
+  SyncChangesCompanion toCompanion(bool nullToAbsent) {
+    return SyncChangesCompanion(
+      id: Value(id),
+      changedTable: Value(changedTable),
+      rowKey: Value(rowKey),
+      changedAt: Value(changedAt),
+    );
+  }
+
+  factory SyncChangeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncChangeRow(
+      id: serializer.fromJson<int>(json['id']),
+      changedTable: serializer.fromJson<String>(json['changedTable']),
+      rowKey: serializer.fromJson<String>(json['rowKey']),
+      changedAt: serializer.fromJson<DateTime>(json['changedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'changedTable': serializer.toJson<String>(changedTable),
+      'rowKey': serializer.toJson<String>(rowKey),
+      'changedAt': serializer.toJson<DateTime>(changedAt),
+    };
+  }
+
+  SyncChangeRow copyWith({
+    int? id,
+    String? changedTable,
+    String? rowKey,
+    DateTime? changedAt,
+  }) => SyncChangeRow(
+    id: id ?? this.id,
+    changedTable: changedTable ?? this.changedTable,
+    rowKey: rowKey ?? this.rowKey,
+    changedAt: changedAt ?? this.changedAt,
+  );
+  SyncChangeRow copyWithCompanion(SyncChangesCompanion data) {
+    return SyncChangeRow(
+      id: data.id.present ? data.id.value : this.id,
+      changedTable: data.changedTable.present
+          ? data.changedTable.value
+          : this.changedTable,
+      rowKey: data.rowKey.present ? data.rowKey.value : this.rowKey,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncChangeRow(')
+          ..write('id: $id, ')
+          ..write('changedTable: $changedTable, ')
+          ..write('rowKey: $rowKey, ')
+          ..write('changedAt: $changedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, changedTable, rowKey, changedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncChangeRow &&
+          other.id == this.id &&
+          other.changedTable == this.changedTable &&
+          other.rowKey == this.rowKey &&
+          other.changedAt == this.changedAt);
+}
+
+class SyncChangesCompanion extends UpdateCompanion<SyncChangeRow> {
+  final Value<int> id;
+  final Value<String> changedTable;
+  final Value<String> rowKey;
+  final Value<DateTime> changedAt;
+  const SyncChangesCompanion({
+    this.id = const Value.absent(),
+    this.changedTable = const Value.absent(),
+    this.rowKey = const Value.absent(),
+    this.changedAt = const Value.absent(),
+  });
+  SyncChangesCompanion.insert({
+    this.id = const Value.absent(),
+    required String changedTable,
+    required String rowKey,
+    required DateTime changedAt,
+  }) : changedTable = Value(changedTable),
+       rowKey = Value(rowKey),
+       changedAt = Value(changedAt);
+  static Insertable<SyncChangeRow> custom({
+    Expression<int>? id,
+    Expression<String>? changedTable,
+    Expression<String>? rowKey,
+    Expression<DateTime>? changedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (changedTable != null) 'changed_table': changedTable,
+      if (rowKey != null) 'row_key': rowKey,
+      if (changedAt != null) 'changed_at': changedAt,
+    });
+  }
+
+  SyncChangesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? changedTable,
+    Value<String>? rowKey,
+    Value<DateTime>? changedAt,
+  }) {
+    return SyncChangesCompanion(
+      id: id ?? this.id,
+      changedTable: changedTable ?? this.changedTable,
+      rowKey: rowKey ?? this.rowKey,
+      changedAt: changedAt ?? this.changedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (changedTable.present) {
+      map['changed_table'] = Variable<String>(changedTable.value);
+    }
+    if (rowKey.present) {
+      map['row_key'] = Variable<String>(rowKey.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<DateTime>(changedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncChangesCompanion(')
+          ..write('id: $id, ')
+          ..write('changedTable: $changedTable, ')
+          ..write('rowKey: $rowKey, ')
+          ..write('changedAt: $changedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8302,6 +8983,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $CircumferenceMeasurementsTable(this);
   late final $ProgressPhotosTable progressPhotos = $ProgressPhotosTable(this);
   late final $NightsTable nights = $NightsTable(this);
+  late final $SyncStatesTable syncStates = $SyncStatesTable(this);
+  late final $SyncChangesTable syncChanges = $SyncChangesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8326,6 +9009,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     circumferenceMeasurements,
     progressPhotos,
     nights,
+    syncStates,
+    syncChanges,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -14155,6 +14840,395 @@ typedef $$NightsTableProcessedTableManager =
       NightRow,
       PrefetchHooks Function()
     >;
+typedef $$SyncStatesTableCreateCompanionBuilder = SyncStatesCompanion Function({
+  Value<int> id,
+  required String accountId,
+  Value<bool> applyingRemote,
+  Value<int> pulledSeq,
+  Value<DateTime?> syncedAt,
+});
+typedef $$SyncStatesTableUpdateCompanionBuilder = SyncStatesCompanion Function({
+  Value<int> id,
+  Value<String> accountId,
+  Value<bool> applyingRemote,
+  Value<int> pulledSeq,
+  Value<DateTime?> syncedAt,
+});
+
+class $$SyncStatesTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncStatesTable> {
+  $$SyncStatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get applyingRemote => $composableBuilder(
+    column: $table.applyingRemote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pulledSeq => $composableBuilder(
+    column: $table.pulledSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get syncedAt => $composableBuilder(
+    column: $table.syncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncStatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncStatesTable> {
+  $$SyncStatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get applyingRemote => $composableBuilder(
+    column: $table.applyingRemote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pulledSeq => $composableBuilder(
+    column: $table.pulledSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get syncedAt => $composableBuilder(
+    column: $table.syncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncStatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncStatesTable> {
+  $$SyncStatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<bool> get applyingRemote => $composableBuilder(
+    column: $table.applyingRemote,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get pulledSeq =>
+      $composableBuilder(column: $table.pulledSeq, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => column);
+}
+
+class $$SyncStatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncStatesTable,
+          SyncStateRow,
+          $$SyncStatesTableFilterComposer,
+          $$SyncStatesTableOrderingComposer,
+          $$SyncStatesTableAnnotationComposer,
+          $$SyncStatesTableCreateCompanionBuilder,
+          $$SyncStatesTableUpdateCompanionBuilder,
+          (
+            SyncStateRow,
+            BaseReferences<_$AppDatabase, $SyncStatesTable, SyncStateRow>,
+          ),
+          SyncStateRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncStatesTableTableManager(_$AppDatabase db, $SyncStatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncStatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncStatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncStatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<bool> applyingRemote = const Value.absent(),
+                Value<int> pulledSeq = const Value.absent(),
+                Value<DateTime?> syncedAt = const Value.absent(),
+              }) => SyncStatesCompanion(
+                id: id,
+                accountId: accountId,
+                applyingRemote: applyingRemote,
+                pulledSeq: pulledSeq,
+                syncedAt: syncedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String accountId,
+                Value<bool> applyingRemote = const Value.absent(),
+                Value<int> pulledSeq = const Value.absent(),
+                Value<DateTime?> syncedAt = const Value.absent(),
+              }) => SyncStatesCompanion.insert(
+                id: id,
+                accountId: accountId,
+                applyingRemote: applyingRemote,
+                pulledSeq: pulledSeq,
+                syncedAt: syncedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncStatesTable, SyncStateRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncStatesTable, SyncStateRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncStatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncStatesTable,
+      SyncStateRow,
+      $$SyncStatesTableFilterComposer,
+      $$SyncStatesTableOrderingComposer,
+      $$SyncStatesTableAnnotationComposer,
+      $$SyncStatesTableCreateCompanionBuilder,
+      $$SyncStatesTableUpdateCompanionBuilder,
+      (
+        SyncStateRow,
+        BaseReferences<_$AppDatabase, $SyncStatesTable, SyncStateRow>,
+      ),
+      SyncStateRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncChangesTableCreateCompanionBuilder =
+    SyncChangesCompanion Function({
+      Value<int> id,
+      required String changedTable,
+      required String rowKey,
+      required DateTime changedAt,
+    });
+typedef $$SyncChangesTableUpdateCompanionBuilder =
+    SyncChangesCompanion Function({
+      Value<int> id,
+      Value<String> changedTable,
+      Value<String> rowKey,
+      Value<DateTime> changedAt,
+    });
+
+class $$SyncChangesTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncChangesTable> {
+  $$SyncChangesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changedTable => $composableBuilder(
+    column: $table.changedTable,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rowKey => $composableBuilder(
+    column: $table.rowKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncChangesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncChangesTable> {
+  $$SyncChangesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changedTable => $composableBuilder(
+    column: $table.changedTable,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rowKey => $composableBuilder(
+    column: $table.rowKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncChangesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncChangesTable> {
+  $$SyncChangesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get changedTable => $composableBuilder(
+    column: $table.changedTable,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get rowKey =>
+      $composableBuilder(column: $table.rowKey, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+}
+
+class $$SyncChangesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncChangesTable,
+          SyncChangeRow,
+          $$SyncChangesTableFilterComposer,
+          $$SyncChangesTableOrderingComposer,
+          $$SyncChangesTableAnnotationComposer,
+          $$SyncChangesTableCreateCompanionBuilder,
+          $$SyncChangesTableUpdateCompanionBuilder,
+          (
+            SyncChangeRow,
+            BaseReferences<_$AppDatabase, $SyncChangesTable, SyncChangeRow>,
+          ),
+          SyncChangeRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncChangesTableTableManager(_$AppDatabase db, $SyncChangesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncChangesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncChangesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncChangesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> changedTable = const Value.absent(),
+                Value<String> rowKey = const Value.absent(),
+                Value<DateTime> changedAt = const Value.absent(),
+              }) => SyncChangesCompanion(
+                id: id,
+                changedTable: changedTable,
+                rowKey: rowKey,
+                changedAt: changedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String changedTable,
+                required String rowKey,
+                required DateTime changedAt,
+              }) => SyncChangesCompanion.insert(
+                id: id,
+                changedTable: changedTable,
+                rowKey: rowKey,
+                changedAt: changedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncChangesTable, SyncChangeRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncChangesTable,
+                    SyncChangeRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncChangesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncChangesTable,
+      SyncChangeRow,
+      $$SyncChangesTableFilterComposer,
+      $$SyncChangesTableOrderingComposer,
+      $$SyncChangesTableAnnotationComposer,
+      $$SyncChangesTableCreateCompanionBuilder,
+      $$SyncChangesTableUpdateCompanionBuilder,
+      (
+        SyncChangeRow,
+        BaseReferences<_$AppDatabase, $SyncChangesTable, SyncChangeRow>,
+      ),
+      SyncChangeRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -14203,4 +15277,8 @@ class $AppDatabaseManager {
       $$ProgressPhotosTableTableManager(_db, _db.progressPhotos);
   $$NightsTableTableManager get nights =>
       $$NightsTableTableManager(_db, _db.nights);
+  $$SyncStatesTableTableManager get syncStates =>
+      $$SyncStatesTableTableManager(_db, _db.syncStates);
+  $$SyncChangesTableTableManager get syncChanges =>
+      $$SyncChangesTableTableManager(_db, _db.syncChanges);
 }

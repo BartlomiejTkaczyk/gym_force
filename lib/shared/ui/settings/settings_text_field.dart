@@ -30,7 +30,8 @@ class SettingsTextField extends HookWidget {
   /// appeared.
   final bool autofocus;
 
-  /// [TextInputType.url] also turns off capital letters.
+  /// [TextInputType.url] and [TextInputType.emailAddress] also turn off
+  /// capital letters and corrections.
   final TextInputType keyboardType;
   final ValueChanged<String> onChanged;
 
@@ -50,6 +51,11 @@ class SettingsTextField extends HookWidget {
       return null;
     }, [autofocus]);
 
+    // An address is typed as it is.
+    final verbatim =
+        keyboardType == TextInputType.url ||
+        keyboardType == TextInputType.emailAddress;
+
     return FieldBox(
       child: Semantics(
         label: label,
@@ -57,10 +63,10 @@ class SettingsTextField extends HookWidget {
           controller: controller,
           focusNode: focusNode,
           keyboardType: keyboardType,
-          textCapitalization: keyboardType == TextInputType.url
+          textCapitalization: verbatim
               ? TextCapitalization.none
               : TextCapitalization.sentences,
-          autocorrect: keyboardType != TextInputType.url,
+          autocorrect: !verbatim,
           cursorColor: AppColors.brand600,
           style: fieldTextStyle,
           decoration: InputDecoration.collapsed(

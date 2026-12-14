@@ -8,6 +8,10 @@ import 'package:gym_force/shared/database/app_database_provider.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
 import 'package:gym_force/shared/logging/app_log.dart';
 import 'package:gym_force/shared/logging/app_provider_observer.dart';
+import 'package:gym_force/shared/supabase/supabase_client_provider.dart';
+import 'package:gym_force/shared/supabase/supabase_config.dart';
+import 'package:gym_force/shared/sync/sync_runner.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Prepares what the app needs before the first frame and starts the UI.
 Future<void> bootstrap() async {
@@ -16,14 +20,48 @@ Future<void> bootstrap() async {
 
   final container = ProviderContainer(
     observers: const [AppProviderObserver()],
-    overrides: [dayAreasProvider.overrideWithValue(appDayAreas)],
+    overrides: [
+      dayAreasProvider.overrideWithValue(appDayAreas),
+      supabaseClientProvider.overrideWithValue(await _startSupabase()),
+    ],
   );
   // A developer's run only: a release build starts with what the user stored.
   if (kDebugMode) await _writeSampleData(container);
+  // Exchanges the data with the account from now on, while signed in.
+  container.read(syncRunnerProvider);
 
   runApp(
     UncontrolledProviderScope(container: container, child: const GymForceApp()),
   );
+}
+
+/// Connects to the Supabase project this build was made for and reads the
+/// session kept on the device. Gives null in a build without a project, and
+/// when connecting fails: the app then works on the device only.
+Future<SupabaseClient?> _startSupabase() async {
+  final config = SupabaseConfig.fromEnvironment();
+  if (config == null) return null;
+
+  try {
+    final supabase = await Supabase.initialize(
+      url: config.url,
+      publishableKey: config.publishableKey,
+      postgrestOptions: const PostgrestClientOptions(
+        requestTimeout: Duration(seconds: 30),
+      ),
+      // Its own console output stays off: the app logs through appLog.
+      debug: false,
+    );
+    return supabase.client;
+  } on Object catch (error, stackTrace) {
+    // The type only: the message may contain the session.
+    appLog.error(
+      'Supabase could not be started: ${error.runtimeType}',
+      null,
+      stackTrace,
+    );
+    return null;
+  }
 }
 
 /// Development tool: sample data to look at in a debug run. The app starts

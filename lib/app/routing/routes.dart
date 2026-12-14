@@ -21,6 +21,9 @@ abstract final class Routes {
   /// The KPI settings, opened from Profile.
   static const kpiSettings = '$profile/kpi-settings';
 
+  /// The account and the exchange of data with it, opened from Profile.
+  static const account = '$profile/account';
+
   /// The training plan with [letter] ('A' or 'B'), opened from Profile.
   static String trainingPlan(String letter) => '$profile/plans/$letter';
 

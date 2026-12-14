@@ -1,11 +1,13 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:gym_force/shared/database/change_tracking.dart';
 import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
 import 'package:gym_force/shared/database/tables/food_tables.dart';
 import 'package:gym_force/shared/database/tables/kpi_tables.dart';
 import 'package:gym_force/shared/database/tables/plan_tables.dart';
 import 'package:gym_force/shared/database/tables/profile_tables.dart';
 import 'package:gym_force/shared/database/tables/sleep_tables.dart';
+import 'package:gym_force/shared/database/tables/sync_tables.dart';
 import 'package:gym_force/shared/database/tables/training_tables.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -33,6 +35,8 @@ part 'app_database.g.dart';
     CircumferenceMeasurements,
     ProgressPhotos,
     Nights,
+    SyncStates,
+    SyncChanges,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -40,7 +44,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -86,9 +90,20 @@ class AppDatabase extends _$AppDatabase {
       if (from >= 2 && from < 16) {
         await migrator.addColumn(userProfiles, userProfiles.startDate);
       }
+      if (from < 17) {
+        await migrator.createTable(syncStates);
+        await migrator.createTable(syncChanges);
+      }
     },
-    // SQLite ignores foreign keys unless asked to check them.
-    beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),
+    beforeOpen: (details) async {
+      // SQLite ignores foreign keys unless asked to check them.
+      await customStatement('PRAGMA foreign_keys = ON');
+      // Not part of the schema Drift creates, and lost by a table that a
+      // migration rebuilds.
+      if (details.wasCreated || details.hadUpgrade) {
+        await createChangeTriggers();
+      }
+    },
   );
 
   /// Moves the trainings kept by version 11 in `trainings`, and by version

@@ -6,6 +6,7 @@ import 'package:gym_force/features/sleep/domain/entities/night.dart';
 import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
 import 'package:gym_force/features/sleep/domain/repositories/night_repository.dart';
 import 'package:gym_force/features/sleep/presentation/states/night_state.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -23,14 +24,14 @@ class NightViewModel extends _$NightViewModel {
   @override
   Stream<NightState> build() {
     ref.onDispose(() => _forgetting?.cancel());
+    final since = NightState.recentSince(ref.watch(todayProvider));
     return ref
         .watch(nightRepositoryProvider)
-        // One more than kept, so the night going on leaves all of them ended.
-        .watchLatest(NightState.recentCount + 1)
-        .map((latest) => _withoutForgotten(NightState.of(latest)));
+        .watchRecent(since)
+        .map((nights) => _withoutForgotten(NightState.of(nights)));
   }
 
-  /// "Zaczynam sen".
+  /// "Idę spać".
   Future<Result<void>> start(DateTime at) async {
     final nights = state.value;
     if (nights == null || nights.current != null) return const Ok(null);
@@ -41,7 +42,7 @@ class NightViewModel extends _$NightViewModel {
     );
   }
 
-  /// "Anuluj": as if the night had not been started.
+  /// "Idę spać" tapped again: as if the night had not been started.
   Future<Result<void>> cancel() async {
     final nights = state.value;
     final current = nights?.current;
@@ -52,48 +53,64 @@ class NightViewModel extends _$NightViewModel {
     );
   }
 
-  /// "Wstaję": the night going on becomes last night, not rated yet.
+  /// "Wstaję": the night going on ends.
   Future<Result<void>> wake(DateTime at) async {
     final nights = state.value;
     final current = nights?.current;
     if (nights == null || current == null) return const Ok(null);
-    final woken = current.copyWith(wokeAt: at);
-    return _store(
-      NightState.of([...nights.ended, woken]),
-      (repository) => repository.save(woken),
-    );
+    return _replace(nights, current.copyWith(wokeAt: at));
   }
 
-  /// "Jeszcze śpię": "Wstaję" taken back, the night goes on. Only until it is
-  /// rated.
-  Future<Result<void>> stillAsleep() async {
+  /// "Wstaję" tapped again: [night] goes on, and its rating is taken back.
+  /// Not while another night goes on, nor once [night] would be forgotten.
+  Future<Result<void>> stillAsleep(Night night, DateTime now) async {
     final nights = state.value;
-    final last = nights?.last;
-    if (nights == null || last == null || last.rating != null) {
+    if (nights == null ||
+        nights.current != null ||
+        night.wokeAt == null ||
+        !night.forgottenAt.isAfter(now)) {
       return const Ok(null);
     }
-    final awake = last.copyWith(wokeAt: null);
-    return _store(
-      NightState.of([...nights.ended.take(nights.ended.length - 1), awake]),
-      (repository) => repository.save(awake),
-    );
+    return _replace(nights, night.copyWith(wokeAt: null, rating: null));
   }
 
-  /// How last night felt. From now on "Wstaję" can no longer be taken back.
-  Future<Result<void>> rate(SleepRating rating) async {
+  /// How [night] felt; null takes the answer back.
+  Future<Result<void>> rate(Night night, SleepRating? rating) async {
     final nights = state.value;
-    final last = nights?.last;
-    if (nights == null || last == null) return const Ok(null);
-    return _replace(nights, last.copyWith(rating: rating));
+    if (nights == null) return const Ok(null);
+    return _replace(nights, night.copyWith(rating: rating));
   }
 
-  /// The time of falling asleep typed in by hand, or null to count it from
-  /// "Zaczynam sen" again. Changes the night going on, or else last night.
-  Future<Result<void>> typeAsleepAt(DateTime? at) async {
+  /// When the user falls asleep in the night going on, moved with "−10" or
+  /// "+10".
+  Future<Result<void>> typeAsleepAt(DateTime at) async {
     final nights = state.value;
-    final night = nights?.current ?? nights?.last;
-    if (nights == null || night == null) return const Ok(null);
-    return _replace(nights, night.copyWith(typedAsleepAt: at));
+    final current = nights?.current;
+    if (nights == null || current == null) return const Ok(null);
+    return _replace(nights, current.copyWith(typedAsleepAt: at));
+  }
+
+  /// A night typed in by hand: [night] changed, or a new one when it is null.
+  /// Without [wokeAt] it is the night going on.
+  Future<Result<void>> typeNight(
+    Night? night, {
+    required DateTime asleepAt,
+    DateTime? wokeAt,
+    required DateTime now,
+  }) async {
+    final nights = state.value;
+    if (nights == null) return const Ok(null);
+    // Only one night goes on at a time.
+    final changing = night ?? (wokeAt == null ? nights.current : null);
+    final typed = changing != null
+        ? changing.copyWith(typedAsleepAt: asleepAt, wokeAt: wokeAt)
+        : Night(
+            id: const Uuid().v4(),
+            markedAt: wokeAt == null ? now : asleepAt,
+            typedAsleepAt: asleepAt,
+            wokeAt: wokeAt,
+          );
+    return _replace(nights, typed);
   }
 
   /// [nights] without a night going on that has been forgotten: it is
@@ -117,11 +134,13 @@ class NightViewModel extends _$NightViewModel {
   void _forget(Night night) =>
       unawaited(ref.read(nightRepositoryProvider).remove(night.id));
 
-  /// Shows [changed] in place of the night with its id, and stores it.
+  /// Shows [changed] in place of the night with its id, or beside the others
+  /// when it is new, and stores it.
   Future<Result<void>> _replace(NightState nights, Night changed) => _store(
     NightState.of([
-      for (final night in [...nights.ended, ?nights.current])
-        night.id == changed.id ? changed : night,
+      for (final night in nights.all)
+        if (night.id != changed.id) night,
+      changed,
     ]),
     (repository) => repository.save(changed),
   );

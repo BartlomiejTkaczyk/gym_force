@@ -73,44 +73,62 @@ class _MoonIconPainter extends CustomPainter {
       old.color != color || old.strokeWidth != strokeWidth || old.mark != mark;
 }
 
-/// A four-pointed sparkle, filled.
-class Sparkle extends StatelessWidget {
-  const Sparkle({super.key, required this.size, required this.color});
+/// The sun drawn as a line: a disc with eight rays, as the mockup's icons
+/// are.
+class SunIcon extends StatelessWidget {
+  const SunIcon({
+    super.key,
+    required this.color,
+    this.size = 20,
+    this.strokeWidth = 2,
+  });
 
-  final double size;
   final Color color;
+  final double size;
+
+  /// Line width in the icon's 24-unit box.
+  final double strokeWidth;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: SparklePainter(color));
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _SunIconPainter(color, strokeWidth),
+  );
 }
 
-/// Paints a [Sparkle] filling its box.
-class SparklePainter extends CustomPainter {
-  const SparklePainter(this.color);
+class _SunIconPainter extends CustomPainter {
+  const _SunIconPainter(this.color, this.strokeWidth);
 
   final Color color;
+  final double strokeWidth;
 
-  static final _shape = Path()
-    ..moveTo(12, 2.8)
-    ..quadraticBezierTo(13.2, 10.8, 21.2, 12)
-    ..quadraticBezierTo(13.2, 13.2, 12, 21.2)
-    ..quadraticBezierTo(10.8, 13.2, 2.8, 12)
-    ..quadraticBezierTo(10.8, 10.8, 12, 2.8)
-    ..close();
+  /// Each ray, from its inner end to its outer one.
+  static const _rays = [
+    (Offset(12, 2), Offset(12, 4)),
+    (Offset(12, 20), Offset(12, 22)),
+    (Offset(4.93, 4.93), Offset(6.34, 6.34)),
+    (Offset(17.66, 17.66), Offset(19.07, 19.07)),
+    (Offset(2, 12), Offset(4, 12)),
+    (Offset(20, 12), Offset(22, 12)),
+    (Offset(6.34, 17.66), Offset(4.93, 19.07)),
+    (Offset(19.07, 4.93), Offset(17.66, 6.34)),
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24);
-    final paint = Paint()
+    final line = Paint()
       ..color = color
-      ..strokeWidth = 2
-      ..strokeJoin = StrokeJoin.round;
-    canvas
-      ..drawPath(_shape, paint)
-      ..drawPath(_shape, paint..style = PaintingStyle.stroke);
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(const Offset(12, 12), 4, line);
+    for (final (from, to) in _rays) {
+      canvas.drawLine(from, to, line);
+    }
   }
 
   @override
-  bool shouldRepaint(SparklePainter old) => old.color != color;
+  bool shouldRepaint(_SunIconPainter old) =>
+      old.color != color || old.strokeWidth != strokeWidth;
 }

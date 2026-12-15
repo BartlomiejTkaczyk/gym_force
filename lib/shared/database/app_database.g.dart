@@ -8021,14 +8021,16 @@ class NightRow extends DataClass implements Insertable<NightRow> {
   /// A UUID made in the app.
   final String id;
 
-  /// When "Zaczynam sen" was pressed.
+  /// When "Idę spać" was pressed; for a night typed in whole, when the user
+  /// fell asleep.
   final DateTime markedAt;
 
-  /// When the user fell asleep, typed in by hand; null while it is counted
-  /// from [markedAt].
+  /// When the user fell asleep, typed in by hand or moved by "−10" and
+  /// "+10"; null while it is counted from [markedAt].
   final DateTime? typedAsleepAt;
 
-  /// When "Wstaję" was pressed; null while the night goes on.
+  /// When "Wstaję" was pressed, or the time typed in; null while the night
+  /// goes on.
   final DateTime? wokeAt;
 
   /// The name of how the night felt, e.g. `good`; null until the user says.

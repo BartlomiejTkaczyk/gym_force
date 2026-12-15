@@ -61,7 +61,7 @@ Future<void> _writeSampleNights(
       for (final (daysAgo, asleep, woke, rating) in _sampleNights)
         NightsCompanion.insert(
           id: const Uuid().v4(),
-          // "Zaczynam sen" 15 minutes before falling asleep, the usual time
+          // "Idę spać" 15 minutes before falling asleep, the usual time
           // to fall asleep.
           markedAt: at(daysAgo, asleep - 15),
           wokeAt: Value(at(daysAgo, woke)),

@@ -10,7 +10,8 @@ part of 'sleep_status_provider.dart';
 // ignore_for_file: type=lint, type=warning
 /// The status of the Sleep Area on [date], shown by its Pebble.
 ///
-/// A day goes by the night that ended on it: done when it reached
+/// A day goes by the night that belongs to it ([Night.dayOf]), even one
+/// typed in later by hand: done when it reached
 /// [Night.shortShare] of the goal, missed when shorter. A past day without
 /// such a night was missed. Today, until [_dueHour], a night going on is in
 /// progress and without one there is nothing to do; from [_dueHour] on, the
@@ -21,7 +22,8 @@ final sleepStatusProvider = SleepStatusFamily._();
 
 /// The status of the Sleep Area on [date], shown by its Pebble.
 ///
-/// A day goes by the night that ended on it: done when it reached
+/// A day goes by the night that belongs to it ([Night.dayOf]), even one
+/// typed in later by hand: done when it reached
 /// [Night.shortShare] of the goal, missed when shorter. A past day without
 /// such a night was missed. Today, until [_dueHour], a night going on is in
 /// progress and without one there is nothing to do; from [_dueHour] on, the
@@ -37,7 +39,8 @@ final class SleepStatusProvider
     with $FutureModifier<DayAreaStatus>, $FutureProvider<DayAreaStatus> {
   /// The status of the Sleep Area on [date], shown by its Pebble.
   ///
-  /// A day goes by the night that ended on it: done when it reached
+  /// A day goes by the night that belongs to it ([Night.dayOf]), even one
+  /// typed in later by hand: done when it reached
   /// [Night.shortShare] of the goal, missed when shorter. A past day without
   /// such a night was missed. Today, until [_dueHour], a night going on is in
   /// progress and without one there is nothing to do; from [_dueHour] on, the
@@ -86,11 +89,12 @@ final class SleepStatusProvider
   }
 }
 
-String _$sleepStatusHash() => r'30749600d7923b84477d613fc5a1052f49dfbfc0';
+String _$sleepStatusHash() => r'83f7ae680ab436085ca029298a2a6db11c8175c4';
 
 /// The status of the Sleep Area on [date], shown by its Pebble.
 ///
-/// A day goes by the night that ended on it: done when it reached
+/// A day goes by the night that belongs to it ([Night.dayOf]), even one
+/// typed in later by hand: done when it reached
 /// [Night.shortShare] of the goal, missed when shorter. A past day without
 /// such a night was missed. Today, until [_dueHour], a night going on is in
 /// progress and without one there is nothing to do; from [_dueHour] on, the
@@ -109,7 +113,8 @@ final class SleepStatusFamily extends $Family
 
   /// The status of the Sleep Area on [date], shown by its Pebble.
   ///
-  /// A day goes by the night that ended on it: done when it reached
+  /// A day goes by the night that belongs to it ([Night.dayOf]), even one
+  /// typed in later by hand: done when it reached
   /// [Night.shortShare] of the goal, missed when shorter. A past day without
   /// such a night was missed. Today, until [_dueHour], a night going on is in
   /// progress and without one there is nothing to do; from [_dueHour] on, the

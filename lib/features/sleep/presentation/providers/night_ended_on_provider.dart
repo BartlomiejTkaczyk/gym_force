@@ -4,7 +4,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'night_ended_on_provider.g.dart';
 
-/// The night that ended on [date], the one that counts for that day.
+/// The night that belongs to [date] ([Night.dayOf]), the one that counts for
+/// that day.
 @riverpod
 Stream<Night?> nightEndedOn(Ref ref, DateTime date) =>
     ref.watch(nightRepositoryProvider).watchEndedOn(date);

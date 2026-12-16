@@ -20,8 +20,9 @@ import 'package:material_ui/material_ui.dart';
 /// top the plate with the calories around its rim and the macros' portions
 /// on it, then the calories eaten; under a line a half circle per macro with
 /// the grams inside. Every number can be set by dragging its dot; it is
-/// stored when the dot is let go. "Edytuj ręcznie" types all four in at
-/// once.
+/// stored when the dot is let go. "Warunki spełnione" sets all four to
+/// their goals, with "Cofnij" to take it back; "Edytuj ręcznie" types all
+/// four in at once.
 ///
 /// Typing a number in place comes later.
 class NutritionTile extends ConsumerWidget {
@@ -61,14 +62,15 @@ class NutritionTile extends ConsumerWidget {
 /// Gives what was eaten after a change, from what was eaten before it.
 typedef _EatenChange = NutritionAmounts Function(NutritionAmounts eaten);
 
-/// The plate, the calories, the macros and "Edytuj ręcznie".
+/// The plate, the calories, the macros, "Warunki spełnione" and "Edytuj
+/// ręcznie".
 class _Nutrition extends HookWidget {
   const _Nutrition(this.day, {required this.onChanged});
 
   final DayNutrition day;
 
-  /// Called with the change once a dot is let go or "Edytuj ręcznie" is
-  /// saved. It is applied to what is stored then, not to what was last
+  /// Called with the change once a dot is let go, "Warunki spełnione" is
+  /// tapped or "Edytuj ręcznie" is saved. It is applied to what is stored then, not to what was last
   /// drawn, so two changes in a row both count.
   final ValueChanged<_EatenChange> onChanged;
 
@@ -132,33 +134,173 @@ class _Nutrition extends HookWidget {
           ],
         ),
         const SizedBox(height: 20),
-        SizedBox(
-          width: double.infinity,
-          height: 48,
-          child: FilledButton.icon(
-            onPressed: () async {
-              final typed = await showNutritionEditDialog(context, day: day);
-              if (typed == null || !context.mounted) return;
-              keep((_) => typed);
-            },
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.night900,
-              foregroundColor: const Color(0xFFFFFFFF),
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(16)),
-              ),
-              textStyle: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            icon: const Icon(Icons.edit_outlined, size: 18),
-            label: const Text('Edytuj ręcznie'),
-          ),
+        _MetButton(
+          // Once everything is at its goal there is nothing left to set.
+          onPressed: day.eaten == goal
+              ? null
+              : () {
+                  final before = day.eaten;
+                  keep((_) => goal);
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        content: const Text('Kalorie i makro ustawione na cel.'),
+                        action: SnackBarAction(
+                          label: 'Cofnij',
+                          onPressed: () {
+                            if (context.mounted) onChanged((_) => before);
+                          },
+                        ),
+                      ),
+                    );
+                },
+        ),
+        const SizedBox(height: 8),
+        _TileButton(
+          icon: Icons.edit_outlined,
+          label: 'Edytuj ręcznie',
+          style: _editStyle,
+          onPressed: () async {
+            final typed = await showNutritionEditDialog(context, day: day);
+            if (typed == null || !context.mounted) return;
+            keep((_) => typed);
+          },
         ),
       ],
     );
   }
+}
+
+const _buttonShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(16)),
+);
+
+// The button styles are getters, not final variables: a hot reload keeps
+// the value of a final top-level variable, so a change to it would show
+// only after a hot restart.
+
+/// "Warunki spełnione" over the flame: white words on a clear button, the
+/// orange is drawn by [_MetButton] behind it.
+ButtonStyle get _metStyle => FilledButton.styleFrom(
+  backgroundColor: const Color(0x00000000),
+  foregroundColor: const Color(0xFFFFFFFF),
+  disabledBackgroundColor: const Color(0x00000000),
+  disabledForegroundColor: AppColors.brand700.withValues(alpha: 0.55),
+  shadowColor: const Color(0x00000000),
+  elevation: 0,
+  shape: _buttonShape,
+  textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+);
+
+/// The orange of "Warunki spełnione", like the calories' flame: lighter at
+/// the top, deeper at the bottom.
+const _flame = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [Color(0xFFCC5F25), Color(0xFFA94818)],
+);
+
+/// A thin light along the top edge of "Warunki spełnione".
+const _sheen = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [Color(0x38FFFFFF), Color(0x00FFFFFF)],
+  stops: [0, 0.05],
+);
+
+/// "Warunki spełnione" once everything is at its goal: flat pale orange.
+const _spentColor = Color(0xFFF4E1D3);
+
+/// "Warunki spełnione": a full orange button with a warm shadow, as wide as
+/// the tile. Pressed, it sinks a little and its shadow tightens; without
+/// [onPressed] it is flat and faded.
+class _MetButton extends HookWidget {
+  const _MetButton({required this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  static const _radius = BorderRadius.all(Radius.circular(16));
+
+  @override
+  Widget build(BuildContext context) {
+    final states = useMemoized(WidgetStatesController.new);
+    useEffect(() => states.dispose, [states]);
+    final pressed = useListenableSelector(
+      states,
+      () => states.value.contains(WidgetState.pressed),
+    );
+    final enabled = onPressed != null;
+    final sinks = enabled && pressed && !MediaQuery.disableAnimationsOf(context);
+
+    return AnimatedScale(
+      scale: sinks ? 0.98 : 1,
+      duration: const Duration(milliseconds: 120),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: double.infinity,
+        height: 48,
+        decoration: BoxDecoration(
+          borderRadius: _radius,
+          gradient: enabled ? _flame : null,
+          color: enabled ? null : _spentColor,
+          boxShadow: [
+            BoxShadow(
+              color: enabled ? const Color(0xBFA94818) : const Color(0x00A94818),
+              offset: Offset(0, sinks ? 3 : 8),
+              blurRadius: sinks ? 8 : 18,
+              spreadRadius: sinks ? -4 : -8,
+            ),
+          ],
+        ),
+        foregroundDecoration: enabled
+            ? const BoxDecoration(borderRadius: _radius, gradient: _sheen)
+            : null,
+        child: FilledButton.icon(
+          statesController: states,
+          onPressed: onPressed,
+          style: _metStyle,
+          icon: const Icon(Icons.done_all_rounded, size: 18),
+          label: const Text('Warunki spełnione'),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Edytuj ręcznie".
+ButtonStyle get _editStyle => FilledButton.styleFrom(
+  backgroundColor: AppColors.night900,
+  foregroundColor: const Color(0xFFFFFFFF),
+  shape: _buttonShape,
+  textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+);
+
+/// A button as wide as the tile.
+class _TileButton extends StatelessWidget {
+  const _TileButton({
+    required this.icon,
+    required this.label,
+    required this.style,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final ButtonStyle style;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    height: 48,
+    child: FilledButton.icon(
+      onPressed: onPressed,
+      style: style,
+      icon: Icon(icon, size: 18),
+      label: Text(label),
+    ),
+  );
 }
 
 /// A number that will be typed over in place: a dotted underline.

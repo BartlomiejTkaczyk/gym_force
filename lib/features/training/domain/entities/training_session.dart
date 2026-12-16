@@ -41,6 +41,10 @@ abstract class SetRest with _$SetRest {
   Duration get length => endsAt.difference(startedAt);
 }
 
+/// A rest of a training: the exercise it is in and the index of the set it
+/// follows.
+typedef SessionRest = ({SessionExercise exercise, int index, SetRest rest});
+
 /// What was done today in one exercise.
 @freezed
 abstract class ExerciseLog with _$ExerciseLog {
@@ -172,6 +176,21 @@ abstract class TrainingSession with _$TrainingSession {
       (logs[exercise.id] ?? ExerciseLog.empty(exercise.sets)).fittedTo(
         exercise.sets,
       );
+
+  /// The rest started last in the whole training; null before the first
+  /// one.
+  SessionRest? get lastRest {
+    SessionRest? last;
+    for (final exercise in plan.exercises) {
+      for (final (index, rest) in logOf(exercise).rests.indexed) {
+        if (rest == null) continue;
+        if (last == null || rest.startedAt.isAfter(last.rest.startedAt)) {
+          last = (exercise: exercise, index: index, rest: rest);
+        }
+      }
+    }
+    return last;
+  }
 
   /// The sets of the whole training still without a result.
   int get setsLeft => plan.exercises.fold(

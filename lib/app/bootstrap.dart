@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/app/day_areas.dart';
 import 'package:gym_force/app/gym_force_app.dart';
 import 'package:gym_force/dev/sample_data.dart';
+import 'package:gym_force/features/training/presentation/alarms/rest_alarm.dart';
 import 'package:gym_force/shared/database/app_database_provider.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
 import 'package:gym_force/shared/logging/app_log.dart';
@@ -22,7 +23,11 @@ Future<void> bootstrap() async {
   if (kDebugMode) await _writeSampleData(container);
 
   runApp(
-    UncontrolledProviderScope(container: container, child: const GymForceApp()),
+    UncontrolledProviderScope(
+      container: container,
+      // On every screen: a rest may end anywhere in the app.
+      child: const RestAlarm(child: GymForceApp()),
+    ),
   );
 }
 

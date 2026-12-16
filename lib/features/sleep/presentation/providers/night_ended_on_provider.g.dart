@@ -8,17 +8,20 @@ part of 'night_ended_on_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The night that ended on [date], the one that counts for that day.
+/// The night that belongs to [date] ([Night.dayOf]), the one that counts for
+/// that day.
 
 @ProviderFor(nightEndedOn)
 final nightEndedOnProvider = NightEndedOnFamily._();
 
-/// The night that ended on [date], the one that counts for that day.
+/// The night that belongs to [date] ([Night.dayOf]), the one that counts for
+/// that day.
 
 final class NightEndedOnProvider
     extends $FunctionalProvider<AsyncValue<Night?>, Night?, Stream<Night?>>
     with $FutureModifier<Night?>, $StreamProvider<Night?> {
-  /// The night that ended on [date], the one that counts for that day.
+  /// The night that belongs to [date] ([Night.dayOf]), the one that counts for
+  /// that day.
   NightEndedOnProvider._({
     required NightEndedOnFamily super.from,
     required DateTime super.argument,
@@ -64,7 +67,8 @@ final class NightEndedOnProvider
 
 String _$nightEndedOnHash() => r'9d52174f6a4359d8d487efb7011682f8645bf1e0';
 
-/// The night that ended on [date], the one that counts for that day.
+/// The night that belongs to [date] ([Night.dayOf]), the one that counts for
+/// that day.
 
 final class NightEndedOnFamily extends $Family
     with $FunctionalFamilyOverride<Stream<Night?>, DateTime> {
@@ -77,7 +81,8 @@ final class NightEndedOnFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The night that ended on [date], the one that counts for that day.
+  /// The night that belongs to [date] ([Night.dayOf]), the one that counts for
+  /// that day.
 
   NightEndedOnProvider call(DateTime date) =>
       NightEndedOnProvider._(argument: date, from: this);

@@ -4,18 +4,24 @@ import 'package:gym_force/features/sleep/domain/entities/night.dart';
 import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
 import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_provider.dart';
+import 'package:gym_force/features/sleep/presentation/states/night_state.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/nights_load_error.dart';
+import 'package:gym_force/features/sleep/presentation/tiles/common/type_night.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/recent_nights_tile/night_range_chart.dart';
 import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 
-/// The last nights on the clock: a column from falling asleep to waking up
-/// for each, so both how long and how regularly the user slept show. The
-/// average and the goal are in the header, each night's share of the goal in
-/// its tooltip.
+/// The last seven nights on the clock: today and the six days before, each
+/// with a column from falling asleep to waking up, so both how long and how
+/// regularly the user slept show. A day without a night has an empty place.
+/// The average and the goal are in the header.
+///
+/// A tap on a day opens the dialog to type its night in, or to correct it.
 class RecentNightsTile extends ConsumerWidget {
   const RecentNightsTile({super.key});
 
@@ -23,8 +29,17 @@ class RecentNightsTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final nights = ref.watch(nightViewModelProvider);
     final targets = ref.watch(sleepTargetsProvider);
+    final today = ref.watch(todayProvider);
     return switch ((nights.value, targets.value)) {
-      (final nights?, final targets?) => _Chart(nights.ended, targets),
+      (final nights?, final targets?) => _Chart(
+        days: [
+          for (var back = NightState.recentCount - 1; back >= 0; back--)
+            DateTime(today.year, today.month, today.day - back),
+        ],
+        nights: nights,
+        targets: targets,
+        onPick: (day) => typeNight(context, ref, day: day),
+      ),
       _ when nights.hasError || targets.hasError => NightsLoadError(
         onRetry: () => ref
           ..invalidate(nightViewModelProvider)
@@ -36,36 +51,56 @@ class RecentNightsTile extends ConsumerWidget {
   }
 }
 
-/// The header and the chart of [nights].
+/// The header and the chart of the nights of [days].
 class _Chart extends StatelessWidget {
-  const _Chart(this.nights, this.targets);
+  const _Chart({
+    required this.days,
+    required this.nights,
+    required this.targets,
+    required this.onPick,
+  });
 
-  final List<Night> nights;
+  final List<DateTime> days;
+  final NightState nights;
   final SleepTargets targets;
+  final ValueChanged<DateTime> onPick;
+
+  /// The scale without any night: from 21:00 to 9:00, in minutes since noon.
+  static const _emptyTop = 9 * 60;
+  static const _emptyBottom = 21 * 60;
 
   @override
   Widget build(BuildContext context) {
-    final columns = [
-      for (final night in nights)
-        if (night.wokeAt case final wokeAt?)
-          _column(
-            asleepAt: night.asleepAt(targets.latency, end: wokeAt),
-            wokeAt: wokeAt,
-            goalMinutes: targets.goalMinutes,
-          ),
+    final columns = [for (final day in days) _column(day, nights.endedOn(day))];
+    final filled = [
+      for (var i = 0; i < columns.length; i++)
+        if (!columns[i].empty) i,
     ];
-    if (columns.isEmpty) return const SizedBox.shrink();
-    columns.last = columns.last.accented();
+    if (filled.isNotEmpty) {
+      final last = columns[filled.last];
+      columns[filled.last] = NightColumn(
+        label: last.label,
+        title: last.title,
+        value: last.value,
+        from: last.from,
+        to: last.to,
+        accent: true,
+      );
+    }
 
-    final count = columns.length;
-    final average =
-        (columns.fold(0, (sum, column) => sum + column.minutes) / count).round();
+    final count = days.length;
+    final minutes = [for (final i in filled) columns[i].to! - columns[i].from!];
+    final goal = 'cel ${formatDuration(targets.goalMinutes)}';
     // From the full hour half an hour before the earliest falling asleep to
     // the one half an hour after the latest waking up; a line every 2 hours.
-    final earliest = columns.map((column) => column.from).reduce((a, b) => a < b ? a : b);
-    final latest = columns.map((column) => column.to).reduce((a, b) => a > b ? a : b);
-    final top = ((earliest - 30) / 60).floor() * 60;
-    final bottom = ((latest + 30) / 60).ceil() * 60;
+    var top = _emptyTop;
+    var bottom = _emptyBottom;
+    if (filled.isNotEmpty) {
+      final earliest = filled.map((i) => columns[i].from!).reduce((a, b) => a < b ? a : b);
+      final latest = filled.map((i) => columns[i].to!).reduce((a, b) => a > b ? a : b);
+      top = ((earliest - 30) / 60).floor() * 60;
+      bottom = ((latest + 30) / 60).ceil() * 60;
+    }
 
     return GlassCard(
       padding: const EdgeInsets.all(16),
@@ -90,8 +125,9 @@ class _Chart extends StatelessWidget {
                 ),
               ),
               Text(
-                'średnio ${formatDuration(average)} · '
-                'cel ${formatDuration(targets.goalMinutes)}',
+                minutes.isEmpty
+                    ? goal
+                    : 'średnio ${formatDuration((minutes.reduce((a, b) => a + b) / minutes.length).round())} · $goal',
                 style: const TextStyle(fontSize: 12, height: 1.5, color: AppColors.inkMuted),
               ),
             ],
@@ -102,31 +138,31 @@ class _Chart extends StatelessWidget {
             columns: columns,
             top: top,
             bottom: bottom,
+            onPick: (index) => onPick(days[index]),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Dotknij słupka, żeby wpisać albo poprawić noc.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
           ),
         ],
       ),
     );
   }
 
-  NightColumn _column({
-    required DateTime asleepAt,
-    required DateTime wokeAt,
-    required int goalMinutes,
-  }) {
-    final minutes = wokeAt.difference(asleepAt).inMinutes;
-    final from = _sinceNoon(asleepAt);
-    final weekday = wokeAt.weekday;
-    final dayBefore = weekday == DateTime.monday ? DateTime.sunday : weekday - 1;
+  /// The column of [day], with its [night] if there is one.
+  NightColumn _column(DateTime day, Night? night) {
+    final label = WeekdayNames.short(day.weekday);
+    final title = 'Noc ${nightName(day)}';
+    final wokeAt = night?.wokeAt;
+    if (night == null || wokeAt == null) return NightColumn(label: label, title: title);
+    final minutes = night.sleptMinutes(targets.latency, end: wokeAt);
+    final from = _sinceNoon(night.asleepAt(targets.latency, end: wokeAt));
     return NightColumn(
-      label: WeekdayNames.short(weekday),
-      title:
-          'noc ${WeekdayNames.abbreviated(dayBefore)} → '
-          '${WeekdayNames.abbreviated(weekday)}',
+      label: label,
+      title: title,
       value: formatDuration(minutes),
-      detail:
-          '${formatClock(asleepAt)}–${formatClock(wokeAt)} · '
-          '${(minutes / goalMinutes * 100).round()}% celu',
-      minutes: minutes,
       from: from,
       to: from + minutes,
     );

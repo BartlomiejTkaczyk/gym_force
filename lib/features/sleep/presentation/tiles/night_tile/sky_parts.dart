@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
@@ -10,23 +8,12 @@ abstract final class SkyColors {
   static const night800 = Color(0xFF1F2560);
   static const night900 = Color(0xFF12163A);
 
-  /// Text on the night sky.
-  static const nightInk = Color(0xFFFFFFFF);
-  static const nightSoft = Color(0x9EFFFFFF);
-
-  /// Text on the day sky.
-  static const dayInk = Color(0xFF141833);
-  static const daySoft = Color(0xA8141833);
-
   /// The pebbles' colours, which the rating takes.
   static const noneLight = Color(0xFFE4E6EA);
-  static const noneMid = Color(0xFFBFC3CB);
   static const noneDark = Color(0xFF5B6271);
   static const doneLight = Color(0xFFC8DFCF);
-  static const doneMid = Color(0xFF94B89F);
   static const doneDark = Color(0xFF365C43);
   static const missedLight = Color(0xFFEE5E52);
-  static const missedMid = Color(0xFFB51D14);
   static const missedDark = Color(0xFF4D0A06);
 }
 
@@ -57,131 +44,6 @@ Shader ellipseShader(
     TileMode.clamp,
     squash.storage,
   );
-}
-
-/// A part of the card that opens to its full height or closes to nothing,
-/// changing smoothly, so the card grows and shrinks. What is in a closed
-/// fold cannot be seen or used.
-///
-/// The fold does not clip its content: it fades instead, so the shadows of
-/// what is in it are whole.
-class SkyFold extends StatelessWidget {
-  const SkyFold({
-    super.key,
-    required this.open,
-    required this.child,
-    this.delay = const Duration(milliseconds: 120),
-    this.fadeInDelay = const Duration(milliseconds: 150),
-    this.fadeInDuration = const Duration(milliseconds: 300),
-  });
-
-  final bool open;
-  final Widget child;
-
-  /// How long the fold waits before it opens or closes.
-  final Duration delay;
-
-  /// When its content starts to show once it opens, and how long it takes.
-  final Duration fadeInDelay;
-  final Duration fadeInDuration;
-
-  static const _resize = Duration(milliseconds: 550);
-
-  @override
-  Widget build(BuildContext context) {
-    final resizeTotal = delay + _resize;
-    final fadeTotal = fadeInDelay + fadeInDuration;
-    return AnimatedAlign(
-      alignment: Alignment.topCenter,
-      heightFactor: open ? 1 : 0,
-      duration: resizeTotal,
-      curve: Interval(
-        delay.inMilliseconds / resizeTotal.inMilliseconds,
-        1,
-        curve: skyEase,
-      ),
-      child: AnimatedOpacity(
-        opacity: open ? 1 : 0,
-        duration: open ? fadeTotal : const Duration(milliseconds: 200),
-        curve: open
-            ? Interval(fadeInDelay.inMilliseconds / fadeTotal.inMilliseconds, 1)
-            : Curves.linear,
-        child: IgnorePointer(
-          ignoring: !open,
-          child: ExcludeSemantics(excluding: !open, child: child),
-        ),
-      ),
-    );
-  }
-}
-
-/// A fine grain over the morning's sky: specks of white of uneven strength,
-/// lightening the sky under them softly.
-class SkyGrain extends StatelessWidget {
-  const SkyGrain({super.key});
-
-  @override
-  Widget build(BuildContext context) =>
-      const IgnorePointer(child: CustomPaint(painter: _GrainPainter()));
-}
-
-class _GrainPainter extends CustomPainter {
-  const _GrainPainter();
-
-  /// The grain's tile, made once and repeated over the sky.
-  static final ui.Image _tile = _makeTile();
-
-  static const _tileSize = 160;
-
-  /// How many strengths the specks come in.
-  static const _strengths = 8;
-
-  static ui.Image _makeTile() {
-    final random = math.Random(7);
-    final specks = List.generate(_strengths, (_) => <double>[]);
-    for (var y = 0; y < _tileSize; y++) {
-      for (var x = 0; x < _tileSize; x++) {
-        specks[random.nextInt(_strengths)].addAll([x + 0.5, y + 0.5]);
-      }
-    }
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    for (var strength = 0; strength < _strengths; strength++) {
-      final alpha = 0.6 * (0.3 + 0.4 * (strength + 0.5) / _strengths);
-      canvas.drawRawPoints(
-        ui.PointMode.points,
-        Float32List.fromList(specks[strength]),
-        Paint()
-          ..color = const Color(0xFFFFFFFF).withValues(alpha: alpha)
-          ..strokeWidth = 1
-          ..strokeCap = StrokeCap.square,
-      );
-    }
-    final picture = recorder.endRecording();
-    final tile = picture.toImageSync(_tileSize, _tileSize);
-    picture.dispose();
-    return tile;
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = ImageShader(
-          _tile,
-          TileMode.repeated,
-          TileMode.repeated,
-          Matrix4.identity().storage,
-        )
-        ..blendMode = BlendMode.softLight
-        // Its strength: 0.55.
-        ..color = const Color(0x8C000000),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_GrainPainter old) => false;
 }
 
 /// Shadows drawn only outside a rounded box, as CSS draws them: Flutter's
@@ -261,61 +123,60 @@ class _OuterShadowPainter extends CustomPainter {
 }
 
 /// How long a night lasted, e.g. "7 h 20 min", with the numbers large and
-/// the units small beside them: in an italic of the evening, or [plain] in
-/// the card's own type.
+/// the units small beside them. Without [minutes], a dash stands for each
+/// number.
 class DurationFigure extends StatelessWidget {
   const DurationFigure({
     super.key,
     required this.minutes,
     required this.ink,
     required this.soft,
-    this.plain = false,
+    this.halo = const [],
     this.lifted = false,
   });
 
-  final int minutes;
+  final int? minutes;
   final Color ink;
   final Color soft;
-  final bool plain;
+
+  /// A glow under the text, for a light figure on a patchy sky.
+  final List<Shadow> halo;
 
   /// Whether the numbers have a light edge under them, for the day sky.
   final bool lifted;
 
   @override
   Widget build(BuildContext context) {
-    final hours = minutes ~/ 60;
-    final rest = minutes % 60;
-    final parts = [
-      if (hours > 0) (hours, 'h'),
-      if (rest > 0 || hours == 0) (rest, 'min'),
-    ];
-    final number = plain
-        ? TextStyle(
-            fontSize: 40,
-            height: 1,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.8,
-            color: ink,
-            shadows: lifted
-                ? const [Shadow(color: Color(0x8CFFFFFF), offset: Offset(0, 1))]
-                : null,
-          )
-        : TextStyle(
-            fontSize: 46,
-            height: 1,
-            fontStyle: FontStyle.italic,
-            fontWeight: FontWeight.w300,
-            color: ink,
-          );
+    final minutes = this.minutes;
+    final number = TextStyle(
+      fontSize: 40,
+      height: 1,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -0.8,
+      fontFeatures: const [FontFeature.tabularFigures()],
+      color: minutes == null ? soft : ink,
+      shadows: [
+        ...halo,
+        if (lifted) const Shadow(color: Color(0x8CFFFFFF), offset: Offset(0, 1)),
+      ],
+    );
     final unit = TextStyle(
-      fontSize: plain ? 15 : 13,
+      fontSize: 15,
       height: 1,
       fontWeight: FontWeight.w500,
       color: soft,
+      shadows: halo,
     );
+    final List<(Widget, String)> parts = minutes == null
+        ? [(_Blank(style: number), 'h'), (_Blank(style: number), 'min')]
+        : [
+            if (minutes ~/ 60 > 0) (Text('${minutes ~/ 60}', style: number), 'h'),
+            if (minutes % 60 > 0 || minutes ~/ 60 == 0)
+              (Text('${minutes % 60}', style: number), 'min'),
+          ];
 
     return Semantics(
-      label: formatDuration(minutes),
+      label: minutes == null ? 'brak wpisu' : formatDuration(minutes),
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -329,13 +190,45 @@ class DurationFigure extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               spacing: 2,
-              children: [
-                Text('$value', style: number),
-                Text(name, style: unit),
-              ],
+              children: [value, Text(name, style: unit)],
             ),
         ],
       ),
     );
   }
+}
+
+/// A dash in place of a number not known yet, low on the line, in the
+/// colour of [style].
+class _Blank extends StatelessWidget {
+  const _Blank({required this.style});
+
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 24,
+    child: Stack(
+      children: [
+        // Gives the dash the number's height and line.
+        Text(
+          '0',
+          softWrap: false,
+          style: style.copyWith(color: const Color(0x00000000), shadows: const []),
+        ),
+        Positioned(
+          left: 1,
+          right: 1,
+          bottom: 8,
+          height: 2,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: style.color,
+              borderRadius: const BorderRadius.all(Radius.circular(1)),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }

@@ -10,13 +10,21 @@ String formatDuration(int minutes) {
 String formatClock(DateTime at) =>
     '${_twoDigits(at.hour)}:${_twoDigits(at.minute)}';
 
-/// A stopwatch reading, e.g. "14:57" or "1:04:07".
-String formatStopwatch(Duration elapsed) {
-  final seconds = elapsed.isNegative ? 0 : elapsed.inSeconds;
+/// Minutes from midnight as on a clock, e.g. 410 → "06:50"; past midnight
+/// they go round, 1500 → "01:00".
+String formatMinuteClock(int minute) {
+  final inDay = minute % (24 * 60);
+  return '${_twoDigits(inDay ~/ 60)}:${_twoDigits(inDay % 60)}';
+}
+
+/// A countdown, whole seconds rounded up, e.g. "14:57", "04:57" or
+/// "1:04:07".
+String formatCountdown(Duration left) {
+  final seconds = left.isNegative ? 0 : (left.inMilliseconds / 1000).ceil();
   final hours = seconds ~/ 3600;
-  final minutes = seconds % 3600 ~/ 60;
+  final minutes = _twoDigits(seconds % 3600 ~/ 60);
   final rest = _twoDigits(seconds % 60);
-  return hours > 0 ? '$hours:${_twoDigits(minutes)}:$rest' : '$minutes:$rest';
+  return hours > 0 ? '$hours:$minutes:$rest' : '$minutes:$rest';
 }
 
 String _twoDigits(int value) => value.toString().padLeft(2, '0');

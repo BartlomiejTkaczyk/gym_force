@@ -15,23 +15,27 @@ class DriftNightRepository implements NightRepository {
   $NightsTable get _nights => _database.nights;
 
   @override
-  Stream<List<Night>> watchLatest(int count) =>
+  Stream<List<Night>> watchRecent(DateTime since) =>
       (_database.select(_nights)
-            ..orderBy([(night) => OrderingTerm.desc(night.markedAt)])
-            ..limit(count))
+            ..where(
+              (night) =>
+                  night.wokeAt.isNull() | night.wokeAt.isBiggerOrEqualValue(since),
+            )
+            ..orderBy([(night) => OrderingTerm.asc(night.markedAt)]))
           .watch()
-          .map((rows) => [for (final row in rows.reversed) row.toDomain()])
+          .map((rows) => [for (final row in rows) row.toDomain()])
           .mapDriftErrors();
 
   @override
   Stream<Night?> watchEndedOn(DateTime date) {
-    final dayStart = DateTime(date.year, date.month, date.day);
-    final nextDayStart = DateTime(date.year, date.month, date.day + 1);
+    // The day's nights end from the day before at Night.nextDayHour.
+    final from = DateTime(date.year, date.month, date.day - 1, Night.nextDayHour);
+    final until = DateTime(date.year, date.month, date.day, Night.nextDayHour);
     return (_database.select(_nights)
           ..where(
             (night) =>
-                night.wokeAt.isBiggerOrEqualValue(dayStart) &
-                night.wokeAt.isSmallerThanValue(nextDayStart),
+                night.wokeAt.isBiggerOrEqualValue(from) &
+                night.wokeAt.isSmallerThanValue(until),
           )
           ..orderBy([(night) => OrderingTerm.desc(night.wokeAt)])
           ..limit(1))

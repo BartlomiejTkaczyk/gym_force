@@ -15,10 +15,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Night {
 
- String get id;/// When "Zaczynam sen" was pressed.
- DateTime get markedAt;/// When the user fell asleep, typed in by hand. It replaces the time
-/// counted from [markedAt].
- DateTime? get typedAsleepAt;/// When "Wstaję" was pressed; null while the night goes on.
+ String get id;/// When "Idę spać" was pressed. A night typed in by hand whole has its
+/// time of falling asleep here; one typed in without waking up, the
+/// moment it was typed in.
+ DateTime get markedAt;/// When the user fell asleep, typed in by hand or moved with "−10" and
+/// "+10". It replaces the time counted from [markedAt].
+ DateTime? get typedAsleepAt;/// When the user woke up; null while the night goes on.
  DateTime? get wokeAt;/// How the night felt; null until the user says.
  SleepRating? get rating;
 /// Create a copy of Night
@@ -225,12 +227,14 @@ class _Night extends Night {
   
 
 @override final  String id;
-/// When "Zaczynam sen" was pressed.
+/// When "Idę spać" was pressed. A night typed in by hand whole has its
+/// time of falling asleep here; one typed in without waking up, the
+/// moment it was typed in.
 @override final  DateTime markedAt;
-/// When the user fell asleep, typed in by hand. It replaces the time
-/// counted from [markedAt].
+/// When the user fell asleep, typed in by hand or moved with "−10" and
+/// "+10". It replaces the time counted from [markedAt].
 @override final  DateTime? typedAsleepAt;
-/// When "Wstaję" was pressed; null while the night goes on.
+/// When the user woke up; null while the night goes on.
 @override final  DateTime? wokeAt;
 /// How the night felt; null until the user says.
 @override final  SleepRating? rating;

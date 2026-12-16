@@ -15,9 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NightState {
 
-/// The night going on: "Zaczynam sen" pressed, "Wstaję" not yet.
- Night? get current;/// The nights that have ended, oldest first: the last [recentCount] at
-/// most.
+/// The night going on: "Idę spać" pressed, "Wstaję" not yet.
+ Night? get current;/// The nights that belong to the last [recentCount] days or to
+/// tomorrow, by when they ended, oldest first.
  List<Night> get ended;
 /// Create a copy of NightState
 /// with the given fields replaced by the non-null parameter values.
@@ -231,13 +231,13 @@ class _NightState extends NightState {
   const _NightState({this.current,  List<Night> ended = const <Night>[]}): _ended = ended,super._();
   
 
-/// The night going on: "Zaczynam sen" pressed, "Wstaję" not yet.
+/// The night going on: "Idę spać" pressed, "Wstaję" not yet.
 @override final  Night? current;
-/// The nights that have ended, oldest first: the last [recentCount] at
-/// most.
+/// The nights that belong to the last [recentCount] days or to
+/// tomorrow, by when they ended, oldest first.
  final  List<Night> _ended;
-/// The nights that have ended, oldest first: the last [recentCount] at
-/// most.
+/// The nights that belong to the last [recentCount] days or to
+/// tomorrow, by when they ended, oldest first.
 @override@JsonKey() List<Night> get ended {
   if (_ended is EqualUnmodifiableListView) return _ended;
   // ignore: implicit_dynamic_type

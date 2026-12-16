@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>Gym Force</title>
+  <rect width="256" height="256" fill="#292b26"/>
+  <rect x="86" y="122" width="84" height="12" fill="#a9ab9e"/>
+  <rect x="171" y="119" width="75" height="18" rx="3" fill="#a9ab9e"/>
+  <rect x="169" y="110" width="6" height="36" rx="2.5" fill="#a9ab9e"/>
+  <rect x="229" y="108" width="9" height="40" rx="3" fill="#a9ab9e"/>
+  <rect x="177" y="48" width="20" height="160" rx="8" fill="#ac5026"/>
+  <rect x="200" y="67" width="14" height="122" rx="6" fill="#f5a46f"/>
+  <rect x="217" y="85" width="9" height="86" rx="4.5" fill="#f8e9da"/>
+  <rect x="10" y="119" width="75" height="18" rx="3" fill="#a9ab9e"/>
+  <rect x="81" y="110" width="6" height="36" rx="2.5" fill="#a9ab9e"/>
+  <rect x="18" y="108" width="9" height="40" rx="3" fill="#a9ab9e"/>
+  <rect x="59" y="48" width="20" height="160" rx="8" fill="#ac5026"/>
+  <rect x="42" y="67" width="14" height="122" rx="6" fill="#f5a46f"/>
+  <rect x="30" y="85" width="9" height="86" rx="4.5" fill="#f8e9da"/>
+</svg>

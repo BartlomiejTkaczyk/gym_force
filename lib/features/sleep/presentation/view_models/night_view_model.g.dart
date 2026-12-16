@@ -45,7 +45,7 @@ final class NightViewModelProvider
   NightViewModel create() => NightViewModel();
 }
 
-String _$nightViewModelHash() => r'6876c37eb427864a7cf8bf34cd6e6ff05d6bbd13';
+String _$nightViewModelHash() => r'918a270f62f9fac115234d053b5b2c15c830c696';
 
 /// The nights of the Sleep Tiles and what the user does with them.
 ///

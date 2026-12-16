@@ -1,7 +1,9 @@
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/food/domain/entities/day_supplement.dart';
-import 'package:gym_force/features/food/presentation/view_models/day_supplements_view_model.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gym_force/features/food/presentation/tiles/supplements_tile/burst.dart';
 import 'package:gym_force/features/food/presentation/tiles/supplements_tile/supplement_card.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_supplements_view_model.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
 import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_palette.dart';
@@ -15,7 +17,8 @@ import 'package:material_ui/material_ui.dart';
 /// Suplementy: what the user has taken today. On top how many are taken out
 /// of how many and a bar with a part per supplement; under it a card per
 /// supplement, three in a row. A tap on a card takes the supplement or takes
-/// it back; it is stored at once.
+/// it back; it is stored at once. Taking one makes the number jump; the
+/// day's last one bursts out of it in every colour.
 class SupplementsTile extends ConsumerWidget {
   const SupplementsTile({super.key});
 
@@ -63,22 +66,55 @@ class _Note extends StatelessWidget {
 }
 
 /// The count, the bar and the cards.
-class _Supplements extends StatelessWidget {
+class _Supplements extends HookWidget {
   const _Supplements(this.supplements, {required this.onToggle});
 
   final List<DaySupplement> supplements;
   final ValueChanged<String> onToggle;
 
+  /// The bits of the day's last one also come in this green.
+  static const _finaleGreen = Color(0xFF567465);
+
   @override
   Widget build(BuildContext context) {
     final done = supplements.where((s) => s.taken).length;
+    final left = supplements.length - done;
     final columns = supplements.length.clamp(1, 3);
+    final allColors = [
+      for (final s in supplements) ...[s.color.tones.base, s.color.tones.light],
+    ];
+    // The number's jump: 120 ms after the tap, then 520 ms.
+    final pop = useAnimationController(
+      duration: const Duration(milliseconds: 640),
+    );
+    final confetti = useState<BurstShot?>(null);
+    final still = MediaQuery.disableAnimationsOf(context);
+
+    void tap(DaySupplement supplement) {
+      if (!supplement.taken && !still) {
+        pop.forward(from: 0);
+        if (left == 1) {
+          confetti.value = BurstShot(
+            colors: [...allColors, _finaleGreen],
+            count: 24,
+            distance: 70,
+            delay: const Duration(milliseconds: 260),
+          );
+        }
+      }
+      onToggle(supplement.id);
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        _Count(done: done, count: supplements.length),
+        _Count(
+          done: done,
+          count: supplements.length,
+          pop: pop,
+          confetti: confetti.value,
+        ),
         _Bar(
           parts: [
             for (final s in supplements)
@@ -106,7 +142,9 @@ class _Supplements extends StatelessWidget {
                                 supplements[index].reminderMinuteOfDay,
                             taken: supplements[index].taken,
                             floatDelay: Duration(milliseconds: index * 450),
-                            onTap: () => onToggle(supplements[index].id),
+                            finale: left == 1 && !supplements[index].taken,
+                            finaleColors: allColors,
+                            onTap: () => tap(supplements[index]),
                           ),
                   ),
               ],
@@ -117,12 +155,29 @@ class _Supplements extends StatelessWidget {
   }
 }
 
-/// The pill, the number taken big, and out of how many.
+/// The pill, the number taken big, and out of how many. [pop] makes the
+/// number jump; [confetti] bursts out of it.
 class _Count extends StatelessWidget {
-  const _Count({required this.done, required this.count});
+  const _Count({
+    required this.done,
+    required this.count,
+    required this.pop,
+    required this.confetti,
+  });
 
   final int done;
   final int count;
+  final Animation<double> pop;
+  final BurstShot? confetti;
+
+  static const _spring = Cubic(0.34, 1.56, 0.64, 1);
+
+  /// The number's size at [t] of [pop]: up to 1.16 and back, springy.
+  static double _scaleAt(double t) {
+    if (t == 0 || t == 1) return 1;
+    final p = const Interval(120 / 640, 1, curve: _spring).transform(t);
+    return p <= 0.5 ? 1 + 0.16 * p / 0.5 : 1.16 - 0.16 * (p - 0.5) / 0.5;
+  }
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -143,15 +198,21 @@ class _Count extends StatelessWidget {
           textBaseline: TextBaseline.alphabetic,
           spacing: 6,
           children: [
-            Text(
-              '$done',
-              style: const TextStyle(
-                fontSize: 38,
-                height: 1,
-                fontWeight: FontWeight.w500,
-                letterSpacing: -0.8,
-                fontFeatures: [FontFeature.tabularFigures()],
-                color: AppColors.ink,
+            Burst(
+              shot: confetti,
+              child: ScaleTransition(
+                scale: pop.drive(Animatable.fromCallback(_scaleAt)),
+                child: Text(
+                  '$done',
+                  style: const TextStyle(
+                    fontSize: 38,
+                    height: 1,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.8,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                    color: AppColors.ink,
+                  ),
+                ),
               ),
             ),
             Text(

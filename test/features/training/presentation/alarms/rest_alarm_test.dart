@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/training/di/rest_chime_provider.dart';
+import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/features/training/di/training_session_repository_provider.dart';
 import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:gym_force/features/training/domain/entities/training_session.dart';
 import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 import 'package:gym_force/features/training/domain/ports/rest_chime.dart';
+import 'package:gym_force/features/training/domain/ports/rest_countdown.dart';
 import 'package:gym_force/features/training/domain/ports/rest_reminder.dart';
 import 'package:gym_force/features/training/domain/repositories/training_session_repository.dart';
 import 'package:gym_force/features/training/presentation/alarms/rest_alarm.dart';
@@ -53,6 +55,30 @@ final class _RecordingReminder implements RestReminder {
   @override
   Future<Result<void>> cancel() async {
     calls.add('cancel');
+    return const Ok(null);
+  }
+}
+
+final class _RecordingCountdown implements RestCountdown {
+  final calls = <String>[];
+  DateTime? endsAt;
+  String? next;
+
+  @override
+  Future<Result<void>> show({
+    required DateTime startedAt,
+    required DateTime endsAt,
+    required String next,
+  }) async {
+    calls.add('show');
+    this.endsAt = endsAt;
+    this.next = next;
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> end() async {
+    calls.add('end');
     return const Ok(null);
   }
 }
@@ -141,6 +167,7 @@ TrainingSession _resting(DateTime endsAt) => TrainingSession(
 void main() {
   late _CountingChime chime;
   late _RecordingReminder reminder;
+  late _RecordingCountdown countdown;
   late _SessionRepository repository;
 
   // The rest is measured with the real clock, which stands still while
@@ -150,12 +177,14 @@ void main() {
   Future<void> pumpAlarm(WidgetTester tester) async {
     chime = _CountingChime();
     reminder = _RecordingReminder();
+    countdown = _RecordingCountdown();
     repository = _SessionRepository();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           restChimeProvider.overrideWithValue(chime),
           restReminderProvider.overrideWithValue(reminder),
+          restCountdownProvider.overrideWithValue(countdown),
           trainingSessionRepositoryProvider.overrideWithValue(repository),
           todayProvider.overrideWithValue(DateTime(2026, 12, 16)),
         ],
@@ -272,5 +301,44 @@ void main() {
 
     expect(reminder.calls, ['cancel']);
     expect(chime.plays, 0);
+  });
+
+  testWidgets('counts a rest down outside the app until it runs out', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    final endsAt = DateTime.now().add(rest);
+    await show(tester, _resting(endsAt));
+
+    expect(countdown.calls, ['end', 'show']);
+    expect(countdown.endsAt, endsAt);
+    expect(countdown.next, 'Seria 2 · Suwnica');
+
+    await tester.pump(rest);
+    expect(countdown.calls.last, 'end');
+  });
+
+  testWidgets('moves the countdown to the new end of a rest made longer', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    await show(tester, _resting(DateTime.now().add(rest)));
+
+    final endsAt = DateTime.now().add(rest * 2);
+    await show(tester, _resting(endsAt));
+
+    expect(countdown.calls, ['end', 'show', 'show']);
+    expect(countdown.endsAt, endsAt);
+  });
+
+  testWidgets('takes the countdown away for a rest ended with "Pomiń"', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    await show(tester, _resting(DateTime.now().add(rest)));
+
+    await show(tester, _resting(DateTime.now()));
+
+    expect(countdown.calls, ['end', 'show', 'end']);
   });
 }

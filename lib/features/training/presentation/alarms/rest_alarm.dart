@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/training/di/rest_chime_provider.dart';
+import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
@@ -13,6 +14,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// the app away, e.g. the phone locked, the system shows a notification,
 /// which is taken back when the app returns. A rest ended with "Pomiń" or
 /// shortened to now ends without a word.
+///
+/// While a rest goes on, the system also counts it down outside the app:
+/// on the Lock Screen and in the Dynamic Island.
 ///
 /// Placed above the app, around [child].
 class RestAlarm extends HookConsumerWidget {
@@ -29,6 +33,7 @@ class RestAlarm extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final chime = ref.watch(restChimeProvider);
     final reminder = ref.watch(restReminderProvider);
+    final countdown = ref.watch(restCountdownProvider);
     final today = ref.watch(todayProvider);
     final last = ref
         .watch(trainingSessionViewModelProvider(today))
@@ -56,11 +61,28 @@ class RestAlarm extends HookConsumerWidget {
       return null;
     }, [endsAt]);
 
+    // Also on the first build: takes away a countdown left by the app
+    // closed during a rest.
+    useEffect(() {
+      final rest = goingOn;
+      unawaited(
+        rest == null
+            ? countdown.end()
+            : countdown.show(
+                startedAt: rest.rest.startedAt,
+                endsAt: rest.rest.endsAt,
+                next: 'Seria ${rest.index + 2} · ${rest.exercise.name}',
+              ),
+      );
+      return null;
+    }, [endsAt]);
+
     useEffect(() {
       if (endsAt == null) return null;
       final timer = Timer(endsAt.difference(DateTime.now()), () {
         // A timer held while the app was away goes off on its return.
         final late = DateTime.now().difference(endsAt) > _lateBy;
+        unawaited(countdown.end());
         if (!late && _isOnScreen(WidgetsBinding.instance.lifecycleState)) {
           unawaited(chime.play());
         }

@@ -1,5 +1,7 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/wheel/wheel.dart';
+import 'package:gym_force/shared/ui/wheel/wheel_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Any amount of water to add: picked on two wheels, litres and millilitres,
@@ -40,42 +42,25 @@ class WaterAmountPicker extends HookWidget {
           child: Semantics(
             container: true,
             label: 'Ile wody dodać',
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                // The band the picked values sit in, shared by both wheels.
-                Container(
-                  height: 28,
-                  decoration: const BoxDecoration(
-                    color: Color(0x0F292B26),
-                    borderRadius: BorderRadius.all(Radius.circular(8)),
-                  ),
+            child: WheelRow(
+              wheels: [
+                Wheel(
+                  flex: 10,
+                  controller: litersWheel,
+                  values: [for (final value in _liters) '$value'],
+                  unit: 'l',
+                  unitWidth: 24,
+                  label: 'Litry',
+                  onChanged: (index) => liters.value = _liters[index],
                 ),
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 10,
-                      child: _Wheel(
-                        controller: litersWheel,
-                        values: _liters,
-                        unit: 'l',
-                        unitWidth: 24,
-                        label: 'Litry',
-                        onChanged: (value) => liters.value = value,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 13,
-                      child: _Wheel(
-                        controller: millilitersWheel,
-                        values: _milliliters,
-                        unit: 'ml',
-                        unitWidth: 44,
-                        label: 'Mililitry',
-                        onChanged: (value) => milliliters.value = value,
-                      ),
-                    ),
-                  ],
+                Wheel(
+                  flex: 13,
+                  controller: millilitersWheel,
+                  values: [for (final value in _milliliters) '$value'],
+                  unit: 'ml',
+                  unitWidth: 44,
+                  label: 'Mililitry',
+                  onChanged: (index) => milliliters.value = _milliliters[index],
                 ),
               ],
             ),
@@ -85,95 +70,6 @@ class WaterAmountPicker extends HookWidget {
       ],
     );
   }
-}
-
-/// A wheel like the iOS Timer's: the values scroll past the band in the
-/// middle and the one in the band is picked.
-class _Wheel extends StatelessWidget {
-  const _Wheel({
-    required this.controller,
-    required this.values,
-    required this.unit,
-    required this.unitWidth,
-    required this.label,
-    required this.onChanged,
-  });
-
-  final FixedExtentScrollController controller;
-  final List<int> values;
-  final String unit;
-  final double unitWidth;
-  final String label;
-  final ValueChanged<int> onChanged;
-
-  static const _row = 28.0;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    child: Row(
-      children: [
-        Expanded(
-          child: SizedBox(
-            height: _row * 5,
-            child: ShaderMask(
-              // Fades the values out towards the top and bottom.
-              shaderCallback: (bounds) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x00000000),
-                  Color(0xFF000000),
-                  Color(0xFF000000),
-                  Color(0x00000000),
-                ],
-                stops: [0, 0.3, 0.7, 1],
-              ).createShader(bounds),
-              child: ListWheelScrollView.useDelegate(
-                controller: controller,
-                itemExtent: _row,
-                diameterRatio: 1.6,
-                perspective: 0.004,
-                physics: const FixedExtentScrollPhysics(),
-                onSelectedItemChanged: (index) => onChanged(values[index]),
-                childDelegate: ListWheelChildListDelegate(
-                  children: [
-                    for (final value in values)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          '$value',
-                          style: const TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w600,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                            color: AppColors.ink,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-        SizedBox(
-          width: unitWidth,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 6),
-            child: Text(
-              unit,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: AppColors.inkMuted,
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
 }
 
 class _AddButton extends StatelessWidget {

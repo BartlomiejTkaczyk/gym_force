@@ -631,17 +631,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingSleepLatency => 'नींद आने का समय';
 
   @override
-  String settingSleepMinutes(int minutes) {
+  String commonDurationMinutes(int minutes) {
     return '$minutes मि.';
   }
 
   @override
-  String settingSleepHours(int hours) {
+  String commonDurationHours(int hours) {
     return '$hours घं.';
   }
 
   @override
-  String settingSleepHoursAndMinutes(int hours, int minutes) {
+  String commonDurationHoursAndMinutes(int hours, int minutes) {
     return '$hours घं. $minutes मि.';
   }
 
@@ -1076,6 +1076,139 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settingLanguageNote =>
       'अगर ऐप में फ़ोन की भाषा उपलब्ध नहीं है, तो ऐप अंग्रेज़ी में दिखता है।';
+
+  @override
+  String get trainingStartTitle => 'स्ट्रेंथ ट्रेनिंग';
+
+  @override
+  String get trainingWorkoutLoadFailed => 'वर्कआउट लोड नहीं हो सका।';
+
+  @override
+  String get trainingStartResume => 'वर्कआउट जारी रखें';
+
+  @override
+  String get trainingStartBegin => 'वर्कआउट शुरू करें';
+
+  @override
+  String get trainingStartNothingPlanned => 'आज कोई वर्कआउट तय नहीं है।';
+
+  @override
+  String trainingStartStartedAt(String time) {
+    return '$time बजे शुरू हुआ';
+  }
+
+  @override
+  String trainingStartFinishedAt(String time) {
+    return '$time बजे पूरा हुआ';
+  }
+
+  @override
+  String trainingStartFinishedAtWithDuration(String time, String duration) {
+    return '$time बजे पूरा हुआ · $duration';
+  }
+
+  @override
+  String get trainingStartFinished => 'पूरा हुआ';
+
+  @override
+  String trainingStartPlannedAt(String time) {
+    return 'आज $time बजे के लिए तय है';
+  }
+
+  @override
+  String get trainingStartPlanned => 'आज के लिए तय है';
+
+  @override
+  String get trainingWeekTitle => 'इस हफ़्ते का प्लान';
+
+  @override
+  String get trainingWeekLoadFailed => 'हफ़्ते का प्लान लोड नहीं हो सका।';
+
+  @override
+  String get trainingWeekRackLabel => 'इस हफ़्ते के वर्कआउट';
+
+  @override
+  String get trainingWeekMoveToDay => 'केटलबेल को किसी दिन के ऊपर ले जाएँ।';
+
+  @override
+  String get trainingWeekMoveToDayOrMat =>
+      'केटलबेल को किसी दिन के ऊपर ले जाएँ या मैट पर वापस रखें।';
+
+  @override
+  String get trainingWeekDropOnMat => 'वर्कआउट मैट पर वापस रखने के लिए छोड़ें।';
+
+  @override
+  String get trainingWeekDayActive => 'इस दिन का वर्कआउट चल रहा है।';
+
+  @override
+  String get trainingWeekDayOccupied => 'इस दिन पहले से एक वर्कआउट है।';
+
+  @override
+  String get trainingWeekSwapDays =>
+      'वर्कआउट के दिन आपस में बदलने के लिए छोड़ें।';
+
+  @override
+  String trainingWeekDropOnDay(String weekday, String day) {
+    return '$day के लिए वर्कआउट तय करने के लिए छोड़ें।';
+  }
+
+  @override
+  String trainingWeekChooseStatusHint(String day) {
+    return '$day: वर्कआउट की स्थिति चुनें।';
+  }
+
+  @override
+  String get trainingWeekScheduleHint =>
+      'केटलबेल को मैट से उस दिन पर ले जाएँ जिस दिन आप ट्रेनिंग करना चाहते हैं। स्थिति बदलने के लिए रखी हुई केटलबेल पर टैप करें।';
+
+  @override
+  String get trainingWeekRescheduleHint =>
+      'वर्कआउट का दिन बदलने के लिए केटलबेल खींचें। स्थिति बदलने के लिए उस पर टैप करें।';
+
+  @override
+  String get trainingWeekAllScheduled => 'सभी वर्कआउट तय हैं';
+
+  @override
+  String trainingWeekBellWithDay(String day, String status) {
+    return '$day, $status';
+  }
+
+  @override
+  String trainingWeekBellToday(String day, String status) {
+    return '$day, आज, $status';
+  }
+
+  @override
+  String get trainingWeekBellSpare => 'वर्कआउट का दिन तय करें';
+
+  @override
+  String get trainingWeekBellPlanned => 'वर्कआउट तय है';
+
+  @override
+  String get trainingWeekBellTodo => 'वर्कआउट बाकी है';
+
+  @override
+  String get trainingWeekBellActive => 'वर्कआउट चल रहा है';
+
+  @override
+  String get trainingWeekBellDone => 'वर्कआउट पूरा हुआ';
+
+  @override
+  String get trainingWeekBellMissed => 'वर्कआउट छूट गया';
+
+  @override
+  String trainingWeekStatusPicker(String day) {
+    return 'वर्कआउट की स्थिति, $day';
+  }
+
+  @override
+  String get trainingWeekStatusPlanned => 'तय है';
+
+  @override
+  String get trainingWeekStatusDone => 'पूरा';
+
+  @override
+  String get trainingWeekStatusMissed => 'छूट गया';
 
   @override
   String get trainingRestChannelName => 'आराम खत्म';

@@ -1,7 +1,7 @@
 import 'package:gym_force/features/setting/domain/entities/sleep_settings.dart';
-import 'package:gym_force/features/setting/presentation/formatters/sleep_settings_format.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:gym_force/shared/ui/settings/number_stepper.dart';
 import 'package:gym_force/shared/ui/settings/settings_group.dart';
@@ -59,7 +59,7 @@ class SleepSettingsLayout extends StatelessWidget {
                           value: settings.goalMinutes,
                           range: SleepSettings.goalRange,
                           format: (minutes) =>
-                              formatSleepDuration(minutes, l10n),
+                              formatDurationMinutes(minutes, l10n),
                           onChanged: onGoalChanged,
                         ),
                       ),
@@ -73,7 +73,7 @@ class SleepSettingsLayout extends StatelessWidget {
                           label: context.l10n.settingSleepLatency,
                           value: settings.fallAsleepMinutes,
                           range: SleepSettings.fallAsleepRange,
-                          format: l10n.settingSleepMinutes,
+                          format: l10n.commonDurationMinutes,
                           onChanged: onFallAsleepChanged,
                         ),
                       ),

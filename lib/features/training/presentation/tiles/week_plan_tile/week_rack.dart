@@ -6,8 +6,10 @@ import 'package:gym_force/features/training/domain/enums/week_training_status.da
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/rack_bell.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/status_choice.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The stage, from its top: the mat with the bells that have no day yet,
@@ -43,17 +45,6 @@ const _tapSlop = 6.0;
 
 /// How high the bell whose status is open is lifted.
 const _pickedLift = 5.0;
-
-/// The days in the accusative, as in "na środę", by [DateTime.weekday].
-const _accusative = [
-  'poniedziałek',
-  'wtorek',
-  'środę',
-  'czwartek',
-  'piątek',
-  'sobotę',
-  'niedzielę',
-];
 
 /// The week as a kettlebell rack, Monday to Sunday, with a kettlebell for
 /// every training of [plan].
@@ -94,7 +85,9 @@ class WeekRack extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final weekdays = WeekdayNames.of(context);
+    final l10n = context.l10n;
+    final weekdays = WeekdayNames(l10n);
+    final dayFormat = DateFormat.MMMEd(l10n.localeName);
     // The weekday of the bell whose status is open.
     final picked = useState<int?>(null);
     // The bell pressed or carried, and the press it is held by.
@@ -127,8 +120,7 @@ class WeekRack extends HookWidget {
     final spareCount = ids.onMat.length;
 
     bool isToday(int weekday) => plan.dateOf(weekday).isAtSameMomentAs(today);
-    String dayLabelOf(int weekday) =>
-        '${weekdays.full(weekday)} ${plan.dateOf(weekday).day}';
+    String dayLabelOf(int weekday) => dayFormat.format(plan.dateOf(weekday));
 
     final held = carry.value;
     final carried = held != null && held.moved ? held : null;
@@ -150,32 +142,28 @@ class WeekRack extends HookWidget {
       final over = carried.over;
       if (over == carried.from) {
         hint = carried.from == null
-            ? 'Przenieś odważnik nad wybrany dzień.'
-            : 'Przenieś odważnik nad wybrany dzień albo odstaw go na matę.';
+            ? l10n.trainingWeekMoveToDay
+            : l10n.trainingWeekMoveToDayOrMat;
       } else if (over == null) {
-        hint = 'Upuść, żeby odstawić trening na matę.';
+        hint = l10n.trainingWeekDropOnMat;
       } else if (!canDrop) {
         hint = plan.trainingOn(over)?.status == WeekTrainingStatus.active
-            ? 'Tego dnia trwa trening.'
-            : 'W tym dniu już jest trening.';
+            ? l10n.trainingWeekDayActive
+            : l10n.trainingWeekDayOccupied;
       } else if (plan.trainingOn(over) != null) {
-        hint = 'Upuść, żeby zamienić treningi miejscami.';
+        hint = l10n.trainingWeekSwapDays;
       } else {
-        hint = 'Upuść, żeby ustawić trening na ${_accusative[over - 1]}.';
+        hint = l10n.trainingWeekDropOnDay('weekday$over', weekdays.full(over));
       }
     } else if (pickedTraining case WeekTraining(:final weekday?)) {
       final day = dayLabelOf(weekday);
-      hint =
-          '${day[0].toUpperCase()}${day.substring(1)}: '
-          'wybierz status treningu.';
+      hint = l10n.trainingWeekChooseStatusHint(
+        '${day[0].toUpperCase()}${day.substring(1)}',
+      );
     } else if (spareCount > 0) {
-      hint =
-          'Przenieś odważnik z maty na dzień, w którym chcesz trenować. '
-          'Stuknij ustawiony, żeby zmienić jego status.';
+      hint = l10n.trainingWeekScheduleHint;
     } else {
-      hint =
-          'Przeciągnij odważnik, żeby zmienić dzień treningu. '
-          'Stuknij go, żeby zmienić status.';
+      hint = l10n.trainingWeekRescheduleHint;
     }
 
     return Column(
@@ -183,7 +171,7 @@ class WeekRack extends HookWidget {
       children: [
         Semantics(
           container: true,
-          label: 'Treningi w tym tygodniu',
+          label: l10n.trainingWeekRackLabel,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
@@ -322,6 +310,7 @@ class WeekRack extends HookWidget {
                 final inHand = held != null && held.id == bell.id;
                 final moving = inHand && held.moved;
                 final isPicked = weekday != null && weekday == picked.value;
+                final status = bell.look.label(l10n);
 
                 return AnimatedPositioned(
                   key: ValueKey(bell.id),
@@ -338,11 +327,17 @@ class WeekRack extends HookWidget {
                     groupId: isPicked ? choiceGroup : null,
                     child: RackBell(
                       look: bell.look,
-                      label: weekday == null
-                          ? bell.look.label
-                          : '${dayLabelOf(weekday)}'
-                                '${isToday(weekday) ? ', dziś' : ''}, '
-                                '${bell.look.label}',
+                      label: switch (weekday) {
+                        null => status,
+                        _ when isToday(weekday) => l10n.trainingWeekBellToday(
+                          dayLabelOf(weekday),
+                          status,
+                        ),
+                        _ => l10n.trainingWeekBellWithDay(
+                          dayLabelOf(weekday),
+                          status,
+                        ),
+                      },
                       number: weekday == null ? null : plan.dateOf(weekday).day,
                       small: weekday == null,
                       picked: isPicked,
@@ -706,10 +701,11 @@ class _Mat extends StatelessWidget {
     builder: (context, lit, child) =>
         CustomPaint(painter: _MatPainter(lit), child: child),
     child: empty
-        ? const Center(
+        ? Center(
             child: Text(
-              'Wszystkie treningi są ustawione',
-              style: TextStyle(fontSize: 12, color: AppColors.inkMuted),
+              context.l10n.trainingWeekAllScheduled,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, color: AppColors.inkMuted),
             ),
           )
         : null,

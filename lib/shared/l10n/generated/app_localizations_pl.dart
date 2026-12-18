@@ -644,17 +644,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingSleepLatency => 'Czas zasypiania';
 
   @override
-  String settingSleepMinutes(int minutes) {
+  String commonDurationMinutes(int minutes) {
     return '$minutes min';
   }
 
   @override
-  String settingSleepHours(int hours) {
+  String commonDurationHours(int hours) {
     return '$hours h';
   }
 
   @override
-  String settingSleepHoursAndMinutes(int hours, int minutes) {
+  String commonDurationHoursAndMinutes(int hours, int minutes) {
     return '$hours h $minutes min';
   }
 
@@ -1144,6 +1144,145 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settingLanguageNote =>
       'Gdy aplikacja nie ma języka telefonu, jest po angielsku.';
+
+  @override
+  String get trainingStartTitle => 'Trening siłowy';
+
+  @override
+  String get trainingWorkoutLoadFailed => 'Nie udało się wczytać treningu.';
+
+  @override
+  String get trainingStartResume => 'Wznów trening';
+
+  @override
+  String get trainingStartBegin => 'Rozpocznij trening';
+
+  @override
+  String get trainingStartNothingPlanned =>
+      'Dziś nie masz zaplanowanego treningu.';
+
+  @override
+  String trainingStartStartedAt(String time) {
+    return 'Rozpoczęty o $time';
+  }
+
+  @override
+  String trainingStartFinishedAt(String time) {
+    return 'Ukończony o $time';
+  }
+
+  @override
+  String trainingStartFinishedAtWithDuration(String time, String duration) {
+    return 'Ukończony o $time · $duration';
+  }
+
+  @override
+  String get trainingStartFinished => 'Ukończony';
+
+  @override
+  String trainingStartPlannedAt(String time) {
+    return 'Zaplanowany na dziś o $time';
+  }
+
+  @override
+  String get trainingStartPlanned => 'Zaplanowany na dziś';
+
+  @override
+  String get trainingWeekTitle => 'Plan na ten tydzień';
+
+  @override
+  String get trainingWeekLoadFailed => 'Nie udało się wczytać planu tygodnia.';
+
+  @override
+  String get trainingWeekRackLabel => 'Treningi w tym tygodniu';
+
+  @override
+  String get trainingWeekMoveToDay => 'Przenieś odważnik nad wybrany dzień.';
+
+  @override
+  String get trainingWeekMoveToDayOrMat =>
+      'Przenieś odważnik nad wybrany dzień albo odstaw go na matę.';
+
+  @override
+  String get trainingWeekDropOnMat => 'Upuść, żeby odstawić trening na matę.';
+
+  @override
+  String get trainingWeekDayActive => 'Tego dnia trwa trening.';
+
+  @override
+  String get trainingWeekDayOccupied => 'W tym dniu już jest trening.';
+
+  @override
+  String get trainingWeekSwapDays => 'Upuść, żeby zamienić treningi miejscami.';
+
+  @override
+  String trainingWeekDropOnDay(String weekday, String day) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      'weekday3': 'środę',
+      'weekday6': 'sobotę',
+      'weekday7': 'niedzielę',
+      'other': '$day',
+    });
+    return 'Upuść, żeby ustawić trening na $_temp0.';
+  }
+
+  @override
+  String trainingWeekChooseStatusHint(String day) {
+    return '$day: wybierz status treningu.';
+  }
+
+  @override
+  String get trainingWeekScheduleHint =>
+      'Przenieś odważnik z maty na dzień, w którym chcesz trenować. Stuknij ustawiony, żeby zmienić jego status.';
+
+  @override
+  String get trainingWeekRescheduleHint =>
+      'Przeciągnij odważnik, żeby zmienić dzień treningu. Stuknij go, żeby zmienić status.';
+
+  @override
+  String get trainingWeekAllScheduled => 'Wszystkie treningi są ustawione';
+
+  @override
+  String trainingWeekBellWithDay(String day, String status) {
+    return '$day, $status';
+  }
+
+  @override
+  String trainingWeekBellToday(String day, String status) {
+    return '$day, dziś, $status';
+  }
+
+  @override
+  String get trainingWeekBellSpare => 'trening do ustawienia';
+
+  @override
+  String get trainingWeekBellPlanned => 'trening w planie';
+
+  @override
+  String get trainingWeekBellTodo => 'trening do zrobienia';
+
+  @override
+  String get trainingWeekBellActive => 'trening trwa';
+
+  @override
+  String get trainingWeekBellDone => 'trening zrobiony';
+
+  @override
+  String get trainingWeekBellMissed => 'trening opuszczony';
+
+  @override
+  String trainingWeekStatusPicker(String day) {
+    return 'Status treningu, $day';
+  }
+
+  @override
+  String get trainingWeekStatusPlanned => 'W planie';
+
+  @override
+  String get trainingWeekStatusDone => 'Zrobiony';
+
+  @override
+  String get trainingWeekStatusMissed => 'Opuszczony';
 
   @override
   String get trainingRestChannelName => 'Koniec przerwy';

@@ -1088,19 +1088,19 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'{minutes} min'**
-  String settingSleepMinutes(int minutes);
+  String commonDurationMinutes(int minutes);
 
   /// Short sleep duration containing only hours. Shown in the sleep settings and the Profile summary.
   ///
   /// In pl, this message translates to:
   /// **'{hours} h'**
-  String settingSleepHours(int hours);
+  String commonDurationHours(int hours);
 
   /// Short sleep duration containing hours and minutes. Shown in the sleep settings and the Profile summary.
   ///
   /// In pl, this message translates to:
   /// **'{hours} h {minutes} min'**
-  String settingSleepHoursAndMinutes(int hours, int minutes);
+  String commonDurationHoursAndMinutes(int hours, int minutes);
 
   /// Summary on the Profile link to Sleep settings. Goal and latency are already formatted durations.
   ///
@@ -1814,6 +1814,228 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Gdy aplikacja nie ma języka telefonu, jest po angielsku.'**
   String get settingLanguageNote;
+
+  /// On Home, in the Training area: start title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Trening siłowy'**
+  String get trainingStartTitle;
+
+  /// On Home, in the Training area: workout load failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać treningu.'**
+  String get trainingWorkoutLoadFailed;
+
+  /// On Home, in the Training area: start resume.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wznów trening'**
+  String get trainingStartResume;
+
+  /// On Home, in the Training area: start begin.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpocznij trening'**
+  String get trainingStartBegin;
+
+  /// On Home, in the Training area: start nothing planned.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziś nie masz zaplanowanego treningu.'**
+  String get trainingStartNothingPlanned;
+
+  /// On Home, in the Training area: start started at.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoczęty o {time}'**
+  String trainingStartStartedAt(String time);
+
+  /// On Home, in the Training area: start finished at.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ukończony o {time}'**
+  String trainingStartFinishedAt(String time);
+
+  /// On Home, in the Training area: start finished at with duration.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ukończony o {time} · {duration}'**
+  String trainingStartFinishedAtWithDuration(String time, String duration);
+
+  /// On Home, in the Training area: start finished.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ukończony'**
+  String get trainingStartFinished;
+
+  /// On Home, in the Training area: start planned at.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaplanowany na dziś o {time}'**
+  String trainingStartPlannedAt(String time);
+
+  /// On Home, in the Training area: start planned.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaplanowany na dziś'**
+  String get trainingStartPlanned;
+
+  /// On Home, in the Training area: week title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plan na ten tydzień'**
+  String get trainingWeekTitle;
+
+  /// On Home, in the Training area: week load failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać planu tygodnia.'**
+  String get trainingWeekLoadFailed;
+
+  /// On Home, in the Training area: week rack label.
+  ///
+  /// In pl, this message translates to:
+  /// **'Treningi w tym tygodniu'**
+  String get trainingWeekRackLabel;
+
+  /// On Home, in the Training area: week move to day.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przenieś odważnik nad wybrany dzień.'**
+  String get trainingWeekMoveToDay;
+
+  /// On Home, in the Training area: week move to day or mat.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przenieś odważnik nad wybrany dzień albo odstaw go na matę.'**
+  String get trainingWeekMoveToDayOrMat;
+
+  /// On Home, in the Training area: week drop on mat.
+  ///
+  /// In pl, this message translates to:
+  /// **'Upuść, żeby odstawić trening na matę.'**
+  String get trainingWeekDropOnMat;
+
+  /// On Home, in the Training area: week day active.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tego dnia trwa trening.'**
+  String get trainingWeekDayActive;
+
+  /// On Home, in the Training area: week day occupied.
+  ///
+  /// In pl, this message translates to:
+  /// **'W tym dniu już jest trening.'**
+  String get trainingWeekDayOccupied;
+
+  /// On Home, in the Training area: week swap days.
+  ///
+  /// In pl, this message translates to:
+  /// **'Upuść, żeby zamienić treningi miejscami.'**
+  String get trainingWeekSwapDays;
+
+  /// While dragging a workout: day is the name of its target weekday, weekday is weekday1 to weekday7 (Monday to Sunday) for grammatical inflection.
+  ///
+  /// In pl, this message translates to:
+  /// **'Upuść, żeby ustawić trening na {weekday, select, weekday3{środę} weekday6{sobotę} weekday7{niedzielę} other{{day}}}.'**
+  String trainingWeekDropOnDay(String weekday, String day);
+
+  /// On Home, in the Training area: week choose status hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'{day}: wybierz status treningu.'**
+  String trainingWeekChooseStatusHint(String day);
+
+  /// On Home, in the Training area: week schedule hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przenieś odważnik z maty na dzień, w którym chcesz trenować. Stuknij ustawiony, żeby zmienić jego status.'**
+  String get trainingWeekScheduleHint;
+
+  /// On Home, in the Training area: week reschedule hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przeciągnij odważnik, żeby zmienić dzień treningu. Stuknij go, żeby zmienić status.'**
+  String get trainingWeekRescheduleHint;
+
+  /// On Home, in the Training area: week all scheduled.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie treningi są ustawione'**
+  String get trainingWeekAllScheduled;
+
+  /// For screen readers on the weekly rack: a workout’s day and status.
+  ///
+  /// In pl, this message translates to:
+  /// **'{day}, {status}'**
+  String trainingWeekBellWithDay(String day, String status);
+
+  /// For screen readers on the weekly rack: a workout’s day and status when that day is today.
+  ///
+  /// In pl, this message translates to:
+  /// **'{day}, dziś, {status}'**
+  String trainingWeekBellToday(String day, String status);
+
+  /// On Home, in the Training area: week bell spare.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening do ustawienia'**
+  String get trainingWeekBellSpare;
+
+  /// On Home, in the Training area: week bell planned.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening w planie'**
+  String get trainingWeekBellPlanned;
+
+  /// On Home, in the Training area: week bell todo.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening do zrobienia'**
+  String get trainingWeekBellTodo;
+
+  /// On Home, in the Training area: week bell active.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening trwa'**
+  String get trainingWeekBellActive;
+
+  /// On Home, in the Training area: week bell done.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening zrobiony'**
+  String get trainingWeekBellDone;
+
+  /// On Home, in the Training area: week bell missed.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening opuszczony'**
+  String get trainingWeekBellMissed;
+
+  /// On Home, in the Training area: week status picker.
+  ///
+  /// In pl, this message translates to:
+  /// **'Status treningu, {day}'**
+  String trainingWeekStatusPicker(String day);
+
+  /// On Home, in the Training area: week status planned.
+  ///
+  /// In pl, this message translates to:
+  /// **'W planie'**
+  String get trainingWeekStatusPlanned;
+
+  /// On Home, in the Training area: week status done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zrobiony'**
+  String get trainingWeekStatusDone;
+
+  /// On Home, in the Training area: week status missed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opuszczony'**
+  String get trainingWeekStatusMissed;
 
   /// Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings.
   ///

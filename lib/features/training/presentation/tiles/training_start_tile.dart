@@ -1,9 +1,13 @@
+import 'dart:math' as math;
+
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/training/domain/entities/week_plan.dart';
 import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
 import 'package:gym_force/features/training/presentation/view_models/week_plan_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -32,7 +36,7 @@ class TrainingStartTile extends ConsumerWidget {
       final result = await change(ref.read(week.notifier));
       if (result is Err && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+          SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
         );
       }
       return result is Ok;
@@ -43,13 +47,17 @@ class TrainingStartTile extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             spacing: 6,
             children: [
-              Icon(Icons.fitness_center, size: 14, color: AppColors.inkMuted),
+              const Icon(
+                Icons.fitness_center,
+                size: 14,
+                color: AppColors.inkMuted,
+              ),
               Text(
-                'Trening',
-                style: TextStyle(
+                context.l10n.trainingAreaName,
+                style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                   color: AppColors.inkMuted,
@@ -60,9 +68,9 @@ class TrainingStartTile extends ConsumerWidget {
           const SizedBox(height: 4),
           Semantics(
             header: true,
-            child: const Text(
-              'Trening siłowy',
-              style: TextStyle(
+            child: Text(
+              context.l10n.trainingStartTitle,
+              style: const TextStyle(
                 fontSize: 17,
                 height: 1.25,
                 fontWeight: FontWeight.w600,
@@ -91,9 +99,9 @@ class TrainingStartTile extends ConsumerWidget {
                     week.setStatus(today.weekday, WeekTrainingStatus.planned),
               ),
             ),
-            AsyncError() => const Text(
-              'Nie udało się wczytać treningu.',
-              style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+            AsyncError() => Text(
+              context.l10n.trainingWorkoutLoadFailed,
+              style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
             ),
             // About as high as the line and the button.
             _ => const SizedBox(height: 82),
@@ -130,7 +138,7 @@ class _TodayTraining extends StatelessWidget {
       Semantics(
         liveRegion: true,
         child: Text(
-          _detailOf(training),
+          _detailOf(context, training),
           style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
         ),
       ),
@@ -140,17 +148,20 @@ class _TodayTraining extends StatelessWidget {
         children: switch (training?.status) {
           WeekTrainingStatus.active => [
             Expanded(
-              child: _StartButton(label: 'Wznów trening', onPressed: onResume),
+              child: _StartButton(
+                label: context.l10n.trainingStartResume,
+                onPressed: onResume,
+              ),
             ),
             _StartButton(
-              label: 'Anuluj',
+              label: context.l10n.commonCancel,
               primary: false,
               onPressed: onSetPlanned,
             ),
           ],
           WeekTrainingStatus.done => [
             _StartButton(
-              label: 'Cofnij',
+              label: context.l10n.commonUndo,
               primary: false,
               onPressed: onSetPlanned,
             ),
@@ -158,7 +169,7 @@ class _TodayTraining extends StatelessWidget {
           _ => [
             Expanded(
               child: _StartButton(
-                label: 'Rozpocznij trening',
+                label: context.l10n.trainingStartBegin,
                 onPressed: training == null ? null : onStart,
               ),
             ),
@@ -171,38 +182,32 @@ class _TodayTraining extends StatelessWidget {
 
 /// The line under the title: what stands with today's [training], or that
 /// there is none.
-String _detailOf(WeekTraining? training) {
+String _detailOf(BuildContext context, WeekTraining? training) {
+  final l10n = context.l10n;
   String timeOf(DateTime time) =>
-      formatMinuteOfDay(time.hour * 60 + time.minute);
+      formatLocalTimeOfDay(context, time.hour * 60 + time.minute);
 
   return switch (training) {
-    null => 'Dziś nie masz zaplanowanego treningu.',
+    null => l10n.trainingStartNothingPlanned,
     WeekTraining(status: WeekTrainingStatus.active, :final startedAt?) =>
-      'Rozpoczęty o ${timeOf(startedAt)}',
+      l10n.trainingStartStartedAt(timeOf(startedAt)),
     WeekTraining(
       status: WeekTrainingStatus.done,
       :final finishedAt?,
-      :final duration,
+      :final duration?,
     ) =>
-      [
-        'Ukończony o ${timeOf(finishedAt)}',
-        if (duration != null) _formatDuration(duration),
-      ].join(' · '),
-    WeekTraining(status: WeekTrainingStatus.done) => 'Ukończony',
-    WeekTraining(:final startMinuteOfDay?) =>
-      'Zaplanowany na dziś o ${formatMinuteOfDay(startMinuteOfDay)}',
-    _ => 'Zaplanowany na dziś',
+      l10n.trainingStartFinishedAtWithDuration(
+        timeOf(finishedAt),
+        formatDurationMinutes(math.max(1, duration.inMinutes), l10n),
+      ),
+    WeekTraining(status: WeekTrainingStatus.done, :final finishedAt?) =>
+      l10n.trainingStartFinishedAt(timeOf(finishedAt)),
+    WeekTraining(status: WeekTrainingStatus.done) => l10n.trainingStartFinished,
+    WeekTraining(:final startMinuteOfDay?) => l10n.trainingStartPlannedAt(
+      formatLocalTimeOfDay(context, startMinuteOfDay),
+    ),
+    _ => l10n.trainingStartPlanned,
   };
-}
-
-/// E.g. "45 min", "1 h" or "1 h 5 min"; a training always takes a minute at
-/// least.
-String _formatDuration(Duration duration) {
-  final minutes = duration.inMinutes < 1 ? 1 : duration.inMinutes;
-  final hours = minutes ~/ 60;
-  final rest = minutes % 60;
-  if (hours == 0) return '$rest min';
-  return rest == 0 ? '$hours h' : '$hours h $rest min';
 }
 
 /// A button of the card: the [primary] one dark, the other light with an
@@ -225,8 +230,8 @@ class _StartButton extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 48,
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 48),
     child: FilledButton(
       onPressed: onPressed,
       style: primary

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +52,7 @@ class StatusChoice extends StatelessWidget {
     ),
     child: Semantics(
       container: true,
-      label: 'Status treningu, $dayLabel',
+      label: context.l10n.trainingWeekStatusPicker(dayLabel),
       child: SizedBox(
         height: height,
         child: Stack(
@@ -102,7 +103,7 @@ class StatusChoice extends StatelessWidget {
                       for (final choice in _choices)
                         Expanded(
                           // Wider for a longer name, as the names differ.
-                          flex: _labelOf(choice).length + 4,
+                          flex: _labelOf(choice, context.l10n).length + 4,
                           child: _ChoiceButton(
                             status: choice,
                             chosen: choice == status,
@@ -121,11 +122,12 @@ class StatusChoice extends StatelessWidget {
   );
 }
 
-String _labelOf(WeekTrainingStatus status) => switch (status) {
-  WeekTrainingStatus.done => 'Zrobiony',
-  WeekTrainingStatus.missed => 'Opuszczony',
-  _ => 'W planie',
-};
+String _labelOf(WeekTrainingStatus status, AppLocalizations l10n) =>
+    switch (status) {
+      WeekTrainingStatus.done => l10n.trainingWeekStatusDone,
+      WeekTrainingStatus.missed => l10n.trainingWeekStatusMissed,
+      _ => l10n.trainingWeekStatusPlanned,
+    };
 
 Color _colorOf(WeekTrainingStatus status) => switch (status) {
   WeekTrainingStatus.done => BellColors.done.deep,
@@ -180,15 +182,16 @@ class _ChoiceButton extends StatelessWidget {
                     painter: _DashedCirclePainter(iconColor),
                   ),
                 },
-                Text(
-                  _labelOf(status),
-                  maxLines: 1,
-                  softWrap: false,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1,
-                    fontWeight: FontWeight.w600,
-                    color: chosen ? const Color(0xFFFFFFFF) : AppColors.ink,
+                Flexible(
+                  child: Text(
+                    _labelOf(status, context.l10n),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      height: 1,
+                      fontWeight: FontWeight.w600,
+                      color: chosen ? const Color(0xFFFFFFFF) : AppColors.ink,
+                    ),
                   ),
                 ),
               ],

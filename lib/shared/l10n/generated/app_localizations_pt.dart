@@ -643,17 +643,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingSleepLatency => 'Tempo para adormecer';
 
   @override
-  String settingSleepMinutes(int minutes) {
+  String commonDurationMinutes(int minutes) {
     return '$minutes min';
   }
 
   @override
-  String settingSleepHours(int hours) {
+  String commonDurationHours(int hours) {
     return '$hours h';
   }
 
   @override
-  String settingSleepHoursAndMinutes(int hours, int minutes) {
+  String commonDurationHoursAndMinutes(int hours, int minutes) {
     return '$hours h $minutes min';
   }
 
@@ -1145,6 +1145,140 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingLanguageNote =>
       'Se o app não tiver o idioma do celular, ele aparece em inglês.';
+
+  @override
+  String get trainingStartTitle => 'Treino de força';
+
+  @override
+  String get trainingWorkoutLoadFailed => 'Não foi possível carregar o treino.';
+
+  @override
+  String get trainingStartResume => 'Retomar treino';
+
+  @override
+  String get trainingStartBegin => 'Iniciar treino';
+
+  @override
+  String get trainingStartNothingPlanned =>
+      'Você não tem treino planejado para hoje.';
+
+  @override
+  String trainingStartStartedAt(String time) {
+    return 'Iniciado às $time';
+  }
+
+  @override
+  String trainingStartFinishedAt(String time) {
+    return 'Concluído às $time';
+  }
+
+  @override
+  String trainingStartFinishedAtWithDuration(String time, String duration) {
+    return 'Concluído às $time · $duration';
+  }
+
+  @override
+  String get trainingStartFinished => 'Concluído';
+
+  @override
+  String trainingStartPlannedAt(String time) {
+    return 'Planejado para hoje às $time';
+  }
+
+  @override
+  String get trainingStartPlanned => 'Planejado para hoje';
+
+  @override
+  String get trainingWeekTitle => 'Plano desta semana';
+
+  @override
+  String get trainingWeekLoadFailed =>
+      'Não foi possível carregar o plano semanal.';
+
+  @override
+  String get trainingWeekRackLabel => 'Treinos desta semana';
+
+  @override
+  String get trainingWeekMoveToDay => 'Mova o kettlebell para cima de um dia.';
+
+  @override
+  String get trainingWeekMoveToDayOrMat =>
+      'Mova o kettlebell para um dia ou de volta para o tapete.';
+
+  @override
+  String get trainingWeekDropOnMat => 'Solte para devolver o treino ao tapete.';
+
+  @override
+  String get trainingWeekDayActive => 'Há um treino em andamento nesse dia.';
+
+  @override
+  String get trainingWeekDayOccupied => 'Já há um treino nesse dia.';
+
+  @override
+  String get trainingWeekSwapDays => 'Solte para trocar os treinos de dia.';
+
+  @override
+  String trainingWeekDropOnDay(String weekday, String day) {
+    return 'Solte para agendar o treino para $day.';
+  }
+
+  @override
+  String trainingWeekChooseStatusHint(String day) {
+    return '$day: escolha o status do treino.';
+  }
+
+  @override
+  String get trainingWeekScheduleHint =>
+      'Mova um kettlebell do tapete para o dia em que quer treinar. Toque em um já colocado para mudar seu status.';
+
+  @override
+  String get trainingWeekRescheduleHint =>
+      'Arraste um kettlebell para mudar o dia do treino. Toque nele para mudar seu status.';
+
+  @override
+  String get trainingWeekAllScheduled => 'Todos os treinos agendados';
+
+  @override
+  String trainingWeekBellWithDay(String day, String status) {
+    return '$day, $status';
+  }
+
+  @override
+  String trainingWeekBellToday(String day, String status) {
+    return '$day, hoje, $status';
+  }
+
+  @override
+  String get trainingWeekBellSpare => 'treino a agendar';
+
+  @override
+  String get trainingWeekBellPlanned => 'treino planejado';
+
+  @override
+  String get trainingWeekBellTodo => 'treino a fazer';
+
+  @override
+  String get trainingWeekBellActive => 'treino em andamento';
+
+  @override
+  String get trainingWeekBellDone => 'treino concluído';
+
+  @override
+  String get trainingWeekBellMissed => 'treino perdido';
+
+  @override
+  String trainingWeekStatusPicker(String day) {
+    return 'Status do treino, $day';
+  }
+
+  @override
+  String get trainingWeekStatusPlanned => 'Planejado';
+
+  @override
+  String get trainingWeekStatusDone => 'Feito';
+
+  @override
+  String get trainingWeekStatusMissed => 'Perdido';
 
   @override
   String get trainingRestChannelName => 'Fim do descanso';

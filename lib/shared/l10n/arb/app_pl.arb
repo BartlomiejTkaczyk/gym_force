@@ -988,8 +988,8 @@
   "@settingSleepLatency": {
     "description": "In sleep settings or its summary in Profile: latency."
   },
-  "settingSleepMinutes": "{minutes} min",
-  "@settingSleepMinutes": {
+  "commonDurationMinutes": "{minutes} min",
+  "@commonDurationMinutes": {
     "description": "Short sleep duration containing only minutes. Shown in the sleep settings and the Profile summary.",
     "placeholders": {
       "minutes": {
@@ -997,8 +997,8 @@
       }
     }
   },
-  "settingSleepHours": "{hours} h",
-  "@settingSleepHours": {
+  "commonDurationHours": "{hours} h",
+  "@commonDurationHours": {
     "description": "Short sleep duration containing only hours. Shown in the sleep settings and the Profile summary.",
     "placeholders": {
       "hours": {
@@ -1006,8 +1006,8 @@
       }
     }
   },
-  "settingSleepHoursAndMinutes": "{hours} h {minutes} min",
-  "@settingSleepHoursAndMinutes": {
+  "commonDurationHoursAndMinutes": "{hours} h {minutes} min",
+  "@commonDurationHoursAndMinutes": {
     "description": "Short sleep duration containing hours and minutes. Shown in the sleep settings and the Profile summary.",
     "placeholders": {
       "hours": {
@@ -1692,6 +1692,211 @@
   "settingLanguageNote": "Gdy aplikacja nie ma języka telefonu, jest po angielsku.",
   "@settingLanguageNote": {
     "description": "Note under the language group on Profile: what \"System language\" gives for a language the app does not have."
+  },
+  "trainingStartTitle": "Trening siłowy",
+  "@trainingStartTitle": {
+    "description": "On Home, in the Training area: start title."
+  },
+  "trainingWorkoutLoadFailed": "Nie udało się wczytać treningu.",
+  "@trainingWorkoutLoadFailed": {
+    "description": "On Home, in the Training area: workout load failed."
+  },
+  "trainingStartResume": "Wznów trening",
+  "@trainingStartResume": {
+    "description": "On Home, in the Training area: start resume."
+  },
+  "trainingStartBegin": "Rozpocznij trening",
+  "@trainingStartBegin": {
+    "description": "On Home, in the Training area: start begin."
+  },
+  "trainingStartNothingPlanned": "Dziś nie masz zaplanowanego treningu.",
+  "@trainingStartNothingPlanned": {
+    "description": "On Home, in the Training area: start nothing planned."
+  },
+  "trainingStartStartedAt": "Rozpoczęty o {time}",
+  "@trainingStartStartedAt": {
+    "description": "On Home, in the Training area: start started at.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartFinishedAt": "Ukończony o {time}",
+  "@trainingStartFinishedAt": {
+    "description": "On Home, in the Training area: start finished at.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartFinishedAtWithDuration": "Ukończony o {time} · {duration}",
+  "@trainingStartFinishedAtWithDuration": {
+    "description": "On Home, in the Training area: start finished at with duration.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartFinished": "Ukończony",
+  "@trainingStartFinished": {
+    "description": "On Home, in the Training area: start finished."
+  },
+  "trainingStartPlannedAt": "Zaplanowany na dziś o {time}",
+  "@trainingStartPlannedAt": {
+    "description": "On Home, in the Training area: start planned at.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartPlanned": "Zaplanowany na dziś",
+  "@trainingStartPlanned": {
+    "description": "On Home, in the Training area: start planned."
+  },
+  "trainingWeekTitle": "Plan na ten tydzień",
+  "@trainingWeekTitle": {
+    "description": "On Home, in the Training area: week title."
+  },
+  "trainingWeekLoadFailed": "Nie udało się wczytać planu tygodnia.",
+  "@trainingWeekLoadFailed": {
+    "description": "On Home, in the Training area: week load failed."
+  },
+  "trainingWeekRackLabel": "Treningi w tym tygodniu",
+  "@trainingWeekRackLabel": {
+    "description": "On Home, in the Training area: week rack label."
+  },
+  "trainingWeekMoveToDay": "Przenieś odważnik nad wybrany dzień.",
+  "@trainingWeekMoveToDay": {
+    "description": "On Home, in the Training area: week move to day."
+  },
+  "trainingWeekMoveToDayOrMat": "Przenieś odważnik nad wybrany dzień albo odstaw go na matę.",
+  "@trainingWeekMoveToDayOrMat": {
+    "description": "On Home, in the Training area: week move to day or mat."
+  },
+  "trainingWeekDropOnMat": "Upuść, żeby odstawić trening na matę.",
+  "@trainingWeekDropOnMat": {
+    "description": "On Home, in the Training area: week drop on mat."
+  },
+  "trainingWeekDayActive": "Tego dnia trwa trening.",
+  "@trainingWeekDayActive": {
+    "description": "On Home, in the Training area: week day active."
+  },
+  "trainingWeekDayOccupied": "W tym dniu już jest trening.",
+  "@trainingWeekDayOccupied": {
+    "description": "On Home, in the Training area: week day occupied."
+  },
+  "trainingWeekSwapDays": "Upuść, żeby zamienić treningi miejscami.",
+  "@trainingWeekSwapDays": {
+    "description": "On Home, in the Training area: week swap days."
+  },
+  "trainingWeekDropOnDay": "Upuść, żeby ustawić trening na {weekday, select, weekday3{środę} weekday6{sobotę} weekday7{niedzielę} other{{day}}}.",
+  "@trainingWeekDropOnDay": {
+    "description": "While dragging a workout: day is the name of its target weekday, weekday is weekday1 to weekday7 (Monday to Sunday) for grammatical inflection.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekChooseStatusHint": "{day}: wybierz status treningu.",
+  "@trainingWeekChooseStatusHint": {
+    "description": "On Home, in the Training area: week choose status hint.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekScheduleHint": "Przenieś odważnik z maty na dzień, w którym chcesz trenować. Stuknij ustawiony, żeby zmienić jego status.",
+  "@trainingWeekScheduleHint": {
+    "description": "On Home, in the Training area: week schedule hint."
+  },
+  "trainingWeekRescheduleHint": "Przeciągnij odważnik, żeby zmienić dzień treningu. Stuknij go, żeby zmienić status.",
+  "@trainingWeekRescheduleHint": {
+    "description": "On Home, in the Training area: week reschedule hint."
+  },
+  "trainingWeekAllScheduled": "Wszystkie treningi są ustawione",
+  "@trainingWeekAllScheduled": {
+    "description": "On Home, in the Training area: week all scheduled."
+  },
+  "trainingWeekBellWithDay": "{day}, {status}",
+  "@trainingWeekBellWithDay": {
+    "description": "For screen readers on the weekly rack: a workout’s day and status.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekBellToday": "{day}, dziś, {status}",
+  "@trainingWeekBellToday": {
+    "description": "For screen readers on the weekly rack: a workout’s day and status when that day is today.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekBellSpare": "trening do ustawienia",
+  "@trainingWeekBellSpare": {
+    "description": "On Home, in the Training area: week bell spare."
+  },
+  "trainingWeekBellPlanned": "trening w planie",
+  "@trainingWeekBellPlanned": {
+    "description": "On Home, in the Training area: week bell planned."
+  },
+  "trainingWeekBellTodo": "trening do zrobienia",
+  "@trainingWeekBellTodo": {
+    "description": "On Home, in the Training area: week bell todo."
+  },
+  "trainingWeekBellActive": "trening trwa",
+  "@trainingWeekBellActive": {
+    "description": "On Home, in the Training area: week bell active."
+  },
+  "trainingWeekBellDone": "trening zrobiony",
+  "@trainingWeekBellDone": {
+    "description": "On Home, in the Training area: week bell done."
+  },
+  "trainingWeekBellMissed": "trening opuszczony",
+  "@trainingWeekBellMissed": {
+    "description": "On Home, in the Training area: week bell missed."
+  },
+  "trainingWeekStatusPicker": "Status treningu, {day}",
+  "@trainingWeekStatusPicker": {
+    "description": "On Home, in the Training area: week status picker.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekStatusPlanned": "W planie",
+  "@trainingWeekStatusPlanned": {
+    "description": "On Home, in the Training area: week status planned."
+  },
+  "trainingWeekStatusDone": "Zrobiony",
+  "@trainingWeekStatusDone": {
+    "description": "On Home, in the Training area: week status done."
+  },
+  "trainingWeekStatusMissed": "Opuszczony",
+  "@trainingWeekStatusMissed": {
+    "description": "On Home, in the Training area: week status missed."
   },
   "trainingRestChannelName": "Koniec przerwy",
   "@trainingRestChannelName": {

@@ -3,6 +3,7 @@ import 'package:gym_force/features/training/domain/entities/week_plan.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/week_rack.dart';
 import 'package:gym_force/features/training/presentation/view_models/week_plan_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -26,14 +27,14 @@ class WeekPlanTile extends ConsumerWidget {
       final result = await change(ref.read(week.notifier));
       if (result is Err && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+          SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
         );
       }
     }
 
     return TileCard(
       icon: Icons.calendar_month_outlined,
-      title: 'Plan na ten tydzień',
+      title: context.l10n.trainingWeekTitle,
       child: switch (ref.watch(week)) {
         AsyncData(:final value) => WeekRack(
           plan: value,
@@ -43,9 +44,9 @@ class WeekPlanTile extends ConsumerWidget {
           onTrainingPut: ({required from, required to}) =>
               store((week) => week.put(from: from, to: to)),
         ),
-        AsyncError() => const Text(
-          'Nie udało się wczytać planu tygodnia.',
-          style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+        AsyncError() => Text(
+          context.l10n.trainingWeekLoadFailed,
+          style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
         ),
         // As high as the rack with its hint.
         _ => const SizedBox(height: 211),

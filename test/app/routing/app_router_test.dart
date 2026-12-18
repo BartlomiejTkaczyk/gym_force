@@ -6,6 +6,7 @@ import 'package:gym_force/app/routing/app_router.dart';
 import 'package:gym_force/features/home/presentation/screens/home_screen.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
+import 'package:gym_force/shared/l10n/di/app_locale_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 final _sleepStatusProvider = FutureProvider<DayAreaStatus>(
@@ -26,6 +27,7 @@ void main() {
     final container = ProviderContainer.test(
       overrides: [
         dayAreasProvider.overrideWithValue([_sleepArea]),
+        appLocaleProvider.overrideWithValue(const Locale('pl')),
       ],
     );
     router = container.read(appRouterProvider);

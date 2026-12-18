@@ -9,6 +9,8 @@ import 'package:gym_force/shared/database/app_database_provider.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
 import 'package:gym_force/shared/logging/app_log.dart';
 import 'package:gym_force/shared/logging/app_provider_observer.dart';
+import 'package:gym_force/shared/preferences/shared_preferences_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Prepares what the app needs before the first frame and starts the UI.
 Future<void> bootstrap() async {
@@ -17,7 +19,11 @@ Future<void> bootstrap() async {
 
   final container = ProviderContainer(
     observers: const [AppProviderObserver()],
-    overrides: [dayAreasProvider.overrideWithValue(appDayAreas)],
+    overrides: [
+      dayAreasProvider.overrideWithValue(appDayAreas),
+      // Before the first frame: the language is one of them.
+      sharedPreferencesProvider.overrideWithValue(await _openPreferences()),
+    ],
   );
   // A developer's run only: a release build starts with what the user stored.
   if (kDebugMode) await _writeSampleData(container);
@@ -29,6 +35,21 @@ Future<void> bootstrap() async {
       child: const RestAlarm(child: GymForceApp()),
     ),
   );
+}
+
+/// The device settings; null if the platform cannot open them. The app then
+/// starts with the defaults.
+Future<SharedPreferencesWithCache?> _openPreferences() async {
+  try {
+    return await openSharedPreferences();
+  } on Object catch (error, stackTrace) {
+    appLog.error(
+      'Opening the preferences failed: ${error.runtimeType}',
+      null,
+      stackTrace,
+    );
+    return null;
+  }
 }
 
 /// Development tool: sample data to look at in a debug run. The app starts

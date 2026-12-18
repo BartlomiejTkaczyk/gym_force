@@ -8,6 +8,8 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_car
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../support/test_app.dart';
+
 const _targets = SleepTargets.initial; // 8 h of sleep, 15 min to fall asleep
 
 /// What the card was asked to do.
@@ -21,10 +23,7 @@ Future<void> _pumpCard(WidgetTester tester, NightState nights, DateTime now) asy
   addTearDown(tester.view.reset);
   _calls.clear();
   await tester.pumpWidget(
-    MaterialApp(
-      locale: const Locale('pl'),
-      supportedLocales: const [Locale('pl')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    TestApp(
       home: Align(
         alignment: Alignment.topCenter,
         child: Padding(

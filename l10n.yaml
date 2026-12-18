@@ -1,0 +1,10 @@
+# AppLocalizations, the UI texts, generated from the ARB files by
+# `flutter gen-l10n`. Polish is the template; every other ARB file
+# translates it. See docs/architecture/naming.md, "Teksty UI".
+arb-dir: lib/shared/l10n/arb
+template-arb-file: app_pl.arb
+output-dir: lib/shared/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+format: true

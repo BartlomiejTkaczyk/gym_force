@@ -169,5 +169,5 @@ na `AppError` i logują go raz.
 
 `lib/dev/sample_data.dart` zapisuje dane przykładowe tam, gdzie nic jeszcze
 nie ma. Istniejących danych nie nadpisuje. Bootstrap wywołuje go przed
-startem UI, tylko w buildzie debug (`kDebugMode`); wydanie startuje z tym,
-co zapisał użytkownik.
+startem UI, tylko w buildzie debug (`kDebugMode`) i demo (`DEMO=true`);
+wydanie startuje z tym, co zapisał użytkownik.

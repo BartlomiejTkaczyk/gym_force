@@ -3,9 +3,9 @@
     "short_name": "Gym Force",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F6F5F1",
+    "theme_color": "#F6F5F1",
+    "description": "Aplikacja na telefon, która dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

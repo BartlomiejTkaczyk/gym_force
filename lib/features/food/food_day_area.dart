@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// water, then calories and macros.
 final foodDayArea = DayArea(
   id: 'food',
-  name: 'Jedzenie',
+  name: (l10n) => l10n.foodAreaName,
   icon: Icons.restaurant,
   statusProvider: foodStatusProvider.call,
   tilesBuilder: (ref) => const [

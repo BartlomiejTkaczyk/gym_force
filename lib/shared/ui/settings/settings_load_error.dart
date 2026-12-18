@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,21 +15,21 @@ class SettingsLoadError extends StatelessWidget {
     child: Column(
       spacing: 12,
       children: [
-        const Text(
-          'Nie udało się wczytać ustawień.',
+        Text(
+          context.l10n.commonSettingsLoadFailed,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
+          style: const TextStyle(fontSize: 15, color: AppColors.inkMuted),
         ),
         Semantics(
           button: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onRetry,
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Text(
-                'Spróbuj ponownie',
-                style: TextStyle(
+                context.l10n.commonRetry,
+                style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: AppColors.brand600,

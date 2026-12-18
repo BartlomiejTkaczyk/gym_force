@@ -71,6 +71,7 @@ class TrainingSettingsLayout extends StatelessWidget {
 
   List<Widget> _weekGroups(BuildContext context, TrainingWeek week) {
     final locale = Localizations.localeOf(context).toLanguageTag();
+    final weekdays = WeekdayNames.of(context);
 
     return [
       SettingsGroup(
@@ -101,9 +102,9 @@ class TrainingSettingsLayout extends StatelessWidget {
           children: [
             for (final day in week.days)
               SettingsRow(
-                label: _capitalized(WeekdayNames.full(day.weekday)),
+                label: _capitalized(weekdays.full(day.weekday)),
                 child: TimeField(
-                  label: 'Godzina, ${WeekdayNames.full(day.weekday)}',
+                  label: 'Godzina, ${weekdays.full(day.weekday)}',
                   minuteOfDay: day.startMinuteOfDay,
                   onChanged: (minuteOfDay) =>
                       onStartTimeChanged(day.weekday, minuteOfDay),

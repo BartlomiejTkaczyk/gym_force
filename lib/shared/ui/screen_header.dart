@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,17 +48,24 @@ class BackLink extends StatelessWidget {
       // content.
       child: Transform.translate(
         offset: const Offset(-8, 0),
-        child: const SizedBox(
+        child: SizedBox(
           height: 44,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.chevron_left, size: 28, color: AppColors.brand600),
+              const Icon(
+                Icons.chevron_left,
+                size: 28,
+                color: AppColors.brand600,
+              ),
               Padding(
-                padding: EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.only(right: 12),
                 child: Text(
-                  'Wróć',
-                  style: TextStyle(fontSize: 17, color: AppColors.brand600),
+                  context.l10n.commonBack,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    color: AppColors.brand600,
+                  ),
                 ),
               ),
             ],

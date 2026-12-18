@@ -1,7 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/features/sleep/domain/entities/night.dart';
 import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 const _targets = SleepTargets.initial; // 8 h of sleep, 15 min to fall asleep
 
@@ -111,7 +116,10 @@ void main() {
     expect(Night.dayOf(DateTime(2026, 12, 31, 23)), DateTime(2027));
   });
 
-  test('a night is named by the days around it', () {
-    expect(nightName(DateTime(2026, 12, 14)), 'niedz. → pon.');
+  test('a night is named by the days around it', () async {
+    await initializeDateFormatting('pl');
+    final weekdays = WeekdayNames(lookupAppLocalizations(const Locale('pl')));
+
+    expect(nightName(DateTime(2026, 12, 14), weekdays), 'niedz. → pon.');
   });
 }

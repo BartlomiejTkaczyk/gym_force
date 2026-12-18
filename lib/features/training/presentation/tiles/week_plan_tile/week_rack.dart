@@ -94,6 +94,7 @@ class WeekRack extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final weekdays = WeekdayNames.of(context);
     // The weekday of the bell whose status is open.
     final picked = useState<int?>(null);
     // The bell pressed or carried, and the press it is held by.
@@ -127,7 +128,7 @@ class WeekRack extends HookWidget {
 
     bool isToday(int weekday) => plan.dateOf(weekday).isAtSameMomentAs(today);
     String dayLabelOf(int weekday) =>
-        '${WeekdayNames.full(weekday)} ${plan.dateOf(weekday).day}';
+        '${weekdays.full(weekday)} ${plan.dateOf(weekday).day}';
 
     final held = carry.value;
     final carried = held != null && held.moved ? held : null;
@@ -461,7 +462,7 @@ class WeekRack extends HookWidget {
                         height: _nameHeight,
                         child: ExcludeSemantics(
                           child: _DayName(
-                            WeekdayNames.short(weekday),
+                            weekdays.short(weekday),
                             today: isToday(weekday),
                             aimed: aimedAt(weekday),
                           ),

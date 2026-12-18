@@ -11,7 +11,7 @@ DayArea trainingDayArea({
   required void Function(BuildContext context, DateTime date) onSessionOpened,
 }) => DayArea(
   id: 'training',
-  name: 'Trening',
+  name: (l10n) => l10n.trainingAreaName,
   icon: Icons.fitness_center,
   statusProvider: trainingStatusProvider.call,
   tilesBuilder: (ref) => [

@@ -188,10 +188,10 @@ DateTime nearNow(int minute, DateTime now) {
 }
 
 /// The name of the night that belongs to [day], e.g. "niedz. → pon.".
-String nightName(DateTime day) {
+String nightName(DateTime day, WeekdayNames weekdays) {
   final before = DateTime(day.year, day.month, day.day - 1);
-  return '${WeekdayNames.abbreviated(before.weekday)} → '
-      '${WeekdayNames.abbreviated(day.weekday)}';
+  return '${weekdays.abbreviated(before.weekday)} → '
+      '${weekdays.abbreviated(day.weekday)}';
 }
 
 DateTime _dateOf(DateTime at) => DateTime(at.year, at.month, at.day);

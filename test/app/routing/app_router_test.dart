@@ -15,7 +15,7 @@ final _sleepStatusProvider = FutureProvider<DayAreaStatus>(
 
 final _sleepArea = DayArea(
   id: 'sleep',
-  name: 'Sen',
+  name: (_) => 'Sen',
   icon: Icons.bedtime_outlined,
   statusProvider: (date) => _sleepStatusProvider,
 );

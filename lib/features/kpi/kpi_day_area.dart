@@ -14,7 +14,7 @@ DayArea kpiDayArea({
   required void Function(BuildContext context) onOverviewOpened,
 }) => DayArea(
   id: 'kpi',
-  name: 'KPI',
+  name: (l10n) => l10n.kpiAreaName,
   icon: Icons.speed,
   statusProvider: kpiStatusProvider.call,
   tilesBuilder: (ref) => [

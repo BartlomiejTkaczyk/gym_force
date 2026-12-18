@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/tenths.dart';
 import 'package:gym_force/shared/ui/settings/field_box.dart';
@@ -36,7 +37,7 @@ class DecimalField extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shown = formatTenths(tenths);
+    final shown = formatTenths(tenths, context.l10n.localeName);
     final controller = useTextEditingController(text: shown);
     final focusNode = useFocusNode();
     final typing = useListenableSelector(focusNode, () => focusNode.hasFocus);

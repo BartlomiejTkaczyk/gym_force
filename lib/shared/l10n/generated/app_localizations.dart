@@ -97,6 +97,210 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('pl'),
   ];
+
+  /// The back button in the header of a screen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wróć'**
+  String get commonBack;
+
+  /// Closes a dialog without doing anything.
+  ///
+  /// In pl, this message translates to:
+  /// **'Anuluj'**
+  String get commonCancel;
+
+  /// Confirms, in a dialog, removing something for good.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń'**
+  String get commonRemove;
+
+  /// Shown in a settings field that has no value yet, e.g. a date not set.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz'**
+  String get commonChoose;
+
+  /// Tries again to load what failed to load.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spróbuj ponownie'**
+  String get commonRetry;
+
+  /// Shown on a settings screen when its settings could not be read.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać ustawień.'**
+  String get commonSettingsLoadFailed;
+
+  /// For screen readers: the minus button next to a number in the settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'{label}: mniej'**
+  String commonStepperLess(String label);
+
+  /// For screen readers: the plus button next to a number in the settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'{label}: więcej'**
+  String commonStepperMore(String label);
+
+  /// Monday in two letters, under a day's column or on a day to pick.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pn'**
+  String get commonWeekdayShortMonday;
+
+  /// Tuesday in two letters.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wt'**
+  String get commonWeekdayShortTuesday;
+
+  /// Wednesday in two letters.
+  ///
+  /// In pl, this message translates to:
+  /// **'Śr'**
+  String get commonWeekdayShortWednesday;
+
+  /// Thursday in two letters.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cz'**
+  String get commonWeekdayShortThursday;
+
+  /// Friday in two letters.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pt'**
+  String get commonWeekdayShortFriday;
+
+  /// Saturday in two letters.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sb'**
+  String get commonWeekdayShortSaturday;
+
+  /// Sunday in two letters.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nd'**
+  String get commonWeekdayShortSunday;
+
+  /// The name of the Sleep Area, under its Pebble on Home and above its Tiles.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sen'**
+  String get sleepAreaName;
+
+  /// The name of the Food Area: water, calories and supplements.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jedzenie'**
+  String get foodAreaName;
+
+  /// The name of the Training Area.
+  ///
+  /// In pl, this message translates to:
+  /// **'Trening'**
+  String get trainingAreaName;
+
+  /// The name of the Area with the body measurements and progress (key performance indicators).
+  ///
+  /// In pl, this message translates to:
+  /// **'KPI'**
+  String get kpiAreaName;
+
+  /// A colour a supplement can be drawn in, to choose when setting how it looks.
+  ///
+  /// In pl, this message translates to:
+  /// **'Fioletowy'**
+  String get supplementColorViolet;
+
+  /// A supplement colour: fuchsia.
+  ///
+  /// In pl, this message translates to:
+  /// **'Purpurowy'**
+  String get supplementColorFuchsia;
+
+  /// A supplement colour: a muted red.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czerwony'**
+  String get supplementColorRose;
+
+  /// A supplement colour.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomarańczowy'**
+  String get supplementColorOrange;
+
+  /// A supplement colour: a muted yellow.
+  ///
+  /// In pl, this message translates to:
+  /// **'Żółty'**
+  String get supplementColorAmber;
+
+  /// A supplement colour.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zielony'**
+  String get supplementColorGreen;
+
+  /// A supplement colour: teal.
+  ///
+  /// In pl, this message translates to:
+  /// **'Morski'**
+  String get supplementColorTeal;
+
+  /// A supplement colour: a muted blue.
+  ///
+  /// In pl, this message translates to:
+  /// **'Niebieski'**
+  String get supplementColorSky;
+
+  /// A form a supplement comes in, to choose when setting how it looks.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kapsułka'**
+  String get supplementShapeCapsule;
+
+  /// A supplement form: a soft gel capsule.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kapsułka miękka'**
+  String get supplementShapeSoftgel;
+
+  /// A supplement form: a round tablet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tabletka'**
+  String get supplementShapeTablet;
+
+  /// A supplement form: an oblong tablet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tabletka podłużna'**
+  String get supplementShapeCaplet;
+
+  /// A supplement form: a gummy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Żelek'**
+  String get supplementShapeGummy;
+
+  /// A supplement form: a powder taken by the scoop.
+  ///
+  /// In pl, this message translates to:
+  /// **'Proszek'**
+  String get supplementShapeScoop;
+
+  /// A supplement form: drops.
+  ///
+  /// In pl, this message translates to:
+  /// **'Krople'**
+  String get supplementShapeDrop;
 }
 
 class _AppLocalizationsDelegate

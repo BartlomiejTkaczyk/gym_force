@@ -16,14 +16,12 @@ String formatWeekRange(DateTime start, String locale) {
 
 /// The plan in one line, e.g. "4 treningi · pon., śr., pt. · 18:00". The
 /// time is left out when the days start at different times.
-String formatTrainingWeek(TrainingWeek week) {
+String formatTrainingWeek(TrainingWeek week, WeekdayNames weekdays) {
   final count = '${week.trainingCount} ${_trainings(week.trainingCount)}';
   final days = week.days;
   if (days.isEmpty) return '$count · bez dni treningowych';
 
-  final names = days
-      .map((day) => WeekdayNames.abbreviated(day.weekday))
-      .join(', ');
+  final names = days.map((day) => weekdays.abbreviated(day.weekday)).join(', ');
   final sameTime = days.every(
     (day) => day.startMinuteOfDay == days.first.startMinuteOfDay,
   );

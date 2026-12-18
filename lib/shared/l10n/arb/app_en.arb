@@ -1,3 +1,41 @@
 {
-  "@@locale": "en"
+  "@@locale": "en",
+
+  "commonBack": "Back",
+  "commonCancel": "Cancel",
+  "commonRemove": "Delete",
+  "commonChoose": "Choose",
+  "commonRetry": "Try again",
+  "commonSettingsLoadFailed": "The settings could not be loaded.",
+  "commonStepperLess": "{label}: decrease",
+  "commonStepperMore": "{label}: increase",
+
+  "commonWeekdayShortMonday": "Mo",
+  "commonWeekdayShortTuesday": "Tu",
+  "commonWeekdayShortWednesday": "We",
+  "commonWeekdayShortThursday": "Th",
+  "commonWeekdayShortFriday": "Fr",
+  "commonWeekdayShortSaturday": "Sa",
+  "commonWeekdayShortSunday": "Su",
+
+  "sleepAreaName": "Sleep",
+  "foodAreaName": "Food",
+  "trainingAreaName": "Training",
+  "kpiAreaName": "KPI",
+
+  "supplementColorViolet": "Violet",
+  "supplementColorFuchsia": "Purple",
+  "supplementColorRose": "Red",
+  "supplementColorOrange": "Orange",
+  "supplementColorAmber": "Yellow",
+  "supplementColorGreen": "Green",
+  "supplementColorTeal": "Teal",
+  "supplementColorSky": "Blue",
+  "supplementShapeCapsule": "Capsule",
+  "supplementShapeSoftgel": "Softgel",
+  "supplementShapeTablet": "Tablet",
+  "supplementShapeCaplet": "Caplet",
+  "supplementShapeGummy": "Gummy",
+  "supplementShapeScoop": "Powder",
+  "supplementShapeDrop": "Drops"
 }

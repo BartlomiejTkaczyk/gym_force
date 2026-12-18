@@ -60,7 +60,7 @@ class _DayButton extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     toggled: chosen,
-    label: WeekdayNames.full(weekday),
+    label: WeekdayNames.of(context).full(weekday),
     // Leaving out what is below takes its tap away from screen readers too.
     excludeSemantics: true,
     onTap: onTap,
@@ -79,7 +79,7 @@ class _DayButton extends StatelessWidget {
           ),
         ),
         child: Text(
-          WeekdayNames.short(weekday),
+          WeekdayNames.of(context).short(weekday),
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,

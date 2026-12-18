@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
 /// Status of an Area on a given day, shown by its Pebble.
 enum DayAreaStatus {
@@ -38,8 +39,8 @@ class DayArea {
   /// Stable identifier; also the Area's segment of the Home route.
   final String id;
 
-  /// Name shown with the Pebble.
-  final String name;
+  /// Name shown with the Pebble, in the app's language.
+  final String Function(AppLocalizations l10n) name;
 
   final IconData icon;
 

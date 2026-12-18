@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,7 +40,7 @@ class AreaHeader extends ConsumerWidget {
         Semantics(
           header: true,
           child: Text(
-            area.name,
+            area.name(context.l10n),
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,

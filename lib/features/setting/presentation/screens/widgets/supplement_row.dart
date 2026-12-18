@@ -1,5 +1,6 @@
 import 'package:gym_force/features/setting/domain/entities/supplement.dart';
 import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
 import 'package:gym_force/shared/supplements/supplement_palette.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
@@ -110,8 +111,8 @@ class _LookButton extends StatelessWidget {
     return Semantics(
       button: true,
       label:
-          'Wygląd: $name – ${shape.label.toLowerCase()}, '
-          '${color.label.toLowerCase()}',
+          'Wygląd: $name – ${shape.label(context.l10n).toLowerCase()}, '
+          '${color.label(context.l10n).toLowerCase()}',
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,

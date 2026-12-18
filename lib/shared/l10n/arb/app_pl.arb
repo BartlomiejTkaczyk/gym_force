@@ -1,3 +1,155 @@
 {
-  "@@locale": "pl"
+  "@@locale": "pl",
+
+  "commonBack": "Wróć",
+  "@commonBack": {
+    "description": "The back button in the header of a screen."
+  },
+  "commonCancel": "Anuluj",
+  "@commonCancel": {
+    "description": "Closes a dialog without doing anything."
+  },
+  "commonRemove": "Usuń",
+  "@commonRemove": {
+    "description": "Confirms, in a dialog, removing something for good."
+  },
+  "commonChoose": "Wybierz",
+  "@commonChoose": {
+    "description": "Shown in a settings field that has no value yet, e.g. a date not set."
+  },
+  "commonRetry": "Spróbuj ponownie",
+  "@commonRetry": {
+    "description": "Tries again to load what failed to load."
+  },
+  "commonSettingsLoadFailed": "Nie udało się wczytać ustawień.",
+  "@commonSettingsLoadFailed": {
+    "description": "Shown on a settings screen when its settings could not be read."
+  },
+  "commonStepperLess": "{label}: mniej",
+  "@commonStepperLess": {
+    "description": "For screen readers: the minus button next to a number in the settings.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Liczba szklanek"
+      }
+    }
+  },
+  "commonStepperMore": "{label}: więcej",
+  "@commonStepperMore": {
+    "description": "For screen readers: the plus button next to a number in the settings.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Liczba szklanek"
+      }
+    }
+  },
+
+  "commonWeekdayShortMonday": "Pn",
+  "@commonWeekdayShortMonday": {
+    "description": "Monday in two letters, under a day's column or on a day to pick."
+  },
+  "commonWeekdayShortTuesday": "Wt",
+  "@commonWeekdayShortTuesday": {
+    "description": "Tuesday in two letters."
+  },
+  "commonWeekdayShortWednesday": "Śr",
+  "@commonWeekdayShortWednesday": {
+    "description": "Wednesday in two letters."
+  },
+  "commonWeekdayShortThursday": "Cz",
+  "@commonWeekdayShortThursday": {
+    "description": "Thursday in two letters."
+  },
+  "commonWeekdayShortFriday": "Pt",
+  "@commonWeekdayShortFriday": {
+    "description": "Friday in two letters."
+  },
+  "commonWeekdayShortSaturday": "Sb",
+  "@commonWeekdayShortSaturday": {
+    "description": "Saturday in two letters."
+  },
+  "commonWeekdayShortSunday": "Nd",
+  "@commonWeekdayShortSunday": {
+    "description": "Sunday in two letters."
+  },
+
+  "sleepAreaName": "Sen",
+  "@sleepAreaName": {
+    "description": "The name of the Sleep Area, under its Pebble on Home and above its Tiles."
+  },
+  "foodAreaName": "Jedzenie",
+  "@foodAreaName": {
+    "description": "The name of the Food Area: water, calories and supplements."
+  },
+  "trainingAreaName": "Trening",
+  "@trainingAreaName": {
+    "description": "The name of the Training Area."
+  },
+  "kpiAreaName": "KPI",
+  "@kpiAreaName": {
+    "description": "The name of the Area with the body measurements and progress (key performance indicators)."
+  },
+
+  "supplementColorViolet": "Fioletowy",
+  "@supplementColorViolet": {
+    "description": "A colour a supplement can be drawn in, to choose when setting how it looks."
+  },
+  "supplementColorFuchsia": "Purpurowy",
+  "@supplementColorFuchsia": {
+    "description": "A supplement colour: fuchsia."
+  },
+  "supplementColorRose": "Czerwony",
+  "@supplementColorRose": {
+    "description": "A supplement colour: a muted red."
+  },
+  "supplementColorOrange": "Pomarańczowy",
+  "@supplementColorOrange": {
+    "description": "A supplement colour."
+  },
+  "supplementColorAmber": "Żółty",
+  "@supplementColorAmber": {
+    "description": "A supplement colour: a muted yellow."
+  },
+  "supplementColorGreen": "Zielony",
+  "@supplementColorGreen": {
+    "description": "A supplement colour."
+  },
+  "supplementColorTeal": "Morski",
+  "@supplementColorTeal": {
+    "description": "A supplement colour: teal."
+  },
+  "supplementColorSky": "Niebieski",
+  "@supplementColorSky": {
+    "description": "A supplement colour: a muted blue."
+  },
+  "supplementShapeCapsule": "Kapsułka",
+  "@supplementShapeCapsule": {
+    "description": "A form a supplement comes in, to choose when setting how it looks."
+  },
+  "supplementShapeSoftgel": "Kapsułka miękka",
+  "@supplementShapeSoftgel": {
+    "description": "A supplement form: a soft gel capsule."
+  },
+  "supplementShapeTablet": "Tabletka",
+  "@supplementShapeTablet": {
+    "description": "A supplement form: a round tablet."
+  },
+  "supplementShapeCaplet": "Tabletka podłużna",
+  "@supplementShapeCaplet": {
+    "description": "A supplement form: an oblong tablet."
+  },
+  "supplementShapeGummy": "Żelek",
+  "@supplementShapeGummy": {
+    "description": "A supplement form: a gummy."
+  },
+  "supplementShapeScoop": "Proszek",
+  "@supplementShapeScoop": {
+    "description": "A supplement form: a powder taken by the scoop."
+  },
+  "supplementShapeDrop": "Krople",
+  "@supplementShapeDrop": {
+    "description": "A supplement form: drops."
+  }
 }

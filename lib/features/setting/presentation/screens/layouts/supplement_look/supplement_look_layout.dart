@@ -1,4 +1,5 @@
 import 'package:gym_force/features/setting/domain/entities/supplement.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_shape.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
@@ -220,7 +221,7 @@ class _ShapeOption extends StatelessWidget {
     return Semantics(
       button: true,
       selected: chosen,
-      label: shape.label,
+      label: shape.label(context.l10n),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,
@@ -271,7 +272,7 @@ class _ShapeOption extends StatelessWidget {
                 height: 26,
                 child: Center(
                   child: Text(
-                    shape.label,
+                    shape.label(context.l10n),
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     style: const TextStyle(
@@ -309,7 +310,7 @@ class _ColorOption extends StatelessWidget {
     return Semantics(
       button: true,
       selected: chosen,
-      label: color.label,
+      label: color.label(context.l10n),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,

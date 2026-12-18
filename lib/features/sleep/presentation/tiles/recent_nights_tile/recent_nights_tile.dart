@@ -71,7 +71,10 @@ class _Chart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final columns = [for (final day in days) _column(day, nights.endedOn(day))];
+    final weekdays = WeekdayNames.of(context);
+    final columns = [
+      for (final day in days) _column(day, nights.endedOn(day), weekdays),
+    ];
     final filled = [
       for (var i = 0; i < columns.length; i++)
         if (!columns[i].empty) i,
@@ -152,9 +155,9 @@ class _Chart extends StatelessWidget {
   }
 
   /// The column of [day], with its [night] if there is one.
-  NightColumn _column(DateTime day, Night? night) {
-    final label = WeekdayNames.short(day.weekday);
-    final title = 'Noc ${nightName(day)}';
+  NightColumn _column(DateTime day, Night? night, WeekdayNames weekdays) {
+    final label = weekdays.short(day.weekday);
+    final title = 'Noc ${nightName(day, weekdays)}';
     final wokeAt = night?.wokeAt;
     if (night == null || wokeAt == null) return NightColumn(label: label, title: title);
     final minutes = night.sleptMinutes(targets.latency, end: wokeAt);

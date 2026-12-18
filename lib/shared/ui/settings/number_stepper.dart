@@ -1,4 +1,5 @@
 import 'package:gym_force/core/values/stepped_range.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,7 +38,7 @@ class NumberStepper extends StatelessWidget {
       children: [
         _StepButton(
           icon: Icons.remove,
-          semanticLabel: '$label: mniej',
+          semanticLabel: context.l10n.commonStepperLess(label),
           onTap: range.canDecrease(value)
               ? () => onChanged(range.clamp(value - range.step))
               : null,
@@ -61,7 +62,7 @@ class NumberStepper extends StatelessWidget {
         ),
         _StepButton(
           icon: Icons.add,
-          semanticLabel: '$label: więcej',
+          semanticLabel: context.l10n.commonStepperMore(label),
           onTap: range.canIncrease(value)
               ? () => onChanged(range.clamp(value + range.step))
               : null,

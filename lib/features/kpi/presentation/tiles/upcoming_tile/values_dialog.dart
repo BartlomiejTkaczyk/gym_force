@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_dialog.dart';
 import 'package:gym_force/shared/ui/formatters/tenths.dart';
@@ -78,7 +79,7 @@ class _ValuesDialog<K> extends HookWidget {
       for (final field in fields)
         useTextEditingController(
           text: switch (field.initialTenths) {
-            final tenths? => formatTenths(tenths),
+            final tenths? => formatTenths(tenths, context.l10n.localeName),
             null => '',
           },
         ),
@@ -286,7 +287,10 @@ class _Field<K> extends HookWidget {
                     ),
                     decoration: InputDecoration.collapsed(
                       hintText: switch (field.hintTenths) {
-                        final tenths? => formatTenths(tenths),
+                        final tenths? => formatTenths(
+                          tenths,
+                          context.l10n.localeName,
+                        ),
                         null => null,
                       },
                       hintStyle: const TextStyle(

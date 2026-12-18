@@ -3,6 +3,7 @@ import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.d
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_dialog.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,7 +77,7 @@ class _NightEntryDialog extends HookWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  'Noc ${nightName(entry.day)}',
+                  'Noc ${nightName(entry.day, WeekdayNames.of(context))}',
                   style: const TextStyle(
                     fontSize: 17,
                     height: 1.25,

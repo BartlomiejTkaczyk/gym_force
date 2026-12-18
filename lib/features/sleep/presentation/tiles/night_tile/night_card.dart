@@ -9,6 +9,7 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_span.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
 
 /// The night card: one card for going to sleep, getting up and typing the
@@ -157,7 +158,7 @@ class _Header extends StatelessWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  'Noc ${nightName(day)}',
+                  'Noc ${nightName(day, WeekdayNames.of(context))}',
                   style: TextStyle(
                     fontSize: 15,
                     height: 1.3,

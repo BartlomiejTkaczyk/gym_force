@@ -21,6 +21,7 @@ import 'package:gym_force/features/setting/presentation/view_models/user_profile
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:gym_force/shared/ui/pick_file.dart';
 import 'package:gym_force/shared/ui/remove_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -138,7 +139,7 @@ class ProfileScreen extends ConsumerWidget {
             : formatFoodSettings(foodSettings),
         trainingSummary: trainingWeek == null
             ? null
-            : formatTrainingWeek(trainingWeek),
+            : formatTrainingWeek(trainingWeek, WeekdayNames.of(context)),
         kpiSummary: kpiSettings == null ? null : formatKpiSettings(kpiSettings),
         onSleepSettingsOpened: onSleepSettingsOpened,
         onFoodSettingsOpened: onFoodSettingsOpened,

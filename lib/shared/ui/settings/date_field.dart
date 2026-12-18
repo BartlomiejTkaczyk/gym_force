@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,10 +44,9 @@ class DateField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final date = this.date;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final text = date == null
-        ? 'Wybierz'
-        : DateFormat('d MMM y', locale).format(date);
+        ? context.l10n.commonChoose
+        : DateFormat.yMMMd(context.l10n.localeName).format(date);
 
     return Semantics(
       button: true,

@@ -36,18 +36,21 @@ class _Page {
                 child: Column(
                   children: [
                     for (final wheel in wheels)
-                      WheelRow(
-                        wheels: [
-                          Wheel(
-                            flex: 1,
-                            controller: wheel,
-                            values: [for (var i = 0; i < 41; i++) '$i'],
-                            unit: 'kg',
-                            unitWidth: 90,
-                            label: 'Ciężar',
-                            onChanged: (_) {},
-                          ),
-                        ],
+                      Padding(
+                        padding: const EdgeInsets.only(right: 90),
+                        child: WheelRow(
+                          wheels: [
+                            Wheel(
+                              flex: 1,
+                              controller: wheel,
+                              values: [for (var i = 0; i < 41; i++) '$i'],
+                              unit: 'kg',
+                              unitWidth: 36,
+                              label: 'Ciężar',
+                              onChanged: (_) {},
+                            ),
+                          ],
+                        ),
                       ),
                   ],
                 ),
@@ -83,12 +86,22 @@ class _Page {
   }
 
   bool get wheelTurned => wheels.any((wheel) => wheel.selectedItem != 20);
+
+  /// The middle of the digits of a value now around the middle of the
+  /// screen.
+  Offset valueOnScreen(WidgetTester tester) => find
+      .text('20')
+      .evaluate()
+      .map(
+        (value) => tester.getCenter(find.byElementPredicate((e) => e == value)),
+      )
+      .firstWhere((center) => center.dy > 300 && center.dy < 500);
 }
 
 /// Over the values of the wheels.
 const _onWheel = Offset(100, 400);
 
-/// Over the unit, which is no part of a wheel.
+/// To the right of the wheels, where the page shows through.
 const _besideWheel = Offset(350, 400);
 
 Future<void> _drag(WidgetTester tester, Offset from) async {
@@ -122,6 +135,18 @@ void main() {
     },
     variant: phones,
   );
+
+  testWidgets('a finger on the digits of a value is caught as well', (
+    tester,
+  ) async {
+    final page = _Page();
+    await page.pump(tester);
+    await page.flingAndSlowTo(tester, 100);
+
+    await _drag(tester, page.valueOnScreen(tester));
+
+    expect(page.wheelTurned, isTrue);
+  }, variant: phones);
 
   testWidgets('the wheel is caught just under the speed limit', (tester) async {
     final page = _Page();

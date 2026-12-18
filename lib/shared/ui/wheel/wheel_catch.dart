@@ -143,12 +143,16 @@ class _WheelCatchState extends HookState<void, _WheelCatchHook> {
     if (box is! RenderBox || !box.attached) return;
     if (!box.size.contains(box.globalToLocal(event.position))) return;
     // The page lets touches through again, now that it stands: nothing lies
-    // over the wheel if what is hit first is a part of the wheel.
+    // over the wheel if what is hit first is a part of the wheel. A finger
+    // on a text hits its span first, which is no part of anything drawn.
     final hit = HitTestResult();
     WidgetsBinding.instance.hitTestInView(hit, event.position, event.viewId);
-    Object? target = hit.path.firstOrNull?.target;
+    var target = hit.path
+        .map((entry) => entry.target)
+        .whereType<RenderObject>()
+        .firstOrNull;
     while (target != box) {
-      if (target is! RenderObject) return;
+      if (target == null) return;
       target = target.parent;
     }
 

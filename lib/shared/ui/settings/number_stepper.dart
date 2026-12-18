@@ -44,7 +44,7 @@ class NumberStepper extends StatelessWidget {
               : null,
         ),
         ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 64),
+          constraints: const BoxConstraints(minWidth: 64, maxWidth: 120),
           child: Semantics(
             label: label,
             liveRegion: true,

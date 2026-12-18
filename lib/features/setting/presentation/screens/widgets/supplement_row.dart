@@ -179,10 +179,10 @@ class _Reminder extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => onChanged(Supplement.newReminderMinuteOfDay),
-          child: SizedBox(
-            height: 36,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 36),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 spacing: 6,
@@ -192,12 +192,14 @@ class _Reminder extends StatelessWidget {
                     size: 17,
                     color: AppColors.brand600,
                   ),
-                  Text(
-                    context.l10n.settingSupplementReminderAdd,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.brand600,
+                  Flexible(
+                    child: Text(
+                      context.l10n.settingSupplementReminderAdd,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.brand600,
+                      ),
                     ),
                   ),
                 ],

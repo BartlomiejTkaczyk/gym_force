@@ -146,10 +146,17 @@ class _ResultCell extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         spacing: 6,
         children: [
-          Text(
-            set == null
-                ? '–'
-                : formatResult(set.weightKg, set.reps, context.l10n.localeName),
+          Flexible(
+            child: Text(
+              set == null
+                  ? '–'
+                  : formatResult(
+                      set.weightKg,
+                      set.reps,
+                      context.l10n.localeName,
+                    ),
+              textAlign: TextAlign.end,
+            ),
           ),
           if (set?.rating case final rating?)
             Semantics(

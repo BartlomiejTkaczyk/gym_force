@@ -94,18 +94,21 @@ class SetEntry extends HookWidget {
                 ),
               ),
               if (lastTime != null)
-                Text(
-                  context.l10n.trainingSessionPreviousResult(
-                    formatResult(
-                      lastTime.weightKg,
-                      lastTime.reps,
-                      context.l10n.localeName,
+                Expanded(
+                  child: Text(
+                    context.l10n.trainingSessionPreviousResult(
+                      formatResult(
+                        lastTime.weightKg,
+                        lastTime.reps,
+                        context.l10n.localeName,
+                      ),
                     ),
-                  ),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.inkMuted,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    textAlign: TextAlign.end,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.inkMuted,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ),
             ],

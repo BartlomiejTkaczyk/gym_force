@@ -122,8 +122,8 @@ class SessionDialogButtons extends StatelessWidget {
     spacing: 8,
     children: [
       Expanded(
-        child: SizedBox(
-          height: 48,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
           child: FilledButton(
             onPressed: onCancel,
             style: FilledButton.styleFrom(
@@ -137,13 +137,13 @@ class SessionDialogButtons extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            child: Text(cancelLabel),
+            child: Text(cancelLabel, textAlign: TextAlign.center),
           ),
         ),
       ),
       Expanded(
-        child: SizedBox(
-          height: 48,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
           child: FilledButton(
             onPressed: onConfirm,
             style: FilledButton.styleFrom(
@@ -159,7 +159,7 @@ class SessionDialogButtons extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            child: Text(confirmLabel),
+            child: Text(confirmLabel, textAlign: TextAlign.center),
           ),
         ),
       ),

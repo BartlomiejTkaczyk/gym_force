@@ -36,12 +36,15 @@ class SessionCardHeader extends StatelessWidget {
         ),
       ),
       if (note case final note?)
-        Text(
-          note,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.inkMuted,
-            fontFeatures: [FontFeature.tabularFigures()],
+        Expanded(
+          child: Text(
+            note,
+            textAlign: TextAlign.end,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.inkMuted,
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
           ),
         ),
     ],

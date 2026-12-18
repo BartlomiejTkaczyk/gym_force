@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gym_force/app/gym_force_app.dart';
 import 'package:gym_force/app/routing/app_router.dart';
+import 'package:gym_force/features/home/presentation/providers/user_profile_provider.dart';
 import 'package:gym_force/features/home/presentation/screens/home_screen.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
 import 'package:gym_force/shared/l10n/di/app_locale_provider.dart';
@@ -24,10 +26,16 @@ void main() {
   late GoRouter router;
 
   Future<void> pumpApp(WidgetTester tester) async {
+    // The Home Pebbles animate continuously when motion is enabled.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final container = ProviderContainer.test(
       overrides: [
         dayAreasProvider.overrideWithValue([_sleepArea]),
         appLocaleProvider.overrideWithValue(const Locale('pl')),
+        todayProvider.overrideWithValue(DateTime(2026, 12, 18)),
+        userProfileProvider.overrideWith((ref) => Stream.value(null)),
       ],
     );
     router = container.read(appRouterProvider);

@@ -171,19 +171,23 @@ class _Header extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 8,
           children: [
             BackLink(onTap: onBack),
-            const Spacer(),
-            Semantics(
-              button: true,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onFinish,
-                child: SizedBox(
-                  height: 44,
-                  child: Center(
+            Flexible(
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onFinish,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    alignment: AlignmentDirectional.centerEnd,
                     child: Text(
                       context.l10n.trainingSessionFinish,
+                      textAlign: TextAlign.end,
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,

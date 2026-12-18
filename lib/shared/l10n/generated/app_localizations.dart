@@ -126,6 +126,18 @@ abstract class AppLocalizations {
   /// **'Zapisz'**
   String get commonSave;
 
+  /// The action in the message at the bottom of the screen that takes back what was just done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cofnij'**
+  String get commonUndo;
+
+  /// A button that adds what the user picked or typed in.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj'**
+  String get commonAdd;
+
   /// Confirms, in a dialog, removing something for good.
   ///
   /// In pl, this message translates to:
@@ -689,6 +701,210 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'{night}: {value}.'**
   String sleepRecentNightsColumn(String night, String value);
+
+  /// After a large number on a Food Tile: the goal it is counted against, with its unit, e.g. "z 2200 kcal" after the calories eaten. A caption, so in small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'z {amount}'**
+  String foodGoalOf(String amount);
+
+  /// The title of the Tile with the calories and the macronutrients eaten today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kalorie i makro'**
+  String get foodNutritionTileTitle;
+
+  /// Shown on the calories Tile when the calories and macronutrients could not be read.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać kalorii i makroskładników.'**
+  String get foodNutritionLoadFailed;
+
+  /// The name of the calories, beside the field to type them in.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kalorie'**
+  String get foodCalories;
+
+  /// For screen readers: the name of the ring on the plate that sets the calories eaten today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zjedzone kalorie'**
+  String get foodCaloriesEatenLabel;
+
+  /// For screen readers: the calories eaten today, with their unit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zjedzone kalorie: {amount}'**
+  String foodCaloriesEaten(String amount);
+
+  /// A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'Białko'**
+  String get foodMacroProtein;
+
+  /// A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tłuszcze'**
+  String get foodMacroFat;
+
+  /// A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'Węglowodany'**
+  String get foodMacroCarbs;
+
+  /// For screen readers: the name of a macronutrient's half circle, which sets the grams eaten today.
+  ///
+  /// In pl, this message translates to:
+  /// **'{macro}, zjedzone gramy'**
+  String foodMacroEatenLabel(String macro);
+
+  /// The button on the calories Tile that sets the calories and every macronutrient to its goal for today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Warunki spełnione'**
+  String get foodNutritionMetButton;
+
+  /// Shown at the bottom of the screen after the calories and macronutrients were set to their goals with one tap.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kalorie i makro ustawione na cel.'**
+  String get foodNutritionGoalSet;
+
+  /// The button on the calories Tile that opens the dialog to type the calories and macronutrients in, and the title of that dialog.
+  ///
+  /// In pl, this message translates to:
+  /// **'Edytuj ręcznie'**
+  String get foodNutritionEditButton;
+
+  /// Under the title of the dialog to type the calories and macronutrients in: what the numbers are.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zjedzone dziś do tej pory'**
+  String get foodNutritionEditSubtitle;
+
+  /// In the dialog to type the calories and macronutrients in, beside a bar: the goal, without its unit. A caption, so short and in small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'cel {amount}'**
+  String foodNutritionEditGoal(String amount);
+
+  /// For screen readers: a field in the dialog to type the calories and macronutrients in, by its name and its goal with the unit.
+  ///
+  /// In pl, this message translates to:
+  /// **'{name}, cel {amount}'**
+  String foodNutritionEditFieldLabel(String name, String amount);
+
+  /// For screen readers: what to type in a field of the dialog for calories and macronutrients, when what is there cannot be saved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz liczbę całkowitą do {max}'**
+  String foodNutritionEditWholeHint(String max);
+
+  /// The title of the Tile with today's supplements.
+  ///
+  /// In pl, this message translates to:
+  /// **'Suplementy'**
+  String get foodSupplementsTileTitle;
+
+  /// Shown on the supplements Tile when the user has no supplements. Profile is the screen with the settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz suplementów – dodasz je w Profilu.'**
+  String get foodSupplementsEmpty;
+
+  /// Shown on the supplements Tile when the supplements could not be read.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać suplementów.'**
+  String get foodSupplementsLoadFailed;
+
+  /// On the supplements Tile, after the large number of supplements taken today: how many there are. A caption, so in small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'z {count} wzięte'**
+  String foodSupplementsTakenOf(int count);
+
+  /// For screen readers: how many of today's supplements are taken.
+  ///
+  /// In pl, this message translates to:
+  /// **'{done} z {count} wzięte'**
+  String foodSupplementsTaken(int done, int count);
+
+  /// A small chip on a supplement's card once it is taken today. In small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'wzięte'**
+  String get foodSupplementTaken;
+
+  /// For screen readers: the time of a supplement's reminder, on its card.
+  ///
+  /// In pl, this message translates to:
+  /// **'przypomnienie o {time}'**
+  String foodSupplementReminder(String time);
+
+  /// The title of the Tile with the water drunk today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Woda'**
+  String get foodWaterTileTitle;
+
+  /// Shown on the water Tile when the water drunk could not be read.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać wody.'**
+  String get foodWaterLoadFailed;
+
+  /// For screen readers: the water drunk today and the goal, both in litres with the unit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wypite {drunk} z {goal}'**
+  String foodWaterDrunk(String drunk, String goal);
+
+  /// For screen readers: the row of glasses on the water Tile, each filled once it is drunk.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wypite szklanki'**
+  String get foodWaterGlassesLabel;
+
+  /// For screen readers: one glass on the water Tile, by its number in the row.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szklanka {number}'**
+  String foodWaterGlass(int number);
+
+  /// Under the glasses on the water Tile: how many glasses are drunk, to one decimal place, out of the goal.
+  ///
+  /// In pl, this message translates to:
+  /// **'{drunk} z {goal, plural, one{{goal} szklanki} few{{goal} szklanek} many{{goal} szklanek} other{{goal} szklanek}}'**
+  String foodWaterGlassesOf(String drunk, int goal);
+
+  /// Under the glasses on the water Tile, at the right: how much one glass holds, with the unit. Short, in small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'jedna to {amount}'**
+  String foodWaterGlassSize(String amount);
+
+  /// For screen readers: the two wheels on the water Tile that pick how much water to add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ile wody dodać'**
+  String get foodWaterAddLabel;
+
+  /// For screen readers: the wheel that picks whole litres of water to add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Litry'**
+  String get foodWaterLiters;
+
+  /// For screen readers: the wheel that picks millilitres of water to add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mililitry'**
+  String get foodWaterMilliliters;
 
   /// Title of the group on the Profile screen where the user chooses the language of the app.
   ///

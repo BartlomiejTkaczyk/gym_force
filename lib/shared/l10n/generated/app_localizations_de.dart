@@ -19,6 +19,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonSave => 'Speichern';
 
   @override
+  String get commonUndo => 'Rückgängig';
+
+  @override
+  String get commonAdd => 'Hinzufügen';
+
+  @override
   String get commonRemove => 'Löschen';
 
   @override
@@ -370,6 +376,144 @@ class AppLocalizationsDe extends AppLocalizations {
   String sleepRecentNightsColumn(String night, String value) {
     return '$night: $value.';
   }
+
+  @override
+  String foodGoalOf(String amount) {
+    return 'von $amount';
+  }
+
+  @override
+  String get foodNutritionTileTitle => 'Kalorien und Makros';
+
+  @override
+  String get foodNutritionLoadFailed =>
+      'Kalorien und Makronährstoffe konnten nicht geladen werden.';
+
+  @override
+  String get foodCalories => 'Kalorien';
+
+  @override
+  String get foodCaloriesEatenLabel => 'Gegessene Kalorien';
+
+  @override
+  String foodCaloriesEaten(String amount) {
+    return 'Gegessene Kalorien: $amount';
+  }
+
+  @override
+  String get foodMacroProtein => 'Eiweiß';
+
+  @override
+  String get foodMacroFat => 'Fett';
+
+  @override
+  String get foodMacroCarbs => 'Kohlenhydrate';
+
+  @override
+  String foodMacroEatenLabel(String macro) {
+    return '$macro, gegessene Gramm';
+  }
+
+  @override
+  String get foodNutritionMetButton => 'Ziele erreicht';
+
+  @override
+  String get foodNutritionGoalSet =>
+      'Kalorien und Makros auf das Ziel gesetzt.';
+
+  @override
+  String get foodNutritionEditButton => 'Manuell bearbeiten';
+
+  @override
+  String get foodNutritionEditSubtitle => 'Heute bisher gegessen';
+
+  @override
+  String foodNutritionEditGoal(String amount) {
+    return 'Ziel $amount';
+  }
+
+  @override
+  String foodNutritionEditFieldLabel(String name, String amount) {
+    return '$name, Ziel $amount';
+  }
+
+  @override
+  String foodNutritionEditWholeHint(String max) {
+    return 'Gib eine ganze Zahl bis $max ein';
+  }
+
+  @override
+  String get foodSupplementsTileTitle => 'Supplemente';
+
+  @override
+  String get foodSupplementsEmpty =>
+      'Du hast keine Supplemente. Du fügst sie im Profil hinzu.';
+
+  @override
+  String get foodSupplementsLoadFailed =>
+      'Die Supplemente konnten nicht geladen werden.';
+
+  @override
+  String foodSupplementsTakenOf(int count) {
+    return 'von $count genommen';
+  }
+
+  @override
+  String foodSupplementsTaken(int done, int count) {
+    return '$done von $count genommen';
+  }
+
+  @override
+  String get foodSupplementTaken => 'genommen';
+
+  @override
+  String foodSupplementReminder(String time) {
+    return 'Erinnerung um $time';
+  }
+
+  @override
+  String get foodWaterTileTitle => 'Wasser';
+
+  @override
+  String get foodWaterLoadFailed => 'Das Wasser konnte nicht geladen werden.';
+
+  @override
+  String foodWaterDrunk(String drunk, String goal) {
+    return '$drunk von $goal getrunken';
+  }
+
+  @override
+  String get foodWaterGlassesLabel => 'Getrunkene Gläser';
+
+  @override
+  String foodWaterGlass(int number) {
+    return 'Glas $number';
+  }
+
+  @override
+  String foodWaterGlassesOf(String drunk, int goal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      goal,
+      locale: localeName,
+      other: '$goal Gläsern',
+      one: '$goal Glas',
+    );
+    return '$drunk von $_temp0';
+  }
+
+  @override
+  String foodWaterGlassSize(String amount) {
+    return 'je $amount';
+  }
+
+  @override
+  String get foodWaterAddLabel => 'Wie viel Wasser hinzufügen';
+
+  @override
+  String get foodWaterLiters => 'Liter';
+
+  @override
+  String get foodWaterMilliliters => 'Milliliter';
 
   @override
   String get settingLanguageTitle => 'Sprache';

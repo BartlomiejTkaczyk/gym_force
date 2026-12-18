@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/food/presentation/tiles/supplements_tile/burst.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
 import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_palette.dart';
@@ -13,7 +14,7 @@ import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One supplement: its drawing over a shadow, a check in the corner, the
-/// name, the dose and the reminder, or "wzięte" once taken. The whole card
+/// name, the dose and the reminder, or "taken" once taken. The whole card
 /// is the button.
 ///
 /// Not taken, the drawing is pale and floats gently; taken, it is in full
@@ -621,7 +622,7 @@ class _TakenChip extends StatelessWidget {
       children: [
         Icon(Icons.check, size: 11, color: tones.deep),
         Text(
-          'wzięte',
+          context.l10n.foodSupplementTaken,
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
@@ -657,7 +658,9 @@ class _ReminderChip extends StatelessWidget {
         ),
         Text(
           formatMinuteOfDay(minuteOfDay),
-          semanticsLabel: 'przypomnienie o ${formatMinuteOfDay(minuteOfDay)}',
+          semanticsLabel: context.l10n.foodSupplementReminder(
+            formatMinuteOfDay(minuteOfDay),
+          ),
           style: const TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,

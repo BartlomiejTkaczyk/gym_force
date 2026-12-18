@@ -19,6 +19,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get commonSave => 'सेव करें';
 
   @override
+  String get commonUndo => 'पहले जैसा करें';
+
+  @override
+  String get commonAdd => 'जोड़ें';
+
+  @override
   String get commonRemove => 'हटाएं';
 
   @override
@@ -365,6 +371,141 @@ class AppLocalizationsHi extends AppLocalizations {
   String sleepRecentNightsColumn(String night, String value) {
     return '$night: $value।';
   }
+
+  @override
+  String foodGoalOf(String amount) {
+    return '/ $amount';
+  }
+
+  @override
+  String get foodNutritionTileTitle => 'कैलोरी और मैक्रो';
+
+  @override
+  String get foodNutritionLoadFailed => 'कैलोरी और मैक्रो लोड नहीं हो सके।';
+
+  @override
+  String get foodCalories => 'कैलोरी';
+
+  @override
+  String get foodCaloriesEatenLabel => 'खाई गई कैलोरी';
+
+  @override
+  String foodCaloriesEaten(String amount) {
+    return 'खाई गई कैलोरी: $amount';
+  }
+
+  @override
+  String get foodMacroProtein => 'प्रोटीन';
+
+  @override
+  String get foodMacroFat => 'वसा';
+
+  @override
+  String get foodMacroCarbs => 'कार्ब्स';
+
+  @override
+  String foodMacroEatenLabel(String macro) {
+    return '$macro, खाए गए ग्राम';
+  }
+
+  @override
+  String get foodNutritionMetButton => 'लक्ष्य पूरे';
+
+  @override
+  String get foodNutritionGoalSet => 'कैलोरी और मैक्रो लक्ष्य पर सेट किए गए।';
+
+  @override
+  String get foodNutritionEditButton => 'खुद बदलें';
+
+  @override
+  String get foodNutritionEditSubtitle => 'आज अब तक खाया गया';
+
+  @override
+  String foodNutritionEditGoal(String amount) {
+    return 'लक्ष्य $amount';
+  }
+
+  @override
+  String foodNutritionEditFieldLabel(String name, String amount) {
+    return '$name, लक्ष्य $amount';
+  }
+
+  @override
+  String foodNutritionEditWholeHint(String max) {
+    return '$max तक की पूरी संख्या डालें';
+  }
+
+  @override
+  String get foodSupplementsTileTitle => 'सप्लीमेंट';
+
+  @override
+  String get foodSupplementsEmpty =>
+      'आपके पास कोई सप्लीमेंट नहीं है। इन्हें प्रोफ़ाइल में जोड़ें।';
+
+  @override
+  String get foodSupplementsLoadFailed => 'सप्लीमेंट लोड नहीं हो सके।';
+
+  @override
+  String foodSupplementsTakenOf(int count) {
+    return '/ $count लिए';
+  }
+
+  @override
+  String foodSupplementsTaken(int done, int count) {
+    return '$count में से $done लिए';
+  }
+
+  @override
+  String get foodSupplementTaken => 'ले लिया';
+
+  @override
+  String foodSupplementReminder(String time) {
+    return '$time पर रिमाइंडर';
+  }
+
+  @override
+  String get foodWaterTileTitle => 'पानी';
+
+  @override
+  String get foodWaterLoadFailed => 'पानी लोड नहीं हो सका।';
+
+  @override
+  String foodWaterDrunk(String drunk, String goal) {
+    return '$goal में से $drunk पिया';
+  }
+
+  @override
+  String get foodWaterGlassesLabel => 'पिए गए गिलास';
+
+  @override
+  String foodWaterGlass(int number) {
+    return 'गिलास $number';
+  }
+
+  @override
+  String foodWaterGlassesOf(String drunk, int goal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      goal,
+      locale: localeName,
+      other: '$goal गिलास',
+      one: '$goal गिलास',
+    );
+    return '$_temp0 में से $drunk';
+  }
+
+  @override
+  String foodWaterGlassSize(String amount) {
+    return 'हर गिलास $amount';
+  }
+
+  @override
+  String get foodWaterAddLabel => 'कितना पानी जोड़ना है';
+
+  @override
+  String get foodWaterLiters => 'लीटर';
+
+  @override
+  String get foodWaterMilliliters => 'मिलीलीटर';
 
   @override
   String get settingLanguageTitle => 'भाषा';

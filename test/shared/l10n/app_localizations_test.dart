@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 
@@ -25,5 +27,21 @@ void main() {
         l10n.homeWeekDayGoals('Mo 3', 4, 5),
       ], goals[locale.languageCode]);
     }
+  });
+
+  test('Polish counts the glasses of water in the genitive', () {
+    final l10n = lookupAppLocalizations(const Locale('pl'));
+
+    expect(l10n.foodWaterGlassesOf('0,5', 1), '0,5 z 1 szklanki');
+    expect(l10n.foodWaterGlassesOf('2', 3), '2 z 3 szklanek');
+    expect(l10n.foodWaterGlassesOf('4,5', 8), '4,5 z 8 szklanek');
+  });
+
+  test('Polish counts the last nights', () {
+    final l10n = lookupAppLocalizations(const Locale('pl'));
+
+    expect(l10n.sleepRecentNightsTitle(1), 'Ostatnia noc');
+    expect(l10n.sleepRecentNightsTitle(3), 'Ostatnie 3 noce');
+    expect(l10n.sleepRecentNightsTitle(7), 'Ostatnie 7 nocy');
   });
 }

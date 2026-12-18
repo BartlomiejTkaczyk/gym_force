@@ -12,6 +12,14 @@
   "@commonSave": {
     "description": "Confirms, in a dialog or a form, what the user typed in."
   },
+  "commonUndo": "Cofnij",
+  "@commonUndo": {
+    "description": "The action in the message at the bottom of the screen that takes back what was just done."
+  },
+  "commonAdd": "Dodaj",
+  "@commonAdd": {
+    "description": "A button that adds what the user picked or typed in."
+  },
   "commonRemove": "Usuń",
   "@commonRemove": {
     "description": "Confirms, in a dialog, removing something for good."
@@ -557,6 +565,236 @@
         "example": "7 h 20 min"
       }
     }
+  },
+  "foodGoalOf": "z {amount}",
+  "@foodGoalOf": {
+    "description": "After a large number on a Food Tile: the goal it is counted against, with its unit, e.g. \"z 2200 kcal\" after the calories eaten. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "2200 kcal"
+      }
+    }
+  },
+  "foodNutritionTileTitle": "Kalorie i makro",
+  "@foodNutritionTileTitle": {
+    "description": "The title of the Tile with the calories and the macronutrients eaten today."
+  },
+  "foodNutritionLoadFailed": "Nie udało się wczytać kalorii i makroskładników.",
+  "@foodNutritionLoadFailed": {
+    "description": "Shown on the calories Tile when the calories and macronutrients could not be read."
+  },
+  "foodCalories": "Kalorie",
+  "@foodCalories": {
+    "description": "The name of the calories, beside the field to type them in."
+  },
+  "foodCaloriesEatenLabel": "Zjedzone kalorie",
+  "@foodCaloriesEatenLabel": {
+    "description": "For screen readers: the name of the ring on the plate that sets the calories eaten today."
+  },
+  "foodCaloriesEaten": "Zjedzone kalorie: {amount}",
+  "@foodCaloriesEaten": {
+    "description": "For screen readers: the calories eaten today, with their unit.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "1100 kcal"
+      }
+    }
+  },
+  "foodMacroProtein": "Białko",
+  "@foodMacroProtein": {
+    "description": "A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most."
+  },
+  "foodMacroFat": "Tłuszcze",
+  "@foodMacroFat": {
+    "description": "A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most."
+  },
+  "foodMacroCarbs": "Węglowodany",
+  "@foodMacroCarbs": {
+    "description": "A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most."
+  },
+  "foodMacroEatenLabel": "{macro}, zjedzone gramy",
+  "@foodMacroEatenLabel": {
+    "description": "For screen readers: the name of a macronutrient's half circle, which sets the grams eaten today.",
+    "placeholders": {
+      "macro": {
+        "type": "String",
+        "example": "Białko"
+      }
+    }
+  },
+  "foodNutritionMetButton": "Warunki spełnione",
+  "@foodNutritionMetButton": {
+    "description": "The button on the calories Tile that sets the calories and every macronutrient to its goal for today."
+  },
+  "foodNutritionGoalSet": "Kalorie i makro ustawione na cel.",
+  "@foodNutritionGoalSet": {
+    "description": "Shown at the bottom of the screen after the calories and macronutrients were set to their goals with one tap."
+  },
+  "foodNutritionEditButton": "Edytuj ręcznie",
+  "@foodNutritionEditButton": {
+    "description": "The button on the calories Tile that opens the dialog to type the calories and macronutrients in, and the title of that dialog."
+  },
+  "foodNutritionEditSubtitle": "Zjedzone dziś do tej pory",
+  "@foodNutritionEditSubtitle": {
+    "description": "Under the title of the dialog to type the calories and macronutrients in: what the numbers are."
+  },
+  "foodNutritionEditGoal": "cel {amount}",
+  "@foodNutritionEditGoal": {
+    "description": "In the dialog to type the calories and macronutrients in, beside a bar: the goal, without its unit. A caption, so short and in small letters where the language allows.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "2200"
+      }
+    }
+  },
+  "foodNutritionEditFieldLabel": "{name}, cel {amount}",
+  "@foodNutritionEditFieldLabel": {
+    "description": "For screen readers: a field in the dialog to type the calories and macronutrients in, by its name and its goal with the unit.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Kalorie"
+      },
+      "amount": {
+        "type": "String",
+        "example": "2200 kcal"
+      }
+    }
+  },
+  "foodNutritionEditWholeHint": "Wpisz liczbę całkowitą do {max}",
+  "@foodNutritionEditWholeHint": {
+    "description": "For screen readers: what to type in a field of the dialog for calories and macronutrients, when what is there cannot be saved.",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "9999"
+      }
+    }
+  },
+  "foodSupplementsTileTitle": "Suplementy",
+  "@foodSupplementsTileTitle": {
+    "description": "The title of the Tile with today's supplements."
+  },
+  "foodSupplementsEmpty": "Nie masz suplementów – dodasz je w Profilu.",
+  "@foodSupplementsEmpty": {
+    "description": "Shown on the supplements Tile when the user has no supplements. Profile is the screen with the settings."
+  },
+  "foodSupplementsLoadFailed": "Nie udało się wczytać suplementów.",
+  "@foodSupplementsLoadFailed": {
+    "description": "Shown on the supplements Tile when the supplements could not be read."
+  },
+  "foodSupplementsTakenOf": "z {count} wzięte",
+  "@foodSupplementsTakenOf": {
+    "description": "On the supplements Tile, after the large number of supplements taken today: how many there are. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "foodSupplementsTaken": "{done} z {count} wzięte",
+  "@foodSupplementsTaken": {
+    "description": "For screen readers: how many of today's supplements are taken.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "3"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "foodSupplementTaken": "wzięte",
+  "@foodSupplementTaken": {
+    "description": "A small chip on a supplement's card once it is taken today. In small letters where the language allows."
+  },
+  "foodSupplementReminder": "przypomnienie o {time}",
+  "@foodSupplementReminder": {
+    "description": "For screen readers: the time of a supplement's reminder, on its card.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "8:00"
+      }
+    }
+  },
+  "foodWaterTileTitle": "Woda",
+  "@foodWaterTileTitle": {
+    "description": "The title of the Tile with the water drunk today."
+  },
+  "foodWaterLoadFailed": "Nie udało się wczytać wody.",
+  "@foodWaterLoadFailed": {
+    "description": "Shown on the water Tile when the water drunk could not be read."
+  },
+  "foodWaterDrunk": "Wypite {drunk} z {goal}",
+  "@foodWaterDrunk": {
+    "description": "For screen readers: the water drunk today and the goal, both in litres with the unit.",
+    "placeholders": {
+      "drunk": {
+        "type": "String",
+        "example": "1,25 l"
+      },
+      "goal": {
+        "type": "String",
+        "example": "2 l"
+      }
+    }
+  },
+  "foodWaterGlassesLabel": "Wypite szklanki",
+  "@foodWaterGlassesLabel": {
+    "description": "For screen readers: the row of glasses on the water Tile, each filled once it is drunk."
+  },
+  "foodWaterGlass": "Szklanka {number}",
+  "@foodWaterGlass": {
+    "description": "For screen readers: one glass on the water Tile, by its number in the row.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "foodWaterGlassesOf": "{drunk} z {goal, plural, one{{goal} szklanki} few{{goal} szklanek} many{{goal} szklanek} other{{goal} szklanek}}",
+  "@foodWaterGlassesOf": {
+    "description": "Under the glasses on the water Tile: how many glasses are drunk, to one decimal place, out of the goal.",
+    "placeholders": {
+      "drunk": {
+        "type": "String",
+        "example": "4,5"
+      },
+      "goal": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "foodWaterGlassSize": "jedna to {amount}",
+  "@foodWaterGlassSize": {
+    "description": "Under the glasses on the water Tile, at the right: how much one glass holds, with the unit. Short, in small letters where the language allows.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "250 ml"
+      }
+    }
+  },
+  "foodWaterAddLabel": "Ile wody dodać",
+  "@foodWaterAddLabel": {
+    "description": "For screen readers: the two wheels on the water Tile that pick how much water to add."
+  },
+  "foodWaterLiters": "Litry",
+  "@foodWaterLiters": {
+    "description": "For screen readers: the wheel that picks whole litres of water to add."
+  },
+  "foodWaterMilliliters": "Mililitry",
+  "@foodWaterMilliliters": {
+    "description": "For screen readers: the wheel that picks millilitres of water to add."
   },
   "settingLanguageTitle": "Język",
   "@settingLanguageTitle": {

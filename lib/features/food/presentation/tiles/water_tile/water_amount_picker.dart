@@ -1,4 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,7 +40,7 @@ class WaterAmountPicker extends HookWidget {
         Expanded(
           child: Semantics(
             container: true,
-            label: 'Ile wody dodać',
+            label: context.l10n.foodWaterAddLabel,
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -60,7 +61,7 @@ class WaterAmountPicker extends HookWidget {
                         values: _liters,
                         unit: 'l',
                         unitWidth: 24,
-                        label: 'Litry',
+                        label: context.l10n.foodWaterLiters,
                         onChanged: (value) => liters.value = value,
                       ),
                     ),
@@ -71,7 +72,7 @@ class WaterAmountPicker extends HookWidget {
                         values: _milliliters,
                         unit: 'ml',
                         unitWidth: 44,
-                        label: 'Mililitry',
+                        label: context.l10n.foodWaterMilliliters,
                         onChanged: (value) => milliliters.value = value,
                       ),
                     ),
@@ -185,9 +186,13 @@ class _AddButton extends StatelessWidget {
   Widget build(BuildContext context) => AnimatedOpacity(
     duration: const Duration(milliseconds: 200),
     opacity: onPressed == null ? 0.35 : 1,
-    child: SizedBox(
-      width: 120,
-      height: 48,
+    // As wide as its word needs, which is longer in some languages.
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: 120,
+        minHeight: 48,
+        maxHeight: 48,
+      ),
       child: FilledButton.icon(
         onPressed: onPressed,
         style: FilledButton.styleFrom(
@@ -201,7 +206,7 @@ class _AddButton extends StatelessWidget {
           textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
         icon: const Icon(Icons.add, size: 18),
-        label: const Text('Dodaj'),
+        label: Text(context.l10n.commonAdd),
       ),
     ),
   );

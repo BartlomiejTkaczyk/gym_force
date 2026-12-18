@@ -1,14 +1,15 @@
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/food/domain/entities/day_supplement.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/food/presentation/tiles/supplements_tile/burst.dart';
 import 'package:gym_force/features/food/presentation/tiles/supplements_tile/supplement_card.dart';
 import 'package:gym_force/features/food/presentation/view_models/day_supplements_view_model.dart';
+import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
 import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_palette.dart';
 import 'package:gym_force/shared/supplements/supplement_shape.dart';
-import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -33,20 +34,20 @@ class SupplementsTile extends ConsumerWidget {
           .toggle(id);
       if (result is Err && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+          SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
         );
       }
     }
 
     return TileCard(
       icon: Icons.medication_outlined,
-      title: 'Suplementy',
+      title: context.l10n.foodSupplementsTileTitle,
       child: switch (supplements) {
-        AsyncData(:final value) when value.isEmpty => const _Note(
-          'Nie masz suplementów – dodasz je w Profilu.',
+        AsyncData(:final value) when value.isEmpty => _Note(
+          context.l10n.foodSupplementsEmpty,
         ),
         AsyncData(:final value) => _Supplements(value, onToggle: toggle),
-        AsyncError() => const _Note('Nie udało się wczytać suplementów.'),
+        AsyncError() => _Note(context.l10n.foodSupplementsLoadFailed),
         _ => const SizedBox(height: 96),
       },
     );
@@ -181,7 +182,7 @@ class _Count extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '$done z $count wzięte',
+    label: context.l10n.foodSupplementsTaken(done, count),
     excludeSemantics: true,
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -216,7 +217,7 @@ class _Count extends StatelessWidget {
               ),
             ),
             Text(
-              'z $count wzięte',
+              context.l10n.foodSupplementsTakenOf(count),
               style: const TextStyle(fontSize: 15, color: AppColors.inkSubtle),
             ),
           ],

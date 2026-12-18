@@ -1,14 +1,14 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/food/domain/entities/day_water.dart';
-import 'package:gym_force/features/food/presentation/view_models/day_water_view_model.dart';
 import 'package:gym_force/features/food/presentation/formatters/food_day_format.dart';
 import 'package:gym_force/features/food/presentation/tiles/water_tile/water_amount_picker.dart';
 import 'package:gym_force/features/food/presentation/tiles/water_tile/water_colors.dart';
 import 'package:gym_force/features/food/presentation/tiles/water_tile/water_glass.dart';
+import 'package:gym_force/features/food/presentation/view_models/day_water_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,19 +32,19 @@ class WaterTile extends ConsumerWidget {
           .changeDrunk(ml);
       if (result is Err && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+          SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
         );
       }
     }
 
     return TileCard(
       icon: Icons.local_drink_outlined,
-      title: 'Woda',
+      title: context.l10n.foodWaterTileTitle,
       child: switch (water) {
         AsyncData(:final value) => _Water(value, onChanged: change),
-        AsyncError() => const Text(
-          'Nie udało się wczytać wody.',
-          style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+        AsyncError() => Text(
+          context.l10n.foodWaterLoadFailed,
+          style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
         ),
         _ => const SizedBox(height: 96),
       },
@@ -66,6 +66,7 @@ class _Water extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final DayWater(:drunkMl, :goalGlasses, :glassMl) = water;
     // How much there was before the last change: the water rises (or sinks)
     // glass after glass from there.
@@ -93,7 +94,7 @@ class _Water extends HookWidget {
         const SizedBox(height: 12),
         Semantics(
           container: true,
-          label: 'Wypite szklanki',
+          label: l10n.foodWaterGlassesLabel,
           child: LayoutBuilder(
             builder: (context, constraints) {
               // The cells touch, so there is no dead space between the
@@ -137,11 +138,19 @@ class _Water extends HookWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${formatDecimal((drunkMl / glassMl * 10).round() / 10)}'
-                ' z $goalGlasses '
-                '${plural(goalGlasses, 'szklanki', 'szklanek', 'szklanek')}',
+                l10n.foodWaterGlassesOf(
+                  formatDecimal(
+                    (drunkMl / glassMl * 10).round() / 10,
+                    l10n.localeName,
+                  ),
+                  goalGlasses,
+                ),
               ),
-              Text('jedna to ${formatWhole(glassMl)} ml'),
+              Text(
+                l10n.foodWaterGlassSize(
+                  '${formatWhole(glassMl, l10n.localeName)} ml',
+                ),
+              ),
             ],
           ),
         ),
@@ -162,52 +171,63 @@ class _Amount extends StatelessWidget {
   final int goalMl;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label:
-        'Wypite ${formatLitersAmount(drunkMl)} l z ${formatLitersAmount(goalMl)} l',
-    excludeSemantics: true,
-    child: Row(
-      spacing: 8,
-      children: [
-        const Stack(
-          children: [
-            Icon(Icons.water_drop, size: 26, color: WaterColors.light),
-            Icon(Icons.water_drop_outlined, size: 26, color: WaterColors.deep),
-          ],
-        ),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Text(
-              formatLitersAmount(drunkMl),
-              style: const TextStyle(
-                fontSize: 38,
-                height: 1,
-                fontWeight: FontWeight.w500,
-                letterSpacing: -0.8,
-                fontFeatures: [FontFeature.tabularFigures()],
-                color: AppColors.ink,
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final drunk = formatLitersAmount(drunkMl, l10n.localeName);
+    final goal = '${formatLitersAmount(goalMl, l10n.localeName)} l';
+    return Semantics(
+      label: l10n.foodWaterDrunk('$drunk l', goal),
+      excludeSemantics: true,
+      child: Row(
+        spacing: 8,
+        children: [
+          const Stack(
+            children: [
+              Icon(Icons.water_drop, size: 26, color: WaterColors.light),
+              Icon(
+                Icons.water_drop_outlined,
+                size: 26,
+                color: WaterColors.deep,
               ),
-            ),
-            const SizedBox(width: 6),
-            const Text(
-              'l',
-              style: TextStyle(
-                fontSize: 22,
-                height: 1,
-                fontWeight: FontWeight.w500,
-                color: AppColors.ink,
+            ],
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                drunk,
+                style: const TextStyle(
+                  fontSize: 38,
+                  height: 1,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.8,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                  color: AppColors.ink,
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              'z ${formatLitersAmount(goalMl)} l',
-              style: const TextStyle(fontSize: 15, color: AppColors.inkSubtle),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
+              const SizedBox(width: 6),
+              const Text(
+                'l',
+                style: TextStyle(
+                  fontSize: 22,
+                  height: 1,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.ink,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                l10n.foodGoalOf(goal),
+                style: const TextStyle(
+                  fontSize: 15,
+                  color: AppColors.inkSubtle,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -7,16 +7,17 @@ import 'package:gym_force/features/food/presentation/formatters/food_day_format.
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/flame_mark.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/macro_amounts.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// "Edytuj ręcznie": the calories and the grams of each macro eaten on
+/// "Edit by hand": the calories and the grams of each macro eaten on
 /// [day], typed in at once, with the calories selected on opening.
 ///
-/// Completes with what was typed on "Zapisz", or on the keyboard's done
-/// key in the last field. "Anuluj", a tap outside or the back button
+/// Completes with what was typed on "Save", or on the keyboard's done
+/// key in the last field. "Cancel", a tap outside or the back button
 /// complete with null. A field holding anything but a whole number up to
-/// its maximum turns red and "Zapisz" waits.
+/// its maximum turns red and "Save" waits.
 Future<NutritionAmounts?> showNutritionEditDialog(
   BuildContext context, {
   required DayNutrition day,
@@ -65,6 +66,7 @@ class _NutritionEditDialog extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final DayNutrition(:eaten, :goal) = day;
     final calories = useTextEditingController.fromValue(
       _allSelected('${eaten.caloriesKcal}'),
@@ -113,9 +115,9 @@ class _NutritionEditDialog extends HookWidget {
             children: [
               Semantics(
                 header: true,
-                child: const Text(
-                  'Edytuj ręcznie',
-                  style: TextStyle(
+                child: Text(
+                  l10n.foodNutritionEditButton,
+                  style: const TextStyle(
                     fontSize: 17,
                     height: 1.25,
                     fontWeight: FontWeight.w600,
@@ -125,14 +127,14 @@ class _NutritionEditDialog extends HookWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Zjedzone dziś do tej pory',
-                style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+              Text(
+                l10n.foodNutritionEditSubtitle,
+                style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
               const SizedBox(height: 12),
               _AmountRow(
                 mark: const FlameMark(size: 16),
-                label: 'Kalorie',
+                label: l10n.foodCalories,
                 unit: 'kcal',
                 typed: kcal,
                 goal: goal.caloriesKcal,
@@ -146,7 +148,7 @@ class _NutritionEditDialog extends HookWidget {
                 const SizedBox(height: 8),
                 _AmountRow(
                   mark: _Dot(color: macro.color),
-                  label: macro.label,
+                  label: macro.label(l10n),
                   unit: 'g',
                   typed: typedGrams[macro],
                   goal: goal.gramsOf(macro),
@@ -164,14 +166,14 @@ class _NutritionEditDialog extends HookWidget {
                 children: [
                   Expanded(
                     child: _DialogButton(
-                      label: 'Anuluj',
+                      label: l10n.commonCancel,
                       style: _cancelStyle,
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
                   Expanded(
                     child: _DialogButton(
-                      label: 'Zapisz',
+                      label: l10n.commonSave,
                       style: _saveStyle,
                       onPressed: typed == null ? null : save,
                     ),
@@ -237,6 +239,7 @@ class _AmountRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final typed = this.typed;
     final share = typed == null || goal <= 0
         ? 0.0
@@ -283,7 +286,9 @@ class _AmountRow extends StatelessWidget {
                         child: _Bar(share: share, color: color, soft: soft),
                       ),
                       Text(
-                        'cel ${formatWhole(goal)}',
+                        l10n.foodNutritionEditGoal(
+                          formatWhole(goal, l10n.localeName),
+                        ),
                         style: const TextStyle(
                           fontSize: 11.5,
                           color: AppColors.inkMuted,
@@ -298,7 +303,10 @@ class _AmountRow extends StatelessWidget {
           ),
           _AmountField(
             controller: controller,
-            label: '$label, cel ${formatWhole(goal)} $unit',
+            label: l10n.foodNutritionEditFieldLabel(
+              label,
+              '${formatWhole(goal, l10n.localeName)} $unit',
+            ),
             unit: unit,
             max: max,
             valid: typed != null,
@@ -399,7 +407,9 @@ class _AmountField extends HookWidget {
                 label: label,
                 hint: valid
                     ? null
-                    : 'Wpisz liczbę całkowitą do ${formatWhole(max)}',
+                    : context.l10n.foodNutritionEditWholeHint(
+                        formatWhole(max, context.l10n.localeName),
+                      ),
                 child: TextField(
                   controller: controller,
                   focusNode: focusNode,

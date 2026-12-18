@@ -24,6 +24,9 @@ abstract final class Routes {
   /// The training plan with [letter] ('A' or 'B'), opened from Profile.
   static String trainingPlan(String letter) => '$profile/plans/$letter';
 
+  /// The developer's screen, opened from Profile in developer mode.
+  static const developer = '$profile/developer';
+
   /// The full view of KPI, opened from the KPI Area on Home.
   static const kpiOverview = '/kpi';
 

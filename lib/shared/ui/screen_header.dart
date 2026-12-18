@@ -3,10 +3,18 @@ import 'package:material_ui/material_ui.dart';
 
 /// The top of a screen opened on top of another: "‹ Wróć" and a large title.
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, required this.title, required this.onBack});
+  const ScreenHeader({
+    super.key,
+    required this.title,
+    required this.onBack,
+    this.onTitleTap,
+  });
 
   final String title;
   final VoidCallback onBack;
+
+  /// Called on each tap on [title]; without it the title does not react.
+  final VoidCallback? onTitleTap;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -15,14 +23,18 @@ class ScreenHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         BackLink(onTap: onBack),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 34,
-            height: 1.25,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.85,
-            color: AppColors.ink,
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTitleTap,
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 34,
+              height: 1.25,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.85,
+              color: AppColors.ink,
+            ),
           ),
         ),
       ],

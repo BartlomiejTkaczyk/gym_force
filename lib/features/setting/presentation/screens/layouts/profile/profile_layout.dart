@@ -34,6 +34,8 @@ class ProfileLayout extends StatelessWidget {
     required this.onPlanOpened,
     required this.onPlansImported,
     required this.onBack,
+    this.onTitleTapped,
+    this.onDeveloperOpened,
   });
 
   /// Null while the profile is being read or when there is none.
@@ -69,6 +71,13 @@ class ProfileLayout extends StatelessWidget {
   final VoidCallback? onPlansImported;
   final VoidCallback onBack;
 
+  /// Called on each tap on the title "Profil".
+  final VoidCallback? onTitleTapped;
+
+  /// Opens the developer's screen; without it, with developer mode off,
+  /// there is no "Deweloper" row.
+  final VoidCallback? onDeveloperOpened;
+
   @override
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
@@ -81,7 +90,11 @@ class ProfileLayout extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ScreenHeader(title: 'Profil', onBack: onBack),
+              ScreenHeader(
+                title: 'Profil',
+                onBack: onBack,
+                onTitleTap: onTitleTapped,
+              ),
               ProfileCard(profile: profile, missing: profileMissing),
               if (profile case final profile?)
                 SettingsGroup(
@@ -174,6 +187,22 @@ class ProfileLayout extends StatelessWidget {
                   ),
                 ],
               ),
+              if (onDeveloperOpened case final onDeveloperOpened?)
+                SettingsGroup(
+                  title: 'Tryb deweloperski',
+                  children: [
+                    LinkRow(
+                      icon: const RowIcon(
+                        icon: Icons.code,
+                        background: AppColors.night900,
+                        foreground: Color(0xFFFFFFFF),
+                      ),
+                      label: 'Deweloper',
+                      value: 'Narzędzia do sprawdzania aplikacji',
+                      onTap: onDeveloperOpened,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

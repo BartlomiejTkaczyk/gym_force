@@ -73,6 +73,7 @@ class DriftTrainingHistoryRepository implements TrainingHistoryRepository {
             planId: log.planId,
             isMissed: log.status == 'missed',
             exercises: logExercises,
+            isExtra: log.isExtra,
           ),
         );
       }

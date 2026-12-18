@@ -61,6 +61,7 @@ class LoggedTraining {
     required this.planId,
     required this.isMissed,
     required this.exercises,
+    this.isExtra = false,
   });
 
   final DateTime date;
@@ -71,6 +72,10 @@ class LoggedTraining {
 
   /// The exercises with a saved set, in the order of the plan.
   final List<LoggedExercise> exercises;
+
+  /// Whether it was an extra training: one done on a day without a
+  /// training in the plan. It counts as any other.
+  final bool isExtra;
 }
 
 /// The trainings behind the user, oldest first, with the muscle groups of

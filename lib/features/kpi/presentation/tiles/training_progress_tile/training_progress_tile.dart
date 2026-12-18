@@ -4,6 +4,7 @@ import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
 import 'package:gym_force/features/kpi/presentation/providers/training_history_provider.dart';
 import 'package:gym_force/features/kpi/presentation/tiles/training_progress_tile/progress_pebble.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/extra_glow.dart';
 import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -12,7 +13,8 @@ import 'package:material_ui/material_ui.dart';
 /// Progres na treningach: a pebble per training on a line, oldest on the
 /// left, the days between them written over the line. Green: better than
 /// last time in enough exercises; red: in too few; black: a training
-/// missed. The pebble carries the letter of its plan.
+/// missed. The pebble carries the letter of its plan; an extra training
+/// has a golden glow behind it.
 class TrainingProgressTile extends ConsumerWidget {
   const TrainingProgressTile({super.key});
 
@@ -46,6 +48,9 @@ class _Strip extends StatelessWidget {
   final List<TrainingProgress> trainings;
 
   static const _pebble = 28.0;
+
+  /// The golden glow behind the pebble of an extra training.
+  static const _glow = 50.0;
   static const _edge = 22.0;
 
   /// Room above the pebbles for the day counts.
@@ -67,13 +72,13 @@ class _Strip extends StatelessWidget {
       };
 
   /// What a pebble says, e.g. "16 lis, Trening A: progres – lepiej w 4 z 5
-  /// ćwiczeń".
+  /// ćwiczeń", or "17 gru, Trening A, ekstra: …" for an extra training.
   static String _describe(TrainingProgress entry, String locale) {
     final day = formatShortDate(entry.training.date, locale);
-    final plan = switch (_letterOf(entry)) {
-      final letter? => ', Trening $letter',
-      null => '',
-    };
+    final plan = [
+      if (_letterOf(entry) case final letter?) ', Trening $letter',
+      if (entry.training.isExtra) ', ekstra',
+    ].join();
     return switch (entry.kind) {
       TrainingProgressKind.skipped => '$day: trening opuszczony',
       TrainingProgressKind.first => '$day$plan: pierwszy trening – dobry start',
@@ -183,11 +188,24 @@ class _Strip extends StatelessWidget {
                                 child: Column(
                                   spacing: 6,
                                   children: [
-                                    ProgressPebble(
-                                      look: _lookOf(entry.kind),
-                                      letter: _letterOf(entry),
-                                      icon: Icons.close,
-                                      size: _pebble,
+                                    Stack(
+                                      clipBehavior: Clip.none,
+                                      children: [
+                                        // Behind the pebble, without
+                                        // taking room around it.
+                                        if (entry.training.isExtra)
+                                          const Positioned(
+                                            left: (_pebble - _glow) / 2,
+                                            top: (_pebble - _glow) / 2,
+                                            child: ExtraGlow(size: _glow),
+                                          ),
+                                        ProgressPebble(
+                                          look: _lookOf(entry.kind),
+                                          letter: _letterOf(entry),
+                                          icon: Icons.close,
+                                          size: _pebble,
+                                        ),
+                                      ],
                                     ),
                                     Text(
                                       formatAxisDate(entry.training.date),

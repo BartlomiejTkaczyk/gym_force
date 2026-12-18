@@ -42,4 +42,19 @@ void main() {
     );
     expect(() => names.short(0), throwsRangeError);
   });
+
+  test('in every language the short names tell the days apart', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final names = WeekdayNames(lookupAppLocalizations(locale));
+
+      expect(
+        {
+          for (var day = DateTime.monday; day <= DateTime.sunday; day++)
+            names.short(day),
+        },
+        hasLength(DateTime.daysPerWeek),
+        reason: locale.languageCode,
+      );
+    }
+  });
 }

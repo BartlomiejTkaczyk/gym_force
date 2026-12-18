@@ -173,14 +173,29 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingLanguageSystem => 'Język systemu';
 
   @override
-  String get settingLanguagePolish => 'Polski';
+  String get settingLanguageGerman => 'Deutsch';
 
   @override
   String get settingLanguageEnglish => 'English';
 
   @override
+  String get settingLanguageSpanish => 'Español';
+
+  @override
+  String get settingLanguageFrench => 'Français';
+
+  @override
+  String get settingLanguagePolish => 'Polski';
+
+  @override
+  String get settingLanguagePortuguese => 'Português';
+
+  @override
+  String get settingLanguageHindi => 'हिन्दी';
+
+  @override
   String get settingLanguageNote =>
-      'Gdy telefon ma inny język niż polski i angielski, aplikacja jest po angielsku.';
+      'Gdy aplikacja nie ma języka telefonu, jest po angielsku.';
 
   @override
   String get trainingRestChannelName => 'Koniec przerwy';

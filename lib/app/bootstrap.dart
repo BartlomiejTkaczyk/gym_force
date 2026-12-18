@@ -17,12 +17,13 @@ Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   appLog.info('Application started');
 
+  // Before the first frame: the language is one of them.
+  final preferences = await _openPreferences();
   final container = ProviderContainer(
     observers: const [AppProviderObserver()],
     overrides: [
       dayAreasProvider.overrideWithValue(appDayAreas),
-      // Before the first frame: the language is one of them.
-      sharedPreferencesProvider.overrideWithValue(await _openPreferences()),
+      sharedPreferencesProvider.overrideWithValue(preferences),
     ],
   );
   // A developer's run only: a release build starts with what the user stored.

@@ -28,8 +28,13 @@ class LanguageGroup extends StatelessWidget {
           _LanguageRow(
             label: switch (option) {
               LanguageChoice.system => l10n.settingLanguageSystem,
-              LanguageChoice.polish => l10n.settingLanguagePolish,
+              LanguageChoice.german => l10n.settingLanguageGerman,
               LanguageChoice.english => l10n.settingLanguageEnglish,
+              LanguageChoice.spanish => l10n.settingLanguageSpanish,
+              LanguageChoice.french => l10n.settingLanguageFrench,
+              LanguageChoice.polish => l10n.settingLanguagePolish,
+              LanguageChoice.portuguese => l10n.settingLanguagePortuguese,
+              LanguageChoice.hindi => l10n.settingLanguageHindi,
             },
             selected: option == choice,
             onTap: () => onChosen(option),

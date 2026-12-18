@@ -5,8 +5,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,8 +99,13 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
     Locale('pl'),
+    Locale('pt'),
   ];
 
   /// The back button in the header of a screen.
@@ -146,7 +156,7 @@ abstract class AppLocalizations {
   /// **'{label}: więcej'**
   String commonStepperMore(String label);
 
-  /// Monday in two letters, under a day's column or on a day to pick.
+  /// Monday in two letters, under a day's column or on a day to pick. Three or four in a language where two would not tell the days apart; never more, the place is narrow.
   ///
   /// In pl, this message translates to:
   /// **'Pn'**
@@ -401,8 +411,8 @@ abstract class AppLocalizations {
   /// Option in the language group on Profile. The language's own name, the same in every language of the app.
   ///
   /// In pl, this message translates to:
-  /// **'Polski'**
-  String get settingLanguagePolish;
+  /// **'Deutsch'**
+  String get settingLanguageGerman;
 
   /// Option in the language group on Profile. The language's own name, the same in every language of the app.
   ///
@@ -410,10 +420,40 @@ abstract class AppLocalizations {
   /// **'English'**
   String get settingLanguageEnglish;
 
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'Español'**
+  String get settingLanguageSpanish;
+
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'Français'**
+  String get settingLanguageFrench;
+
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'Polski'**
+  String get settingLanguagePolish;
+
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'Português'**
+  String get settingLanguagePortuguese;
+
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'हिन्दी'**
+  String get settingLanguageHindi;
+
   /// Note under the language group on Profile: what "System language" gives for a language the app does not have.
   ///
   /// In pl, this message translates to:
-  /// **'Gdy telefon ma inny język niż polski i angielski, aplikacja jest po angielsku.'**
+  /// **'Gdy aplikacja nie ma języka telefonu, jest po angielsku.'**
   String get settingLanguageNote;
 
   /// Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings.
@@ -451,8 +491,15 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'pl'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'pl',
+    'pt',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -461,10 +508,20 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
     case 'pl':
       return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
   }
 
   throw FlutterError(

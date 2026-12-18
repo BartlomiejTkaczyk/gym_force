@@ -25,7 +25,7 @@ ProviderContainer _container(
 
 void main() {
   test("follows the phone's language until the user chooses", () {
-    final container = _container(const [Locale('de'), Locale('pl', 'PL')]);
+    final container = _container(const [Locale('ja'), Locale('pl', 'PL')]);
 
     expect(container.read(appLocaleProvider), const Locale('pl'));
     expect(container.read(appLocalizationsProvider).localeName, 'pl');

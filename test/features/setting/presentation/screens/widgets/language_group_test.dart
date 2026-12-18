@@ -26,13 +26,33 @@ void main() {
     );
   }
 
-  testWidgets('ticks the current choice among the three', (tester) async {
+  testWidgets('lists the languages by their own names and ticks the current '
+      'choice', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpGroup(tester, LanguageChoice.polish);
 
     expect(find.text('Język'), findsOneWidget);
-    expect(find.text('Język systemu'), findsOneWidget);
-    expect(find.text('English'), findsOneWidget);
+    expect(
+      [
+        for (final row in tester.widgetList<Text>(
+          find.descendant(
+            of: find.byType(GestureDetector),
+            matching: find.byType(Text),
+          ),
+        ))
+          row.data,
+      ],
+      [
+        'Język systemu',
+        'Deutsch',
+        'English',
+        'Español',
+        'Français',
+        'Polski',
+        'Português',
+        'हिन्दी',
+      ],
+    );
     expect(find.byIcon(Icons.check), findsOneWidget);
     expect(
       tester.getSemantics(find.text('Polski')),
@@ -106,5 +126,11 @@ void main() {
       ),
       findsOneWidget,
     );
+
+    await tester.tap(find.text('हिन्दी'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('भाषा'), findsOneWidget);
+    expect(find.text('सिस्टम की भाषा'), findsOneWidget);
   });
 }

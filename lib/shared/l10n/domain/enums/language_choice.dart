@@ -2,8 +2,15 @@
 enum LanguageChoice {
   /// The phone's language, or English when the app does not have it.
   system(null),
+  // The languages in the order they are listed to choose from: by their
+  // own names, those in the Latin alphabet first.
+  german('de'),
+  english('en'),
+  spanish('es'),
+  french('fr'),
   polish('pl'),
-  english('en');
+  portuguese('pt'),
+  hindi('hi');
 
   const LanguageChoice(this.languageCode);
 

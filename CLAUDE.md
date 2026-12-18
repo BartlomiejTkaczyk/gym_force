@@ -79,7 +79,8 @@ Pebble is the Area's status marker. Most features have no screen of their own.
 
 - Identifiers and comments are English. UI texts live in the ARB files in
   `lib/shared/l10n/arb/`, never in code: Polish (`app_pl.arb`) is the
-  template and English (`app_en.arb`) its translation. The documents in
+  template and every other `app_<language>.arb` its translation (English,
+  German, Spanish, French, Portuguese and Hindi). The documents in
   `docs/architecture/` are Polish.
 - Material widgets come from `package:material_ui/material_ui.dart`, never
   from `package:flutter/material.dart` or `package:flutter/cupertino.dart`.

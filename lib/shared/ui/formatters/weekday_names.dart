@@ -15,7 +15,8 @@ class WeekdayNames {
   /// intl's names; its lists start on Sunday.
   late final _symbols = DateFormat(null, _l10n.localeName).dateSymbols;
 
-  /// Two letters, e.g. "Pn".
+  /// Two letters, e.g. "Pn"; a letter or two more in a language where two
+  /// would not tell the days apart.
   String short(int weekday) => switch (weekday) {
     DateTime.monday => _l10n.commonWeekdayShortMonday,
     DateTime.tuesday => _l10n.commonWeekdayShortTuesday,

@@ -10,12 +10,12 @@ void main() {
     });
 
     test("the phone's first language the app has", () {
-      expect(LanguageChoice.system.resolve(['de', 'pl', 'en']), 'pl');
+      expect(LanguageChoice.system.resolve(['ja', 'pl', 'en']), 'pl');
       expect(LanguageChoice.system.resolve(['en', 'pl']), 'en');
     });
 
     test('English when the app has none of the phone languages', () {
-      expect(LanguageChoice.system.resolve(['de', 'fr']), 'en');
+      expect(LanguageChoice.system.resolve(['ja', 'ko']), 'en');
       expect(LanguageChoice.system.resolve([]), 'en');
     });
   });

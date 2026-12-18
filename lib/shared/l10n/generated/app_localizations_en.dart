@@ -172,14 +172,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingLanguageSystem => 'System language';
 
   @override
-  String get settingLanguagePolish => 'Polski';
+  String get settingLanguageGerman => 'Deutsch';
 
   @override
   String get settingLanguageEnglish => 'English';
 
   @override
+  String get settingLanguageSpanish => 'Español';
+
+  @override
+  String get settingLanguageFrench => 'Français';
+
+  @override
+  String get settingLanguagePolish => 'Polski';
+
+  @override
+  String get settingLanguagePortuguese => 'Português';
+
+  @override
+  String get settingLanguageHindi => 'हिन्दी';
+
+  @override
   String get settingLanguageNote =>
-      'If the phone uses a language other than Polish or English, the app is in English.';
+      'If the app does not have the phone\'s language, it is in English.';
 
   @override
   String get trainingRestChannelName => 'End of rest';

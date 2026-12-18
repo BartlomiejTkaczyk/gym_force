@@ -46,7 +46,7 @@
   },
   "commonWeekdayShortMonday": "Pn",
   "@commonWeekdayShortMonday": {
-    "description": "Monday in two letters, under a day's column or on a day to pick."
+    "description": "Monday in two letters, under a day's column or on a day to pick. Three or four in a language where two would not tell the days apart; never more, the place is narrow."
   },
   "commonWeekdayShortTuesday": "Wt",
   "@commonWeekdayShortTuesday": {
@@ -226,15 +226,35 @@
   "@settingLanguageSystem": {
     "description": "Option in the language group on Profile: the app follows the phone's language."
   },
-  "settingLanguagePolish": "Polski",
-  "@settingLanguagePolish": {
+  "settingLanguageGerman": "Deutsch",
+  "@settingLanguageGerman": {
     "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
   },
   "settingLanguageEnglish": "English",
   "@settingLanguageEnglish": {
     "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
   },
-  "settingLanguageNote": "Gdy telefon ma inny język niż polski i angielski, aplikacja jest po angielsku.",
+  "settingLanguageSpanish": "Español",
+  "@settingLanguageSpanish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageFrench": "Français",
+  "@settingLanguageFrench": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguagePolish": "Polski",
+  "@settingLanguagePolish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguagePortuguese": "Português",
+  "@settingLanguagePortuguese": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageHindi": "हिन्दी",
+  "@settingLanguageHindi": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageNote": "Gdy aplikacja nie ma języka telefonu, jest po angielsku.",
   "@settingLanguageNote": {
     "description": "Note under the language group on Profile: what \"System language\" gives for a language the app does not have."
   },

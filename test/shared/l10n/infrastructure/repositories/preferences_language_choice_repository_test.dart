@@ -39,7 +39,7 @@ void main() {
 
   test("the phone's language for a language the app no longer has", () async {
     final repository = await _repository({
-      PreferenceKeys.languageChoice: 'german',
+      PreferenceKeys.languageChoice: 'japanese',
     });
 
     expect(repository.choice, LanguageChoice.system);

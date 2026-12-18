@@ -279,7 +279,8 @@ Zasady kluczy opisuje [naming.md](naming.md#teksty-ui).
 
 ```text
 shared/l10n/
-├── arb/             # Teksty UI: app_pl.arb (wzorzec) i app_en.arb.
+├── arb/             # Teksty UI: app_pl.arb (wzorzec) i jego tłumaczenia,
+│                    # po jednym pliku app_<język>.arb.
 ├── generated/       # AppLocalizations z `flutter gen-l10n`.
 ├── domain/          # Wybór języka i kontrakt jego zapisu.
 ├── infrastructure/  # Zapis wyboru w shared_preferences.

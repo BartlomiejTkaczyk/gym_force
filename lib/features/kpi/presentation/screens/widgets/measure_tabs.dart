@@ -1,16 +1,23 @@
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
 /// A measurement shown on the full view of KPI.
 enum MeasureTab {
-  weight('Waga', Icons.monitor_weight_outlined),
-  strength('Siła', Icons.fitness_center),
-  circumferences('Obwody', Icons.straighten),
-  photos('Zdjęcia', Icons.photo_camera_outlined);
+  weight(Icons.monitor_weight_outlined),
+  strength(Icons.fitness_center),
+  circumferences(Icons.straighten),
+  photos(Icons.photo_camera_outlined);
 
-  const MeasureTab(this.label, this.icon);
+  const MeasureTab(this.icon);
 
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    weight => l10n.commonWeight,
+    strength => l10n.kpiStrengthTitle,
+    circumferences => l10n.kpiCircumferencesTitle,
+    photos => l10n.kpiPhotosTab,
+  };
+
   final IconData icon;
 }
 
@@ -137,7 +144,11 @@ class _Tab extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   color: chosen ? const Color(0xFFFFFFFF) : AppColors.inkMuted,
                 ),
-                child: Text(tab.label, maxLines: 1, softWrap: false),
+                child: Text(
+                  tab.label(context.l10n),
+                  maxLines: 1,
+                  softWrap: false,
+                ),
               ),
             ],
           ),

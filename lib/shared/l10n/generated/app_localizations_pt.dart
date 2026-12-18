@@ -842,7 +842,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get settingPlanGalleryLoadFailed =>
+  String get commonPhotosLoadFailed =>
       'Não foi possível carregar as fotos da galeria.';
 
   @override
@@ -960,7 +960,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingKpiPlanStartHint => 'dia das primeiras medições';
 
   @override
-  String get settingKpiWeight => 'Peso';
+  String get commonWeight => 'Peso';
 
   @override
   String settingKpiWeightNote(int weeks, String steady, String loss) {
@@ -1069,7 +1069,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Intervalo de medição de circunferências';
 
   @override
-  String get settingKpiProgressPhotos => 'Fotos de progresso';
+  String get commonProgressPhotos => 'Fotos de progresso';
 
   @override
   String get settingKpiProgressPhotosNote =>
@@ -1545,6 +1545,431 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trainingSessionToday => 'Hoje';
+
+  @override
+  String get kpiMeasurementsTitle => 'Próximas medições';
+
+  @override
+  String get kpiMeasurementsChoice => 'O que você vai medir?';
+
+  @override
+  String get kpiMeasurementsWaist => 'Circunferência da cintura';
+
+  @override
+  String get kpiMeasurementsCircumferences => 'Braço, peito, coxa';
+
+  @override
+  String get kpiMeasurementsSummary => 'Resumo';
+
+  @override
+  String get kpiMeasurementsWeightToday => 'Peso de hoje';
+
+  @override
+  String get kpiMeasurementsWaistToday => 'Circunferência da cintura de hoje';
+
+  @override
+  String get kpiMeasurementsCircumferencesToday => 'Braço, peito e coxa hoje';
+
+  @override
+  String kpiMeasurementsPrevious(String amount, String date) {
+    return 'Última vez: $amount ($date)';
+  }
+
+  @override
+  String get kpiMeasurementsOptional =>
+      'Insira as medições de hoje. Os campos em branco serão ignorados.';
+
+  @override
+  String get kpiMeasurementsPreviousHint =>
+      'Os números em cinza são suas últimas medições.';
+
+  @override
+  String get kpiMeasurementsLoadFailed =>
+      'Não foi possível carregar as medições.';
+
+  @override
+  String get kpiMeasurementsSaveFailed =>
+      'Não foi possível salvar a medição. Tente novamente.';
+
+  @override
+  String get kpiMeasurementsOverdue => 'atrasado';
+
+  @override
+  String get kpiMeasurementsToday => 'hoje';
+
+  @override
+  String kpiMeasurementsDueIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'em $days dias',
+      one: 'em $days dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kpiMeasurementsNoneScheduled => 'Nada agendado.';
+
+  @override
+  String get kpiMeasurementsAdd => 'Adicionar medição';
+
+  @override
+  String kpiMeasurementFieldLabel(String name, String unit) {
+    return '$name, $unit';
+  }
+
+  @override
+  String get kpiBodyTitle => 'Corpo';
+
+  @override
+  String get kpiBodyNow => 'agora';
+
+  @override
+  String get kpiBodyFirstMeasurement => 'primeira medição';
+
+  @override
+  String kpiBodyStartDate(String date) {
+    return 'início em $date';
+  }
+
+  @override
+  String get kpiBodyAtStart => 'no início';
+
+  @override
+  String get kpiBodyWeight => 'Peso corporal';
+
+  @override
+  String get kpiBodyNoMeasurement => 'sem medição';
+
+  @override
+  String kpiBodyBaseline(String label, String amount) {
+    return '$label: $amount';
+  }
+
+  @override
+  String get kpiBodyWaist => 'Cintura';
+
+  @override
+  String get kpiBodyArm => 'Braço';
+
+  @override
+  String get kpiBodyChest => 'Peito';
+
+  @override
+  String get kpiBodyThigh => 'Coxa';
+
+  @override
+  String get kpiOverviewTitle => 'Visão completa do KPI';
+
+  @override
+  String get kpiOverviewSubtitle => 'Todos os indicadores em uma página';
+
+  @override
+  String get kpiOverviewSetStart =>
+      'Defina o início do plano em Perfil, nas configurações de KPI';
+
+  @override
+  String kpiOverviewStartsOn(String date) {
+    return 'O plano começa em $date';
+  }
+
+  @override
+  String kpiOverviewPlanComplete(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks semanas do plano concluídas',
+      one: '$weeks semana do plano concluída',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kpiOverviewPlanWeek(int week, int total) {
+    return 'Semana $week de $total';
+  }
+
+  @override
+  String get kpiOverviewMeasurement => 'Medição';
+
+  @override
+  String get kpiOverviewLoadFailed =>
+      'Não foi possível carregar os dados de KPI.';
+
+  @override
+  String get kpiTrainingProgressTitle => 'Progresso no treino';
+
+  @override
+  String kpiTrainingProgressLegend(int percent) {
+    return 'Verde: melhor do que da última vez em pelo menos $percent% dos exercícios';
+  }
+
+  @override
+  String get kpiTrainingProgressLoadFailed =>
+      'Não foi possível carregar os treinos.';
+
+  @override
+  String get kpiTrainingSkipped => 'treino perdido';
+
+  @override
+  String get kpiTrainingFirst => 'primeiro treino: bom começo';
+
+  @override
+  String kpiTrainingImproved(int better, int total) {
+    return 'progresso: melhora em $better de $total exercícios';
+  }
+
+  @override
+  String kpiTrainingNotImproved(int better, int total) {
+    return 'sem progresso: melhora em $better de $total exercícios';
+  }
+
+  @override
+  String kpiTrainingProgressEntry(String date, String status) {
+    return '$date: $status';
+  }
+
+  @override
+  String kpiTrainingProgressEntryPlan(String date, String plan, String status) {
+    return '$date, $plan: $status';
+  }
+
+  @override
+  String get kpiTrainingProgressEmpty =>
+      'Após o primeiro treino, o indicador vai aparecer aqui.';
+
+  @override
+  String kpiChartSemanticLabel(String name) {
+    return '$name: gráfico';
+  }
+
+  @override
+  String get kpiChartAwaitingMeasurement =>
+      'O gráfico aparecerá após a primeira medição.';
+
+  @override
+  String get kpiNoMeasurements => 'Sem medições';
+
+  @override
+  String kpiWeightLatest(String amount, String date) {
+    return 'Última medição: $amount, $date';
+  }
+
+  @override
+  String get kpiReferenceMeasurement => 'medição de referência';
+
+  @override
+  String kpiWeightChangeSince(String amount, String date) {
+    return '$amount desde $date';
+  }
+
+  @override
+  String kpiWeightPoint(String date, String amount) {
+    return '$date: $amount';
+  }
+
+  @override
+  String get kpiCircumferencesTitle => 'Circunferências';
+
+  @override
+  String kpiCircumferencesLatest(String date) {
+    return 'Variação em relação à referência · última medição em $date';
+  }
+
+  @override
+  String get kpiCircumferencesReference => 'referência';
+
+  @override
+  String get kpiCircumferencesChart => 'Mudanças nas circunferências';
+
+  @override
+  String kpiCircumferencesReading(String part, String amount, String change) {
+    return '$part $amount, $change';
+  }
+
+  @override
+  String get kpiCircumferencesWaistLimits => 'limites para a cintura';
+
+  @override
+  String get kpiCircumferencesOtherLimits => 'limites para braço, peito e coxa';
+
+  @override
+  String get kpiPhotosAddFailed => 'Não foi possível adicionar as fotos.';
+
+  @override
+  String get kpiPhotosDeleteFailed => 'Não foi possível excluir a foto.';
+
+  @override
+  String get kpiPhotosDeleteTitle => 'Excluir foto?';
+
+  @override
+  String get kpiPhotosDeleteMessage => 'A foto não poderá ser recuperada.';
+
+  @override
+  String get commonClose => 'Fechar';
+
+  @override
+  String get kpiPhotosTab => 'Fotos';
+
+  @override
+  String get kpiPhotosDaily => 'Diariamente';
+
+  @override
+  String kpiPhotosEveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'A cada $days dias',
+      one: 'A cada $days dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kpiPhotosEveryWeeks(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'A cada $weeks semanas',
+      one: 'Toda semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kpiPhotosCount(int photos, int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos fotos',
+      one: '$photos foto',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessões',
+      one: '$sessions sessão',
+    );
+    return '$_temp0 de $_temp1';
+  }
+
+  @override
+  String kpiPhotosFromDate(String date) {
+    return 'Foto de $date';
+  }
+
+  @override
+  String kpiPhotosLast(String date) {
+    return 'últimas em $date';
+  }
+
+  @override
+  String get kpiPhotosEmpty =>
+      'A galeria aparecerá aqui após as primeiras fotos.';
+
+  @override
+  String get kpiPhotosStart => 'Início';
+
+  @override
+  String get kpiPhotosNow => 'Agora';
+
+  @override
+  String get kpiPhotosAllSessions => 'Todas as sessões';
+
+  @override
+  String get kpiPhotosHide => 'Ocultar';
+
+  @override
+  String kpiPhotosComparisonLabel(String side, int number, String date) {
+    return '$side: foto $number de $date';
+  }
+
+  @override
+  String get kpiPhotosBeforePlan => 'antes do plano';
+
+  @override
+  String kpiPhotosPlanWeek(int week) {
+    return 'semana $week';
+  }
+
+  @override
+  String get kpiPhotosOlder => 'Fotos mais antigas';
+
+  @override
+  String get kpiPhotosNewer => 'Fotos mais recentes';
+
+  @override
+  String kpiPhotosDateLabel(int number, String date) {
+    return 'Foto $number de $date';
+  }
+
+  @override
+  String kpiPhotosHiddenLabel(String note) {
+    return 'As fotos estão ocultas ($note). Deslize para a esquerda para mostrá-las.';
+  }
+
+  @override
+  String get kpiPhotosRelease => 'Solte';
+
+  @override
+  String get kpiPhotosKeepSliding => 'Continue deslizando';
+
+  @override
+  String get kpiPhotosSlideLeft => 'Deslize à esquerda para mostrar';
+
+  @override
+  String get kpiStrengthTitle => 'Força';
+
+  @override
+  String get kpiStrengthTable => 'Tabela';
+
+  @override
+  String get kpiStrengthChart => 'Gráfico';
+
+  @override
+  String get kpiStrengthTableNote =>
+      'Todas as séries, do treino mais recente em diante';
+
+  @override
+  String get kpiStrengthChartNote =>
+      'Maior carga de cada treino e repetições com essa carga';
+
+  @override
+  String get kpiStrengthEmpty =>
+      'Seus resultados aparecerão aqui após o primeiro treino.';
+
+  @override
+  String get kpiStrengthView => 'Visualização';
+
+  @override
+  String get kpiStrengthBothPlans => 'Ambos';
+
+  @override
+  String get kpiStrengthChartHint =>
+      'Toque em um exercício para destacar a linha e ver as repetições. Arraste pelo gráfico para ver um treino.';
+
+  @override
+  String get kpiStrengthChartLabel => 'Maior carga por treino';
+
+  @override
+  String kpiStrengthChartReading(String date, String plans, String results) {
+    return '$date, $plans: $results';
+  }
+
+  @override
+  String get kpiStrengthHigherWeight => 'carga maior que no treino anterior';
+
+  @override
+  String get kpiStrengthExercise => 'Exercício';
+
+  @override
+  String get kpiStrengthMissingResult => 'sem resultado';
+
+  @override
+  String kpiStrengthImprovedResult(String results) {
+    return 'mais que da última vez: $results';
+  }
 
   @override
   String get trainingRestChannelName => 'Fim do descanso';

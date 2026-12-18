@@ -11,6 +11,7 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/photos_card.
 import 'package:gym_force/features/kpi/presentation/screens/widgets/plan_weeks.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_card.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/weight_card.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
@@ -104,9 +105,9 @@ class KpiOverviewLayout extends HookWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       BackLink(onTap: onBack),
-                      const Text(
-                        'KPI',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.kpiAreaName,
+                        style: const TextStyle(
                           fontSize: 34,
                           height: 1.15,
                           fontWeight: FontWeight.w700,
@@ -118,15 +119,19 @@ class KpiOverviewLayout extends HookWidget {
                         const SizedBox(height: 2),
                         Text(
                           plan == null
-                              ? 'Ustaw start planu w Profilu, w ustawieniach KPI'
+                              ? context.l10n.kpiOverviewSetStart
                               : plan.isBeforeStart
-                              ? 'Plan zaczyna się '
-                                    '${formatShortDate(plan.startDate, locale)}'
+                              ? context.l10n.kpiOverviewStartsOn(
+                                  formatShortDate(plan.startDate, locale),
+                                )
                               : plan.isOver
-                              ? '${PlanProgress.planWeeks} tygodni planu za '
-                                    'Tobą'
-                              : 'Tydzień ${plan.week} z '
-                                    '${PlanProgress.planWeeks}',
+                              ? context.l10n.kpiOverviewPlanComplete(
+                                  PlanProgress.planWeeks,
+                                )
+                              : context.l10n.kpiOverviewPlanWeek(
+                                  plan.week,
+                                  PlanProgress.planWeeks,
+                                ),
                           style: const TextStyle(
                             fontSize: 15,
                             color: AppColors.inkMuted,
@@ -140,12 +145,12 @@ class KpiOverviewLayout extends HookWidget {
                 ),
               ),
               if (data != null) ...[
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 22),
+                    padding: const EdgeInsets.symmetric(horizontal: 22),
                     child: Text(
-                      'Pomiar',
-                      style: TextStyle(
+                      context.l10n.kpiOverviewMeasurement,
+                      style: const TextStyle(
                         fontSize: 22,
                         height: 1.2,
                         fontWeight: FontWeight.w600,
@@ -279,20 +284,20 @@ class _LoadError extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 8,
     children: [
-      const Text(
-        'Nie udało się wczytać danych KPI.',
-        style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
+      Text(
+        context.l10n.kpiOverviewLoadFailed,
+        style: const TextStyle(fontSize: 15, color: AppColors.inkMuted),
       ),
       Semantics(
         button: true,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onRetry,
-          child: const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
-              'Spróbuj ponownie',
-              style: TextStyle(
+              context.l10n.commonRetry,
+              style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: AppColors.brand600,

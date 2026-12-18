@@ -1287,8 +1287,8 @@
       }
     }
   },
-  "settingPlanGalleryLoadFailed": "Nie udało się wczytać zdjęć z galerii.",
-  "@settingPlanGalleryLoadFailed": {
+  "commonPhotosLoadFailed": "Nie udało się wczytać zdjęć z galerii.",
+  "@commonPhotosLoadFailed": {
     "description": "In the training plan editor in Profile: gallery load failed."
   },
   "settingPlanNewExercise": "Nowe ćwiczenie",
@@ -1460,8 +1460,8 @@
   "@settingKpiPlanStartHint": {
     "description": "In KPI settings or its summary in Profile: plan start hint."
   },
-  "settingKpiWeight": "Waga",
-  "@settingKpiWeight": {
+  "commonWeight": "Waga",
+  "@commonWeight": {
     "description": "In KPI settings or its summary in Profile: weight."
   },
   "settingKpiWeightNote": "Cel: stała waga albo lekki spadek. Średnią z tygodnia porównuje się ze średnią sprzed {weeks, plural, one{tygodnia} other{{weeks} tygodni}}. Zmiana do ± {steady} kg to waga stała, spadek do {loss} kg – lekki spadek, większy – „za szybko”, wzrost o ponad {steady} kg – „wzrost”.",
@@ -1595,8 +1595,8 @@
   "@settingKpiCircumferencesEvery": {
     "description": "In KPI settings or its summary in Profile: circumferences every."
   },
-  "settingKpiProgressPhotos": "Zdjęcia sylwetki",
-  "@settingKpiProgressPhotos": {
+  "commonProgressPhotos": "Zdjęcia sylwetki",
+  "@commonProgressPhotos": {
     "description": "In KPI settings or its summary in Profile: progress photos."
   },
   "settingKpiProgressPhotosNote": "Domyślnie wyłączone: zdjęcia w pełnym widoku KPI są zasłonięte, dopóki ich nie odsłonisz.",
@@ -2293,6 +2293,636 @@
   "trainingSessionToday": "Dzisiaj",
   "@trainingSessionToday": {
     "description": "On the training session or workout choice screen: session today."
+  },
+  "kpiMeasurementsTitle": "Następne pomiary",
+  "@kpiMeasurementsTitle": {
+    "description": "On the KPI tiles or overview: measurements title."
+  },
+  "kpiMeasurementsChoice": "Co mierzysz?",
+  "@kpiMeasurementsChoice": {
+    "description": "On the KPI tiles or overview: measurements choice."
+  },
+  "kpiMeasurementsWaist": "Obwód w pasie",
+  "@kpiMeasurementsWaist": {
+    "description": "On the KPI tiles or overview: measurements waist."
+  },
+  "kpiMeasurementsCircumferences": "Ramię, klatka, udo",
+  "@kpiMeasurementsCircumferences": {
+    "description": "On the KPI tiles or overview: measurements circumferences."
+  },
+  "kpiMeasurementsSummary": "Podsumowanie",
+  "@kpiMeasurementsSummary": {
+    "description": "On the KPI tiles or overview: measurements summary."
+  },
+  "kpiMeasurementsWeightToday": "Waga – dziś",
+  "@kpiMeasurementsWeightToday": {
+    "description": "On the KPI tiles or overview: measurements weight today."
+  },
+  "kpiMeasurementsWaistToday": "Obwód w pasie – dziś",
+  "@kpiMeasurementsWaistToday": {
+    "description": "On the KPI tiles or overview: measurements waist today."
+  },
+  "kpiMeasurementsCircumferencesToday": "Ramię, klatka, udo – dziś",
+  "@kpiMeasurementsCircumferencesToday": {
+    "description": "On the KPI tiles or overview: measurements circumferences today."
+  },
+  "kpiMeasurementsPrevious": "Ostatnio: {amount} ({date})",
+  "@kpiMeasurementsPrevious": {
+    "description": "On the KPI tiles or overview: measurements previous.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiMeasurementsOptional": "Wpisz te, które dziś mierzysz – puste pola się pomija.",
+  "@kpiMeasurementsOptional": {
+    "description": "On the KPI tiles or overview: measurements optional."
+  },
+  "kpiMeasurementsPreviousHint": "Szare liczby to ostatnie pomiary.",
+  "@kpiMeasurementsPreviousHint": {
+    "description": "On the KPI tiles or overview: measurements previous hint."
+  },
+  "kpiMeasurementsLoadFailed": "Nie udało się wczytać pomiarów.",
+  "@kpiMeasurementsLoadFailed": {
+    "description": "On the KPI tiles or overview: measurements load failed."
+  },
+  "kpiMeasurementsSaveFailed": "Nie udało się zapisać pomiaru. Spróbuj ponownie.",
+  "@kpiMeasurementsSaveFailed": {
+    "description": "On the KPI tiles or overview: measurements save failed."
+  },
+  "kpiMeasurementsOverdue": "zaległe",
+  "@kpiMeasurementsOverdue": {
+    "description": "On the KPI tiles or overview: measurements overdue."
+  },
+  "kpiMeasurementsToday": "dziś",
+  "@kpiMeasurementsToday": {
+    "description": "On the KPI tiles or overview: measurements today."
+  },
+  "kpiMeasurementsDueIn": "{days, plural, one{za {days} dzień} other{za {days} dni}}",
+  "@kpiMeasurementsDueIn": {
+    "description": "On the KPI tiles or overview: measurements due in.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiMeasurementsNoneScheduled": "Nic nie jest zaplanowane.",
+  "@kpiMeasurementsNoneScheduled": {
+    "description": "On the KPI tiles or overview: measurements none scheduled."
+  },
+  "kpiMeasurementsAdd": "Dodaj pomiar",
+  "@kpiMeasurementsAdd": {
+    "description": "On the KPI tiles or overview: measurements add."
+  },
+  "kpiMeasurementFieldLabel": "{name}, {unit}",
+  "@kpiMeasurementFieldLabel": {
+    "description": "On the KPI tiles or overview: measurement field label.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiBodyTitle": "Ciało",
+  "@kpiBodyTitle": {
+    "description": "On the KPI tiles or overview: body title."
+  },
+  "kpiBodyNow": "teraz",
+  "@kpiBodyNow": {
+    "description": "On the KPI tiles or overview: body now."
+  },
+  "kpiBodyFirstMeasurement": "pierwszy pomiar",
+  "@kpiBodyFirstMeasurement": {
+    "description": "On the KPI tiles or overview: body first measurement."
+  },
+  "kpiBodyStartDate": "start {date}",
+  "@kpiBodyStartDate": {
+    "description": "On the KPI tiles or overview: body start date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiBodyAtStart": "na starcie",
+  "@kpiBodyAtStart": {
+    "description": "On the KPI tiles or overview: body at start."
+  },
+  "kpiBodyWeight": "Masa ciała",
+  "@kpiBodyWeight": {
+    "description": "On the KPI tiles or overview: body weight."
+  },
+  "kpiBodyNoMeasurement": "brak pomiaru",
+  "@kpiBodyNoMeasurement": {
+    "description": "On the KPI tiles or overview: body no measurement."
+  },
+  "kpiBodyBaseline": "{label} {amount}",
+  "@kpiBodyBaseline": {
+    "description": "On the KPI tiles or overview: body baseline.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiBodyWaist": "Pas",
+  "@kpiBodyWaist": {
+    "description": "On the KPI tiles or overview: body waist."
+  },
+  "kpiBodyArm": "Ramię",
+  "@kpiBodyArm": {
+    "description": "On the KPI tiles or overview: body arm."
+  },
+  "kpiBodyChest": "Klatka",
+  "@kpiBodyChest": {
+    "description": "On the KPI tiles or overview: body chest."
+  },
+  "kpiBodyThigh": "Udo",
+  "@kpiBodyThigh": {
+    "description": "On the KPI tiles or overview: body thigh."
+  },
+  "kpiOverviewTitle": "Pełny widok KPI",
+  "@kpiOverviewTitle": {
+    "description": "On the KPI tiles or overview: overview title."
+  },
+  "kpiOverviewSubtitle": "Wszystkie wskaźniki na jednej stronie",
+  "@kpiOverviewSubtitle": {
+    "description": "On the KPI tiles or overview: overview subtitle."
+  },
+  "kpiOverviewSetStart": "Ustaw start planu w Profilu, w ustawieniach KPI",
+  "@kpiOverviewSetStart": {
+    "description": "On the KPI tiles or overview: overview set start."
+  },
+  "kpiOverviewStartsOn": "Plan zaczyna się {date}",
+  "@kpiOverviewStartsOn": {
+    "description": "On the KPI tiles or overview: overview starts on.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiOverviewPlanComplete": "{weeks, plural, one{{weeks} tydzień planu za Tobą} few{{weeks} tygodnie planu za Tobą} other{{weeks} tygodni planu za Tobą}}",
+  "@kpiOverviewPlanComplete": {
+    "description": "On the KPI tiles or overview: overview plan complete.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiOverviewPlanWeek": "Tydzień {week} z {total}",
+  "@kpiOverviewPlanWeek": {
+    "description": "On the KPI tiles or overview: overview plan week.",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiOverviewMeasurement": "Pomiar",
+  "@kpiOverviewMeasurement": {
+    "description": "On the KPI tiles or overview: overview measurement."
+  },
+  "kpiOverviewLoadFailed": "Nie udało się wczytać danych KPI.",
+  "@kpiOverviewLoadFailed": {
+    "description": "On the KPI tiles or overview: overview load failed."
+  },
+  "kpiTrainingProgressTitle": "Progres na treningach",
+  "@kpiTrainingProgressTitle": {
+    "description": "On the KPI tiles or overview: training progress title."
+  },
+  "kpiTrainingProgressLegend": "Zielony: lepiej niż ostatnio w co najmniej {percent}% ćwiczeń",
+  "@kpiTrainingProgressLegend": {
+    "description": "On the KPI tiles or overview: training progress legend.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiTrainingProgressLoadFailed": "Nie udało się wczytać treningów.",
+  "@kpiTrainingProgressLoadFailed": {
+    "description": "On the KPI tiles or overview: training progress load failed."
+  },
+  "kpiTrainingSkipped": "trening opuszczony",
+  "@kpiTrainingSkipped": {
+    "description": "On the KPI tiles or overview: training skipped."
+  },
+  "kpiTrainingFirst": "pierwszy trening – dobry start",
+  "@kpiTrainingFirst": {
+    "description": "On the KPI tiles or overview: training first."
+  },
+  "kpiTrainingImproved": "progres – lepiej w {better} z {total} ćwiczeń",
+  "@kpiTrainingImproved": {
+    "description": "On the KPI tiles or overview: training improved.",
+    "placeholders": {
+      "better": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiTrainingNotImproved": "bez progresu – lepiej w {better} z {total} ćwiczeń",
+  "@kpiTrainingNotImproved": {
+    "description": "On the KPI tiles or overview: training not improved.",
+    "placeholders": {
+      "better": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiTrainingProgressEntry": "{date}: {status}",
+  "@kpiTrainingProgressEntry": {
+    "description": "On the KPI tiles or overview: training progress entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiTrainingProgressEntryPlan": "{date}, {plan}: {status}",
+  "@kpiTrainingProgressEntryPlan": {
+    "description": "Tooltip and screen-reader label for a workout marker. Date and plan are already localized, and status is the comparison result.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiTrainingProgressEmpty": "Po pierwszym treningu pojawi się tu jego kamyk.",
+  "@kpiTrainingProgressEmpty": {
+    "description": "On the KPI tiles or overview: training progress empty."
+  },
+  "kpiChartSemanticLabel": "{name}: wykres",
+  "@kpiChartSemanticLabel": {
+    "description": "On the KPI tiles or overview: chart semantic label.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiChartAwaitingMeasurement": "Po pierwszym pomiarze pojawi się tu wykres.",
+  "@kpiChartAwaitingMeasurement": {
+    "description": "On the KPI tiles or overview: chart awaiting measurement."
+  },
+  "kpiNoMeasurements": "Brak pomiarów",
+  "@kpiNoMeasurements": {
+    "description": "On the KPI tiles or overview: no measurements."
+  },
+  "kpiWeightLatest": "Ostatni pomiar: {amount}, {date}",
+  "@kpiWeightLatest": {
+    "description": "On the KPI tiles or overview: weight latest.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiReferenceMeasurement": "pomiar odniesienia",
+  "@kpiReferenceMeasurement": {
+    "description": "On the KPI tiles or overview: reference measurement."
+  },
+  "kpiWeightChangeSince": "{amount} od {date}",
+  "@kpiWeightChangeSince": {
+    "description": "On the KPI tiles or overview: weight change since.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiWeightPoint": "{date}: {amount}",
+  "@kpiWeightPoint": {
+    "description": "On the KPI tiles or overview: weight point.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCircumferencesTitle": "Obwody",
+  "@kpiCircumferencesTitle": {
+    "description": "On the KPI tiles or overview: circumferences title."
+  },
+  "kpiCircumferencesLatest": "Zmiana od pomiaru odniesienia · ostatni pomiar {date}",
+  "@kpiCircumferencesLatest": {
+    "description": "On the KPI tiles or overview: circumferences latest.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCircumferencesReference": "odniesienie",
+  "@kpiCircumferencesReference": {
+    "description": "On the KPI tiles or overview: circumferences reference."
+  },
+  "kpiCircumferencesChart": "Zmiana obwodów",
+  "@kpiCircumferencesChart": {
+    "description": "On the KPI tiles or overview: circumferences chart."
+  },
+  "kpiCircumferencesReading": "{part} {amount}, {change}",
+  "@kpiCircumferencesReading": {
+    "description": "Screen-reader chart reading: part name, measurement with units, and its change or reference label.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCircumferencesWaistLimits": "granice dla pasa",
+  "@kpiCircumferencesWaistLimits": {
+    "description": "On the KPI tiles or overview: circumferences waist limits."
+  },
+  "kpiCircumferencesOtherLimits": "granice dla ramienia, klatki i uda",
+  "@kpiCircumferencesOtherLimits": {
+    "description": "On the KPI tiles or overview: circumferences other limits."
+  },
+  "kpiPhotosAddFailed": "Nie udało się dodać zdjęć.",
+  "@kpiPhotosAddFailed": {
+    "description": "On the KPI tiles or overview: photos add failed."
+  },
+  "kpiPhotosDeleteFailed": "Nie udało się usunąć zdjęcia.",
+  "@kpiPhotosDeleteFailed": {
+    "description": "On the KPI tiles or overview: photos delete failed."
+  },
+  "kpiPhotosDeleteTitle": "Usunąć zdjęcie?",
+  "@kpiPhotosDeleteTitle": {
+    "description": "On the KPI tiles or overview: photos delete title."
+  },
+  "kpiPhotosDeleteMessage": "Zdjęcia nie da się potem przywrócić.",
+  "@kpiPhotosDeleteMessage": {
+    "description": "On the KPI tiles or overview: photos delete message."
+  },
+  "commonClose": "Zamknij",
+  "@commonClose": {
+    "description": "On the KPI tiles or overview: close."
+  },
+  "kpiPhotosTab": "Zdjęcia",
+  "@kpiPhotosTab": {
+    "description": "On the KPI tiles or overview: photos tab."
+  },
+  "kpiPhotosDaily": "Codziennie",
+  "@kpiPhotosDaily": {
+    "description": "On the KPI tiles or overview: photos daily."
+  },
+  "kpiPhotosEveryDays": "{days, plural, one{Co {days} dzień} other{Co {days} dni}}",
+  "@kpiPhotosEveryDays": {
+    "description": "On the KPI tiles or overview: photos every days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosEveryWeeks": "{weeks, plural, one{Co tydzień} few{Co {weeks} tygodnie} other{Co {weeks} tygodni}}",
+  "@kpiPhotosEveryWeeks": {
+    "description": "On the KPI tiles or overview: photos every weeks.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosCount": "{photos, plural, one{{photos} zdjęcie} few{{photos} zdjęcia} other{{photos} zdjęć}} z {sessions, plural, one{{sessions} sesji} other{{sessions} sesji}}",
+  "@kpiPhotosCount": {
+    "description": "Number of progress photos across measurement sessions on the KPI photos card.",
+    "placeholders": {
+      "photos": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosFromDate": "Zdjęcie z {date}",
+  "@kpiPhotosFromDate": {
+    "description": "On the KPI tiles or overview: photos from date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosLast": "ostatnie {date}",
+  "@kpiPhotosLast": {
+    "description": "On the KPI tiles or overview: photos last.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosEmpty": "Po pierwszych zdjęciach pojawi się tu galeria.",
+  "@kpiPhotosEmpty": {
+    "description": "On the KPI tiles or overview: photos empty."
+  },
+  "kpiPhotosStart": "Start",
+  "@kpiPhotosStart": {
+    "description": "On the KPI tiles or overview: photos start."
+  },
+  "kpiPhotosNow": "Teraz",
+  "@kpiPhotosNow": {
+    "description": "On the KPI tiles or overview: photos now."
+  },
+  "kpiPhotosAllSessions": "Wszystkie sesje",
+  "@kpiPhotosAllSessions": {
+    "description": "On the KPI tiles or overview: photos all sessions."
+  },
+  "kpiPhotosHide": "Ukryj",
+  "@kpiPhotosHide": {
+    "description": "On the KPI tiles or overview: photos hide."
+  },
+  "kpiPhotosComparisonLabel": "{side}: zdjęcie {number} z {date}",
+  "@kpiPhotosComparisonLabel": {
+    "description": "On the KPI tiles or overview: photos comparison label.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosBeforePlan": "przed planem",
+  "@kpiPhotosBeforePlan": {
+    "description": "On the KPI tiles or overview: photos before plan."
+  },
+  "kpiPhotosPlanWeek": "tydzień {week}",
+  "@kpiPhotosPlanWeek": {
+    "description": "On the KPI tiles or overview: photos plan week.",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosOlder": "Starsze zdjęcia",
+  "@kpiPhotosOlder": {
+    "description": "On the KPI tiles or overview: photos older."
+  },
+  "kpiPhotosNewer": "Nowsze zdjęcia",
+  "@kpiPhotosNewer": {
+    "description": "On the KPI tiles or overview: photos newer."
+  },
+  "kpiPhotosDateLabel": "Zdjęcie {number} z {date}",
+  "@kpiPhotosDateLabel": {
+    "description": "On the KPI tiles or overview: photos date label.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosHiddenLabel": "Zdjęcia są ukryte ({note}). Przesuń w lewo, aby je pokazać.",
+  "@kpiPhotosHiddenLabel": {
+    "description": "On the KPI tiles or overview: photos hidden label.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosRelease": "Puść",
+  "@kpiPhotosRelease": {
+    "description": "On the KPI tiles or overview: photos release."
+  },
+  "kpiPhotosKeepSliding": "Dalej",
+  "@kpiPhotosKeepSliding": {
+    "description": "On the KPI tiles or overview: photos keep sliding."
+  },
+  "kpiPhotosSlideLeft": "Przesuń w lewo, aby pokazać",
+  "@kpiPhotosSlideLeft": {
+    "description": "On the KPI tiles or overview: photos slide left."
+  },
+  "kpiStrengthTitle": "Siła",
+  "@kpiStrengthTitle": {
+    "description": "On the KPI tiles or overview: strength title."
+  },
+  "kpiStrengthTable": "Tabela",
+  "@kpiStrengthTable": {
+    "description": "On the KPI tiles or overview: strength table."
+  },
+  "kpiStrengthChart": "Wykres",
+  "@kpiStrengthChart": {
+    "description": "On the KPI tiles or overview: strength chart."
+  },
+  "kpiStrengthTableNote": "Wszystkie serie, od najnowszego treningu",
+  "@kpiStrengthTableNote": {
+    "description": "On the KPI tiles or overview: strength table note."
+  },
+  "kpiStrengthChartNote": "Najwyższy ciężar na treningu i powtórzenia z nim",
+  "@kpiStrengthChartNote": {
+    "description": "On the KPI tiles or overview: strength chart note."
+  },
+  "kpiStrengthEmpty": "Po pierwszym treningu pojawią się tu wyniki.",
+  "@kpiStrengthEmpty": {
+    "description": "On the KPI tiles or overview: strength empty."
+  },
+  "kpiStrengthView": "Widok",
+  "@kpiStrengthView": {
+    "description": "On the KPI tiles or overview: strength view."
+  },
+  "kpiStrengthBothPlans": "Oba",
+  "@kpiStrengthBothPlans": {
+    "description": "On the KPI tiles or overview: strength both plans."
+  },
+  "kpiStrengthChartHint": "Dotknij ćwiczenia, aby wyróżnić jego linię i zobaczyć powtórzenia. Przesuń palcem po wykresie, aby odczytać trening.",
+  "@kpiStrengthChartHint": {
+    "description": "On the KPI tiles or overview: strength chart hint."
+  },
+  "kpiStrengthChartLabel": "Najwyższy ciężar na treningach",
+  "@kpiStrengthChartLabel": {
+    "description": "On the KPI tiles or overview: strength chart label."
+  },
+  "kpiStrengthChartReading": "{date}, {plans}: {results}",
+  "@kpiStrengthChartReading": {
+    "description": "On the KPI tiles or overview: strength chart reading.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "plans": {
+        "type": "String"
+      },
+      "results": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiStrengthHigherWeight": "ciężar wyższy niż na poprzednim treningu",
+  "@kpiStrengthHigherWeight": {
+    "description": "On the KPI tiles or overview: strength higher weight."
+  },
+  "kpiStrengthExercise": "Ćwiczenie",
+  "@kpiStrengthExercise": {
+    "description": "On the KPI tiles or overview: strength exercise."
+  },
+  "kpiStrengthMissingResult": "brak",
+  "@kpiStrengthMissingResult": {
+    "description": "On the KPI tiles or overview: strength missing result."
+  },
+  "kpiStrengthImprovedResult": "więcej niż poprzednio: {results}",
+  "@kpiStrengthImprovedResult": {
+    "description": "On the KPI tiles or overview: strength improved result.",
+    "placeholders": {
+      "results": {
+        "type": "String"
+      }
+    }
   },
   "trainingRestChannelName": "Koniec przerwy",
   "@trainingRestChannelName": {

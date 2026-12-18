@@ -92,7 +92,7 @@ class KpiSettingsLayout extends StatelessWidget {
         ],
       ),
       SettingsGroup(
-        title: l10n.settingKpiWeight,
+        title: l10n.commonWeight,
         note: l10n.settingKpiWeightNote(
           settings.weightPeriodWeeks,
           formatKg(settings.steadyWeightGrams, locale),
@@ -288,7 +288,7 @@ class KpiSettingsLayout extends StatelessWidget {
         ],
       ),
       SettingsGroup(
-        title: l10n.settingKpiProgressPhotos,
+        title: l10n.commonProgressPhotos,
         note: l10n.settingKpiProgressPhotosNote,
         children: [
           SettingsRow(

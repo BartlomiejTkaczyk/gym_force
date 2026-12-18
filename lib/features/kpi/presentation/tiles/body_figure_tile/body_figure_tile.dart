@@ -7,6 +7,7 @@ import 'package:gym_force/features/kpi/presentation/tiles/body_figure_tile/body_
 import 'package:gym_force/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
 import 'package:gym_force/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Ciało: all the body measurements on one dark card, on a figure of a
@@ -124,9 +125,9 @@ class BodyFigureTile extends ConsumerWidget {
             children: [
               Semantics(
                 header: true,
-                child: const Text(
-                  'Ciało',
-                  style: TextStyle(
+                child: Text(
+                  context.l10n.kpiBodyTitle,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.2,
@@ -137,15 +138,15 @@ class BodyFigureTile extends ConsumerWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(
-                      text: 'teraz',
-                      style: TextStyle(color: Color(0xFFFFFFFF)),
+                    TextSpan(
+                      text: context.l10n.kpiBodyNow,
+                      style: const TextStyle(color: Color(0xFFFFFFFF)),
                     ),
                     if (anyFirst)
                       TextSpan(
                         text: start == null
-                            ? ' · pierwszy pomiar'
-                            : ' · start ${formatShortDate(start, locale)}',
+                            ? ' · ${context.l10n.kpiBodyFirstMeasurement}'
+                            : ' · ${context.l10n.kpiBodyStartDate(formatShortDate(start, locale))}',
                       ),
                   ],
                 ),
@@ -184,13 +185,13 @@ class BodyFigureTile extends ConsumerWidget {
                         child: FractionalTranslation(
                           translation: const Offset(0, -0.5),
                           child: _Reading(
-                            label: bodyPartLabel(part),
+                            label: context.l10n.bodyPartLabel(part),
                             unit: 'cm',
                             values: parts[part],
                             firstName: start == null
-                                ? 'pierwszy pomiar'
-                                : 'na starcie',
-                            format: formatCm,
+                                ? context.l10n.kpiBodyFirstMeasurement
+                                : context.l10n.kpiBodyAtStart,
+                            format: context.l10n.formatCm,
                             align: spot.onLeft
                                 ? CrossAxisAlignment.start
                                 : CrossAxisAlignment.end,
@@ -210,11 +211,13 @@ class BodyFigureTile extends ConsumerWidget {
               border: Border(top: BorderSide(color: Color(0x1FFFFFFF))),
             ),
             child: _Reading(
-              label: 'Masa ciała',
+              label: context.l10n.kpiBodyWeight,
               unit: 'kg',
               values: weight,
-              firstName: start == null ? 'pierwszy pomiar' : 'na starcie',
-              format: formatKg,
+              firstName: start == null
+                  ? context.l10n.kpiBodyFirstMeasurement
+                  : context.l10n.kpiBodyAtStart,
+              format: context.l10n.formatKg,
               align: CrossAxisAlignment.center,
             ),
           ),
@@ -283,16 +286,19 @@ class _Reading extends StatelessWidget {
             if (first != null)
               Text(
                 '${format(first)} $unit',
-                semanticsLabel: '$firstName ${format(first)} $unit',
+                semanticsLabel: context.l10n.kpiBodyBaseline(
+                  firstName,
+                  '${format(first)} $unit',
+                ),
                 style: const TextStyle(
                   fontSize: 12,
                   color: BodyFigureTile._grey,
                 ),
               ),
           ] else
-            const Text(
-              'brak pomiaru',
-              style: TextStyle(fontSize: 13, color: BodyFigureTile._grey),
+            Text(
+              context.l10n.kpiBodyNoMeasurement,
+              style: const TextStyle(fontSize: 13, color: BodyFigureTile._grey),
             ),
         ],
       ),

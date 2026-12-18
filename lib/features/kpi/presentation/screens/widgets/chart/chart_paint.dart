@@ -71,6 +71,7 @@ void paintChartAxes(
   required String Function(double value) tick,
   required String unit,
   required List<DateTime> marks,
+  required String locale,
   bool Function(double value)? strong,
 }) {
   final line = Paint()..strokeWidth = 1;
@@ -98,7 +99,7 @@ void paintChartAxes(
   for (final date in marks) {
     paintChartText(
       canvas,
-      formatAxisDate(date),
+      formatAxisDate(date, locale),
       Offset(plot.x(date), plot.height - 9),
     );
   }

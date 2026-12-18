@@ -65,9 +65,7 @@ class TrainingPlanScreen extends HookConsumerWidget {
         case Err():
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(context.l10n.settingPlanGalleryLoadFailed),
-              ),
+              SnackBar(content: Text(context.l10n.commonPhotosLoadFailed)),
             );
           }
           return const [];

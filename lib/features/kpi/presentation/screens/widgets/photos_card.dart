@@ -9,8 +9,8 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/photo_pictur
 import 'package:gym_force/features/kpi/presentation/screens/widgets/photos_timeline.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/photos_veil.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/swap_in.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,13 +52,10 @@ class PhotosCard extends HookWidget {
   final ValueChanged<String> onRemove;
 
   /// "Co 2 tygodnie" for 14 days.
-  static String _everyLabel(int days) {
-    if (days == 1) return 'Codziennie';
-    if (days % 7 != 0) return 'Co $days dni';
-    final weeks = days ~/ 7;
-    return weeks == 1
-        ? 'Co tydzień'
-        : 'Co $weeks ${plural(weeks, 'tydzień', 'tygodnie', 'tygodni')}';
+  static String _everyLabel(int days, AppLocalizations l10n) {
+    if (days == 1) return l10n.kpiPhotosDaily;
+    if (days % 7 != 0) return l10n.kpiPhotosEveryDays(days);
+    return l10n.kpiPhotosEveryWeeks(days ~/ 7);
   }
 
   @override
@@ -77,18 +74,17 @@ class PhotosCard extends HookWidget {
         sessions.add([photo]);
       }
     }
-    final count =
-        '${photos.length} '
-        '${plural(photos.length, 'zdjęcie', 'zdjęcia', 'zdjęć')} '
-        'z ${sessions.length} sesji';
-    final every = _everyLabel(everyDays);
+    final count = context.l10n.kpiPhotosCount(photos.length, sessions.length);
+    final every = _everyLabel(everyDays, context.l10n);
     final compare = sessions.length > PhotosTimeline.visible;
 
     Future<void> show(ProgressPhoto photo) async {
       final remove = await showPhotoDialog(
         context,
         photoId: photo.id,
-        title: 'Zdjęcie z ${formatShortDate(photo.date, locale)}',
+        title: context.l10n.kpiPhotosFromDate(
+          formatShortDate(photo.date, locale),
+        ),
       );
       if (remove) onRemove(photo.id);
     }
@@ -100,16 +96,13 @@ class PhotosCard extends HookWidget {
         children: [
           CardHead(
             icon: Icons.photo_camera_outlined,
-            title: 'Zdjęcia sylwetki',
+            title: context.l10n.commonProgressPhotos,
             note: sessions.isEmpty
                 ? every
-                : '$every · ostatnie '
-                      '${formatShortDate(sessions.last.first.date, locale)}',
+                : '$every · ${context.l10n.kpiPhotosLast(formatShortDate(sessions.last.first.date, locale))}',
           ),
           if (sessions.isEmpty)
-            const CardEmptyNote(
-              'Po pierwszych zdjęciach pojawi się tu galeria.',
-            )
+            CardEmptyNote(context.l10n.kpiPhotosEmpty)
           else
             Padding(
               padding: const EdgeInsets.only(top: 14),
@@ -144,8 +137,16 @@ class PhotosCard extends HookWidget {
                                 spacing: 12,
                                 children: [
                                   for (final (side, title, session) in [
-                                    (0, 'Start', sessions.first),
-                                    (1, 'Teraz', sessions.last),
+                                    (
+                                      0,
+                                      context.l10n.kpiPhotosStart,
+                                      sessions.first,
+                                    ),
+                                    (
+                                      1,
+                                      context.l10n.kpiPhotosNow,
+                                      sessions.last,
+                                    ),
                                   ])
                                     Expanded(
                                       child: _ComparedSession(
@@ -159,11 +160,14 @@ class PhotosCard extends HookWidget {
                                     ),
                                 ],
                               ),
-                              const Padding(
-                                padding: EdgeInsets.only(top: 18, bottom: 8),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 18,
+                                  bottom: 8,
+                                ),
                                 child: Text(
-                                  'Wszystkie sesje',
-                                  style: TextStyle(
+                                  context.l10n.kpiPhotosAllSessions,
+                                  style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.inkMuted,
@@ -219,18 +223,18 @@ class _GalleryBar extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(999)),
               border: Border.all(color: const Color(0x1A292B26)),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 5,
               children: [
-                Icon(
+                const Icon(
                   Icons.visibility_off_outlined,
                   size: 13,
                   color: AppColors.inkMuted,
                 ),
                 Text(
-                  'Ukryj',
-                  style: TextStyle(
+                  context.l10n.kpiPhotosHide,
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: AppColors.inkMuted,
@@ -269,7 +273,7 @@ class _ComparedSession extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final day = formatShortDate(photos.first.date, locale);
-    final week = planWeekLabel(photos.first.date, planStartDate);
+    final week = planWeekLabel(photos.first.date, planStartDate, context.l10n);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,7 +308,11 @@ class _ComparedSession extends StatelessWidget {
                     child: PhotoPicture(
                       key: ValueKey(photo.id),
                       photoId: photo.id,
-                      label: '$title: zdjęcie ${index + 1} z $day',
+                      label: context.l10n.kpiPhotosComparisonLabel(
+                        title,
+                        index + 1,
+                        day,
+                      ),
                       turn: firstTurn + index,
                       onTap: () => onPhotoTap(photo),
                     ),

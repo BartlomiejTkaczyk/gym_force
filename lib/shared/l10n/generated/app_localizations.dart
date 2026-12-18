@@ -1370,7 +1370,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Nie udało się wczytać zdjęć z galerii.'**
-  String get settingPlanGalleryLoadFailed;
+  String get commonPhotosLoadFailed;
 
   /// The initial editable name of a newly added exercise in a training plan.
   ///
@@ -1556,7 +1556,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Waga'**
-  String get settingKpiWeight;
+  String get commonWeight;
 
   /// Explains weight categories using the period in weeks and the stable and slight-loss thresholds in kilograms.
   ///
@@ -1710,7 +1710,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Zdjęcia sylwetki'**
-  String get settingKpiProgressPhotos;
+  String get commonProgressPhotos;
 
   /// In KPI settings or its summary in Profile: progress photos note.
   ///
@@ -2390,6 +2390,636 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Dzisiaj'**
   String get trainingSessionToday;
+
+  /// On the KPI tiles or overview: measurements title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Następne pomiary'**
+  String get kpiMeasurementsTitle;
+
+  /// On the KPI tiles or overview: measurements choice.
+  ///
+  /// In pl, this message translates to:
+  /// **'Co mierzysz?'**
+  String get kpiMeasurementsChoice;
+
+  /// On the KPI tiles or overview: measurements waist.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obwód w pasie'**
+  String get kpiMeasurementsWaist;
+
+  /// On the KPI tiles or overview: measurements circumferences.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ramię, klatka, udo'**
+  String get kpiMeasurementsCircumferences;
+
+  /// On the KPI tiles or overview: measurements summary.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podsumowanie'**
+  String get kpiMeasurementsSummary;
+
+  /// On the KPI tiles or overview: measurements weight today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Waga – dziś'**
+  String get kpiMeasurementsWeightToday;
+
+  /// On the KPI tiles or overview: measurements waist today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obwód w pasie – dziś'**
+  String get kpiMeasurementsWaistToday;
+
+  /// On the KPI tiles or overview: measurements circumferences today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ramię, klatka, udo – dziś'**
+  String get kpiMeasurementsCircumferencesToday;
+
+  /// On the KPI tiles or overview: measurements previous.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ostatnio: {amount} ({date})'**
+  String kpiMeasurementsPrevious(String amount, String date);
+
+  /// On the KPI tiles or overview: measurements optional.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz te, które dziś mierzysz – puste pola się pomija.'**
+  String get kpiMeasurementsOptional;
+
+  /// On the KPI tiles or overview: measurements previous hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szare liczby to ostatnie pomiary.'**
+  String get kpiMeasurementsPreviousHint;
+
+  /// On the KPI tiles or overview: measurements load failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać pomiarów.'**
+  String get kpiMeasurementsLoadFailed;
+
+  /// On the KPI tiles or overview: measurements save failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zapisać pomiaru. Spróbuj ponownie.'**
+  String get kpiMeasurementsSaveFailed;
+
+  /// On the KPI tiles or overview: measurements overdue.
+  ///
+  /// In pl, this message translates to:
+  /// **'zaległe'**
+  String get kpiMeasurementsOverdue;
+
+  /// On the KPI tiles or overview: measurements today.
+  ///
+  /// In pl, this message translates to:
+  /// **'dziś'**
+  String get kpiMeasurementsToday;
+
+  /// On the KPI tiles or overview: measurements due in.
+  ///
+  /// In pl, this message translates to:
+  /// **'{days, plural, one{za {days} dzień} other{za {days} dni}}'**
+  String kpiMeasurementsDueIn(int days);
+
+  /// On the KPI tiles or overview: measurements none scheduled.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nic nie jest zaplanowane.'**
+  String get kpiMeasurementsNoneScheduled;
+
+  /// On the KPI tiles or overview: measurements add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj pomiar'**
+  String get kpiMeasurementsAdd;
+
+  /// On the KPI tiles or overview: measurement field label.
+  ///
+  /// In pl, this message translates to:
+  /// **'{name}, {unit}'**
+  String kpiMeasurementFieldLabel(String name, String unit);
+
+  /// On the KPI tiles or overview: body title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciało'**
+  String get kpiBodyTitle;
+
+  /// On the KPI tiles or overview: body now.
+  ///
+  /// In pl, this message translates to:
+  /// **'teraz'**
+  String get kpiBodyNow;
+
+  /// On the KPI tiles or overview: body first measurement.
+  ///
+  /// In pl, this message translates to:
+  /// **'pierwszy pomiar'**
+  String get kpiBodyFirstMeasurement;
+
+  /// On the KPI tiles or overview: body start date.
+  ///
+  /// In pl, this message translates to:
+  /// **'start {date}'**
+  String kpiBodyStartDate(String date);
+
+  /// On the KPI tiles or overview: body at start.
+  ///
+  /// In pl, this message translates to:
+  /// **'na starcie'**
+  String get kpiBodyAtStart;
+
+  /// On the KPI tiles or overview: body weight.
+  ///
+  /// In pl, this message translates to:
+  /// **'Masa ciała'**
+  String get kpiBodyWeight;
+
+  /// On the KPI tiles or overview: body no measurement.
+  ///
+  /// In pl, this message translates to:
+  /// **'brak pomiaru'**
+  String get kpiBodyNoMeasurement;
+
+  /// On the KPI tiles or overview: body baseline.
+  ///
+  /// In pl, this message translates to:
+  /// **'{label} {amount}'**
+  String kpiBodyBaseline(String label, String amount);
+
+  /// On the KPI tiles or overview: body waist.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pas'**
+  String get kpiBodyWaist;
+
+  /// On the KPI tiles or overview: body arm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ramię'**
+  String get kpiBodyArm;
+
+  /// On the KPI tiles or overview: body chest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Klatka'**
+  String get kpiBodyChest;
+
+  /// On the KPI tiles or overview: body thigh.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udo'**
+  String get kpiBodyThigh;
+
+  /// On the KPI tiles or overview: overview title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pełny widok KPI'**
+  String get kpiOverviewTitle;
+
+  /// On the KPI tiles or overview: overview subtitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie wskaźniki na jednej stronie'**
+  String get kpiOverviewSubtitle;
+
+  /// On the KPI tiles or overview: overview set start.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ustaw start planu w Profilu, w ustawieniach KPI'**
+  String get kpiOverviewSetStart;
+
+  /// On the KPI tiles or overview: overview starts on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plan zaczyna się {date}'**
+  String kpiOverviewStartsOn(String date);
+
+  /// On the KPI tiles or overview: overview plan complete.
+  ///
+  /// In pl, this message translates to:
+  /// **'{weeks, plural, one{{weeks} tydzień planu za Tobą} few{{weeks} tygodnie planu za Tobą} other{{weeks} tygodni planu za Tobą}}'**
+  String kpiOverviewPlanComplete(int weeks);
+
+  /// On the KPI tiles or overview: overview plan week.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tydzień {week} z {total}'**
+  String kpiOverviewPlanWeek(int week, int total);
+
+  /// On the KPI tiles or overview: overview measurement.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomiar'**
+  String get kpiOverviewMeasurement;
+
+  /// On the KPI tiles or overview: overview load failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać danych KPI.'**
+  String get kpiOverviewLoadFailed;
+
+  /// On the KPI tiles or overview: training progress title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Progres na treningach'**
+  String get kpiTrainingProgressTitle;
+
+  /// On the KPI tiles or overview: training progress legend.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zielony: lepiej niż ostatnio w co najmniej {percent}% ćwiczeń'**
+  String kpiTrainingProgressLegend(int percent);
+
+  /// On the KPI tiles or overview: training progress load failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać treningów.'**
+  String get kpiTrainingProgressLoadFailed;
+
+  /// On the KPI tiles or overview: training skipped.
+  ///
+  /// In pl, this message translates to:
+  /// **'trening opuszczony'**
+  String get kpiTrainingSkipped;
+
+  /// On the KPI tiles or overview: training first.
+  ///
+  /// In pl, this message translates to:
+  /// **'pierwszy trening – dobry start'**
+  String get kpiTrainingFirst;
+
+  /// On the KPI tiles or overview: training improved.
+  ///
+  /// In pl, this message translates to:
+  /// **'progres – lepiej w {better} z {total} ćwiczeń'**
+  String kpiTrainingImproved(int better, int total);
+
+  /// On the KPI tiles or overview: training not improved.
+  ///
+  /// In pl, this message translates to:
+  /// **'bez progresu – lepiej w {better} z {total} ćwiczeń'**
+  String kpiTrainingNotImproved(int better, int total);
+
+  /// On the KPI tiles or overview: training progress entry.
+  ///
+  /// In pl, this message translates to:
+  /// **'{date}: {status}'**
+  String kpiTrainingProgressEntry(String date, String status);
+
+  /// Tooltip and screen-reader label for a workout marker. Date and plan are already localized, and status is the comparison result.
+  ///
+  /// In pl, this message translates to:
+  /// **'{date}, {plan}: {status}'**
+  String kpiTrainingProgressEntryPlan(String date, String plan, String status);
+
+  /// On the KPI tiles or overview: training progress empty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Po pierwszym treningu pojawi się tu jego kamyk.'**
+  String get kpiTrainingProgressEmpty;
+
+  /// On the KPI tiles or overview: chart semantic label.
+  ///
+  /// In pl, this message translates to:
+  /// **'{name}: wykres'**
+  String kpiChartSemanticLabel(String name);
+
+  /// On the KPI tiles or overview: chart awaiting measurement.
+  ///
+  /// In pl, this message translates to:
+  /// **'Po pierwszym pomiarze pojawi się tu wykres.'**
+  String get kpiChartAwaitingMeasurement;
+
+  /// On the KPI tiles or overview: no measurements.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak pomiarów'**
+  String get kpiNoMeasurements;
+
+  /// On the KPI tiles or overview: weight latest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ostatni pomiar: {amount}, {date}'**
+  String kpiWeightLatest(String amount, String date);
+
+  /// On the KPI tiles or overview: reference measurement.
+  ///
+  /// In pl, this message translates to:
+  /// **'pomiar odniesienia'**
+  String get kpiReferenceMeasurement;
+
+  /// On the KPI tiles or overview: weight change since.
+  ///
+  /// In pl, this message translates to:
+  /// **'{amount} od {date}'**
+  String kpiWeightChangeSince(String amount, String date);
+
+  /// On the KPI tiles or overview: weight point.
+  ///
+  /// In pl, this message translates to:
+  /// **'{date}: {amount}'**
+  String kpiWeightPoint(String date, String amount);
+
+  /// On the KPI tiles or overview: circumferences title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obwody'**
+  String get kpiCircumferencesTitle;
+
+  /// On the KPI tiles or overview: circumferences latest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmiana od pomiaru odniesienia · ostatni pomiar {date}'**
+  String kpiCircumferencesLatest(String date);
+
+  /// On the KPI tiles or overview: circumferences reference.
+  ///
+  /// In pl, this message translates to:
+  /// **'odniesienie'**
+  String get kpiCircumferencesReference;
+
+  /// On the KPI tiles or overview: circumferences chart.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmiana obwodów'**
+  String get kpiCircumferencesChart;
+
+  /// Screen-reader chart reading: part name, measurement with units, and its change or reference label.
+  ///
+  /// In pl, this message translates to:
+  /// **'{part} {amount}, {change}'**
+  String kpiCircumferencesReading(String part, String amount, String change);
+
+  /// On the KPI tiles or overview: circumferences waist limits.
+  ///
+  /// In pl, this message translates to:
+  /// **'granice dla pasa'**
+  String get kpiCircumferencesWaistLimits;
+
+  /// On the KPI tiles or overview: circumferences other limits.
+  ///
+  /// In pl, this message translates to:
+  /// **'granice dla ramienia, klatki i uda'**
+  String get kpiCircumferencesOtherLimits;
+
+  /// On the KPI tiles or overview: photos add failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się dodać zdjęć.'**
+  String get kpiPhotosAddFailed;
+
+  /// On the KPI tiles or overview: photos delete failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się usunąć zdjęcia.'**
+  String get kpiPhotosDeleteFailed;
+
+  /// On the KPI tiles or overview: photos delete title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć zdjęcie?'**
+  String get kpiPhotosDeleteTitle;
+
+  /// On the KPI tiles or overview: photos delete message.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia nie da się potem przywrócić.'**
+  String get kpiPhotosDeleteMessage;
+
+  /// On the KPI tiles or overview: close.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zamknij'**
+  String get commonClose;
+
+  /// On the KPI tiles or overview: photos tab.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia'**
+  String get kpiPhotosTab;
+
+  /// On the KPI tiles or overview: photos daily.
+  ///
+  /// In pl, this message translates to:
+  /// **'Codziennie'**
+  String get kpiPhotosDaily;
+
+  /// On the KPI tiles or overview: photos every days.
+  ///
+  /// In pl, this message translates to:
+  /// **'{days, plural, one{Co {days} dzień} other{Co {days} dni}}'**
+  String kpiPhotosEveryDays(int days);
+
+  /// On the KPI tiles or overview: photos every weeks.
+  ///
+  /// In pl, this message translates to:
+  /// **'{weeks, plural, one{Co tydzień} few{Co {weeks} tygodnie} other{Co {weeks} tygodni}}'**
+  String kpiPhotosEveryWeeks(int weeks);
+
+  /// Number of progress photos across measurement sessions on the KPI photos card.
+  ///
+  /// In pl, this message translates to:
+  /// **'{photos, plural, one{{photos} zdjęcie} few{{photos} zdjęcia} other{{photos} zdjęć}} z {sessions, plural, one{{sessions} sesji} other{{sessions} sesji}}'**
+  String kpiPhotosCount(int photos, int sessions);
+
+  /// On the KPI tiles or overview: photos from date.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcie z {date}'**
+  String kpiPhotosFromDate(String date);
+
+  /// On the KPI tiles or overview: photos last.
+  ///
+  /// In pl, this message translates to:
+  /// **'ostatnie {date}'**
+  String kpiPhotosLast(String date);
+
+  /// On the KPI tiles or overview: photos empty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Po pierwszych zdjęciach pojawi się tu galeria.'**
+  String get kpiPhotosEmpty;
+
+  /// On the KPI tiles or overview: photos start.
+  ///
+  /// In pl, this message translates to:
+  /// **'Start'**
+  String get kpiPhotosStart;
+
+  /// On the KPI tiles or overview: photos now.
+  ///
+  /// In pl, this message translates to:
+  /// **'Teraz'**
+  String get kpiPhotosNow;
+
+  /// On the KPI tiles or overview: photos all sessions.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie sesje'**
+  String get kpiPhotosAllSessions;
+
+  /// On the KPI tiles or overview: photos hide.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ukryj'**
+  String get kpiPhotosHide;
+
+  /// On the KPI tiles or overview: photos comparison label.
+  ///
+  /// In pl, this message translates to:
+  /// **'{side}: zdjęcie {number} z {date}'**
+  String kpiPhotosComparisonLabel(String side, int number, String date);
+
+  /// On the KPI tiles or overview: photos before plan.
+  ///
+  /// In pl, this message translates to:
+  /// **'przed planem'**
+  String get kpiPhotosBeforePlan;
+
+  /// On the KPI tiles or overview: photos plan week.
+  ///
+  /// In pl, this message translates to:
+  /// **'tydzień {week}'**
+  String kpiPhotosPlanWeek(int week);
+
+  /// On the KPI tiles or overview: photos older.
+  ///
+  /// In pl, this message translates to:
+  /// **'Starsze zdjęcia'**
+  String get kpiPhotosOlder;
+
+  /// On the KPI tiles or overview: photos newer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowsze zdjęcia'**
+  String get kpiPhotosNewer;
+
+  /// On the KPI tiles or overview: photos date label.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcie {number} z {date}'**
+  String kpiPhotosDateLabel(int number, String date);
+
+  /// On the KPI tiles or overview: photos hidden label.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia są ukryte ({note}). Przesuń w lewo, aby je pokazać.'**
+  String kpiPhotosHiddenLabel(String note);
+
+  /// On the KPI tiles or overview: photos release.
+  ///
+  /// In pl, this message translates to:
+  /// **'Puść'**
+  String get kpiPhotosRelease;
+
+  /// On the KPI tiles or overview: photos keep sliding.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dalej'**
+  String get kpiPhotosKeepSliding;
+
+  /// On the KPI tiles or overview: photos slide left.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przesuń w lewo, aby pokazać'**
+  String get kpiPhotosSlideLeft;
+
+  /// On the KPI tiles or overview: strength title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Siła'**
+  String get kpiStrengthTitle;
+
+  /// On the KPI tiles or overview: strength table.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tabela'**
+  String get kpiStrengthTable;
+
+  /// On the KPI tiles or overview: strength chart.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wykres'**
+  String get kpiStrengthChart;
+
+  /// On the KPI tiles or overview: strength table note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie serie, od najnowszego treningu'**
+  String get kpiStrengthTableNote;
+
+  /// On the KPI tiles or overview: strength chart note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najwyższy ciężar na treningu i powtórzenia z nim'**
+  String get kpiStrengthChartNote;
+
+  /// On the KPI tiles or overview: strength empty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Po pierwszym treningu pojawią się tu wyniki.'**
+  String get kpiStrengthEmpty;
+
+  /// On the KPI tiles or overview: strength view.
+  ///
+  /// In pl, this message translates to:
+  /// **'Widok'**
+  String get kpiStrengthView;
+
+  /// On the KPI tiles or overview: strength both plans.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oba'**
+  String get kpiStrengthBothPlans;
+
+  /// On the KPI tiles or overview: strength chart hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dotknij ćwiczenia, aby wyróżnić jego linię i zobaczyć powtórzenia. Przesuń palcem po wykresie, aby odczytać trening.'**
+  String get kpiStrengthChartHint;
+
+  /// On the KPI tiles or overview: strength chart label.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najwyższy ciężar na treningach'**
+  String get kpiStrengthChartLabel;
+
+  /// On the KPI tiles or overview: strength chart reading.
+  ///
+  /// In pl, this message translates to:
+  /// **'{date}, {plans}: {results}'**
+  String kpiStrengthChartReading(String date, String plans, String results);
+
+  /// On the KPI tiles or overview: strength higher weight.
+  ///
+  /// In pl, this message translates to:
+  /// **'ciężar wyższy niż na poprzednim treningu'**
+  String get kpiStrengthHigherWeight;
+
+  /// On the KPI tiles or overview: strength exercise.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczenie'**
+  String get kpiStrengthExercise;
+
+  /// On the KPI tiles or overview: strength missing result.
+  ///
+  /// In pl, this message translates to:
+  /// **'brak'**
+  String get kpiStrengthMissingResult;
+
+  /// On the KPI tiles or overview: strength improved result.
+  ///
+  /// In pl, this message translates to:
+  /// **'więcej niż poprzednio: {results}'**
+  String kpiStrengthImprovedResult(String results);
 
   /// Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings.
   ///

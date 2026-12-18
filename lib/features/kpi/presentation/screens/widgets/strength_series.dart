@@ -80,9 +80,6 @@ class StrengthPlan {
 
   /// The exercises with results, in the order of the plan.
   final List<StrengthSeries> exercises;
-
-  /// E.g. "Trening A".
-  String get name => 'Trening $id';
 }
 
 /// One colour per exercise, in the order of its plan; a longer plan starts

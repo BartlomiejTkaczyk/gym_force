@@ -7,6 +7,7 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/card_head.da
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_box.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,14 +39,16 @@ class WeightCard extends StatelessWidget {
         children: [
           CardHead(
             icon: Icons.monitor_weight_outlined,
-            title: 'Waga',
+            title: context.l10n.commonWeight,
             note: latest == null
-                ? 'Brak pomiarów'
-                : 'Ostatni pomiar: ${formatKg(latest.grams)} kg, '
-                      '${formatShortDate(latest.date, locale)}',
+                ? context.l10n.kpiNoMeasurements
+                : context.l10n.kpiWeightLatest(
+                    '${context.l10n.formatKg(latest.grams)} kg',
+                    formatShortDate(latest.date, locale),
+                  ),
           ),
           if (weights.isEmpty)
-            const CardEmptyNote('Po pierwszym pomiarze pojawi się tu wykres.')
+            CardEmptyNote(context.l10n.kpiChartAwaitingMeasurement)
           else
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -131,11 +134,13 @@ class _WeightChart extends StatelessWidget {
     List<String> notesOf(WeightMeasurement entry) {
       final references = referencesOf(entry);
       return [
-        if (references.contains(entry)) 'pomiar odniesienia',
+        if (references.contains(entry)) context.l10n.kpiReferenceMeasurement,
         for (final reference in references)
           if (reference != entry)
-            '${formatSigned(entry.kg - reference.kg)} kg od '
-                '${formatShortDate(reference.date, locale)}',
+            context.l10n.kpiWeightChangeSince(
+              '${context.l10n.formatSigned(entry.kg - reference.kg)} kg',
+              formatShortDate(reference.date, locale),
+            ),
       ];
     }
 
@@ -145,7 +150,7 @@ class _WeightChart extends StatelessWidget {
 
     return ChartBox(
       height: _height,
-      label: 'Waga',
+      label: context.l10n.commonWeight,
       drawMs: chartDrawTime(_lineStartMs),
       builder: (width, active, elapsedMs) {
         final plot = ChartPlot(
@@ -180,6 +185,7 @@ class _WeightChart extends StatelessWidget {
         return ChartView(
           stops: [for (final point in points) point.dx],
           painter: _WeightPainter(
+            locale: locale,
             plot: plot,
             ticks: steps,
             marks: chartWeekMarks(weights.first.date, to),
@@ -195,8 +201,10 @@ class _WeightChart extends StatelessWidget {
           spoken: picked == null
               ? null
               : [
-                  '${formatShortDate(picked.date, locale)}: '
-                      '${formatKg(picked.grams)} kg',
+                  context.l10n.kpiWeightPoint(
+                    formatShortDate(picked.date, locale),
+                    '${context.l10n.formatKg(picked.grams)} kg',
+                  ),
                   ...notesOf(picked),
                 ].join(', '),
           tip: picked == null
@@ -204,7 +212,7 @@ class _WeightChart extends StatelessWidget {
               : ChartTip(
                   children: [
                     Text(
-                      '${formatKg(picked.grams)} kg',
+                      '${context.l10n.formatKg(picked.grams)} kg',
                       style: ChartTip.leadStyle,
                     ),
                     Text(
@@ -223,6 +231,7 @@ class _WeightChart extends StatelessWidget {
 
 class _WeightPainter extends CustomPainter {
   const _WeightPainter({
+    required this.locale,
     required this.plot,
     required this.ticks,
     required this.marks,
@@ -234,6 +243,7 @@ class _WeightPainter extends CustomPainter {
     required this.elapsedMs,
   });
 
+  final String locale;
   final ChartPlot plot;
   final List<double> ticks;
   final List<DateTime> marks;
@@ -256,7 +266,8 @@ class _WeightPainter extends CustomPainter {
       canvas,
       plot,
       steps: ticks,
-      tick: formatDecimal,
+      tick: (value) => formatKpiNumber(value, locale),
+      locale: locale,
       unit: 'kg',
       marks: marks,
     );
@@ -283,7 +294,10 @@ class _WeightPainter extends CustomPainter {
     final limit = Paint()
       ..color = chartLimitColor.withValues(alpha: chartLimitColor.a * fade)
       ..strokeWidth = 1.25;
-    for (final (steps, name) in [(upper, '+0,5 kg'), (lower, '−0,5 kg')]) {
+    for (final (steps, name) in [
+      (upper, '+${formatKpiNumber(0.5, locale)} kg'),
+      (lower, '−${formatKpiNumber(0.5, locale)} kg'),
+    ]) {
       for (final step in steps) {
         paintChartDashes(
           canvas,
@@ -351,6 +365,7 @@ class _WeightPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_WeightPainter oldDelegate) =>
+      oldDelegate.locale != locale ||
       oldDelegate.elapsedMs != elapsedMs ||
       oldDelegate.active != active ||
       !listEquals(oldDelegate.points, points) ||

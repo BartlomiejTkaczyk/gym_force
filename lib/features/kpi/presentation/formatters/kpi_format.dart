@@ -1,51 +1,52 @@
 import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
 import 'package:gym_force/features/kpi/domain/enums/measurement_kind.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:intl/intl.dart';
 
-final _decimal = NumberFormat('0.##', 'pl');
-
-/// Grams as kilograms without the unit, e.g. 71300 → "71,3".
-String formatKg(int grams) => _decimal.format(grams / 1000);
-
-/// Millimetres as centimetres without the unit, e.g. 874 → "87,4".
-String formatCm(int mm) => _decimal.format(mm / 10);
-
-/// A number of kilograms or centimetres without the unit, e.g. 71.3 →
-/// "71,3".
-String formatDecimal(num value) => _decimal.format(value);
-
-/// A change with its sign, e.g. "+0,4", "−1,2", "±0".
-String formatSigned(num value) {
-  final rounded = (value * 10).round() / 10;
-  final sign = rounded > 0
-      ? '+'
-      : rounded < 0
-      ? '−'
-      : '±';
-  return '$sign${_decimal.format(rounded.abs())}';
-}
-
-/// A day in short, e.g. "20 lis".
+/// A short date with the day and abbreviated month in local order.
 String formatShortDate(DateTime date, String locale) =>
-    DateFormat('d MMM', locale).format(date);
+    DateFormat.MMMd(locale).format(date);
 
-/// A day as on a chart's axis, e.g. "16.11".
-String formatAxisDate(DateTime date) =>
-    '${date.day}.${date.month.toString().padLeft(2, '0')}';
+/// A compact numeric date for chart axes and table headers.
+String formatAxisDate(DateTime date, String locale) =>
+    DateFormat.Md(locale).format(date);
 
-/// The name of a measurement on the list of the next ones.
-String measurementKindLabel(MeasurementKind kind) => switch (kind) {
-  MeasurementKind.weight => 'Waga',
-  MeasurementKind.waist => 'Obwód w pasie',
-  MeasurementKind.circumferences => 'Ramię, klatka, udo',
-  MeasurementKind.photos => 'Zdjęcia',
-  MeasurementKind.summary => 'Podsumowanie',
-};
+/// Format a measurement without its unit, in the chosen language.
+String formatKpiNumber(num value, String locale) =>
+    NumberFormat('0.##', locale).format(value);
 
-/// The name of a body part, e.g. "Pas".
-String bodyPartLabel(BodyPart part) => switch (part) {
-  BodyPart.waist => 'Pas',
-  BodyPart.arm => 'Ramię',
-  BodyPart.chest => 'Klatka',
-  BodyPart.thigh => 'Udo',
-};
+extension KpiFormat on AppLocalizations {
+  /// Grams as kilograms without the unit.
+  String formatKg(int grams) => formatKpiNumber(grams / 1000, localeName);
+
+  /// Millimetres as centimetres without the unit.
+  String formatCm(int mm) => formatKpiNumber(mm / 10, localeName);
+
+  /// A difference displayed alongside its sign, including ± for zero.
+  String formatSigned(num value) {
+    final rounded = (value * 10).round() / 10;
+    final sign = rounded > 0
+        ? '+'
+        : rounded < 0
+        ? '−'
+        : '±';
+    return '$sign${formatKpiNumber(rounded.abs(), localeName)}';
+  }
+
+  /// The name of a measurement in a list or dialog.
+  String measurementKindLabel(MeasurementKind kind) => switch (kind) {
+    MeasurementKind.weight => commonWeight,
+    MeasurementKind.waist => kpiMeasurementsWaist,
+    MeasurementKind.circumferences => kpiMeasurementsCircumferences,
+    MeasurementKind.photos => commonProgressPhotos,
+    MeasurementKind.summary => kpiMeasurementsSummary,
+  };
+
+  /// The name of a body part independently from the kind of measurement.
+  String bodyPartLabel(BodyPart part) => switch (part) {
+    BodyPart.waist => kpiBodyWaist,
+    BodyPart.arm => kpiBodyArm,
+    BodyPart.chest => kpiBodyChest,
+    BodyPart.thigh => kpiBodyThigh,
+  };
+}

@@ -3,8 +3,8 @@ import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
 import 'package:gym_force/features/kpi/presentation/providers/training_history_provider.dart';
 import 'package:gym_force/features/kpi/presentation/tiles/training_progress_tile/progress_pebble.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,15 +22,15 @@ class TrainingProgressTile extends ConsumerWidget {
 
     return TileCard(
       icon: Icons.show_chart,
-      title: 'Progres na treningach',
-      note:
-          'Zielony: lepiej niż ostatnio w co najmniej '
-          '${TrainingProgress.progressPercent}% ćwiczeń',
+      title: context.l10n.kpiTrainingProgressTitle,
+      note: context.l10n.kpiTrainingProgressLegend(
+        TrainingProgress.progressPercent,
+      ),
       child: switch (history) {
         AsyncData(:final value) => _Strip(trainingProgressOf(value.trainings)),
-        AsyncError() => const Text(
-          'Nie udało się wczytać treningów.',
-          style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+        AsyncError() => Text(
+          context.l10n.kpiTrainingProgressLoadFailed,
+          style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
         ),
         _ => const SizedBox(height: _Strip.height),
       },
@@ -68,22 +68,28 @@ class _Strip extends StatelessWidget {
 
   /// What a pebble says, e.g. "16 lis, Trening A: progres – lepiej w 4 z 5
   /// ćwiczeń".
-  static String _describe(TrainingProgress entry, String locale) {
-    final day = formatShortDate(entry.training.date, locale);
-    final plan = switch (_letterOf(entry)) {
-      final letter? => ', Trening $letter',
-      null => '',
+  static String _describe(TrainingProgress entry, AppLocalizations l10n) {
+    final day = formatShortDate(entry.training.date, l10n.localeName);
+    final status = switch (entry.kind) {
+      TrainingProgressKind.skipped => l10n.kpiTrainingSkipped,
+      TrainingProgressKind.first => l10n.kpiTrainingFirst,
+      TrainingProgressKind.progress => l10n.kpiTrainingImproved(
+        entry.better,
+        entry.compared,
+      ),
+      TrainingProgressKind.noProgress => l10n.kpiTrainingNotImproved(
+        entry.better,
+        entry.compared,
+      ),
     };
-    return switch (entry.kind) {
-      TrainingProgressKind.skipped => '$day: trening opuszczony',
-      TrainingProgressKind.first => '$day$plan: pierwszy trening – dobry start',
-      TrainingProgressKind.progress =>
-        '$day$plan: progres – lepiej w ${entry.better} z ${entry.compared} '
-            'ćwiczeń',
-      TrainingProgressKind.noProgress =>
-        '$day$plan: bez progresu – lepiej w ${entry.better} z '
-            '${entry.compared} ćwiczeń',
-    };
+    final letter = _letterOf(entry);
+    return letter == null
+        ? l10n.kpiTrainingProgressEntry(day, status)
+        : l10n.kpiTrainingProgressEntryPlan(
+            day,
+            l10n.commonTrainingPlanName(letter),
+            status,
+          );
   }
 
   /// The letter of the plan of a training with results; a missed one has
@@ -96,12 +102,12 @@ class _Strip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (trainings.isEmpty) {
-      return const Text(
-        'Po pierwszym treningu pojawi się tu jego kamyk.',
-        style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
+      return Text(
+        context.l10n.kpiTrainingProgressEmpty,
+        style: const TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
       );
     }
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final l10n = context.l10n;
 
     // Where the centre of each pebble goes.
     final centres = <double>[];
@@ -153,7 +159,7 @@ class _Strip extends StatelessWidget {
                             top: middle - 17,
                             child: ExcludeSemantics(
                               child: Text(
-                                _daysLabel(
+                                l10n.settingKpiDays(
                                   trainings[i - 1].training.date.daysUntil(
                                     trainings[i].training.date,
                                   ),
@@ -175,10 +181,10 @@ class _Strip extends StatelessWidget {
                             width: 48,
                             top: _top,
                             child: Semantics(
-                              label: _describe(entry, locale),
+                              label: _describe(entry, l10n),
                               excludeSemantics: true,
                               child: Tooltip(
-                                message: _describe(entry, locale),
+                                message: _describe(entry, l10n),
                                 triggerMode: TooltipTriggerMode.tap,
                                 child: Column(
                                   spacing: 6,
@@ -190,7 +196,10 @@ class _Strip extends StatelessWidget {
                                       size: _pebble,
                                     ),
                                     Text(
-                                      formatAxisDate(entry.training.date),
+                                      formatAxisDate(
+                                        entry.training.date,
+                                        l10n.localeName,
+                                      ),
                                       maxLines: 1,
                                       softWrap: false,
                                       style: const TextStyle(
@@ -218,7 +227,4 @@ class _Strip extends StatelessWidget {
       },
     );
   }
-
-  static String _daysLabel(int days) =>
-      '$days ${plural(days, 'dzień', 'dni', 'dni')}';
 }

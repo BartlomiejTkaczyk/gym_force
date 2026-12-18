@@ -1,4 +1,6 @@
 import 'package:gym_force/features/kpi/domain/enums/measurement_kind.dart';
+import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,16 +11,16 @@ Future<MeasurementKind?> showMeasurementChoiceDialog(BuildContext context) =>
     showAppDialog<MeasurementKind>(
       context,
       builder: (context) => AppDialog(
-        title: 'Co mierzysz?',
+        title: context.l10n.kpiMeasurementsChoice,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
           children: [
-            for (final (kind, icon, label) in _choices)
+            for (final (kind, icon) in _choices)
               _ChoiceRow(
                 icon: icon,
-                label: label,
+                label: context.l10n.measurementKindLabel(kind),
                 onTap: () => Navigator.of(context).pop(kind),
               ),
           ],
@@ -27,10 +29,10 @@ Future<MeasurementKind?> showMeasurementChoiceDialog(BuildContext context) =>
     );
 
 const _choices = [
-  (MeasurementKind.weight, Icons.monitor_weight_outlined, 'Waga'),
-  (MeasurementKind.waist, Icons.straighten, 'Obwód w pasie'),
-  (MeasurementKind.circumferences, Icons.straighten, 'Ramię, klatka, udo'),
-  (MeasurementKind.photos, Icons.photo_camera_outlined, 'Zdjęcia sylwetki'),
+  (MeasurementKind.weight, Icons.monitor_weight_outlined),
+  (MeasurementKind.waist, Icons.straighten),
+  (MeasurementKind.circumferences, Icons.straighten),
+  (MeasurementKind.photos, Icons.photo_camera_outlined),
 ];
 
 class _ChoiceRow extends StatelessWidget {

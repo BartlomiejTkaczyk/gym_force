@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,13 +33,13 @@ class OverviewLinkTile extends StatelessWidget {
                 color: Color(0xFF2E5148),
               ),
             ),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Pełny widok KPI',
-                    style: TextStyle(
+                    context.l10n.kpiOverviewTitle,
+                    style: const TextStyle(
                       fontSize: 15,
                       height: 1.25,
                       fontWeight: FontWeight.w600,
@@ -47,8 +48,11 @@ class OverviewLinkTile extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Wszystkie wskaźniki na jednej stronie',
-                    style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
+                    context.l10n.kpiOverviewSubtitle,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.inkMuted,
+                    ),
                   ),
                 ],
               ),

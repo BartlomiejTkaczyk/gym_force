@@ -6,6 +6,7 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/card_head.da
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/legend_chip.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_chart.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,15 +64,16 @@ class CircumferencesCard extends HookWidget {
         children: [
           CardHead(
             icon: Icons.straighten,
-            title: 'Obwody',
+            title: context.l10n.kpiCircumferencesTitle,
             note: latest == null
-                ? 'Brak pomiarów'
-                : 'Zmiana od pomiaru odniesienia · ostatni pomiar '
-                      '${formatShortDate(latest.date, locale)}',
+                ? context.l10n.kpiNoMeasurements
+                : context.l10n.kpiCircumferencesLatest(
+                    formatShortDate(latest.date, locale),
+                  ),
             sage: true,
           ),
           if (latest == null)
-            const CardEmptyNote('Po pierwszym pomiarze pojawi się tu wykres.')
+            CardEmptyNote(context.l10n.kpiChartAwaitingMeasurement)
           else ...[
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -91,8 +93,9 @@ class CircumferencesCard extends HookWidget {
                   for (final part in series)
                     LegendChip(
                       color: part.color,
-                      name: bodyPartLabel(part.part),
-                      value: '${formatCm(part.entries.last.mm)} cm',
+                      name: context.l10n.bodyPartLabel(part.part),
+                      value:
+                          '${context.l10n.formatCm(part.entries.last.mm)} cm',
                       chosen: focus == part.part,
                       dimmed: focus != null && focus != part.part,
                       onTap: () =>
@@ -143,7 +146,7 @@ class _LimitKey extends StatelessWidget {
         CustomPaint(size: const Size(18, 6), painter: _LimitKeyPainter(limits)),
         Flexible(
           child: Text(
-            limits.label,
+            limits.label(context.l10n),
             style: const TextStyle(
               fontSize: 12,
               height: 1.5,

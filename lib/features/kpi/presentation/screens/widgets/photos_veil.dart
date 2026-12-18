@@ -1,4 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
@@ -66,7 +67,7 @@ class PhotosVeil extends HookWidget {
 
         return Semantics(
           button: true,
-          label: 'Zdjęcia są ukryte ($note). Przesuń w lewo, aby je pokazać.',
+          label: context.l10n.kpiPhotosHiddenLabel(note),
           excludeSemantics: true,
           onTap: onOpened,
           child: ClipRRect(
@@ -174,7 +175,9 @@ class _Under extends StatelessWidget {
           ),
         ),
         Text(
-          past ? 'Puść' : 'Dalej',
+          past
+              ? context.l10n.kpiPhotosRelease
+              : context.l10n.kpiPhotosKeepSliding,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -193,9 +196,9 @@ class _Face extends StatelessWidget {
 
   final String note;
 
-  static const _hint = Text(
-    'Przesuń w lewo, aby pokazać',
-    style: TextStyle(
+  Widget _hint(BuildContext context) => Text(
+    context.l10n.kpiPhotosSlideLeft,
+    style: const TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w600,
       color: Color(0xE6FFFFFF),
@@ -255,14 +258,14 @@ class _Face extends StatelessWidget {
                     // Light running through the words from right to left:
                     // the way to swipe.
                     if (MediaQuery.disableAnimationsOf(context))
-                      _hint
+                      _hint(context)
                     else
                       Shimmer.fromColors(
                         baseColor: const Color(0x99FFFFFF),
                         highlightColor: const Color(0xFFFFFFFF),
                         direction: ShimmerDirection.rtl,
                         period: const Duration(milliseconds: 2600),
-                        child: _hint,
+                        child: _hint(context),
                       ),
                   ],
                 ),

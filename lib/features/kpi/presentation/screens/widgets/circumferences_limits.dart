@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
 /// The limits on the chart of the circumferences: how far a body part may
 /// be from its reference measurement, in centimetres.
@@ -10,18 +11,10 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_
 /// 0.5 cm either way is no change, so their lines lie 0.5 cm above and
 /// below the reference; they are dotted.
 enum CircumferenceLimits {
-  waist(parts: [BodyPart.waist], changes: [1, -2], label: 'granice dla pasa'),
-  limbs(
-    parts: BodyPart.limbs,
-    changes: [0.5, -0.5],
-    label: 'granice dla ramienia, klatki i uda',
-  );
+  waist(parts: [BodyPart.waist], changes: [1, -2]),
+  limbs(parts: BodyPart.limbs, changes: [0.5, -0.5]);
 
-  const CircumferenceLimits({
-    required this.parts,
-    required this.changes,
-    required this.label,
-  });
+  const CircumferenceLimits({required this.parts, required this.changes});
 
   /// The body parts these limits are for.
   final List<BodyPart> parts;
@@ -30,7 +23,10 @@ enum CircumferenceLimits {
   final List<double> changes;
 
   /// Says whose limits these are, under the chart.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    waist => l10n.kpiCircumferencesWaistLimits,
+    limbs => l10n.kpiCircumferencesOtherLimits,
+  };
 
   /// The limits to draw when [parts] are on the chart: those with one of
   /// them.

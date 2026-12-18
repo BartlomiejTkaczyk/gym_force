@@ -1,4 +1,5 @@
 import 'package:gym_force/features/kpi/presentation/providers/progress_photo_image_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_dialog.dart';
 import 'package:gym_force/shared/ui/cover_sized_memory_image.dart';
@@ -126,8 +127,8 @@ Future<bool> showPhotoDialog(
   if (remove != true || !context.mounted) return false;
   return showRemoveDialog(
     context,
-    title: 'Usunąć zdjęcie?',
-    message: 'Zdjęcia nie da się potem przywrócić.',
+    title: context.l10n.kpiPhotosDeleteTitle,
+    message: context.l10n.kpiPhotosDeleteMessage,
   );
 }
 
@@ -174,7 +175,7 @@ class _PhotoDialog extends ConsumerWidget {
               ),
               Expanded(
                 child: AppDialogButton(
-                  label: 'Zamknij',
+                  label: context.l10n.commonClose,
                   primary: true,
                   onTap: () => Navigator.of(context).pop(false),
                 ),
@@ -206,9 +207,9 @@ class _RemoveButton extends StatelessWidget {
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           border: Border.all(color: const Color(0x1A292B26)),
         ),
-        child: const Text(
-          'Usuń',
-          style: TextStyle(
+        child: Text(
+          context.l10n.commonRemove,
+          style: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w500,
             color: AppColors.dangerInk,

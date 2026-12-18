@@ -51,7 +51,7 @@ class DayTabBar extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: 'Obszary dnia',
+      label: context.l10n.homeAreasLabel,
       child: DecoratedBox(
         decoration: const BoxDecoration(
           borderRadius: _radius,
@@ -172,7 +172,7 @@ class _Tab extends ConsumerWidget {
       selected: selected,
       label: status == null
           ? name
-          : '$name: ${pebbleStatusLabel(status, frozen: frozen)}',
+          : '$name: ${pebbleStatusLabel(context.l10n, status, frozen: frozen)}',
       excludeSemantics: true,
       // Leaving out what is below takes its tap away from screen readers too.
       onTap: onTap,

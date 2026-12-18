@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "commonBack": "Back",
   "commonCancel": "Cancel",
   "commonRemove": "Delete",
@@ -9,7 +8,6 @@
   "commonSettingsLoadFailed": "The settings could not be loaded.",
   "commonStepperLess": "{label}: decrease",
   "commonStepperMore": "{label}: increase",
-
   "commonWeekdayShortMonday": "Mo",
   "commonWeekdayShortTuesday": "Tu",
   "commonWeekdayShortWednesday": "We",
@@ -17,12 +15,10 @@
   "commonWeekdayShortFriday": "Fr",
   "commonWeekdayShortSaturday": "Sa",
   "commonWeekdayShortSunday": "Su",
-
   "sleepAreaName": "Sleep",
   "foodAreaName": "Food",
   "trainingAreaName": "Training",
   "kpiAreaName": "KPI",
-
   "supplementColorViolet": "Violet",
   "supplementColorFuchsia": "Purple",
   "supplementColorRose": "Red",
@@ -37,5 +33,19 @@
   "supplementShapeCaplet": "Caplet",
   "supplementShapeGummy": "Gummy",
   "supplementShapeScoop": "Powder",
-  "supplementShapeDrop": "Drops"
+  "supplementShapeDrop": "Drops",
+  "homeGreeting": "Hello",
+  "homeProfileButton": "Your profile",
+  "homeAreasLabel": "Areas of the day",
+  "homeWeekDayGoals": "{day}: {met} of {needed, plural, one{{needed} goal} other{{needed} goals}}",
+  "homeDayEnded": "This day is over, and its result is settled.",
+  "homeBackToToday": "Back to today",
+  "homePebbleNothingNeeded": "Nothing needs doing",
+  "homePebbleNothingToDo": "Nothing to do",
+  "homePebbleNeedsAction": "Needs action",
+  "homePebbleInProgress": "In progress",
+  "homePebbleJustDone": "Just done",
+  "homePebbleDone": "Done",
+  "homePebblePostponed": "Postponed",
+  "homePebbleMissed": "Missed"
 }

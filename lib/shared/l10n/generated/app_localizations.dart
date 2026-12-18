@@ -301,6 +301,90 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Krople'**
   String get supplementShapeDrop;
+
+  /// The greeting at the top of Home, at any time of day. When the profile has a first name, the app adds a comma and the name after it.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzień dobry'**
+  String get homeGreeting;
+
+  /// For screen readers: the round button with the user's initials at the top of Home, which opens the profile.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twój profil'**
+  String get homeProfileButton;
+
+  /// For screen readers: the bar of Pebbles at the bottom of Home, one for each Area (Sleep, Food, Training, KPI).
+  ///
+  /// In pl, this message translates to:
+  /// **'Obszary dnia'**
+  String get homeAreasLabel;
+
+  /// For screen readers: a day in the week strip on Home, with how many of its goals were met, e.g. "Pt 27: 4 z 5 celów".
+  ///
+  /// In pl, this message translates to:
+  /// **'{day}: {met} z {needed, plural, one{{needed} celu} other{{needed} celów}}'**
+  String homeWeekDayGoals(String day, int met, int needed);
+
+  /// Shown in place of an Area's Tiles on a day in the past, under the date.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten dzień się skończył, jego wynik jest już ustalony.'**
+  String get homeDayEnded;
+
+  /// Button on a day in the past that goes back to today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wróć do dziś'**
+  String get homeBackToToday;
+
+  /// Status of an Area today: there is nothing to do in it.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nic nie trzeba robić'**
+  String get homePebbleNothingNeeded;
+
+  /// Status of an Area on a day that is over: there was nothing to do in it.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nic do zrobienia'**
+  String get homePebbleNothingToDo;
+
+  /// Status of an Area: something is still to be done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wymaga akcji'**
+  String get homePebbleNeedsAction;
+
+  /// Status of an Area: it is being done, e.g. a training under way.
+  ///
+  /// In pl, this message translates to:
+  /// **'W trakcie'**
+  String get homePebbleInProgress;
+
+  /// Status of an Area today: everything is done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Właśnie zrobione'**
+  String get homePebbleJustDone;
+
+  /// Status of an Area on a day that is over: everything was done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zrobione'**
+  String get homePebbleDone;
+
+  /// Status of an Area: moved to later, e.g. a training moved to another day.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odłożone'**
+  String get homePebblePostponed;
+
+  /// Status of an Area: it was not done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Niewykonane'**
+  String get homePebbleMissed;
 }
 
 class _AppLocalizationsDelegate

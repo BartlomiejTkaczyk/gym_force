@@ -114,4 +114,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplementShapeDrop => 'Drops';
+
+  @override
+  String get homeGreeting => 'Hello';
+
+  @override
+  String get homeProfileButton => 'Your profile';
+
+  @override
+  String get homeAreasLabel => 'Areas of the day';
+
+  @override
+  String homeWeekDayGoals(String day, int met, int needed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      needed,
+      locale: localeName,
+      other: '$needed goals',
+      one: '$needed goal',
+    );
+    return '$day: $met of $_temp0';
+  }
+
+  @override
+  String get homeDayEnded => 'This day is over, and its result is settled.';
+
+  @override
+  String get homeBackToToday => 'Back to today';
+
+  @override
+  String get homePebbleNothingNeeded => 'Nothing needs doing';
+
+  @override
+  String get homePebbleNothingToDo => 'Nothing to do';
+
+  @override
+  String get homePebbleNeedsAction => 'Needs action';
+
+  @override
+  String get homePebbleInProgress => 'In progress';
+
+  @override
+  String get homePebbleJustDone => 'Just done';
+
+  @override
+  String get homePebbleDone => 'Done';
+
+  @override
+  String get homePebblePostponed => 'Postponed';
+
+  @override
+  String get homePebbleMissed => 'Missed';
 }

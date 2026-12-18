@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:gym_force/features/home/presentation/screens/widgets/day_goals.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:material_ui/material_ui.dart';
-
-const _dayLabels = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];
 
 const _radius = BorderRadius.all(Radius.circular(28));
 
@@ -31,6 +31,7 @@ class WeekStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final monday = DateUtils.addDaysToDate(today, 1 - today.weekday);
+    final weekdays = WeekdayNames.of(context);
 
     return DecoratedBox(
       decoration: const BoxDecoration(
@@ -54,10 +55,10 @@ class WeekStrip extends StatelessWidget {
             child: Row(
               spacing: 4,
               children: [
-                for (var i = 0; i < _dayLabels.length; i++)
+                for (var i = 0; i < DateTime.daysPerWeek; i++)
                   Expanded(
                     child: _Day(
-                      label: _dayLabels[i],
+                      label: weekdays.short(DateTime.monday + i),
                       date: DateUtils.addDaysToDate(monday, i),
                       today: today,
                       selectedDate: selectedDate,
@@ -168,7 +169,7 @@ class _Day extends StatelessWidget {
       button: true,
       enabled: !isFuture,
       selected: isSelected,
-      label: _spokenName(label, date, goals),
+      label: _spokenName(context.l10n, label, date, goals),
       excludeSemantics: true,
       // Leaving out what is below takes its tap away from screen readers too.
       onTap: onTap,
@@ -250,7 +251,12 @@ class _Day extends StatelessWidget {
 }
 
 /// E.g. "Pt 27: 4 z 5 celów", or just "Sb 28" for a day without goals.
-String _spokenName(String label, DateTime date, DayGoals? goals) {
+String _spokenName(
+  AppLocalizations l10n,
+  String label,
+  DateTime date,
+  DayGoals? goals,
+) {
   final day = '$label ${date.day}';
   if (goals == null) return day;
 
@@ -258,7 +264,7 @@ String _spokenName(String label, DateTime date, DayGoals? goals) {
   final needed = goals.values
       .where((state) => state != DayGoalState.rest)
       .length;
-  return '$day: $met z $needed ${needed == 1 ? 'celu' : 'celów'}';
+  return l10n.homeWeekDayGoals(day, met, needed);
 }
 
 /// The icon of one goal, at its place on the ring around the date.

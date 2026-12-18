@@ -1,6 +1,5 @@
 {
   "@@locale": "pl",
-
   "commonBack": "Wróć",
   "@commonBack": {
     "description": "The back button in the header of a screen."
@@ -45,7 +44,6 @@
       }
     }
   },
-
   "commonWeekdayShortMonday": "Pn",
   "@commonWeekdayShortMonday": {
     "description": "Monday in two letters, under a day's column or on a day to pick."
@@ -74,7 +72,6 @@
   "@commonWeekdayShortSunday": {
     "description": "Sunday in two letters."
   },
-
   "sleepAreaName": "Sen",
   "@sleepAreaName": {
     "description": "The name of the Sleep Area, under its Pebble on Home and above its Tiles."
@@ -91,7 +88,6 @@
   "@kpiAreaName": {
     "description": "The name of the Area with the body measurements and progress (key performance indicators)."
   },
-
   "supplementColorViolet": "Fioletowy",
   "@supplementColorViolet": {
     "description": "A colour a supplement can be drawn in, to choose when setting how it looks."
@@ -151,5 +147,75 @@
   "supplementShapeDrop": "Krople",
   "@supplementShapeDrop": {
     "description": "A supplement form: drops."
+  },
+  "homeGreeting": "Dzień dobry",
+  "@homeGreeting": {
+    "description": "The greeting at the top of Home, at any time of day. When the profile has a first name, the app adds a comma and the name after it."
+  },
+  "homeProfileButton": "Twój profil",
+  "@homeProfileButton": {
+    "description": "For screen readers: the round button with the user's initials at the top of Home, which opens the profile."
+  },
+  "homeAreasLabel": "Obszary dnia",
+  "@homeAreasLabel": {
+    "description": "For screen readers: the bar of Pebbles at the bottom of Home, one for each Area (Sleep, Food, Training, KPI)."
+  },
+  "homeWeekDayGoals": "{day}: {met} z {needed, plural, one{{needed} celu} other{{needed} celów}}",
+  "@homeWeekDayGoals": {
+    "description": "For screen readers: a day in the week strip on Home, with how many of its goals were met, e.g. \"Pt 27: 4 z 5 celów\".",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Pt 27"
+      },
+      "met": {
+        "type": "int",
+        "example": "4"
+      },
+      "needed": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "homeDayEnded": "Ten dzień się skończył, jego wynik jest już ustalony.",
+  "@homeDayEnded": {
+    "description": "Shown in place of an Area's Tiles on a day in the past, under the date."
+  },
+  "homeBackToToday": "Wróć do dziś",
+  "@homeBackToToday": {
+    "description": "Button on a day in the past that goes back to today."
+  },
+  "homePebbleNothingNeeded": "Nic nie trzeba robić",
+  "@homePebbleNothingNeeded": {
+    "description": "Status of an Area today: there is nothing to do in it."
+  },
+  "homePebbleNothingToDo": "Nic do zrobienia",
+  "@homePebbleNothingToDo": {
+    "description": "Status of an Area on a day that is over: there was nothing to do in it."
+  },
+  "homePebbleNeedsAction": "Wymaga akcji",
+  "@homePebbleNeedsAction": {
+    "description": "Status of an Area: something is still to be done."
+  },
+  "homePebbleInProgress": "W trakcie",
+  "@homePebbleInProgress": {
+    "description": "Status of an Area: it is being done, e.g. a training under way."
+  },
+  "homePebbleJustDone": "Właśnie zrobione",
+  "@homePebbleJustDone": {
+    "description": "Status of an Area today: everything is done."
+  },
+  "homePebbleDone": "Zrobione",
+  "@homePebbleDone": {
+    "description": "Status of an Area on a day that is over: everything was done."
+  },
+  "homePebblePostponed": "Odłożone",
+  "@homePebblePostponed": {
+    "description": "Status of an Area: moved to later, e.g. a training moved to another day."
+  },
+  "homePebbleMissed": "Niewykonane",
+  "@homePebbleMissed": {
+    "description": "Status of an Area: it was not done."
   }
 }

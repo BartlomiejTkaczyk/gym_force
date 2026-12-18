@@ -1,4 +1,5 @@
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/wheel/wheel_catch.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A wheel like the iOS Timer's: the values scroll past the band in the
@@ -48,53 +49,56 @@ class Wheel extends StatelessWidget {
     child: Row(
       children: [
         Expanded(
-          child: SizedBox(
-            height: rowHeight * 5,
-            child: ShaderMask(
-              // Fades the values out towards the top and bottom.
-              shaderCallback: (bounds) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x00000000),
-                  Color(0xFF000000),
-                  Color(0xFF000000),
-                  Color(0x00000000),
-                ],
-                stops: [0, 0.3, 0.7, 1],
-              ).createShader(bounds),
-              child: ListWheelScrollView.useDelegate(
-                controller: controller,
-                itemExtent: rowHeight,
-                diameterRatio: 1.6,
-                perspective: 0.004,
-                physics: const FixedExtentScrollPhysics(),
-                onSelectedItemChanged: onChanged,
-                childDelegate: ListWheelChildBuilderDelegate(
-                  childCount: values.length,
-                  builder: (context, index) {
-                    final value = Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        values[index],
-                        style: const TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w600,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                          color: AppColors.ink,
+          child: WheelCatch(
+            controller: controller,
+            child: SizedBox(
+              height: rowHeight * 5,
+              child: ShaderMask(
+                // Fades the values out towards the top and bottom.
+                shaderCallback: (bounds) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x00000000),
+                    Color(0xFF000000),
+                    Color(0xFF000000),
+                    Color(0x00000000),
+                  ],
+                  stops: [0, 0.3, 0.7, 1],
+                ).createShader(bounds),
+                child: ListWheelScrollView.useDelegate(
+                  controller: controller,
+                  itemExtent: rowHeight,
+                  diameterRatio: 1.6,
+                  perspective: 0.004,
+                  physics: const FixedExtentScrollPhysics(),
+                  onSelectedItemChanged: onChanged,
+                  childDelegate: ListWheelChildBuilderDelegate(
+                    childCount: values.length,
+                    builder: (context, index) {
+                      final value = Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          values[index],
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                            color: AppColors.ink,
+                          ),
                         ),
-                      ),
-                    );
-                    if (!pickOnTap) return value;
-                    return GestureDetector(
-                      onTap: () => controller.animateToItem(
-                        index,
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutCubic,
-                      ),
-                      child: value,
-                    );
-                  },
+                      );
+                      if (!pickOnTap) return value;
+                      return GestureDetector(
+                        onTap: () => controller.animateToItem(
+                          index,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutCubic,
+                        ),
+                        child: value,
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

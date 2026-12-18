@@ -310,7 +310,9 @@ const _sampleCircumferencesCm = {
 
 /// Six trainings done in the two weeks before this one, A and B in turn,
 /// with every set of [exercises] saved; unless any training was logged
-/// before this week, or any has a plan chosen.
+/// before this week, or any has a plan chosen. Unless the user set a week,
+/// their days, Monday, Wednesday and Friday, become the days of the first
+/// of the two weeks, which the weeks after it follow.
 Future<void> _writeSampleTrainings(
   AppDatabase database,
   List<_SampleExercise> exercises,
@@ -330,8 +332,30 @@ Future<void> _writeSampleTrainings(
             ..limit(1))
           .get();
   if (stored.isNotEmpty) return;
+  final weeks = await (database.select(
+    database.weeklyTrainingSchedules,
+  )..limit(1)).get();
+  final firstWeek = DateTime(monday.year, monday.month, monday.day - 14);
 
   await database.batch((batch) {
+    if (weeks.isEmpty) {
+      batch
+        ..insert(
+          database.weeklyTrainingSchedules,
+          WeeklyTrainingSchedulesCompanion.insert(
+            weekStartDate: firstWeek,
+            trainingCount: _sampleTrainingCount,
+          ),
+        )
+        ..insertAll(database.scheduledTrainingDays, [
+          for (final weekday in _sampleTrainingDays)
+            ScheduledTrainingDaysCompanion.insert(
+              weekStartDate: firstWeek,
+              weekday: weekday,
+              startMinuteOfDay: 18 * 60,
+            ),
+        ]);
+    }
     for (final (daysBefore, letter, age) in _sampleTrainings) {
       final day = DateTime(monday.year, monday.month, monday.day - daysBefore);
       final startedAt = day.add(const Duration(hours: 18));
@@ -382,6 +406,16 @@ Future<void> _writeSampleTrainings(
     }
   });
 }
+
+/// The trainings of a sample week, one of them without a day.
+const _sampleTrainingCount = 4;
+
+/// The days of the sample trainings, at 18:00.
+const _sampleTrainingDays = [
+  DateTime.monday,
+  DateTime.wednesday,
+  DateTime.friday,
+];
 
 /// Each training: days before this Monday, its plan, and how many trainings
 /// of that plan came after it, which makes it a little lighter.

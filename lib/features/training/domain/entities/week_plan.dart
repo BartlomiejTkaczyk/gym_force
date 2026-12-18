@@ -100,17 +100,14 @@ abstract class WeekPlan with _$WeekPlan {
   const WeekPlan._();
 
   /// The plan of the week starting on [start] before any week is set: four
-  /// trainings, three of them on Monday, Wednesday and Friday at 18:00.
+  /// trainings, none of them on a day yet.
   factory WeekPlan.initial(DateTime start) => WeekPlan(
     start: start,
-    trainings: [
-      for (final weekday in const [
-        DateTime.monday,
-        DateTime.wednesday,
-        DateTime.friday,
-      ])
-        WeekTraining(weekday: weekday, startMinuteOfDay: defaultStart),
-      const WeekTraining(),
+    trainings: const [
+      WeekTraining(),
+      WeekTraining(),
+      WeekTraining(),
+      WeekTraining(),
     ],
   );
 

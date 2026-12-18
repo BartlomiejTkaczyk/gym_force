@@ -51,6 +51,14 @@ WeekPlan _week(List<WeekTraining> trainings, {List<WeekTraining>? extras}) =>
 final _now = DateTime(2026, 12, 17, 19, 5);
 
 void main() {
+  test('the first week has four trainings, none on a day', () {
+    final plan = WeekPlan.initial(_monday);
+
+    expect(plan.trainings, List.filled(4, const WeekTraining()));
+    expect(plan.withoutDayCount, 4);
+    expect(plan.extras, isEmpty);
+  });
+
   group('plannedToMoveOn', () {
     test('takes the nearest overdue training first', () {
       final plan = _week([_on(_mon), _on(_wed), _on(_sat)]);

@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:gym_force/features/training/domain/entities/week_plan.dart';
 import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/week_rack.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
@@ -15,7 +18,6 @@ void main() => runApp(const _ExtraBellPreviewApp());
 /// The stage of [WeekRack]: the mat, the rack and the names of the days.
 const _rackTop = 70.0;
 const _stageHeight = _rackTop + 64 + 15 + 20;
-const _shelfMiddle = _rackTop + 59 + 6.5;
 
 /// The weekday of the extra training in every sample.
 const _extraDay = DateTime.thursday;
@@ -62,34 +64,34 @@ enum _Variant {
     'Napis pod nazwą dnia',
     'Odważnik bez zmian. Pod „Cz” mały napis „ekstra”; '
         'kafelek rośnie o linijkę tylko w tygodniu z treningiem ekstra.',
-    glow: 0,
+    outline: 0,
   ),
-  softGlow(
+  thinOutline(
     'A1',
-    'Napis i delikatna poświata',
-    'Jak A, a za odważnikiem delikatna pomarańczowa poświata.',
-    glow: 0.75,
+    'Napis i cienkie niebieskie obramowanie',
+    'Jak A, a wokół odważnika cienkie niebieskie obramowanie.',
+    outline: 1.5,
   ),
-  strongGlow(
+  thickOutline(
     'A2',
-    'Napis i wyraźna poświata',
-    'Jak A, a za odważnikiem wyraźniejsza pomarańczowa poświata.',
-    glow: 1,
+    'Napis i grubsze niebieskie obramowanie',
+    'Jak A, a wokół odważnika grubsze niebieskie obramowanie.',
+    outline: 2.5,
   );
 
   const _Variant(
     this.letter,
     this.name,
     this.description, {
-    required this.glow,
+    required this.outline,
   });
 
   final String letter;
   final String name;
   final String description;
 
-  /// How strong the glow behind the bell is, from 0, none, to 1.
-  final double glow;
+  /// How wide the outline around the bell is; 0 for none.
+  final double outline;
 }
 
 class _ExtraBellPreviewApp extends StatelessWidget {
@@ -202,24 +204,11 @@ class _MarkedRack extends StatelessWidget {
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  if (variant.glow > 0)
+                  if (variant.outline > 0)
                     Positioned(
-                      left: middle - _Glow.size / 2,
-                      top: _rackTop + _Glow.ballMiddle - _Glow.size / 2,
-                      width: _Glow.size,
-                      // It ends at the middle of the shelf the bell stands
-                      // on, not under it.
-                      height:
-                          _shelfMiddle -
-                          (_rackTop + _Glow.ballMiddle - _Glow.size / 2),
-                      child: ClipRect(
-                        child: OverflowBox(
-                          alignment: Alignment.topCenter,
-                          minHeight: _Glow.size,
-                          maxHeight: _Glow.size,
-                          child: _Glow(strength: variant.glow),
-                        ),
-                      ),
+                      left: middle - Kettlebell.size.width / 2,
+                      top: _rackTop,
+                      child: _Outline(width: variant.outline),
                     ),
                   // Only the stage: the rack's own line is left out, as a
                   // mark under the names needs the room above it.
@@ -282,32 +271,36 @@ class _MarkedRack extends StatelessWidget {
   );
 }
 
-/// A soft apricot glow behind the ball of a bell, at [strength] from 0 to 1.
-class _Glow extends StatelessWidget {
-  const _Glow({required this.strength});
+/// A blue outline [width] wide around a bell of [Kettlebell.size]: the
+/// bell's shape in blue, drawn around its place, for the bell to stand on.
+class _Outline extends StatelessWidget {
+  const _Outline({required this.width});
 
-  static const size = 96.0;
+  static const color = Color(0xFF3F7CC4);
 
-  /// The middle of the ball, from the top of a bell's box.
-  static const ballMiddle = 40.0;
-
-  final double strength;
+  final double width;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            AppColors.brand400.withValues(alpha: strength),
-            AppColors.brand400.withValues(alpha: strength * 0.7),
-            AppColors.brand400.withValues(alpha: 0),
-          ],
-          stops: const [0, 0.55, 1],
-        ),
+  Widget build(BuildContext context) {
+    const directions = 24;
+    return SizedBox.fromSize(
+      size: Kettlebell.size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (var step = 0; step < directions; step++)
+            Transform.translate(
+              offset: Offset.fromDirection(
+                step * 2 * math.pi / directions,
+                width,
+              ),
+              child: const ColorFiltered(
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+                child: Kettlebell(colors: BellColors.plan),
+              ),
+            ),
+        ],
       ),
-    ),
-  );
+    );
+  }
 }

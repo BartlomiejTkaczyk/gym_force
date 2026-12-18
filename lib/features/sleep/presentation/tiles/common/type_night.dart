@@ -5,6 +5,7 @@ import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_pr
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry_dialog.dart';
 import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,9 +49,11 @@ Future<void> typeNight(
       now: now,
     ),
     done: wokeAt == null
-        ? 'Zapisano zaśnięcie o ${formatClock(asleepAt)}'
-        : 'Zapisano noc ${nightName(day, WeekdayNames.of(context))}: '
-              '${formatDuration(wokeAt.difference(asleepAt).inMinutes)}',
+        ? context.l10n.sleepNightSavedAsleep(formatClock(asleepAt))
+        : context.l10n.sleepNightSaved(
+            nightName(day, WeekdayNames.of(context)),
+            formatDuration(wokeAt.difference(asleepAt).inMinutes),
+          ),
   );
 }
 
@@ -63,7 +66,7 @@ Future<void> storeNightChange(
 }) async {
   final result = await change;
   if (!context.mounted) return;
-  final text = result is Err ? 'Nie udało się zapisać zmiany.' : done;
+  final text = result is Err ? context.l10n.commonChangeSaveFailed : done;
   if (text == null) return;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()

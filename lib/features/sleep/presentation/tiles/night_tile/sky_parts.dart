@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
 /// Colours of the night card.
 abstract final class SkyColors {
@@ -176,7 +177,7 @@ class DurationFigure extends StatelessWidget {
           ];
 
     return Semantics(
-      label: minutes == null ? 'brak wpisu' : formatDuration(minutes),
+      label: minutes == null ? context.l10n.sleepNoEntry : formatDuration(minutes),
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,

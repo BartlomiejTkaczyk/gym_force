@@ -9,6 +9,7 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_span.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
 
@@ -18,7 +19,7 @@ import 'package:intl/intl.dart';
 /// At the top the night it is about. Under it how long the night is, and a
 /// bar from falling asleep to waking up, each a dot with its time; a tap on
 /// a time opens the dialog to type the night in. Once the night has ended,
-/// "Jak się spało?". At the bottom the switch, "Idę spać" and "Wstaję",
+/// "How did you sleep?". At the bottom the switch, "Going to sleep" and "Getting up",
 /// with the sun and the moon over it.
 class NightCard extends StatelessWidget {
   const NightCard({
@@ -40,10 +41,10 @@ class NightCard extends StatelessWidget {
   /// The time the card shows.
   final DateTime now;
 
-  /// "Idę spać": the night starts, or is taken back when it goes on.
+  /// "Going to sleep": the night starts, or is taken back when it goes on.
   final VoidCallback onSleep;
 
-  /// "Wstaję": the night ends, or goes on again when it has ended.
+  /// "Getting up": the night ends, or goes on again when it has ended.
   final VoidCallback onWake;
 
   /// "−10" and "+10".
@@ -91,7 +92,7 @@ class NightCard extends StatelessWidget {
                         onEdit: onEdit,
                       ),
                       _Read(
-                        caption: _caption(),
+                        caption: _caption(context.l10n),
                         rating: view.phase == NightPhase.ended
                             ? NightRating(value: view.night!.rating, ink: ink, onChanged: onRate)
                             : null,
@@ -122,18 +123,21 @@ class NightCard extends StatelessWidget {
   }
 
   /// What the figure means, or what to do; null once the night has ended.
-  String? _caption() {
+  String? _caption(AppLocalizations l10n) {
     final goal = targets.goalMinutes;
     return switch (view.phase) {
-      NightPhase.falling => 'Czas snu zacznie się liczyć o ${formatClock(view.asleepAt!)}.',
+      NightPhase.falling => l10n.sleepNightTileFallingCaption(formatClock(view.asleepAt!)),
       NightPhase.sleeping =>
-        view.minutes >= goal ? 'Cel ${formatDuration(goal)} osiągnięty.' : 'Tyle już śpisz.',
+        view.minutes >= goal
+            ? l10n.sleepNightTileGoalReached(formatDuration(goal))
+            : l10n.sleepNightTileSleepingCaption,
       NightPhase.ended => null,
       // In the evening, and in the small hours, the night is still to come.
       NightPhase.empty when view.day.day != now.day || now.hour < 4 =>
-        'Idąc spać teraz, wyśpisz się do '
-            '${formatClock(now.add(targets.latency + targets.goal))}.',
-      NightPhase.empty => 'Ta noc nie ma jeszcze wpisu. Dotknij godziny, żeby ją wpisać.',
+        l10n.sleepNightTileBedNowCaption(
+          formatClock(now.add(targets.latency + targets.goal)),
+        ),
+      NightPhase.empty => l10n.sleepNightTileEmptyCaption,
     };
   }
 }
@@ -148,7 +152,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
@@ -158,7 +162,7 @@ class _Header extends StatelessWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  'Noc ${nightName(day, WeekdayNames.of(context))}',
+                  l10n.sleepNightTitle(nightName(day, WeekdayNames.of(context))),
                   style: TextStyle(
                     fontSize: 15,
                     height: 1.3,
@@ -170,14 +174,14 @@ class _Header extends StatelessWidget {
                 ),
               ),
               Text(
-                'pobudka ${DateFormat('d MMMM', locale).format(day)}',
+                l10n.sleepNightWakeDate(DateFormat.MMMMd(l10n.localeName).format(day)),
                 style: TextStyle(fontSize: 11, height: 1.3, color: ink.soft, shadows: ink.textHalo),
               ),
             ],
           ),
         ),
         Text(
-          'cel: ${formatDuration(goalMinutes)} snu',
+          l10n.sleepNightTileGoal(formatDuration(goalMinutes)),
           style: TextStyle(fontSize: 12, color: ink.soft, shadows: ink.textHalo),
         ),
       ],

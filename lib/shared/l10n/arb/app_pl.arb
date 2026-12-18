@@ -8,6 +8,10 @@
   "@commonCancel": {
     "description": "Closes a dialog without doing anything."
   },
+  "commonSave": "Zapisz",
+  "@commonSave": {
+    "description": "Confirms, in a dialog or a form, what the user typed in."
+  },
   "commonRemove": "Usuń",
   "@commonRemove": {
     "description": "Confirms, in a dialog, removing something for good."
@@ -23,6 +27,10 @@
   "commonSettingsLoadFailed": "Nie udało się wczytać ustawień.",
   "@commonSettingsLoadFailed": {
     "description": "Shown on a settings screen when its settings could not be read."
+  },
+  "commonChangeSaveFailed": "Nie udało się zapisać zmiany.",
+  "@commonChangeSaveFailed": {
+    "description": "Shown at the bottom of the screen when a change the user made could not be stored."
   },
   "commonStepperLess": "{label}: mniej",
   "@commonStepperLess": {
@@ -217,6 +225,338 @@
   "homePebbleMissed": "Niewykonane",
   "@homePebbleMissed": {
     "description": "Status of an Area: it was not done."
+  },
+  "sleepNightsLoadFailed": "Nie udało się wczytać nocy.",
+  "@sleepNightsLoadFailed": {
+    "description": "Shown in place of a Sleep Tile when the nights or the sleep settings could not be read."
+  },
+  "sleepNightTitle": "Noc {days}",
+  "@sleepNightTitle": {
+    "description": "The name of a night, by the short names of the day it starts on and the day it ends on: the title of the night card, of the dialog to type a night in, and a night's name for screen readers.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "niedz. → pon."
+      }
+    }
+  },
+  "sleepNightWakeDate": "pobudka {date}",
+  "@sleepNightWakeDate": {
+    "description": "Under the name of a night on the night card: the date the user wakes up on. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "15 grudnia"
+      }
+    }
+  },
+  "sleepNightEntryCurrentWakeDate": "pobudka {date}, bieżąca noc",
+  "@sleepNightEntryCurrentWakeDate": {
+    "description": "Under the name of the night in the dialog to type a night in, when it is the night going on or the one to come.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "15 grudnia"
+      }
+    }
+  },
+  "sleepNightEntryAsleepLabel": "Zaśnięcie",
+  "@sleepNightEntryAsleepLabel": {
+    "description": "In the dialog to type a night in: the name of the time of falling asleep, over the time and as the title of the clock to pick it on."
+  },
+  "sleepNightEntryWokeLabel": "Pobudka",
+  "@sleepNightEntryWokeLabel": {
+    "description": "In the dialog to type a night in: the name of the time of waking up, over the time and as the title of the clock to pick it on."
+  },
+  "sleepNightEntryPlannedHint": "planowana {time}",
+  "@sleepNightEntryPlannedHint": {
+    "description": "In the dialog to type a night in, under the empty time of waking up: the time the sleep goal would be met at.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:45"
+      }
+    }
+  },
+  "sleepNightEntryNoWake": "Bez pobudki noc trwa dalej. Zakończysz ją przyciskiem „{button}”.",
+  "@sleepNightEntryNoWake": {
+    "description": "In the dialog to type a night in, when the night going on is left without the time of waking up. The parameter is the name of the button that ends the night.",
+    "placeholders": {
+      "button": {
+        "type": "String",
+        "example": "Wstaję"
+      }
+    }
+  },
+  "sleepNightEntryTotal": "Razem {duration}, {percent}% celu.",
+  "@sleepNightEntryTotal": {
+    "description": "In the dialog to type a night in: how long the night comes to, shown in bold, and what part of the sleep goal that is.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "7 h 20 min"
+      },
+      "percent": {
+        "type": "int",
+        "example": "92"
+      }
+    }
+  },
+  "sleepNightEntryWakeMissing": "Podaj godzinę pobudki.",
+  "@sleepNightEntryWakeMissing": {
+    "description": "In the dialog to type a night in: a night that is over cannot be saved without the time of waking up."
+  },
+  "sleepNightEntryWakeNotAfterAsleep": "Pobudka musi być po zaśnięciu.",
+  "@sleepNightEntryWakeNotAfterAsleep": {
+    "description": "In the dialog to type a night in: the time of waking up is the time of falling asleep or a little before it."
+  },
+  "sleepNightEntryTooLong": "Wychodzi ponad {duration} snu. Sprawdź obie godziny.",
+  "@sleepNightEntryTooLong": {
+    "description": "In the dialog to type a night in: the two times make a night longer than the longest one that can be typed in.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "16 h"
+      }
+    }
+  },
+  "sleepNightEntryWakeAhead": "Pobudka nie może być później niż teraz.",
+  "@sleepNightEntryWakeAhead": {
+    "description": "In the dialog to type a night in: the time of waking up is still ahead."
+  },
+  "sleepNightSavedAsleep": "Zapisano zaśnięcie o {time}",
+  "@sleepNightSavedAsleep": {
+    "description": "Shown at the bottom of the screen after a night typed in by hand was saved with the time of falling asleep only.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:45"
+      }
+    }
+  },
+  "sleepNightSaved": "Zapisano noc {days}: {duration}",
+  "@sleepNightSaved": {
+    "description": "Shown at the bottom of the screen after a whole night typed in by hand was saved: the short names of its two days and how long it was.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "niedz. → pon."
+      },
+      "duration": {
+        "type": "String",
+        "example": "7 h 20 min"
+      }
+    }
+  },
+  "sleepNoTime": "brak",
+  "@sleepNoTime": {
+    "description": "For screen readers: said in place of a time of a night that is not known yet."
+  },
+  "sleepNoEntry": "brak wpisu",
+  "@sleepNoEntry": {
+    "description": "For screen readers: said in place of how long a night was, when the night has no entry."
+  },
+  "sleepTypeInHint": "Wpisz ręcznie.",
+  "@sleepTypeInHint": {
+    "description": "For screen readers: after a time of a night or a night in the chart, says that a tap opens the dialog to type it in."
+  },
+  "sleepNightTileGoal": "cel: {duration} snu",
+  "@sleepNightTileGoal": {
+    "description": "At the top right of the night card: the sleep goal. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "8 h"
+      }
+    }
+  },
+  "sleepNightTileFallingCaption": "Czas snu zacznie się liczyć o {time}.",
+  "@sleepNightTileFallingCaption": {
+    "description": "On the night card after the user went to bed, under the countdown: when they are taken to have fallen asleep.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:45"
+      }
+    }
+  },
+  "sleepNightTileSleepingCaption": "Tyle już śpisz.",
+  "@sleepNightTileSleepingCaption": {
+    "description": "On the night card while the user is asleep, under the time slept so far."
+  },
+  "sleepNightTileGoalReached": "Cel {duration} osiągnięty.",
+  "@sleepNightTileGoalReached": {
+    "description": "On the night card while the user is asleep, once the time slept reaches the sleep goal.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "8 h"
+      }
+    }
+  },
+  "sleepNightTileBedNowCaption": "Idąc spać teraz, wyśpisz się do {time}.",
+  "@sleepNightTileBedNowCaption": {
+    "description": "On the night card in the evening, before the user goes to bed: the time the sleep goal would be met at if they went now.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:45"
+      }
+    }
+  },
+  "sleepNightTileEmptyCaption": "Ta noc nie ma jeszcze wpisu. Dotknij godziny, żeby ją wpisać.",
+  "@sleepNightTileEmptyCaption": {
+    "description": "On the night card during the day, when the night that ended this morning has no entry."
+  },
+  "sleepNightTileBedButton": "Idę spać",
+  "@sleepNightTileBedButton": {
+    "description": "The button at the bottom of the night card that starts the night, under a moon. Said by the user about themselves. One line, about 20 letters at most."
+  },
+  "sleepNightTileWakeButton": "Wstaję",
+  "@sleepNightTileWakeButton": {
+    "description": "The button at the bottom of the night card that ends the night, under a sun. Said by the user about themselves. One line, about 20 letters at most."
+  },
+  "sleepNightTileRatingQuestion": "Jak się spało?",
+  "@sleepNightTileRatingQuestion": {
+    "description": "On the night card once the night has ended, over three answers: bad, normal, good."
+  },
+  "sleepRatingBad": "Źle",
+  "@sleepRatingBad": {
+    "description": "For screen readers: an answer to how the night felt, the worst of three."
+  },
+  "sleepRatingNormal": "Normalnie",
+  "@sleepRatingNormal": {
+    "description": "For screen readers: an answer to how the night felt, the middle one of three."
+  },
+  "sleepRatingGood": "Dobrze",
+  "@sleepRatingGood": {
+    "description": "For screen readers: an answer to how the night felt, the best of three."
+  },
+  "sleepNightTileAsleepLabel": "zaśnięcie",
+  "@sleepNightTileAsleepLabel": {
+    "description": "On the night card, under the time of falling asleep at the left end of the night's bar. A caption 64 pixels wide: about 11 small letters at most."
+  },
+  "sleepNightTileWokeLabel": "pobudka",
+  "@sleepNightTileWokeLabel": {
+    "description": "On the night card, under the time of waking up at the right end of the night's bar. A caption 64 pixels wide: about 11 small letters at most."
+  },
+  "sleepNightTilePlannedLabel": "planowana",
+  "@sleepNightTilePlannedLabel": {
+    "description": "On the night card, under the time of waking up while it is only the one the sleep goal asks for. A caption 64 pixels wide: about 11 small letters at most."
+  },
+  "sleepNightTileAsleepTime": "Godzina zaśnięcia: {time}.",
+  "@sleepNightTileAsleepTime": {
+    "description": "For screen readers: the time of falling asleep on the night card. The parameter is the time, or the words for a time not known yet.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:45"
+      }
+    }
+  },
+  "sleepNightTileWokeTime": "Godzina pobudki: {time}.",
+  "@sleepNightTileWokeTime": {
+    "description": "For screen readers: the time of waking up on the night card. The parameter is the time, or the words for a time not known yet.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:50"
+      }
+    }
+  },
+  "sleepNightTilePlannedWokeTime": "Planowana godzina pobudki: {time}.",
+  "@sleepNightTilePlannedWokeTime": {
+    "description": "For screen readers: the time of waking up the sleep goal asks for, on the night card while the night goes on.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:45"
+      }
+    }
+  },
+  "sleepNightTileFallAsleepFirst": "Najpierw zaśnij.",
+  "@sleepNightTileFallAsleepFirst": {
+    "description": "For screen readers: after the time of waking up on the night card, while it cannot be typed in yet."
+  },
+  "sleepNightTileCountdown": "zaśniesz za {time}",
+  "@sleepNightTileCountdown": {
+    "description": "On the night card after the user went to bed: the time left until they are taken to have fallen asleep, in a chip. The time is shown larger. In small letters where the language allows.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:57"
+      }
+    }
+  },
+  "sleepNightTileCountdownSpoken": "Zaśniesz za {minutes} min",
+  "@sleepNightTileCountdownSpoken": {
+    "description": "For screen readers: the countdown chip on the night card, in whole minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "sleepNightTileSoonerButton": "Zasnę szybciej: 10 minut mniej",
+  "@sleepNightTileSoonerButton": {
+    "description": "For screen readers: the \"−10\" button beside the countdown on the night card. Said by the user about themselves."
+  },
+  "sleepNightTileLaterButton": "Zasnę później: 10 minut więcej",
+  "@sleepNightTileLaterButton": {
+    "description": "For screen readers: the \"+10\" button beside the countdown on the night card. Said by the user about themselves."
+  },
+  "sleepRecentNightsTitle": "{count, plural, one{Ostatnia noc} few{Ostatnie {count} noce} many{Ostatnie {count} nocy} other{Ostatnie {count} nocy}}",
+  "@sleepRecentNightsTitle": {
+    "description": "The title of the Tile with the chart of the last nights.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "sleepRecentNightsAverage": "średnio {duration}",
+  "@sleepRecentNightsAverage": {
+    "description": "Beside the title of the Tile with the last nights: how long they were on average. Short: it shares a line with the title and the goal. In small letters where the language allows.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "7 h 20 min"
+      }
+    }
+  },
+  "sleepRecentNightsGoal": "cel {duration}",
+  "@sleepRecentNightsGoal": {
+    "description": "Beside the title of the Tile with the last nights: the sleep goal. Short: it shares a line with the title and the average. In small letters where the language allows.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "8 h"
+      }
+    }
+  },
+  "sleepRecentNightsChartLabel": "Godziny snu w ostatnich nocach",
+  "@sleepRecentNightsChartLabel": {
+    "description": "For screen readers: the chart of the last nights, each a column from falling asleep to waking up."
+  },
+  "sleepRecentNightsHint": "Dotknij słupka, żeby wpisać albo poprawić noc.",
+  "@sleepRecentNightsHint": {
+    "description": "Under the chart of the last nights: what a tap on a column does."
+  },
+  "sleepRecentNightsColumn": "{night}: {value}.",
+  "@sleepRecentNightsColumn": {
+    "description": "For screen readers: a night in the chart of the last nights, by its name, with how long it was or the words for a night without an entry.",
+    "placeholders": {
+      "night": {
+        "type": "String",
+        "example": "Noc czw. → pt."
+      },
+      "value": {
+        "type": "String",
+        "example": "7 h 20 min"
+      }
+    }
   },
   "settingLanguageTitle": "Język",
   "@settingLanguageTitle": {

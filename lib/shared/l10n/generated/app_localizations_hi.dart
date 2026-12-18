@@ -16,6 +16,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get commonCancel => 'रद्द करें';
 
   @override
+  String get commonSave => 'सेव करें';
+
+  @override
   String get commonRemove => 'हटाएं';
 
   @override
@@ -26,6 +29,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get commonSettingsLoadFailed => 'सेटिंग लोड नहीं हो सकीं।';
+
+  @override
+  String get commonChangeSaveFailed => 'बदलाव सेव नहीं हो सका।';
 
   @override
   String commonStepperLess(String label) {
@@ -164,6 +170,201 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homePebbleMissed => 'पूरा नहीं हुआ';
+
+  @override
+  String get sleepNightsLoadFailed => 'रातें लोड नहीं हो सकीं।';
+
+  @override
+  String sleepNightTitle(String days) {
+    return 'रात $days';
+  }
+
+  @override
+  String sleepNightWakeDate(String date) {
+    return '$date को जागना';
+  }
+
+  @override
+  String sleepNightEntryCurrentWakeDate(String date) {
+    return '$date को जागना, मौजूदा रात';
+  }
+
+  @override
+  String get sleepNightEntryAsleepLabel => 'नींद आने का समय';
+
+  @override
+  String get sleepNightEntryWokeLabel => 'जागने का समय';
+
+  @override
+  String sleepNightEntryPlannedHint(String time) {
+    return 'अनुमानित $time';
+  }
+
+  @override
+  String sleepNightEntryNoWake(String button) {
+    return 'जागने के समय के बिना रात जारी रहती है। आप इसे “$button” बटन से खत्म करेंगे।';
+  }
+
+  @override
+  String sleepNightEntryTotal(String duration, int percent) {
+    return 'कुल $duration, लक्ष्य का $percent%।';
+  }
+
+  @override
+  String get sleepNightEntryWakeMissing => 'जागने का समय डालें।';
+
+  @override
+  String get sleepNightEntryWakeNotAfterAsleep =>
+      'जागने का समय नींद आने के बाद का होना चाहिए।';
+
+  @override
+  String sleepNightEntryTooLong(String duration) {
+    return 'यह $duration से ज़्यादा नींद बनती है। दोनों समय जांचें।';
+  }
+
+  @override
+  String get sleepNightEntryWakeAhead =>
+      'जागने का समय अभी के बाद का नहीं हो सकता।';
+
+  @override
+  String sleepNightSavedAsleep(String time) {
+    return 'नींद आने का समय $time सेव हुआ';
+  }
+
+  @override
+  String sleepNightSaved(String days, String duration) {
+    return 'रात $days सेव हुई: $duration';
+  }
+
+  @override
+  String get sleepNoTime => 'तय नहीं';
+
+  @override
+  String get sleepNoEntry => 'कोई एंट्री नहीं';
+
+  @override
+  String get sleepTypeInHint => 'खुद दर्ज करें।';
+
+  @override
+  String sleepNightTileGoal(String duration) {
+    return 'लक्ष्य: $duration नींद';
+  }
+
+  @override
+  String sleepNightTileFallingCaption(String time) {
+    return 'नींद का समय $time से गिना जाएगा।';
+  }
+
+  @override
+  String get sleepNightTileSleepingCaption => 'आप अब तक इतना सो चुके हैं।';
+
+  @override
+  String sleepNightTileGoalReached(String duration) {
+    return '$duration का लक्ष्य पूरा हुआ।';
+  }
+
+  @override
+  String sleepNightTileBedNowCaption(String time) {
+    return 'अभी सोने पर $time तक आपकी नींद पूरी हो जाएगी।';
+  }
+
+  @override
+  String get sleepNightTileEmptyCaption =>
+      'इस रात की अभी कोई एंट्री नहीं है। समय डालने के लिए उस पर टैप करें।';
+
+  @override
+  String get sleepNightTileBedButton => 'अब सोना है';
+
+  @override
+  String get sleepNightTileWakeButton => 'अब उठना है';
+
+  @override
+  String get sleepNightTileRatingQuestion => 'नींद कैसी रही?';
+
+  @override
+  String get sleepRatingBad => 'खराब';
+
+  @override
+  String get sleepRatingNormal => 'ठीक-ठाक';
+
+  @override
+  String get sleepRatingGood => 'अच्छी';
+
+  @override
+  String get sleepNightTileAsleepLabel => 'नींद';
+
+  @override
+  String get sleepNightTileWokeLabel => 'जागना';
+
+  @override
+  String get sleepNightTilePlannedLabel => 'अनुमानित';
+
+  @override
+  String sleepNightTileAsleepTime(String time) {
+    return 'नींद आने का समय: $time।';
+  }
+
+  @override
+  String sleepNightTileWokeTime(String time) {
+    return 'जागने का समय: $time।';
+  }
+
+  @override
+  String sleepNightTilePlannedWokeTime(String time) {
+    return 'जागने का अनुमानित समय: $time।';
+  }
+
+  @override
+  String get sleepNightTileFallAsleepFirst => 'पहले सो जाएं।';
+
+  @override
+  String sleepNightTileCountdown(String time) {
+    return '$time में सो जाएंगे';
+  }
+
+  @override
+  String sleepNightTileCountdownSpoken(int minutes) {
+    return 'आप $minutes मिनट में सो जाएंगे';
+  }
+
+  @override
+  String get sleepNightTileSoonerButton => 'नींद जल्दी आएगी: 10 मिनट कम';
+
+  @override
+  String get sleepNightTileLaterButton => 'नींद देर से आएगी: 10 मिनट ज़्यादा';
+
+  @override
+  String sleepRecentNightsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'पिछली $count रातें',
+      one: 'पिछली रात',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sleepRecentNightsAverage(String duration) {
+    return 'औसत $duration';
+  }
+
+  @override
+  String sleepRecentNightsGoal(String duration) {
+    return 'लक्ष्य $duration';
+  }
+
+  @override
+  String get sleepRecentNightsChartLabel => 'पिछली रातों में सोने का समय';
+
+  @override
+  String get sleepRecentNightsHint =>
+      'रात दर्ज करने या सुधारने के लिए कॉलम पर टैप करें।';
+
+  @override
+  String sleepRecentNightsColumn(String night, String value) {
+    return '$night: $value।';
+  }
 
   @override
   String get settingLanguageTitle => 'भाषा';

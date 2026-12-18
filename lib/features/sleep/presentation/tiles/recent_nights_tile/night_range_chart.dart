@@ -7,8 +7,7 @@ import 'package:gym_force/shared/theme/app_colors.dart';
 class NightColumn {
   const NightColumn({
     required this.label,
-    required this.title,
-    this.value,
+    required this.spoken,
     this.from,
     this.to,
     this.accent = false,
@@ -17,11 +16,9 @@ class NightColumn {
   /// Under the axis, e.g. "Pt".
   final String label;
 
-  /// For screen readers, e.g. "Noc czw. → pt.".
-  final String title;
-
-  /// How long the night was, e.g. "7 h 20 min"; null without a night.
-  final String? value;
+  /// For screen readers: the night's name, how long it was and what a tap
+  /// does.
+  final String spoken;
 
   final int? from;
   final int? to;
@@ -98,9 +95,7 @@ class NightRangeChart extends HookWidget {
                         Expanded(
                           child: Semantics(
                             button: true,
-                            label:
-                                '${columns[i].title}: '
-                                '${columns[i].value ?? 'brak wpisu'}. Wpisz ręcznie.',
+                            label: columns[i].spoken,
                             excludeSemantics: true,
                             child: MouseRegion(
                               cursor: SystemMouseCursors.click,

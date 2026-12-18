@@ -120,6 +120,12 @@ abstract class AppLocalizations {
   /// **'Anuluj'**
   String get commonCancel;
 
+  /// Confirms, in a dialog or a form, what the user typed in.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz'**
+  String get commonSave;
+
   /// Confirms, in a dialog, removing something for good.
   ///
   /// In pl, this message translates to:
@@ -143,6 +149,12 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nie udało się wczytać ustawień.'**
   String get commonSettingsLoadFailed;
+
+  /// Shown at the bottom of the screen when a change the user made could not be stored.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zapisać zmiany.'**
+  String get commonChangeSaveFailed;
 
   /// For screen readers: the minus button next to a number in the settings.
   ///
@@ -395,6 +407,288 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Niewykonane'**
   String get homePebbleMissed;
+
+  /// Shown in place of a Sleep Tile when the nights or the sleep settings could not be read.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać nocy.'**
+  String get sleepNightsLoadFailed;
+
+  /// The name of a night, by the short names of the day it starts on and the day it ends on: the title of the night card, of the dialog to type a night in, and a night's name for screen readers.
+  ///
+  /// In pl, this message translates to:
+  /// **'Noc {days}'**
+  String sleepNightTitle(String days);
+
+  /// Under the name of a night on the night card: the date the user wakes up on. A caption, so in small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'pobudka {date}'**
+  String sleepNightWakeDate(String date);
+
+  /// Under the name of the night in the dialog to type a night in, when it is the night going on or the one to come.
+  ///
+  /// In pl, this message translates to:
+  /// **'pobudka {date}, bieżąca noc'**
+  String sleepNightEntryCurrentWakeDate(String date);
+
+  /// In the dialog to type a night in: the name of the time of falling asleep, over the time and as the title of the clock to pick it on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaśnięcie'**
+  String get sleepNightEntryAsleepLabel;
+
+  /// In the dialog to type a night in: the name of the time of waking up, over the time and as the title of the clock to pick it on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pobudka'**
+  String get sleepNightEntryWokeLabel;
+
+  /// In the dialog to type a night in, under the empty time of waking up: the time the sleep goal would be met at.
+  ///
+  /// In pl, this message translates to:
+  /// **'planowana {time}'**
+  String sleepNightEntryPlannedHint(String time);
+
+  /// In the dialog to type a night in, when the night going on is left without the time of waking up. The parameter is the name of the button that ends the night.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bez pobudki noc trwa dalej. Zakończysz ją przyciskiem „{button}”.'**
+  String sleepNightEntryNoWake(String button);
+
+  /// In the dialog to type a night in: how long the night comes to, shown in bold, and what part of the sleep goal that is.
+  ///
+  /// In pl, this message translates to:
+  /// **'Razem {duration}, {percent}% celu.'**
+  String sleepNightEntryTotal(String duration, int percent);
+
+  /// In the dialog to type a night in: a night that is over cannot be saved without the time of waking up.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podaj godzinę pobudki.'**
+  String get sleepNightEntryWakeMissing;
+
+  /// In the dialog to type a night in: the time of waking up is the time of falling asleep or a little before it.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pobudka musi być po zaśnięciu.'**
+  String get sleepNightEntryWakeNotAfterAsleep;
+
+  /// In the dialog to type a night in: the two times make a night longer than the longest one that can be typed in.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wychodzi ponad {duration} snu. Sprawdź obie godziny.'**
+  String sleepNightEntryTooLong(String duration);
+
+  /// In the dialog to type a night in: the time of waking up is still ahead.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pobudka nie może być później niż teraz.'**
+  String get sleepNightEntryWakeAhead;
+
+  /// Shown at the bottom of the screen after a night typed in by hand was saved with the time of falling asleep only.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano zaśnięcie o {time}'**
+  String sleepNightSavedAsleep(String time);
+
+  /// Shown at the bottom of the screen after a whole night typed in by hand was saved: the short names of its two days and how long it was.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano noc {days}: {duration}'**
+  String sleepNightSaved(String days, String duration);
+
+  /// For screen readers: said in place of a time of a night that is not known yet.
+  ///
+  /// In pl, this message translates to:
+  /// **'brak'**
+  String get sleepNoTime;
+
+  /// For screen readers: said in place of how long a night was, when the night has no entry.
+  ///
+  /// In pl, this message translates to:
+  /// **'brak wpisu'**
+  String get sleepNoEntry;
+
+  /// For screen readers: after a time of a night or a night in the chart, says that a tap opens the dialog to type it in.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz ręcznie.'**
+  String get sleepTypeInHint;
+
+  /// At the top right of the night card: the sleep goal. A caption, so in small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'cel: {duration} snu'**
+  String sleepNightTileGoal(String duration);
+
+  /// On the night card after the user went to bed, under the countdown: when they are taken to have fallen asleep.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czas snu zacznie się liczyć o {time}.'**
+  String sleepNightTileFallingCaption(String time);
+
+  /// On the night card while the user is asleep, under the time slept so far.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tyle już śpisz.'**
+  String get sleepNightTileSleepingCaption;
+
+  /// On the night card while the user is asleep, once the time slept reaches the sleep goal.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cel {duration} osiągnięty.'**
+  String sleepNightTileGoalReached(String duration);
+
+  /// On the night card in the evening, before the user goes to bed: the time the sleep goal would be met at if they went now.
+  ///
+  /// In pl, this message translates to:
+  /// **'Idąc spać teraz, wyśpisz się do {time}.'**
+  String sleepNightTileBedNowCaption(String time);
+
+  /// On the night card during the day, when the night that ended this morning has no entry.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ta noc nie ma jeszcze wpisu. Dotknij godziny, żeby ją wpisać.'**
+  String get sleepNightTileEmptyCaption;
+
+  /// The button at the bottom of the night card that starts the night, under a moon. Said by the user about themselves. One line, about 20 letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'Idę spać'**
+  String get sleepNightTileBedButton;
+
+  /// The button at the bottom of the night card that ends the night, under a sun. Said by the user about themselves. One line, about 20 letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wstaję'**
+  String get sleepNightTileWakeButton;
+
+  /// On the night card once the night has ended, over three answers: bad, normal, good.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak się spało?'**
+  String get sleepNightTileRatingQuestion;
+
+  /// For screen readers: an answer to how the night felt, the worst of three.
+  ///
+  /// In pl, this message translates to:
+  /// **'Źle'**
+  String get sleepRatingBad;
+
+  /// For screen readers: an answer to how the night felt, the middle one of three.
+  ///
+  /// In pl, this message translates to:
+  /// **'Normalnie'**
+  String get sleepRatingNormal;
+
+  /// For screen readers: an answer to how the night felt, the best of three.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dobrze'**
+  String get sleepRatingGood;
+
+  /// On the night card, under the time of falling asleep at the left end of the night's bar. A caption 64 pixels wide: about 11 small letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'zaśnięcie'**
+  String get sleepNightTileAsleepLabel;
+
+  /// On the night card, under the time of waking up at the right end of the night's bar. A caption 64 pixels wide: about 11 small letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'pobudka'**
+  String get sleepNightTileWokeLabel;
+
+  /// On the night card, under the time of waking up while it is only the one the sleep goal asks for. A caption 64 pixels wide: about 11 small letters at most.
+  ///
+  /// In pl, this message translates to:
+  /// **'planowana'**
+  String get sleepNightTilePlannedLabel;
+
+  /// For screen readers: the time of falling asleep on the night card. The parameter is the time, or the words for a time not known yet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Godzina zaśnięcia: {time}.'**
+  String sleepNightTileAsleepTime(String time);
+
+  /// For screen readers: the time of waking up on the night card. The parameter is the time, or the words for a time not known yet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Godzina pobudki: {time}.'**
+  String sleepNightTileWokeTime(String time);
+
+  /// For screen readers: the time of waking up the sleep goal asks for, on the night card while the night goes on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Planowana godzina pobudki: {time}.'**
+  String sleepNightTilePlannedWokeTime(String time);
+
+  /// For screen readers: after the time of waking up on the night card, while it cannot be typed in yet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najpierw zaśnij.'**
+  String get sleepNightTileFallAsleepFirst;
+
+  /// On the night card after the user went to bed: the time left until they are taken to have fallen asleep, in a chip. The time is shown larger. In small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'zaśniesz za {time}'**
+  String sleepNightTileCountdown(String time);
+
+  /// For screen readers: the countdown chip on the night card, in whole minutes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaśniesz za {minutes} min'**
+  String sleepNightTileCountdownSpoken(int minutes);
+
+  /// For screen readers: the "−10" button beside the countdown on the night card. Said by the user about themselves.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zasnę szybciej: 10 minut mniej'**
+  String get sleepNightTileSoonerButton;
+
+  /// For screen readers: the "+10" button beside the countdown on the night card. Said by the user about themselves.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zasnę później: 10 minut więcej'**
+  String get sleepNightTileLaterButton;
+
+  /// The title of the Tile with the chart of the last nights.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{Ostatnia noc} few{Ostatnie {count} noce} many{Ostatnie {count} nocy} other{Ostatnie {count} nocy}}'**
+  String sleepRecentNightsTitle(int count);
+
+  /// Beside the title of the Tile with the last nights: how long they were on average. Short: it shares a line with the title and the goal. In small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'średnio {duration}'**
+  String sleepRecentNightsAverage(String duration);
+
+  /// Beside the title of the Tile with the last nights: the sleep goal. Short: it shares a line with the title and the average. In small letters where the language allows.
+  ///
+  /// In pl, this message translates to:
+  /// **'cel {duration}'**
+  String sleepRecentNightsGoal(String duration);
+
+  /// For screen readers: the chart of the last nights, each a column from falling asleep to waking up.
+  ///
+  /// In pl, this message translates to:
+  /// **'Godziny snu w ostatnich nocach'**
+  String get sleepRecentNightsChartLabel;
+
+  /// Under the chart of the last nights: what a tap on a column does.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dotknij słupka, żeby wpisać albo poprawić noc.'**
+  String get sleepRecentNightsHint;
+
+  /// For screen readers: a night in the chart of the last nights, by its name, with how long it was or the words for a night without an entry.
+  ///
+  /// In pl, this message translates to:
+  /// **'{night}: {value}.'**
+  String sleepRecentNightsColumn(String night, String value);
 
   /// Title of the group on the Profile screen where the user chooses the language of the app.
   ///

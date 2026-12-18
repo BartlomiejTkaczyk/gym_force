@@ -8,7 +8,7 @@ enum NightPhase {
   /// Nothing typed in for it yet.
   empty,
 
-  /// "Idę spać" pressed, the user has not fallen asleep yet.
+  /// "Going to sleep" pressed, the user has not fallen asleep yet.
   falling,
 
   /// Asleep, not up yet.

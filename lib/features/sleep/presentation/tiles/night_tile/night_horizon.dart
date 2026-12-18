@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 
 /// Which of the switch's buttons the pebble stands on.
@@ -14,8 +15,8 @@ enum NightKnob { sleep, wake }
 /// the hours pass and set behind it; through its glass their light still
 /// shows.
 ///
-/// The switch has "Idę spać" alone, and once there is a time of falling
-/// asleep "Wstaję" comes in beside it. The pebble stands on the one that
+/// The switch has "Going to sleep" alone, and once there is a time of falling
+/// asleep "Getting up" comes in beside it. The pebble stands on the one that
 /// was tapped: [knob].
 class NightHorizon extends StatelessWidget {
   const NightHorizon({
@@ -35,10 +36,10 @@ class NightHorizon extends StatelessWidget {
   /// Where the pebble stands; null hides it.
   final NightKnob? knob;
 
-  /// Whether "Wstaję" is there.
+  /// Whether "Getting up" is there.
   final bool withWake;
 
-  /// Whether "Idę spać" can be tapped.
+  /// Whether "Going to sleep" can be tapped.
   final bool sleepEnabled;
 
   final VoidCallback onSleep;
@@ -163,7 +164,7 @@ class _Body extends StatelessWidget {
   );
 }
 
-/// "Idę spać" and "Wstaję" on a glass track, with the pebble on the one
+/// "Going to sleep" and "Getting up" on a glass track, with the pebble on the one
 /// that was tapped. [behind] shows blurred through the glass.
 class _NightSwitch extends StatelessWidget {
   const _NightSwitch({
@@ -264,7 +265,7 @@ class _NightSwitch extends StatelessWidget {
                 ),
               ),
             ),
-            // "Wstaję" makes room for itself beside "Idę spać".
+            // "Getting up" makes room for itself beside "Going to sleep".
             TweenAnimationBuilder(
               tween: Tween(end: withWake ? 1.0 : 0.0),
               duration: const Duration(milliseconds: 550),
@@ -276,7 +277,7 @@ class _NightSwitch extends StatelessWidget {
                     SizedBox(
                       width: sleepWidth,
                       child: _SwitchButton(
-                        label: 'Idę spać',
+                        label: context.l10n.sleepNightTileBedButton,
                         icon: (color) => MoonIcon(color: color, strokeWidth: 1.9),
                         on: knob == NightKnob.sleep,
                         enabled: sleepEnabled,
@@ -299,7 +300,7 @@ class _NightSwitch extends StatelessWidget {
                               child: IgnorePointer(
                                 ignoring: !withWake,
                                 child: _SwitchButton(
-                                  label: 'Wstaję',
+                                  label: context.l10n.sleepNightTileWakeButton,
                                   icon: (color) => SunIcon(color: color, strokeWidth: 1.9),
                                   on: knob == NightKnob.wake,
                                   enabled: true,

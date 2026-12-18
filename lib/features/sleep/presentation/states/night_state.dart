@@ -7,7 +7,7 @@ part 'night_state.freezed.dart';
 @freezed
 abstract class NightState with _$NightState {
   const factory NightState({
-    /// The night going on: "Idę spać" pressed, "Wstaję" not yet.
+    /// The night going on: "Going to sleep" pressed, "Getting up" not yet.
     Night? current,
 
     /// The nights that belong to the last [recentCount] days or to

@@ -1,8 +1,10 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_dialog.dart';
+import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,9 +13,9 @@ import 'package:material_ui/material_ui.dart';
 /// waking up, each picked on the clock, and how long the night comes to.
 /// [field] is the time the user tapped on the card, if any: it stands out.
 ///
-/// Completes with the times on "Zapisz"; "Anuluj", a tap outside or the back
+/// Completes with the times on "Save"; "Cancel", a tap outside or the back
 /// button complete with null. While the times cannot be saved, the one to
-/// fix turns red, the reason shows under them and "Zapisz" waits.
+/// fix turns red, the reason shows under them and "Save" waits.
 Future<NightDraft?> showNightEntryDialog(
   BuildContext context, {
   required NightEntry entry,
@@ -39,7 +41,8 @@ class _NightEntryDialog extends HookWidget {
     final problem = entry.problemOf(draft.value, now);
     final goal = entry.targets.goalMinutes;
     final NightDraft(:asleep, :woke) = draft.value;
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final l10n = context.l10n;
+    final date = DateFormat.MMMMd(l10n.localeName).format(entry.day);
 
     Future<void> pick(NightField which) async {
       active.value = which;
@@ -49,7 +52,9 @@ class _NightEntryDialog extends HookWidget {
       final picked = await showTimePicker(
         context: context,
         initialTime: TimeOfDay(hour: shown ~/ 60, minute: shown % 60),
-        helpText: which == NightField.asleep ? 'Zaśnięcie' : 'Pobudka',
+        helpText: which == NightField.asleep
+            ? l10n.sleepNightEntryAsleepLabel
+            : l10n.sleepNightEntryWokeLabel,
       );
       if (picked == null || !context.mounted) return;
       final minute = picked.hour * 60 + picked.minute;
@@ -77,7 +82,7 @@ class _NightEntryDialog extends HookWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  'Noc ${nightName(entry.day, WeekdayNames.of(context))}',
+                  l10n.sleepNightTitle(nightName(entry.day, WeekdayNames.of(context))),
                   style: const TextStyle(
                     fontSize: 17,
                     height: 1.25,
@@ -89,8 +94,9 @@ class _NightEntryDialog extends HookWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'pobudka ${DateFormat('d MMMM', locale).format(entry.day)}'
-                '${entry.current ? ', bieżąca noc' : ''}',
+                entry.current
+                    ? l10n.sleepNightEntryCurrentWakeDate(date)
+                    : l10n.sleepNightWakeDate(date),
                 style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
               ),
               const SizedBox(height: 16),
@@ -100,7 +106,7 @@ class _NightEntryDialog extends HookWidget {
                 children: [
                   Expanded(
                     child: _TimeField(
-                      label: 'Zaśnięcie',
+                      label: l10n.sleepNightEntryAsleepLabel,
                       minute: asleep,
                       active: active.value == NightField.asleep,
                       bad: problem?.field == NightField.asleep,
@@ -109,10 +115,10 @@ class _NightEntryDialog extends HookWidget {
                   ),
                   Expanded(
                     child: _TimeField(
-                      label: 'Pobudka',
+                      label: l10n.sleepNightEntryWokeLabel,
                       minute: woke,
                       hint: woke == null && entry.current
-                          ? 'planowana ${formatMinuteClock(asleep + goal)}'
+                          ? l10n.sleepNightEntryPlannedHint(formatMinuteClock(asleep + goal))
                           : null,
                       active: active.value == NightField.woke,
                       bad: problem?.field == NightField.woke,
@@ -135,13 +141,13 @@ class _NightEntryDialog extends HookWidget {
                 children: [
                   Expanded(
                     child: AppDialogButton(
-                      label: 'Anuluj',
+                      label: l10n.commonCancel,
                       onTap: () => Navigator.pop(context),
                     ),
                   ),
                   Expanded(
                     child: AppDialogButton(
-                      label: 'Zapisz',
+                      label: l10n.commonSave,
                       primary: true,
                       onTap: problem == null
                           ? () => Navigator.pop(context, draft.value)
@@ -196,7 +202,7 @@ class _TimeField extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      value: minute == null ? 'brak' : formatMinuteClock(minute),
+      value: minute == null ? context.l10n.sleepNoTime : formatMinuteClock(minute),
       hint: hint,
       excludeSemantics: true,
       child: MouseRegion(
@@ -268,28 +274,34 @@ class _Total extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final problem = this.problem;
     final minutes = this.minutes;
     if (problem != null) {
-      return Text(problem.message, style: _style.copyWith(color: AppColors.dangerInk));
-    }
-    if (minutes == null) {
-      return const Text(
-        'Bez pobudki noc trwa dalej. Zakończysz ją przyciskiem „Wstaję”.',
-        style: _style,
+      return Text(
+        switch (problem.fault) {
+          NightFault.wakeMissing => l10n.sleepNightEntryWakeMissing,
+          NightFault.wakeNotAfterAsleep => l10n.sleepNightEntryWakeNotAfterAsleep,
+          NightFault.tooLong => l10n.sleepNightEntryTooLong(
+            formatDuration(NightEntry.longestMinutes),
+          ),
+          NightFault.wakeAhead => l10n.sleepNightEntryWakeAhead,
+        },
+        style: _style.copyWith(color: AppColors.dangerInk),
       );
     }
+    if (minutes == null) {
+      return Text(l10n.sleepNightEntryNoWake(l10n.sleepNightTileWakeButton), style: _style);
+    }
+    final duration = formatDuration(minutes);
     return Text.rich(
       TextSpan(
         style: _style,
-        children: [
-          const TextSpan(text: 'Razem '),
-          TextSpan(
-            text: formatDuration(minutes),
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-          TextSpan(text: ', ${(minutes / goal * 100).round()}% celu.'),
-        ],
+        children: emphasizedSpans(
+          l10n.sleepNightEntryTotal(duration, (minutes / goal * 100).round()),
+          duration,
+          const TextStyle(fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }

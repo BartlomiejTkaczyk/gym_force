@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 
@@ -15,20 +16,20 @@ class NightsLoadError extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Nie udało się wczytać nocy.',
-          style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkMuted),
+        Text(
+          context.l10n.sleepNightsLoadFailed,
+          style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.inkMuted),
         ),
         Semantics(
           button: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onRetry,
-            child: const Padding(
-              padding: EdgeInsets.symmetric(vertical: 10),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
               child: Text(
-                'Spróbuj ponownie',
-                style: TextStyle(
+                context.l10n.commonRetry,
+                style: const TextStyle(
                   fontSize: 13,
                   height: 1.5,
                   fontWeight: FontWeight.w600,

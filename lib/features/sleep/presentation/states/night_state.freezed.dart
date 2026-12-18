@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NightState {
 
-/// The night going on: "Idę spać" pressed, "Wstaję" not yet.
+/// The night going on: "Going to sleep" pressed, "Getting up" not yet.
  Night? get current;/// The nights that belong to the last [recentCount] days or to
 /// tomorrow, by when they ended, oldest first.
  List<Night> get ended;
@@ -231,7 +231,7 @@ class _NightState extends NightState {
   const _NightState({this.current,  List<Night> ended = const <Night>[]}): _ended = ended,super._();
   
 
-/// The night going on: "Idę spać" pressed, "Wstaję" not yet.
+/// The night going on: "Going to sleep" pressed, "Getting up" not yet.
 @override final  Night? current;
 /// The nights that belong to the last [recentCount] days or to
 /// tomorrow, by when they ended, oldest first.

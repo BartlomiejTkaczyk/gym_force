@@ -1,2 +1,2 @@
-/// How a night felt ("Jak się spało?"), worst to best.
+/// How a night felt ("How did you sleep?"), worst to best.
 enum SleepRating { bad, normal, good }

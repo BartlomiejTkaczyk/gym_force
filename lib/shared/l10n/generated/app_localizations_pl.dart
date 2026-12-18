@@ -16,6 +16,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get commonCancel => 'Anuluj';
 
   @override
+  String get commonSave => 'Zapisz';
+
+  @override
   String get commonRemove => 'Usuń';
 
   @override
@@ -26,6 +29,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get commonSettingsLoadFailed => 'Nie udało się wczytać ustawień.';
+
+  @override
+  String get commonChangeSaveFailed => 'Nie udało się zapisać zmiany.';
 
   @override
   String commonStepperLess(String label) {
@@ -165,6 +171,203 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get homePebbleMissed => 'Niewykonane';
+
+  @override
+  String get sleepNightsLoadFailed => 'Nie udało się wczytać nocy.';
+
+  @override
+  String sleepNightTitle(String days) {
+    return 'Noc $days';
+  }
+
+  @override
+  String sleepNightWakeDate(String date) {
+    return 'pobudka $date';
+  }
+
+  @override
+  String sleepNightEntryCurrentWakeDate(String date) {
+    return 'pobudka $date, bieżąca noc';
+  }
+
+  @override
+  String get sleepNightEntryAsleepLabel => 'Zaśnięcie';
+
+  @override
+  String get sleepNightEntryWokeLabel => 'Pobudka';
+
+  @override
+  String sleepNightEntryPlannedHint(String time) {
+    return 'planowana $time';
+  }
+
+  @override
+  String sleepNightEntryNoWake(String button) {
+    return 'Bez pobudki noc trwa dalej. Zakończysz ją przyciskiem „$button”.';
+  }
+
+  @override
+  String sleepNightEntryTotal(String duration, int percent) {
+    return 'Razem $duration, $percent% celu.';
+  }
+
+  @override
+  String get sleepNightEntryWakeMissing => 'Podaj godzinę pobudki.';
+
+  @override
+  String get sleepNightEntryWakeNotAfterAsleep =>
+      'Pobudka musi być po zaśnięciu.';
+
+  @override
+  String sleepNightEntryTooLong(String duration) {
+    return 'Wychodzi ponad $duration snu. Sprawdź obie godziny.';
+  }
+
+  @override
+  String get sleepNightEntryWakeAhead =>
+      'Pobudka nie może być później niż teraz.';
+
+  @override
+  String sleepNightSavedAsleep(String time) {
+    return 'Zapisano zaśnięcie o $time';
+  }
+
+  @override
+  String sleepNightSaved(String days, String duration) {
+    return 'Zapisano noc $days: $duration';
+  }
+
+  @override
+  String get sleepNoTime => 'brak';
+
+  @override
+  String get sleepNoEntry => 'brak wpisu';
+
+  @override
+  String get sleepTypeInHint => 'Wpisz ręcznie.';
+
+  @override
+  String sleepNightTileGoal(String duration) {
+    return 'cel: $duration snu';
+  }
+
+  @override
+  String sleepNightTileFallingCaption(String time) {
+    return 'Czas snu zacznie się liczyć o $time.';
+  }
+
+  @override
+  String get sleepNightTileSleepingCaption => 'Tyle już śpisz.';
+
+  @override
+  String sleepNightTileGoalReached(String duration) {
+    return 'Cel $duration osiągnięty.';
+  }
+
+  @override
+  String sleepNightTileBedNowCaption(String time) {
+    return 'Idąc spać teraz, wyśpisz się do $time.';
+  }
+
+  @override
+  String get sleepNightTileEmptyCaption =>
+      'Ta noc nie ma jeszcze wpisu. Dotknij godziny, żeby ją wpisać.';
+
+  @override
+  String get sleepNightTileBedButton => 'Idę spać';
+
+  @override
+  String get sleepNightTileWakeButton => 'Wstaję';
+
+  @override
+  String get sleepNightTileRatingQuestion => 'Jak się spało?';
+
+  @override
+  String get sleepRatingBad => 'Źle';
+
+  @override
+  String get sleepRatingNormal => 'Normalnie';
+
+  @override
+  String get sleepRatingGood => 'Dobrze';
+
+  @override
+  String get sleepNightTileAsleepLabel => 'zaśnięcie';
+
+  @override
+  String get sleepNightTileWokeLabel => 'pobudka';
+
+  @override
+  String get sleepNightTilePlannedLabel => 'planowana';
+
+  @override
+  String sleepNightTileAsleepTime(String time) {
+    return 'Godzina zaśnięcia: $time.';
+  }
+
+  @override
+  String sleepNightTileWokeTime(String time) {
+    return 'Godzina pobudki: $time.';
+  }
+
+  @override
+  String sleepNightTilePlannedWokeTime(String time) {
+    return 'Planowana godzina pobudki: $time.';
+  }
+
+  @override
+  String get sleepNightTileFallAsleepFirst => 'Najpierw zaśnij.';
+
+  @override
+  String sleepNightTileCountdown(String time) {
+    return 'zaśniesz za $time';
+  }
+
+  @override
+  String sleepNightTileCountdownSpoken(int minutes) {
+    return 'Zaśniesz za $minutes min';
+  }
+
+  @override
+  String get sleepNightTileSoonerButton => 'Zasnę szybciej: 10 minut mniej';
+
+  @override
+  String get sleepNightTileLaterButton => 'Zasnę później: 10 minut więcej';
+
+  @override
+  String sleepRecentNightsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ostatnie $count nocy',
+      many: 'Ostatnie $count nocy',
+      few: 'Ostatnie $count noce',
+      one: 'Ostatnia noc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sleepRecentNightsAverage(String duration) {
+    return 'średnio $duration';
+  }
+
+  @override
+  String sleepRecentNightsGoal(String duration) {
+    return 'cel $duration';
+  }
+
+  @override
+  String get sleepRecentNightsChartLabel => 'Godziny snu w ostatnich nocach';
+
+  @override
+  String get sleepRecentNightsHint =>
+      'Dotknij słupka, żeby wpisać albo poprawić noc.';
+
+  @override
+  String sleepRecentNightsColumn(String night, String value) {
+    return '$night: $value.';
+  }
 
   @override
   String get settingLanguageTitle => 'Język';

@@ -6,6 +6,8 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 
 /// The night from falling asleep to waking up: how long it is, large, and
 /// under it a bar from one dot to the other that fills as the night goes on.
@@ -36,6 +38,7 @@ class NightSpan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final asleepAt = view.asleepAt;
     final planned = view.wokeAt == null && asleepAt != null;
     final wokeAt = view.wokeAt ?? asleepAt?.add(Duration(minutes: goalMinutes));
@@ -100,8 +103,8 @@ class NightSpan extends StatelessWidget {
                 top: 0,
                 width: 64,
                 child: _End(
-                  name: 'zaśnięcia',
-                  label: 'zaśnięcie',
+                  spoken: l10n.sleepNightTileAsleepTime,
+                  label: l10n.sleepNightTileAsleepLabel,
                   time: asleepAt,
                   look: view.phase == NightPhase.falling
                       ? _DotLook.pending
@@ -119,8 +122,10 @@ class NightSpan extends StatelessWidget {
                 top: 0,
                 width: 64,
                 child: _End(
-                  name: 'pobudki',
-                  label: planned ? 'planowana' : 'pobudka',
+                  spoken: planned
+                      ? l10n.sleepNightTilePlannedWokeTime
+                      : l10n.sleepNightTileWokeTime,
+                  label: planned ? l10n.sleepNightTilePlannedLabel : l10n.sleepNightTileWokeLabel,
                   time: wokeAt,
                   look: planned
                       ? _DotLook.planned
@@ -159,58 +164,63 @@ class _Countdown extends StatelessWidget {
   final VoidCallback onLater;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    spacing: 10,
-    children: [
-      _StepButton(
-        text: '−10',
-        label: 'Zasnę szybciej: 10 minut mniej',
-        ink: ink,
-        onTap: onSooner,
-      ),
-      Semantics(
-        label: 'Zaśniesz za ${(left.inSeconds / 60).ceil()} min',
-        excludeSemantics: true,
-        child: Container(
-          height: 38,
-          padding: const EdgeInsets.fromLTRB(13, 0, 16, 0),
-          decoration: BoxDecoration(
-            color: ink.glass,
-            borderRadius: const BorderRadius.all(Radius.circular(19)),
-            border: Border.all(color: ink.line),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 8,
-            children: [
-              MoonIcon(color: ink.dotAsleep, size: 16),
-              Text(
-                'zaśniesz za',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ink.ink),
-              ),
-              Text(
-                formatCountdown(left),
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.2,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                  color: ink.ink,
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final time = formatCountdown(left);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 10,
+      children: [
+        _StepButton(
+          text: '−10',
+          label: l10n.sleepNightTileSoonerButton,
+          ink: ink,
+          onTap: onSooner,
+        ),
+        Semantics(
+          label: l10n.sleepNightTileCountdownSpoken((left.inSeconds / 60).ceil()),
+          excludeSemantics: true,
+          child: Container(
+            height: 38,
+            padding: const EdgeInsets.fromLTRB(13, 0, 16, 0),
+            decoration: BoxDecoration(
+              color: ink.glass,
+              borderRadius: const BorderRadius.all(Radius.circular(19)),
+              border: Border.all(color: ink.line),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [
+                MoonIcon(color: ink.dotAsleep, size: 16),
+                Text.rich(
+                  TextSpan(
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ink.ink),
+                    children: emphasizedSpans(
+                      l10n.sleepNightTileCountdown(time),
+                      time,
+                      const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.2,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-      _StepButton(
-        text: '+10',
-        label: 'Zasnę później: 10 minut więcej',
-        ink: ink,
-        onTap: canFallLater ? onLater : null,
-      ),
-    ],
-  );
+        _StepButton(
+          text: '+10',
+          label: l10n.sleepNightTileLaterButton,
+          ink: ink,
+          onTap: canFallLater ? onLater : null,
+        ),
+      ],
+    );
+  }
 }
 
 /// "−10" or "+10": a small glass pill. Without [onTap] it is faded.
@@ -346,7 +356,7 @@ enum _DotLook {
 /// dialog; without [onTap] the time cannot be typed in yet.
 class _End extends StatelessWidget {
   const _End({
-    required this.name,
+    required this.spoken,
     required this.label,
     required this.time,
     required this.look,
@@ -356,8 +366,9 @@ class _End extends StatelessWidget {
     required this.onTap,
   });
 
-  /// The time's name for screen readers, e.g. "pobudki".
-  final String name;
+  /// The time named for screen readers; it is given the time, or the words
+  /// for no time.
+  final String Function(String time) spoken;
   final String label;
   final DateTime? time;
   final _DotLook look;
@@ -368,6 +379,7 @@ class _End extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final time = this.time;
     final shown = time == null ? '--:--' : formatClock(time);
     final quiet = time == null || look == _DotLook.planned;
@@ -375,9 +387,8 @@ class _End extends StatelessWidget {
       button: true,
       enabled: onTap != null,
       label:
-          '${look == _DotLook.planned ? 'Planowana godzina' : 'Godzina'} $name: '
-          '${time == null ? 'brak' : shown}. '
-          '${onTap == null ? 'Najpierw zaśnij.' : 'Wpisz ręcznie.'}',
+          '${spoken(time == null ? l10n.sleepNoTime : shown)} '
+          '${onTap == null ? l10n.sleepNightTileFallAsleepFirst : l10n.sleepTypeInHint}',
       excludeSemantics: true,
       child: MouseRegion(
         cursor: onTap != null ? SystemMouseCursors.click : MouseCursor.defer,

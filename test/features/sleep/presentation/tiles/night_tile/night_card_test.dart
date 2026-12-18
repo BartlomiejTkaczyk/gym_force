@@ -15,7 +15,12 @@ const _targets = SleepTargets.initial; // 8 h of sleep, 15 min to fall asleep
 /// What the card was asked to do.
 final _calls = <String>[];
 
-Future<void> _pumpCard(WidgetTester tester, NightState nights, DateTime now) async {
+Future<void> _pumpCard(
+  WidgetTester tester,
+  NightState nights,
+  DateTime now, {
+  Locale locale = const Locale('pl'),
+}) async {
   // A small phone.
   tester.view
     ..physicalSize = const Size(360, 800)
@@ -24,6 +29,7 @@ Future<void> _pumpCard(WidgetTester tester, NightState nights, DateTime now) asy
   _calls.clear();
   await tester.pumpWidget(
     TestApp(
+      locale: locale,
       home: Align(
         alignment: Alignment.topCenter,
         child: Padding(
@@ -62,8 +68,7 @@ void main() {
   testWidgets('after "Idę spać" it counts down to falling asleep', (tester) async {
     final night = Night(id: 'n', markedAt: evening);
     await _pumpCard(tester, NightState(current: night), evening.add(const Duration(seconds: 3)));
-    expect(find.text('zaśniesz za'), findsOneWidget);
-    expect(find.text('14:57'), findsOneWidget);
+    expect(find.text('zaśniesz za 14:57'), findsOneWidget);
     expect(find.text('Czas snu zacznie się liczyć o 22:45.'), findsOneWidget);
     expect(find.text('planowana'), findsOneWidget);
 
@@ -99,5 +104,23 @@ void main() {
     // "Idę spać" waits until the night is taken back with "Wstaję".
     await tester.tap(find.text('Idę spać'), warnIfMissed: false);
     expect(_calls, ['rate null', 'rate bad', 'edit ${NightField.woke.name}']);
+  });
+
+  testWidgets('speaks the language of the app', (tester) async {
+    final night = Night(id: 'n', markedAt: evening);
+    await _pumpCard(
+      tester,
+      NightState(current: night),
+      evening.add(const Duration(seconds: 3)),
+      locale: const Locale('en'),
+    );
+
+    expect(find.text('Night Mon → Tue'), findsOneWidget);
+    expect(find.text('wake-up on December 15'), findsOneWidget);
+    expect(find.text('goal: 8 h of sleep'), findsOneWidget);
+    expect(find.text('asleep in 14:57'), findsOneWidget);
+    expect(find.text('Sleep time starts counting at 22:45.'), findsOneWidget);
+    expect(find.text('Going to sleep'), findsOneWidget);
+    expect(find.text('Getting up'), findsOneWidget);
   });
 }

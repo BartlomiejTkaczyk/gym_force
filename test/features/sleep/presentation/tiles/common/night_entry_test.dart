@@ -37,22 +37,22 @@ void main() {
     });
 
     test('needs the time of waking up', () {
-      expect(entry.problemOf(NightDraft(asleep: _clock(23)), now)?.message, 'Podaj godzinę pobudki.');
+      expect(entry.problemOf(NightDraft(asleep: _clock(23)), now)?.fault, NightFault.wakeMissing);
     });
 
     test('cannot wake up at the time of falling asleep or a little before it', () {
       for (final woke in [_clock(23), _clock(22)]) {
         expect(
-          entry.problemOf(NightDraft(asleep: _clock(23), woke: woke), now)?.message,
-          'Pobudka musi być po zaśnięciu.',
+          entry.problemOf(NightDraft(asleep: _clock(23), woke: woke), now)?.fault,
+          NightFault.wakeNotAfterAsleep,
         );
       }
     });
 
     test('lasts 16 h at most', () {
       expect(
-        entry.problemOf(NightDraft(asleep: _clock(12), woke: _clock(6)), now)?.message,
-        'Wychodzi ponad 16 h snu. Sprawdź obie godziny.',
+        entry.problemOf(NightDraft(asleep: _clock(12), woke: _clock(6)), now)?.fault,
+        NightFault.tooLong,
       );
       expect(entry.problemOf(NightDraft(asleep: _clock(14), woke: _clock(6)), now), isNull);
     });
@@ -97,8 +97,8 @@ void main() {
       final now = DateTime(2026, 12, 15, 2);
       final entry = NightEntry(day: Night.dayOf(now), current: true, targets: _targets);
       expect(
-        entry.problemOf(NightDraft(asleep: _clock(23), woke: _clock(3)), now)?.message,
-        'Pobudka nie może być później niż teraz.',
+        entry.problemOf(NightDraft(asleep: _clock(23), woke: _clock(3)), now)?.fault,
+        NightFault.wakeAhead,
       );
     });
   });

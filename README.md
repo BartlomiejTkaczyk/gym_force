@@ -1,5 +1,7 @@
 # Gym Force
 
+[![CI](https://github.com/BartlomiejTkaczyk/gym_force/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BartlomiejTkaczyk/gym_force/actions/workflows/ci.yml)
+
 Aplikacja mobilna we Flutterze, która pomaga osiągać wyniki na siłowni.
 Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.
 
@@ -7,6 +9,20 @@ Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.
   żeby nie uruchamiać emulatora.
 - Działa bez internetu: dane są zapisywane lokalnie. Synchronizacja i kopia
   zapasowa w Supabase są planowane na później.
+
+## Zrzuty ekranu
+
+Ekran główny z czterema obszarami dnia:
+
+| Sen | Jedzenie | Trening | KPI |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/home-sleep.png" width="200" alt="Ekran główny, obszar Sen: karta nocy z czasem snu"> | <img src="screenshots/home-food.png" width="200" alt="Ekran główny, obszar Jedzenie: suplementy i wypita woda"> | <img src="screenshots/home-training.png" width="200" alt="Ekran główny, obszar Trening: plan tygodnia z odważnikami"> | <img src="screenshots/home-kpi.png" width="200" alt="Ekran główny, obszar KPI: następne pomiary i obwody ciała"> |
+
+Trening, pomiary i ustawienia:
+
+| Trening w toku | Pełny widok KPI | Profil | Plan treningowy |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/training-session.png" width="200" alt="Trening w toku: serie, wybór ciężaru i poprzednie treningi"> | <img src="screenshots/kpi-overview.png" width="200" alt="Pełny widok KPI: wykres wagi"> | <img src="screenshots/profile.png" width="200" alt="Profil: cele, ustawienia i plany treningowe"> | <img src="screenshots/training-plan.png" width="200" alt="Plan treningowy A: lista ćwiczeń"> |
 
 ## Uruchamianie
 
@@ -56,3 +72,8 @@ Zasady są w [`docs/architecture/`](docs/architecture/):
 | Logi | Talker |
 | Wykresy i elementy UI | fl_chart, shimmer, loading_animation_widget |
 | Testy | flutter_test, mocktail, fake_async |
+
+## Licencja
+
+Kod jest udostępniony do wglądu. Wszelkie prawa zastrzeżone — szczegóły
+w pliku [`LICENSE`](LICENSE).

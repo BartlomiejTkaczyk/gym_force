@@ -32,7 +32,116 @@ Future<void> writeSampleData(AppDatabase database) async {
   if (exercises.isNotEmpty) await _writeSampleTrainings(database, exercises);
   await _writeSampleMeasurements(database);
   await _writeSampleNights(database, lastMorning);
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  await _writeSampleSupplements(database, today);
+  await _writeSampleWaterAndCalories(database, today);
 }
+
+/// The day [days] days before [day]. Counted in calendar days, so a change
+/// of the clock cannot move it to another day.
+DateTime _daysBefore(DateTime day, int days) =>
+    DateTime(day.year, day.month, day.day - days);
+
+/// The supplements, and which of them were taken on each of [_sampleFoodDays]
+/// up to [today]; unless any supplement is stored already.
+Future<void> _writeSampleSupplements(
+  AppDatabase database,
+  DateTime today,
+) async {
+  final stored = await (database.select(database.supplements)..limit(1)).get();
+  if (stored.isNotEmpty) return;
+
+  final ids = [for (final _ in _sampleSupplements) const Uuid().v4()];
+  await database.batch((batch) {
+    for (final (position, (name, dose, shape, color, reminder))
+        in _sampleSupplements.indexed) {
+      batch.insert(
+        database.supplements,
+        SupplementsCompanion.insert(
+          id: ids[position],
+          name: name,
+          dose: dose,
+          shape: shape,
+          color: color,
+          reminderMinuteOfDay: Value(reminder),
+          position: position,
+        ),
+      );
+    }
+    for (final (daysAgo, _, _, _, _, _, skipped) in _sampleFoodDays) {
+      for (final (position, id) in ids.indexed) {
+        if (skipped.contains(position)) continue;
+        batch.insert(
+          database.supplementIntakes,
+          SupplementIntakesCompanion.insert(
+            supplementId: id,
+            takenDate: _daysBefore(today, daysAgo),
+          ),
+        );
+      }
+    }
+  });
+}
+
+/// The water drunk and the calories and macros eaten on each of
+/// [_sampleFoodDays] up to [today]; unless any water or calories are stored
+/// already.
+Future<void> _writeSampleWaterAndCalories(
+  AppDatabase database,
+  DateTime today,
+) async {
+  final water = await (database.select(database.waterIntakes)..limit(1)).get();
+  final nutrition = await (database.select(
+    database.nutritionIntakes,
+  )..limit(1)).get();
+  if (water.isNotEmpty || nutrition.isNotEmpty) return;
+
+  await database.batch((batch) {
+    for (final (daysAgo, waterMl, kcal, protein, carbs, fat, _)
+        in _sampleFoodDays) {
+      final day = _daysBefore(today, daysAgo);
+      batch.insert(
+        database.waterIntakes,
+        WaterIntakesCompanion.insert(intakeDate: day, drunkMl: waterMl),
+      );
+      batch.insert(
+        database.nutritionIntakes,
+        NutritionIntakesCompanion.insert(
+          intakeDate: day,
+          caloriesKcal: kcal,
+          proteinGrams: protein,
+          carbsGrams: carbs,
+          fatGrams: fat,
+        ),
+      );
+    }
+  });
+}
+
+/// The sample supplements, in their order on the list: name, dose, shape,
+/// colour, and the time of the reminder in minutes from midnight.
+const _sampleSupplements = [
+  ('Kreatyna', '5 g', 'scoop', 'violet', 8 * 60),
+  ('Witamina D3', '1 kapsułka', 'softgel', 'amber', 9 * 60),
+  ('Omega-3', '2 kapsułki', 'softgel', 'sky', 20 * 60),
+  ('Magnez', '1 tabletka', 'tablet', 'teal', null),
+];
+
+/// Each sample day of Jedzenie, oldest first: days before today, the water
+/// drunk in ml, the calories, the protein, carbs and fat eaten in grams, and
+/// the supplements not taken, by their place on the list. Two past days miss
+/// a goal; today is half done.
+const _sampleFoodDays = [
+  (7, 2250, 2180, 141, 243, 70, <int>[]),
+  (6, 2000, 2310, 146, 262, 73, <int>[]),
+  (5, 1750, 2090, 132, 236, 66, <int>[]),
+  (4, 2500, 2240, 143, 251, 71, <int>[]),
+  (3, 2000, 2150, 137, 241, 68, [2]),
+  (2, 2250, 2230, 142, 252, 70, <int>[]),
+  (1, 2000, 2200, 140, 249, 70, <int>[]),
+  (0, 1000, 1240, 82, 131, 41, [1, 2, 3]),
+];
 
 /// The day the last sample night ends at 6:50: today, or yesterday when it is
 /// not 6:50 yet.

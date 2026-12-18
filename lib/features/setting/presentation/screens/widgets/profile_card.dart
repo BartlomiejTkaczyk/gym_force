@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
@@ -69,9 +70,12 @@ class ProfileCard extends StatelessWidget {
                       color: AppColors.ink,
                     ),
                   ),
-                  const Text(
-                    'Twoje cele i plany treningowe',
-                    style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+                  Text(
+                    context.l10n.settingProfileSubtitle,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.inkMuted,
+                    ),
                   ),
                 ],
               ),

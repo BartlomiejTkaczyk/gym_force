@@ -796,6 +796,863 @@
   "@foodWaterMilliliters": {
     "description": "For screen readers: the wheel that picks millilitres of water to add."
   },
+  "settingProfileTitle": "Profil",
+  "@settingProfileTitle": {
+    "description": "On the main Profile screen: title."
+  },
+  "settingProfileSubtitle": "Twoje cele i plany treningowe",
+  "@settingProfileSubtitle": {
+    "description": "On the main Profile screen: subtitle."
+  },
+  "settingProfileStartDate": "Pracuję nad sobą od",
+  "@settingProfileStartDate": {
+    "description": "On the main Profile screen: start date."
+  },
+  "settingProfileStartNote": "Dni przed tą datą nie są liczone: ich kropki pokazują „{status}”.",
+  "@settingProfileStartNote": {
+    "description": "Under the Profile start date. The status is the name of the inactive day marker on Home.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "settingProfileGoalsTitle": "Cele i ustawienia",
+  "@settingProfileGoalsTitle": {
+    "description": "On the main Profile screen: goals title."
+  },
+  "settingProfileGoalsNote": "Zmiany od razu widać na ekranie Start i w treningu.",
+  "@settingProfileGoalsNote": {
+    "description": "On the main Profile screen: goals note."
+  },
+  "settingTrainingPlansTitle": "Plany treningowe",
+  "@settingTrainingPlansTitle": {
+    "description": "In the weekly training settings in Profile: plans title."
+  },
+  "settingTrainingPlansNote": "Ćwiczenia, serie, powtórzenia, opisy i filmy.",
+  "@settingTrainingPlansNote": {
+    "description": "In the weekly training settings in Profile: plans note."
+  },
+  "commonTrainingPlanName": "Trening {letter}",
+  "@commonTrainingPlanName": {
+    "description": "The app-generated name of a training plan, with its stable letter (A or B).",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportPlans": "Importuj z pliku",
+  "@settingImportPlans": {
+    "description": "When importing training plans from a ZIP file in Profile: plans."
+  },
+  "settingImportPlansNote": "Archiwum ZIP z planami A i B",
+  "@settingImportPlansNote": {
+    "description": "When importing training plans from a ZIP file in Profile: plans note."
+  },
+  "settingImportOpenFailed": "Nie udało się otworzyć pliku.",
+  "@settingImportOpenFailed": {
+    "description": "When importing training plans from a ZIP file in Profile: open failed."
+  },
+  "settingImportReplaceTitle": "{count, plural, one{Zastąpić plan?} other{Zastąpić plany?}}",
+  "@settingImportReplaceTitle": {
+    "description": "When importing training plans from a ZIP file in Profile: replace title. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingImportPlanPair": "{first} i {second}",
+  "@settingImportPlanPair": {
+    "description": "Joins the two display names when plans A and B are both imported.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportReplaceMessage": "{names} z pliku: {exercises}, {photos}. Obecne ćwiczenia tych planów znikną razem ze zdjęciami i zapisanymi seriami.",
+  "@settingImportReplaceMessage": {
+    "description": "Confirmation before overwriting plans. Names lists the imported plans; exercises and photos are already formatted counts.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "exercises": {
+        "type": "String"
+      },
+      "photos": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportPhotoCount": "{count, plural, one{{count} zdjęcie} few{{count} zdjęcia} other{{count} zdjęć}}",
+  "@settingImportPhotoCount": {
+    "description": "When importing training plans from a ZIP file in Profile: photo count. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingImportReplace": "Zastąp",
+  "@settingImportReplace": {
+    "description": "When importing training plans from a ZIP file in Profile: replace."
+  },
+  "settingImportSucceeded": "Zaimportowano: {names}.",
+  "@settingImportSucceeded": {
+    "description": "When importing training plans from a ZIP file in Profile: succeeded. Parameters: names.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportFailed": "Nie udało się zaimportować planów.",
+  "@settingImportFailed": {
+    "description": "When importing training plans from a ZIP file in Profile: failed."
+  },
+  "settingImportExerciseLocation": "{plan}, ćwiczenie {exercise}",
+  "@settingImportExerciseLocation": {
+    "description": "Identifies the plan and the one-based exercise number in an import error.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "exercise": {
+        "type": "int"
+      }
+    }
+  },
+  "settingImportFileLocation": "Plik plans.json",
+  "@settingImportFileLocation": {
+    "description": "When importing training plans from a ZIP file in Profile: file location."
+  },
+  "settingImportNotArchive": "Ten plik nie jest archiwum ZIP.",
+  "@settingImportNotArchive": {
+    "description": "When importing training plans from a ZIP file in Profile: not archive."
+  },
+  "settingImportNoPlans": "W archiwum nie ma pliku plans.json z planami.",
+  "@settingImportNoPlans": {
+    "description": "When importing training plans from a ZIP file in Profile: no plans."
+  },
+  "settingImportUnknownFormat": "Plik plans.json nie zawiera planów treningowych w formacie, który ta wersja aplikacji zna.",
+  "@settingImportUnknownFormat": {
+    "description": "When importing training plans from a ZIP file in Profile: unknown format."
+  },
+  "settingImportInvalidData": "{location}: brak albo błędna wartość „{field}”.",
+  "@settingImportInvalidData": {
+    "description": "When importing training plans from a ZIP file in Profile: invalid data. Parameters: location, field.",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportMissingPhoto": "{location}: w archiwum nie ma zdjęcia „{file}”.",
+  "@settingImportMissingPhoto": {
+    "description": "When importing training plans from a ZIP file in Profile: missing photo. Parameters: location, file.",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportInvalidPhoto": "{location}: „{file}” nie jest zdjęciem JPEG, PNG ani WebP albo ma ponad 5 MB.",
+  "@settingImportInvalidPhoto": {
+    "description": "When importing training plans from a ZIP file in Profile: invalid photo. Parameters: location, file.",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSleepGoal": "Cel snu",
+  "@settingSleepGoal": {
+    "description": "In sleep settings or its summary in Profile: goal."
+  },
+  "settingSleepLatency": "Czas zasypiania",
+  "@settingSleepLatency": {
+    "description": "In sleep settings or its summary in Profile: latency."
+  },
+  "settingSleepMinutes": "{minutes} min",
+  "@settingSleepMinutes": {
+    "description": "Short sleep duration containing only minutes. Shown in the sleep settings and the Profile summary.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "settingSleepHours": "{hours} h",
+  "@settingSleepHours": {
+    "description": "Short sleep duration containing only hours. Shown in the sleep settings and the Profile summary.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "settingSleepHoursAndMinutes": "{hours} h {minutes} min",
+  "@settingSleepHoursAndMinutes": {
+    "description": "Short sleep duration containing hours and minutes. Shown in the sleep settings and the Profile summary.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "settingSleepSummary": "{goal} snu · zasypianie {latency}",
+  "@settingSleepSummary": {
+    "description": "Summary on the Profile link to Sleep settings. Goal and latency are already formatted durations.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "latency": {
+        "type": "String"
+      }
+    }
+  },
+  "settingFoodDailyGoals": "Cele na dzień",
+  "@settingFoodDailyGoals": {
+    "description": "In the daily food settings in Profile: daily goals."
+  },
+  "settingFoodGlassesPerDay": "Szklanki dziennie",
+  "@settingFoodGlassesPerDay": {
+    "description": "In the daily food settings in Profile: glasses per day."
+  },
+  "settingFoodGlassSize": "Jedna szklanka",
+  "@settingFoodGlassSize": {
+    "description": "In the daily food settings in Profile: glass size."
+  },
+  "settingFoodDailyWater": "Wypijesz dziennie",
+  "@settingFoodDailyWater": {
+    "description": "In the daily food settings in Profile: daily water."
+  },
+  "settingFoodSummary": "{calories} kcal · {protein} g białka · {glasses, plural, one{{glasses} szklanka wody} few{{glasses} szklanki wody} other{{glasses} szklanek wody}}",
+  "@settingFoodSummary": {
+    "description": "Summary on the Profile link to Food settings. Calories are in kcal, protein in grams, and glasses is the daily water goal.",
+    "placeholders": {
+      "calories": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "glasses": {
+        "type": "int"
+      }
+    }
+  },
+  "settingSupplementLookNote": "Stuknij rysunek, żeby wybrać kształt i kolor.",
+  "@settingSupplementLookNote": {
+    "description": "In the supplement editor in Profile: look note."
+  },
+  "settingSupplementAdd": "Dodaj suplement",
+  "@settingSupplementAdd": {
+    "description": "In the supplement editor in Profile: add."
+  },
+  "settingSupplementNew": "Nowy suplement",
+  "@settingSupplementNew": {
+    "description": "In the supplement editor in Profile: new."
+  },
+  "settingSupplementName": "Nazwa suplementu",
+  "@settingSupplementName": {
+    "description": "In the supplement editor in Profile: name."
+  },
+  "settingName": "Nazwa",
+  "@settingName": {
+    "description": "The short name placeholder for a supplement in food settings."
+  },
+  "settingSupplementDose": "Dawka",
+  "@settingSupplementDose": {
+    "description": "In the supplement editor in Profile: dose."
+  },
+  "settingSupplementDoseLabel": "Dawka: {name}",
+  "@settingSupplementDoseLabel": {
+    "description": "In the supplement editor in Profile: dose label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementRemoveLabel": "Usuń: {name}",
+  "@settingSupplementRemoveLabel": {
+    "description": "In the supplement editor in Profile: remove label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementLookTitle": "Wygląd: {name}",
+  "@settingSupplementLookTitle": {
+    "description": "In the supplement editor in Profile: look title. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementLookLabel": "Wygląd: {name} – {shape}, {color}",
+  "@settingSupplementLookLabel": {
+    "description": "In the supplement editor in Profile: look label. Parameters: name, shape, color.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementShape": "Kształt",
+  "@settingSupplementShape": {
+    "description": "In the supplement editor in Profile: shape."
+  },
+  "settingSupplementColor": "Kolor",
+  "@settingSupplementColor": {
+    "description": "In the supplement editor in Profile: color."
+  },
+  "commonDone": "Gotowe",
+  "@commonDone": {
+    "description": "A button that closes a dialog whose changes are already applied."
+  },
+  "settingSupplementReminder": "Przypomnienie",
+  "@settingSupplementReminder": {
+    "description": "In the supplement editor in Profile: reminder."
+  },
+  "settingSupplementReminderAdd": "Dodaj przypomnienie",
+  "@settingSupplementReminderAdd": {
+    "description": "In the supplement editor in Profile: reminder add."
+  },
+  "settingSupplementReminderAddLabel": "Dodaj przypomnienie: {name}",
+  "@settingSupplementReminderAddLabel": {
+    "description": "In the supplement editor in Profile: reminder add label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementReminderLabel": "Przypomnienie: {name}, {time}",
+  "@settingSupplementReminderLabel": {
+    "description": "In the supplement editor in Profile: reminder label. Parameters: name, time.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementReminderRemoveLabel": "Usuń przypomnienie: {name}",
+  "@settingSupplementReminderRemoveLabel": {
+    "description": "In the supplement editor in Profile: reminder remove label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingTrainingThisWeek": "Ten tydzień, {range}",
+  "@settingTrainingThisWeek": {
+    "description": "In the weekly training settings in Profile: this week. Parameters: range.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "settingTrainingNextWeekNote": "Następny tydzień zacznie się od tych samych ustawień.",
+  "@settingTrainingNextWeekNote": {
+    "description": "In the weekly training settings in Profile: next week note."
+  },
+  "settingTrainingCount": "Liczba treningów",
+  "@settingTrainingCount": {
+    "description": "In the weekly training settings in Profile: count."
+  },
+  "settingTrainingCountHint": "Nie mniej niż zaznaczonych dni",
+  "@settingTrainingCountHint": {
+    "description": "In the weekly training settings in Profile: count hint."
+  },
+  "settingTrainingCountLabel": "Liczba treningów w tygodniu",
+  "@settingTrainingCountLabel": {
+    "description": "In the weekly training settings in Profile: count label."
+  },
+  "settingTrainingDays": "Dni treningowe",
+  "@settingTrainingDays": {
+    "description": "In the weekly training settings in Profile: days."
+  },
+  "settingTrainingTimes": "Godziny",
+  "@settingTrainingTimes": {
+    "description": "In the weekly training settings in Profile: times."
+  },
+  "settingTrainingDayTime": "Godzina, {weekday}",
+  "@settingTrainingDayTime": {
+    "description": "In the weekly training settings in Profile: day time. Parameters: weekday.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "settingTrainingWorkoutCount": "{count, plural, one{{count} trening} few{{count} treningi} other{{count} treningów}}",
+  "@settingTrainingWorkoutCount": {
+    "description": "In the weekly training settings in Profile: workout count. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingTrainingNoDays": "bez dni treningowych",
+  "@settingTrainingNoDays": {
+    "description": "In the weekly training settings in Profile: no days."
+  },
+  "settingPlanFocus": "Partie mięśni",
+  "@settingPlanFocus": {
+    "description": "In the training plan editor in Profile: focus."
+  },
+  "settingPlanFocusHint": "np. Nogi, plecy",
+  "@settingPlanFocusHint": {
+    "description": "In the training plan editor in Profile: focus hint."
+  },
+  "settingPlanExercises": "Ćwiczenia",
+  "@settingPlanExercises": {
+    "description": "In the training plan editor in Profile: exercises."
+  },
+  "settingPlanExerciseOrder": "Kolejność tutaj to kolejność na ekranie treningu.",
+  "@settingPlanExerciseOrder": {
+    "description": "In the training plan editor in Profile: exercise order."
+  },
+  "settingPlanExerciseAdd": "Dodaj ćwiczenie",
+  "@settingPlanExerciseAdd": {
+    "description": "In the training plan editor in Profile: exercise add."
+  },
+  "settingPlanExerciseCount": "{count, plural, one{{count} ćwiczenie} few{{count} ćwiczenia} other{{count} ćwiczeń}}",
+  "@settingPlanExerciseCount": {
+    "description": "In the training plan editor in Profile: exercise count. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingPlanNoExercises": "bez ćwiczeń",
+  "@settingPlanNoExercises": {
+    "description": "In the training plan editor in Profile: no exercises."
+  },
+  "settingPlanExerciseRemove": "Usunąć ćwiczenie?",
+  "@settingPlanExerciseRemove": {
+    "description": "In the training plan editor in Profile: exercise remove."
+  },
+  "settingPlanExerciseRemoveNamed": "Usunąć „{name}”?",
+  "@settingPlanExerciseRemoveNamed": {
+    "description": "In the training plan editor in Profile: exercise remove named. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanExerciseRemoveNote": "Ćwiczenie zniknie z planu {plan}.",
+  "@settingPlanExerciseRemoveNote": {
+    "description": "In the training plan editor in Profile: exercise remove note. Parameters: plan.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanGalleryLoadFailed": "Nie udało się wczytać zdjęć z galerii.",
+  "@settingPlanGalleryLoadFailed": {
+    "description": "In the training plan editor in Profile: gallery load failed."
+  },
+  "settingPlanNewExercise": "Nowe ćwiczenie",
+  "@settingPlanNewExercise": {
+    "description": "The initial editable name of a newly added exercise in a training plan."
+  },
+  "settingPlanExerciseUnnamed": "Bez nazwy",
+  "@settingPlanExerciseUnnamed": {
+    "description": "In the training plan editor in Profile: exercise unnamed."
+  },
+  "settingPlanExerciseHasInstructions": "ma opis",
+  "@settingPlanExerciseHasInstructions": {
+    "description": "In the training plan editor in Profile: exercise has instructions."
+  },
+  "settingPlanExerciseHasVideo": "ma film",
+  "@settingPlanExerciseHasVideo": {
+    "description": "In the training plan editor in Profile: exercise has video."
+  },
+  "settingPlanExerciseName": "Nazwa ćwiczenia",
+  "@settingPlanExerciseName": {
+    "description": "In the training plan editor in Profile: exercise name."
+  },
+  "settingPlanSets": "Serie",
+  "@settingPlanSets": {
+    "description": "In the training plan editor in Profile: sets."
+  },
+  "settingPlanSetTarget": "{count, plural, one{{count} seria} few{{count} serie} other{{count} serii}} × {reps}",
+  "@settingPlanSetTarget": {
+    "description": "On a collapsed exercise in a training plan: number of sets and the repetitions as entered by the user.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanReps": "Powtórzenia",
+  "@settingPlanReps": {
+    "description": "In the training plan editor in Profile: reps."
+  },
+  "settingPlanRepsPerSet": "Powtórzenia w serii",
+  "@settingPlanRepsPerSet": {
+    "description": "In the training plan editor in Profile: reps per set."
+  },
+  "settingPlanRepsHint": "np. 8–10",
+  "@settingPlanRepsHint": {
+    "description": "In the training plan editor in Profile: reps hint."
+  },
+  "settingPlanRest": "Przerwa między seriami",
+  "@settingPlanRest": {
+    "description": "In the training plan editor in Profile: rest."
+  },
+  "settingPlanInstructionsLabel": "Jak wykonać – każdy krok w osobnej linii",
+  "@settingPlanInstructionsLabel": {
+    "description": "In the training plan editor in Profile: instructions label."
+  },
+  "settingPlanInstructions": "Jak wykonać",
+  "@settingPlanInstructions": {
+    "description": "In the training plan editor in Profile: instructions."
+  },
+  "settingPlanInstructionsHint": "Np. Usiądź głęboko, plecy przy oparciu.\nWypychaj całymi stopami.",
+  "@settingPlanInstructionsHint": {
+    "description": "In the training plan editor in Profile: instructions hint."
+  },
+  "settingPlanVideo": "Film (link)",
+  "@settingPlanVideo": {
+    "description": "In the training plan editor in Profile: video."
+  },
+  "settingPlanVideoLink": "Link do filmu",
+  "@settingPlanVideoLink": {
+    "description": "In the training plan editor in Profile: video link."
+  },
+  "settingPlanMoveUp": "Wyżej",
+  "@settingPlanMoveUp": {
+    "description": "In the training plan editor in Profile: move up."
+  },
+  "settingPlanMoveDown": "Niżej",
+  "@settingPlanMoveDown": {
+    "description": "In the training plan editor in Profile: move down."
+  },
+  "settingPlanPhotoCount": "Zdjęcia ({count} z {max})",
+  "@settingPlanPhotoCount": {
+    "description": "In the training plan editor in Profile: photo count. Parameters: count, max.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "settingPlanPhoto": "Zdjęcie {number}",
+  "@settingPlanPhoto": {
+    "description": "In the training plan editor in Profile: photo. Parameters: number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "settingPlanPhotoWithCaption": "Zdjęcie {number}: {caption}",
+  "@settingPlanPhotoWithCaption": {
+    "description": "In the training plan editor in Profile: photo with caption. Parameters: number, caption.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoReplaceLabel": "Zmień {photo}",
+  "@settingPlanPhotoReplaceLabel": {
+    "description": "In the training plan editor in Profile: photo replace label. Parameters: photo.",
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoRemoveLabel": "Usuń {photo}",
+  "@settingPlanPhotoRemoveLabel": {
+    "description": "In the training plan editor in Profile: photo remove label. Parameters: photo.",
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoCaptionLabel": "Podpis zdjęcia {number}",
+  "@settingPlanPhotoCaptionLabel": {
+    "description": "In the training plan editor in Profile: photo caption label. Parameters: number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "settingPlanPhotosAddLabel": "Dodaj zdjęcia: {exercise}",
+  "@settingPlanPhotosAddLabel": {
+    "description": "In the training plan editor in Profile: photos add label. Parameters: exercise.",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoCaption": "Podpis",
+  "@settingPlanPhotoCaption": {
+    "description": "In the training plan editor in Profile: photo caption."
+  },
+  "settingKpiPlan": "Plan",
+  "@settingKpiPlan": {
+    "description": "In KPI settings or its summary in Profile: plan."
+  },
+  "settingKpiPlanNote": "Od tego dnia strona KPI liczy 12 tygodni planu i podsumowania po tygodniu 4, 8 i 12.",
+  "@settingKpiPlanNote": {
+    "description": "In KPI settings or its summary in Profile: plan note."
+  },
+  "settingKpiPlanStart": "Start planu",
+  "@settingKpiPlanStart": {
+    "description": "In KPI settings or its summary in Profile: plan start."
+  },
+  "settingKpiPlanStartHint": "dzień pierwszych pomiarów",
+  "@settingKpiPlanStartHint": {
+    "description": "In KPI settings or its summary in Profile: plan start hint."
+  },
+  "settingKpiWeight": "Waga",
+  "@settingKpiWeight": {
+    "description": "In KPI settings or its summary in Profile: weight."
+  },
+  "settingKpiWeightNote": "Cel: stała waga albo lekki spadek. Średnią z tygodnia porównuje się ze średnią sprzed {weeks, plural, one{tygodnia} other{{weeks} tygodni}}. Zmiana do ± {steady} kg to waga stała, spadek do {loss} kg – lekki spadek, większy – „za szybko”, wzrost o ponad {steady} kg – „wzrost”.",
+  "@settingKpiWeightNote": {
+    "description": "Explains weight categories using the period in weeks and the stable and slight-loss thresholds in kilograms.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "steady": {
+        "type": "String"
+      },
+      "loss": {
+        "type": "String"
+      }
+    }
+  },
+  "settingKpiSteadyWeight": "Stała waga",
+  "@settingKpiSteadyWeight": {
+    "description": "In KPI settings or its summary in Profile: steady weight."
+  },
+  "settingKpiSteadyWeightHint": "średnia zmienia się najwyżej o ±",
+  "@settingKpiSteadyWeightHint": {
+    "description": "In KPI settings or its summary in Profile: steady weight hint."
+  },
+  "settingKpiSlightLoss": "Lekki spadek",
+  "@settingKpiSlightLoss": {
+    "description": "In KPI settings or its summary in Profile: slight loss."
+  },
+  "settingKpiSlightLossHint": "średnia spada najwyżej o",
+  "@settingKpiSlightLossHint": {
+    "description": "In KPI settings or its summary in Profile: slight loss hint."
+  },
+  "settingKpiPeriod": "Okres",
+  "@settingKpiPeriod": {
+    "description": "In KPI settings or its summary in Profile: period."
+  },
+  "settingKpiWeightPeriod": "Okres porównania wagi",
+  "@settingKpiWeightPeriod": {
+    "description": "In KPI settings or its summary in Profile: weight period."
+  },
+  "settingKpiWeighDays": "Dni ważenia",
+  "@settingKpiWeighDays": {
+    "description": "In KPI settings or its summary in Profile: weigh days."
+  },
+  "settingKpiWeighDaysNote": "Przewodnik: 3–4 razy w tygodniu, w stałe dni. Kafelek przypomina w te dni.",
+  "@settingKpiWeighDaysNote": {
+    "description": "In KPI settings or its summary in Profile: weigh days note."
+  },
+  "settingKpiWaist": "Obwód w pasie",
+  "@settingKpiWaist": {
+    "description": "In KPI settings or its summary in Profile: waist."
+  },
+  "settingKpiWaistNote": "Cel: spadek o {minimum}–{maximum} cm w {weeks, plural, one{{weeks} tydzień} few{{weeks} tygodnie} other{{weeks} tygodni}}. Mniej to „za wolno”, więcej – „za szybko”. Zmiana mniejsza niż {threshold} cm to brak zmiany.",
+  "@settingKpiWaistNote": {
+    "description": "Explains the target loss in centimetres over the chosen number of weeks. Threshold is the smallest change that counts.",
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      },
+      "maximum": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "settingKpiWaistPeriod": "Okres porównania talii",
+  "@settingKpiWaistPeriod": {
+    "description": "In KPI settings or its summary in Profile: waist period."
+  },
+  "settingKpiLossMinimum": "Spadek co najmniej",
+  "@settingKpiLossMinimum": {
+    "description": "In KPI settings or its summary in Profile: loss minimum."
+  },
+  "settingKpiLossMaximum": "Spadek co najwyżej",
+  "@settingKpiLossMaximum": {
+    "description": "In KPI settings or its summary in Profile: loss maximum."
+  },
+  "settingKpiMeasureEvery": "Pomiar co",
+  "@settingKpiMeasureEvery": {
+    "description": "In KPI settings or its summary in Profile: measure every."
+  },
+  "settingKpiMeasurementReminder": "kafelek przypomni o kolejnym",
+  "@settingKpiMeasurementReminder": {
+    "description": "In KPI settings or its summary in Profile: measurement reminder."
+  },
+  "settingKpiWaistEvery": "Pomiar talii co",
+  "@settingKpiWaistEvery": {
+    "description": "In KPI settings or its summary in Profile: waist every."
+  },
+  "settingKpiCircumferences": "Ramię, klatka i udo",
+  "@settingKpiCircumferences": {
+    "description": "In KPI settings or its summary in Profile: circumferences."
+  },
+  "settingKpiCircumferencesNote": "Cel: bez spadku, najlepiej +{minimum}–{maximum} cm w {weeks, plural, one{{weeks} tydzień} few{{weeks} tygodnie} other{{weeks} tygodni}}. Ostatni pomiar porównuje się z tym sprzed wybranego okresu (dopóki historia jest krótsza – z pierwszym). Zmiana mniejsza niż {threshold} cm to brak zmiany.",
+  "@settingKpiCircumferencesNote": {
+    "description": "Explains the target gain in centimetres over the chosen number of weeks. Threshold is the smallest change that counts.",
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      },
+      "maximum": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "settingKpiGainMinimum": "Wzrost najlepiej od",
+  "@settingKpiGainMinimum": {
+    "description": "In KPI settings or its summary in Profile: gain minimum."
+  },
+  "settingKpiGainMaximum": "Wzrost najlepiej do",
+  "@settingKpiGainMaximum": {
+    "description": "In KPI settings or its summary in Profile: gain maximum."
+  },
+  "settingKpiCircumferencesPeriod": "Okres porównania obwodów",
+  "@settingKpiCircumferencesPeriod": {
+    "description": "In KPI settings or its summary in Profile: circumferences period."
+  },
+  "settingKpiCircumferencesEvery": "Pomiar obwodów co",
+  "@settingKpiCircumferencesEvery": {
+    "description": "In KPI settings or its summary in Profile: circumferences every."
+  },
+  "settingKpiProgressPhotos": "Zdjęcia sylwetki",
+  "@settingKpiProgressPhotos": {
+    "description": "In KPI settings or its summary in Profile: progress photos."
+  },
+  "settingKpiProgressPhotosNote": "Domyślnie wyłączone: zdjęcia w pełnym widoku KPI są zasłonięte, dopóki ich nie odsłonisz.",
+  "@settingKpiProgressPhotosNote": {
+    "description": "In KPI settings or its summary in Profile: progress photos note."
+  },
+  "settingKpiShowPhotos": "Pokazuj poprzednie zdjęcia",
+  "@settingKpiShowPhotos": {
+    "description": "In KPI settings or its summary in Profile: show photos."
+  },
+  "settingKpiPhotosEvery": "Zdjęcia co",
+  "@settingKpiPhotosEvery": {
+    "description": "In KPI settings or its summary in Profile: photos every."
+  },
+  "settingKpiWeeks": "{count} tyg.",
+  "@settingKpiWeeks": {
+    "description": "In KPI settings or its summary in Profile: weeks. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingKpiDays": "{count, plural, one{{count} dzień} other{{count} dni}}",
+  "@settingKpiDays": {
+    "description": "In KPI settings or its summary in Profile: days. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingKpiSummary": "Waga od −{loss} do +{steady} kg / {weightPeriod} · talia −{waistMin}–{waistMax} cm / {waistPeriod} · obwody bez spadku",
+  "@settingKpiSummary": {
+    "description": "Summary of weight (kg), waist (cm), and their preformatted comparison periods, on the Profile link to KPI settings.",
+    "placeholders": {
+      "loss": {
+        "type": "String"
+      },
+      "steady": {
+        "type": "String"
+      },
+      "weightPeriod": {
+        "type": "String"
+      },
+      "waistMin": {
+        "type": "String"
+      },
+      "waistMax": {
+        "type": "String"
+      },
+      "waistPeriod": {
+        "type": "String"
+      }
+    }
+  },
   "settingLanguageTitle": "Język",
   "@settingLanguageTitle": {
     "description": "Title of the group on the Profile screen where the user chooses the language of the app."

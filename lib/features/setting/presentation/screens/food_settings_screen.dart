@@ -4,6 +4,7 @@ import 'package:gym_force/features/setting/presentation/screens/layouts/food_set
 import 'package:gym_force/features/setting/presentation/screens/widgets/supplement_look_dialog.dart';
 import 'package:gym_force/features/setting/presentation/view_models/food_settings_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/supplements_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +29,7 @@ class FoodSettingsScreen extends HookConsumerWidget {
     final addedSupplementId = useState<String?>(null);
 
     void showStoreFailure() => ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+      SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
     );
 
     // The change is already on screen; only a failure needs a word.

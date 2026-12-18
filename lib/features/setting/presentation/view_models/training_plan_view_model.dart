@@ -28,11 +28,15 @@ class TrainingPlanViewModel extends _$TrainingPlanViewModel {
 
   /// Adds a new exercise at the end of the plan. Gives back its id at once,
   /// so it can be opened while it is stored.
-  ({String id, Future<Result<void>> saved}) addExercise() {
+  ({String id, Future<Result<void>> saved}) addExercise({
+    required String name,
+  }) {
     final id = const Uuid().v4();
     return (
       id: id,
-      saved: _change((plan) => plan.withExerciseAdded(PlanExercise.added(id))),
+      saved: _change(
+        (plan) => plan.withExerciseAdded(PlanExercise.added(id, name: name)),
+      ),
     );
   }
 

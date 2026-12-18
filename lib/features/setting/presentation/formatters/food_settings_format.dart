@@ -1,8 +1,13 @@
 import 'package:gym_force/features/setting/domain/entities/food_settings.dart';
-import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:intl/intl.dart';
 
-/// The food settings in one line, e.g. "2200 kcal · 140 g białka · 8 szklanek
-/// wody".
-String formatFoodSettings(FoodSettings settings) =>
-    '${settings.caloriesKcal} kcal · ${settings.proteinGrams} g białka · '
-    '${formatGlasses(settings.waterGlasses)} wody';
+/// The daily calorie, protein and water goals on the Profile screen.
+String formatFoodSettings(FoodSettings settings, AppLocalizations l10n) {
+  final whole = NumberFormat.decimalPattern(l10n.localeName);
+  return l10n.settingFoodSummary(
+    whole.format(settings.caloriesKcal),
+    whole.format(settings.proteinGrams),
+    settings.waterGlasses,
+  );
+}

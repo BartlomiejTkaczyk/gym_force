@@ -18,11 +18,11 @@ import 'package:gym_force/features/setting/presentation/view_models/training_pla
 import 'package:gym_force/features/setting/presentation/view_models/training_plans_import_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/training_week_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/user_profile_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/l10n/di/chosen_language_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
-import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/ui/pick_file.dart';
 import 'package:gym_force/shared/ui/remove_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +53,7 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final profile = ref.watch(userProfileViewModelProvider);
     // A profile that was read once stays on screen if reading it again fails.
     final known = profile.value;
@@ -63,7 +64,7 @@ class ProfileScreen extends ConsumerWidget {
     final planSummaries = {
       for (final id in TrainingPlanId.values)
         id: switch (ref.watch(trainingPlanViewModelProvider(id)).value) {
-          final plan? => formatTrainingPlan(plan),
+          final plan? => formatTrainingPlan(plan, l10n),
           null => null,
         },
     };
@@ -71,7 +72,7 @@ class ProfileScreen extends ConsumerWidget {
     Future<void> store(Future<Result<void>> change) async {
       if (await change is! Err<void> || !context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
       );
     }
 
@@ -88,7 +89,7 @@ class ProfileScreen extends ConsumerWidget {
         case Ok(:final value):
           bytes = value;
         case Err():
-          say('Nie udało się otworzyć pliku.');
+          if (context.mounted) say(context.l10n.settingImportOpenFailed);
           return;
       }
       if (bytes == null) return;
@@ -98,29 +99,41 @@ class ProfileScreen extends ConsumerWidget {
         case Ok(:final value):
           plans = value;
         case Err(:final error):
-          say(trainingPlansImportMessage(error));
+          if (context.mounted) {
+            say(trainingPlansImportMessage(error, context.l10n));
+          }
           return;
       }
       if (!context.mounted) return;
 
-      final names = plans.plans.map((plan) => plan.id.planName).join(' i ');
+      final importL10n = context.l10n;
+      final names = _importedPlanNames(plans, importL10n);
       final confirmed = await showRemoveDialog(
         context,
-        title: plans.plans.length == 1 ? 'Zastąpić plan?' : 'Zastąpić plany?',
-        message:
-            '$names z pliku: ${_count(plans.exerciseCount, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}, '
-            '${_count(plans.photoCount, 'zdjęcie', 'zdjęcia', 'zdjęć')}. '
-            'Obecne ćwiczenia tych planów znikną razem ze zdjęciami '
-            'i zapisanymi seriami.',
-        confirmLabel: 'Zastąp',
+        title: importL10n.settingImportReplaceTitle(plans.plans.length),
+        message: importL10n.settingImportReplaceMessage(
+          names,
+          importL10n.settingPlanExerciseCount(plans.exerciseCount),
+          importL10n.settingImportPhotoCount(plans.photoCount),
+        ),
+        confirmLabel: importL10n.settingImportReplace,
       );
       if (!confirmed) return;
 
       switch (await viewModel.store(plans)) {
         case Ok():
-          say('Zaimportowano: $names.');
+          if (context.mounted) {
+            final currentL10n = context.l10n;
+            say(
+              currentL10n.settingImportSucceeded(
+                _importedPlanNames(plans, currentL10n),
+              ),
+            );
+          }
         case Err(:final error):
-          say(trainingPlansImportMessage(error));
+          if (context.mounted) {
+            say(trainingPlansImportMessage(error, context.l10n));
+          }
       }
     }
 
@@ -135,14 +148,20 @@ class ProfileScreen extends ConsumerWidget {
         ),
         sleepSummary: sleepSettings == null
             ? null
-            : formatSleepSettings(sleepSettings),
+            : formatSleepSettings(sleepSettings, l10n),
         foodSummary: foodSettings == null
             ? null
-            : formatFoodSettings(foodSettings),
+            : formatFoodSettings(foodSettings, l10n),
         trainingSummary: trainingWeek == null
             ? null
-            : formatTrainingWeek(trainingWeek, WeekdayNames.of(context)),
-        kpiSummary: kpiSettings == null ? null : formatKpiSettings(kpiSettings),
+            : formatTrainingWeek(
+                trainingWeek,
+                l10n,
+                formatTime: (minute) => formatLocalTimeOfDay(context, minute),
+              ),
+        kpiSummary: kpiSettings == null
+            ? null
+            : formatKpiSettings(kpiSettings, l10n),
         onSleepSettingsOpened: onSleepSettingsOpened,
         onFoodSettingsOpened: onFoodSettingsOpened,
         planSummaries: planSummaries,
@@ -159,5 +178,11 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-String _count(int count, String one, String few, String many) =>
-    '$count ${plural(count, one, few, many)}';
+String _importedPlanNames(TrainingPlansImport plans, AppLocalizations l10n) {
+  final names = [
+    for (final plan in plans.plans) l10n.commonTrainingPlanName(plan.id.letter),
+  ];
+  return names.length == 2
+      ? l10n.settingImportPlanPair(names.first, names.last)
+      : names.join();
+}

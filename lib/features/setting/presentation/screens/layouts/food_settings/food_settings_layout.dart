@@ -3,6 +3,7 @@ import 'package:gym_force/features/setting/domain/entities/food_settings.dart';
 import 'package:gym_force/features/setting/domain/entities/supplement.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/daily_water_row.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/supplement_row.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:gym_force/shared/ui/settings/add_row.dart';
@@ -81,34 +82,34 @@ class FoodSettingsLayout extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ScreenHeader(title: 'Jedzenie', onBack: onBack),
+                ScreenHeader(title: context.l10n.foodAreaName, onBack: onBack),
                 if (settings != null && supplements != null) ...[
                   SettingsGroup(
-                    title: 'Cele na dzień',
+                    title: context.l10n.settingFoodDailyGoals,
                     children: [
                       _goal(
-                        'Kalorie',
+                        context.l10n.foodCalories,
                         settings.caloriesKcal,
                         FoodSettings.caloriesRange,
                         'kcal',
                         onCaloriesChanged,
                       ),
                       _goal(
-                        'Białko',
+                        context.l10n.foodMacroProtein,
                         settings.proteinGrams,
                         FoodSettings.macroRange,
                         'g',
                         onProteinChanged,
                       ),
                       _goal(
-                        'Węglowodany',
+                        context.l10n.foodMacroCarbs,
                         settings.carbsGrams,
                         FoodSettings.macroRange,
                         'g',
                         onCarbsChanged,
                       ),
                       _goal(
-                        'Tłuszcze',
+                        context.l10n.foodMacroFat,
                         settings.fatGrams,
                         FoodSettings.macroRange,
                         'g',
@@ -117,12 +118,12 @@ class FoodSettingsLayout extends StatelessWidget {
                     ],
                   ),
                   SettingsGroup(
-                    title: 'Woda',
+                    title: context.l10n.foodWaterTileTitle,
                     children: [
                       SettingsRow(
-                        label: 'Szklanki dziennie',
+                        label: context.l10n.settingFoodGlassesPerDay,
                         child: NumberStepper(
-                          label: 'Szklanki dziennie',
+                          label: context.l10n.settingFoodGlassesPerDay,
                           value: settings.waterGlasses,
                           range: FoodSettings.waterGlassesRange,
                           format: (glasses) => '$glasses',
@@ -130,9 +131,9 @@ class FoodSettingsLayout extends StatelessWidget {
                         ),
                       ),
                       SettingsRow(
-                        label: 'Jedna szklanka',
+                        label: context.l10n.settingFoodGlassSize,
                         child: NumberStepper(
-                          label: 'Jedna szklanka',
+                          label: context.l10n.settingFoodGlassSize,
                           value: settings.glassMl,
                           range: FoodSettings.glassRange,
                           format: (ml) => '$ml ml',
@@ -146,8 +147,8 @@ class FoodSettingsLayout extends StatelessWidget {
                     ],
                   ),
                   SettingsGroup(
-                    title: 'Suplementy',
-                    note: 'Stuknij rysunek, żeby wybrać kształt i kolor.',
+                    title: context.l10n.foodSupplementsTileTitle,
+                    note: context.l10n.settingSupplementLookNote,
                     children: [
                       for (final supplement in supplements)
                         SupplementRow(
@@ -168,7 +169,7 @@ class FoodSettingsLayout extends StatelessWidget {
                           onDeleted: () => onSupplementDeleted(supplement.id),
                         ),
                       AddRow(
-                        label: 'Dodaj suplement',
+                        label: context.l10n.settingSupplementAdd,
                         onTap: onSupplementAdded,
                       ),
                     ],

@@ -508,6 +508,545 @@ class AppLocalizationsHi extends AppLocalizations {
   String get foodWaterMilliliters => 'मिलीलीटर';
 
   @override
+  String get settingProfileTitle => 'प्रोफ़ाइल';
+
+  @override
+  String get settingProfileSubtitle => 'आपके लक्ष्य और ट्रेनिंग प्लान';
+
+  @override
+  String get settingProfileStartDate =>
+      'मैं अपने लक्ष्यों पर इस तारीख से काम कर रहा हूँ';
+
+  @override
+  String settingProfileStartNote(String status) {
+    return 'इस तारीख से पहले के दिन नहीं गिने जाते। उनके स्थिति संकेतक “$status” दिखाते हैं।';
+  }
+
+  @override
+  String get settingProfileGoalsTitle => 'लक्ष्य और सेटिंग';
+
+  @override
+  String get settingProfileGoalsNote =>
+      'बदलाव होम स्क्रीन और वर्कआउट में तुरंत दिखते हैं।';
+
+  @override
+  String get settingTrainingPlansTitle => 'ट्रेनिंग प्लान';
+
+  @override
+  String get settingTrainingPlansNote =>
+      'व्यायाम, सेट, रेप, निर्देश और वीडियो।';
+
+  @override
+  String commonTrainingPlanName(String letter) {
+    return 'वर्कआउट $letter';
+  }
+
+  @override
+  String get settingImportPlans => 'फ़ाइल से इंपोर्ट करें';
+
+  @override
+  String get settingImportPlansNote => 'प्लान A और B वाली ZIP फ़ाइल';
+
+  @override
+  String get settingImportOpenFailed => 'फ़ाइल नहीं खुल सकी।';
+
+  @override
+  String settingImportReplaceTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'प्लान बदलें?',
+      one: 'प्लान बदलें?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingImportPlanPair(String first, String second) {
+    return '$first और $second';
+  }
+
+  @override
+  String settingImportReplaceMessage(
+    String names,
+    String exercises,
+    String photos,
+  ) {
+    return 'फ़ाइल में $names हैं, जिनमें $exercises और $photos हैं। इन प्लान के मौजूदा व्यायाम, उनकी फ़ोटो और दर्ज किए गए सेट हट जाएँगे।';
+  }
+
+  @override
+  String settingImportPhotoCount(int count) {
+    return '$count फ़ोटो';
+  }
+
+  @override
+  String get settingImportReplace => 'बदलें';
+
+  @override
+  String settingImportSucceeded(String names) {
+    return 'इंपोर्ट पूरा हुआ: $names।';
+  }
+
+  @override
+  String get settingImportFailed => 'प्लान इंपोर्ट नहीं हो सके।';
+
+  @override
+  String settingImportExerciseLocation(String plan, int exercise) {
+    return '$plan, व्यायाम $exercise';
+  }
+
+  @override
+  String get settingImportFileLocation => 'plans.json फ़ाइल';
+
+  @override
+  String get settingImportNotArchive => 'यह ZIP फ़ाइल नहीं है।';
+
+  @override
+  String get settingImportNoPlans => 'ZIP फ़ाइल में plans.json नहीं है।';
+
+  @override
+  String get settingImportUnknownFormat =>
+      'plans.json में इस ऐप संस्करण के लिए समर्थित फ़ॉर्मैट वाले ट्रेनिंग प्लान नहीं हैं।';
+
+  @override
+  String settingImportInvalidData(String location, String field) {
+    return '$location: “$field” मौजूद नहीं है या अमान्य है।';
+  }
+
+  @override
+  String settingImportMissingPhoto(String location, String file) {
+    return '$location: ZIP फ़ाइल में “$file” फ़ोटो नहीं है।';
+  }
+
+  @override
+  String settingImportInvalidPhoto(String location, String file) {
+    return '$location: “$file” JPEG, PNG या WebP इमेज नहीं है या इसका आकार 5 MB से ज़्यादा है।';
+  }
+
+  @override
+  String get settingSleepGoal => 'नींद का लक्ष्य';
+
+  @override
+  String get settingSleepLatency => 'नींद आने का समय';
+
+  @override
+  String settingSleepMinutes(int minutes) {
+    return '$minutes मि.';
+  }
+
+  @override
+  String settingSleepHours(int hours) {
+    return '$hours घं.';
+  }
+
+  @override
+  String settingSleepHoursAndMinutes(int hours, int minutes) {
+    return '$hours घं. $minutes मि.';
+  }
+
+  @override
+  String settingSleepSummary(String goal, String latency) {
+    return '$goal की नींद · सोने में $latency';
+  }
+
+  @override
+  String get settingFoodDailyGoals => 'रोज़ के लक्ष्य';
+
+  @override
+  String get settingFoodGlassesPerDay => 'रोज़ के गिलास';
+
+  @override
+  String get settingFoodGlassSize => 'गिलास का आकार';
+
+  @override
+  String get settingFoodDailyWater => 'रोज़ के पानी का लक्ष्य';
+
+  @override
+  String settingFoodSummary(String calories, String protein, int glasses) {
+    return '$calories kcal · $protein g प्रोटीन · $glasses गिलास पानी';
+  }
+
+  @override
+  String get settingSupplementLookNote =>
+      'आकार और रंग चुनने के लिए चित्र पर टैप करें।';
+
+  @override
+  String get settingSupplementAdd => 'सप्लीमेंट जोड़ें';
+
+  @override
+  String get settingSupplementNew => 'नया सप्लीमेंट';
+
+  @override
+  String get settingSupplementName => 'सप्लीमेंट का नाम';
+
+  @override
+  String get settingName => 'नाम';
+
+  @override
+  String get settingSupplementDose => 'खुराक';
+
+  @override
+  String settingSupplementDoseLabel(String name) {
+    return 'खुराक: $name';
+  }
+
+  @override
+  String settingSupplementRemoveLabel(String name) {
+    return 'हटाएँ: $name';
+  }
+
+  @override
+  String settingSupplementLookTitle(String name) {
+    return 'दिखावट: $name';
+  }
+
+  @override
+  String settingSupplementLookLabel(String name, String shape, String color) {
+    return 'दिखावट: $name, $shape, $color';
+  }
+
+  @override
+  String get settingSupplementShape => 'आकार';
+
+  @override
+  String get settingSupplementColor => 'रंग';
+
+  @override
+  String get commonDone => 'हो गया';
+
+  @override
+  String get settingSupplementReminder => 'रिमाइंडर';
+
+  @override
+  String get settingSupplementReminderAdd => 'रिमाइंडर जोड़ें';
+
+  @override
+  String settingSupplementReminderAddLabel(String name) {
+    return 'रिमाइंडर जोड़ें: $name';
+  }
+
+  @override
+  String settingSupplementReminderLabel(String name, String time) {
+    return 'रिमाइंडर: $name, $time';
+  }
+
+  @override
+  String settingSupplementReminderRemoveLabel(String name) {
+    return 'रिमाइंडर हटाएँ: $name';
+  }
+
+  @override
+  String settingTrainingThisWeek(String range) {
+    return 'इस हफ़्ते, $range';
+  }
+
+  @override
+  String get settingTrainingNextWeekNote =>
+      'अगला हफ़्ता इन्हीं सेटिंग के साथ शुरू होगा।';
+
+  @override
+  String get settingTrainingCount => 'वर्कआउट की संख्या';
+
+  @override
+  String get settingTrainingCountHint => 'कम से कम चुने गए दिनों की संख्या';
+
+  @override
+  String get settingTrainingCountLabel => 'हफ़्ते में वर्कआउट की संख्या';
+
+  @override
+  String get settingTrainingDays => 'वर्कआउट के दिन';
+
+  @override
+  String get settingTrainingTimes => 'शुरू होने का समय';
+
+  @override
+  String settingTrainingDayTime(String weekday) {
+    return 'शुरू होने का समय, $weekday';
+  }
+
+  @override
+  String settingTrainingWorkoutCount(int count) {
+    return '$count वर्कआउट';
+  }
+
+  @override
+  String get settingTrainingNoDays => 'वर्कआउट का कोई दिन तय नहीं';
+
+  @override
+  String get settingPlanFocus => 'मांसपेशियों के समूह';
+
+  @override
+  String get settingPlanFocusHint => 'जैसे पैर, पीठ';
+
+  @override
+  String get settingPlanExercises => 'व्यायाम';
+
+  @override
+  String get settingPlanExerciseOrder =>
+      'वर्कआउट स्क्रीन पर व्यायाम इसी क्रम में दिखते हैं।';
+
+  @override
+  String get settingPlanExerciseAdd => 'व्यायाम जोड़ें';
+
+  @override
+  String settingPlanExerciseCount(int count) {
+    return '$count व्यायाम';
+  }
+
+  @override
+  String get settingPlanNoExercises => 'कोई व्यायाम नहीं';
+
+  @override
+  String get settingPlanExerciseRemove => 'व्यायाम हटाएँ?';
+
+  @override
+  String settingPlanExerciseRemoveNamed(String name) {
+    return '“$name” हटाएँ?';
+  }
+
+  @override
+  String settingPlanExerciseRemoveNote(String plan) {
+    return 'यह व्यायाम $plan से हटा दिया जाएगा।';
+  }
+
+  @override
+  String get settingPlanGalleryLoadFailed => 'गैलरी से फ़ोटो लोड नहीं हो सकीं।';
+
+  @override
+  String get settingPlanNewExercise => 'नया व्यायाम';
+
+  @override
+  String get settingPlanExerciseUnnamed => 'बिना नाम का व्यायाम';
+
+  @override
+  String get settingPlanExerciseHasInstructions => 'निर्देश हैं';
+
+  @override
+  String get settingPlanExerciseHasVideo => 'वीडियो है';
+
+  @override
+  String get settingPlanExerciseName => 'व्यायाम का नाम';
+
+  @override
+  String get settingPlanSets => 'सेट';
+
+  @override
+  String settingPlanSetTarget(int count, String reps) {
+    return '$count सेट × $reps';
+  }
+
+  @override
+  String get settingPlanReps => 'रेप';
+
+  @override
+  String get settingPlanRepsPerSet => 'हर सेट में रेप';
+
+  @override
+  String get settingPlanRepsHint => 'जैसे 8–10';
+
+  @override
+  String get settingPlanRest => 'सेट के बीच आराम';
+
+  @override
+  String get settingPlanInstructionsLabel =>
+      'करने का तरीका — हर कदम अलग लाइन में';
+
+  @override
+  String get settingPlanInstructions => 'करने का तरीका';
+
+  @override
+  String get settingPlanInstructionsHint =>
+      'जैसे पीठ टिकाकर सीट पर पीछे तक बैठें।\nपूरे तलवे से धक्का दें।';
+
+  @override
+  String get settingPlanVideo => 'वीडियो (लिंक)';
+
+  @override
+  String get settingPlanVideoLink => 'वीडियो का लिंक';
+
+  @override
+  String get settingPlanMoveUp => 'ऊपर ले जाएँ';
+
+  @override
+  String get settingPlanMoveDown => 'नीचे ले जाएँ';
+
+  @override
+  String settingPlanPhotoCount(int count, int max) {
+    return 'फ़ोटो ($max में से $count)';
+  }
+
+  @override
+  String settingPlanPhoto(int number) {
+    return 'फ़ोटो $number';
+  }
+
+  @override
+  String settingPlanPhotoWithCaption(int number, String caption) {
+    return 'फ़ोटो $number: $caption';
+  }
+
+  @override
+  String settingPlanPhotoReplaceLabel(String photo) {
+    return 'बदलें: $photo';
+  }
+
+  @override
+  String settingPlanPhotoRemoveLabel(String photo) {
+    return 'हटाएँ: $photo';
+  }
+
+  @override
+  String settingPlanPhotoCaptionLabel(int number) {
+    return 'फ़ोटो $number का कैप्शन';
+  }
+
+  @override
+  String settingPlanPhotosAddLabel(String exercise) {
+    return 'फ़ोटो जोड़ें: $exercise';
+  }
+
+  @override
+  String get settingPlanPhotoCaption => 'कैप्शन';
+
+  @override
+  String get settingKpiPlan => 'प्लान';
+
+  @override
+  String get settingKpiPlanNote =>
+      'KPI इस तारीख से 12 हफ़्तों का प्लान ट्रैक करता है और हफ़्ते 4, 8 और 12 के बाद सारांश दिखाता है।';
+
+  @override
+  String get settingKpiPlanStart => 'प्लान की शुरुआत';
+
+  @override
+  String get settingKpiPlanStartHint => 'पहले माप का दिन';
+
+  @override
+  String get settingKpiWeight => 'वज़न';
+
+  @override
+  String settingKpiWeightNote(int weeks, String steady, String loss) {
+    return 'लक्ष्य है वज़न स्थिर रखना या थोड़ा कम करना। इस हफ़्ते के औसत की तुलना $weeks हफ़्ते पहले के औसत से होती है। ±$steady kg तक का बदलाव स्थिर माना जाता है। $loss kg तक की कमी हल्की है, इससे ज़्यादा कमी “बहुत तेज़” है और $steady kg से ज़्यादा बढ़ोतरी वज़न बढ़ना है।';
+  }
+
+  @override
+  String get settingKpiSteadyWeight => 'स्थिर वज़न';
+
+  @override
+  String get settingKpiSteadyWeightHint => 'औसत में अधिकतम बदलाव ±';
+
+  @override
+  String get settingKpiSlightLoss => 'हल्की कमी';
+
+  @override
+  String get settingKpiSlightLossHint => 'औसत में अधिकतम कमी';
+
+  @override
+  String get settingKpiPeriod => 'अवधि';
+
+  @override
+  String get settingKpiWeightPeriod => 'वज़न की तुलना की अवधि';
+
+  @override
+  String get settingKpiWeighDays => 'वज़न लेने के दिन';
+
+  @override
+  String get settingKpiWeighDaysNote =>
+      'हर हफ़्ते उन्हीं दिनों में 3–4 बार वज़न लें। कार्ड उन दिनों आपको याद दिलाता है।';
+
+  @override
+  String get settingKpiWaist => 'कमर का घेरा';
+
+  @override
+  String settingKpiWaistNote(
+    String minimum,
+    String maximum,
+    int weeks,
+    String threshold,
+  ) {
+    return 'लक्ष्य है $weeks हफ़्तों में $minimum–$maximum cm की कमी। इससे कम “बहुत धीमा” और इससे ज़्यादा “बहुत तेज़” है। $threshold cm से कम का अंतर बदलाव नहीं माना जाता।';
+  }
+
+  @override
+  String get settingKpiWaistPeriod => 'कमर की तुलना की अवधि';
+
+  @override
+  String get settingKpiLossMinimum => 'कम से कम कमी';
+
+  @override
+  String get settingKpiLossMaximum => 'अधिकतम कमी';
+
+  @override
+  String get settingKpiMeasureEvery => 'माप लेने का अंतराल';
+
+  @override
+  String get settingKpiMeasurementReminder => 'कार्ड आपको याद दिलाएगा';
+
+  @override
+  String get settingKpiWaistEvery => 'कमर का माप लेने का अंतराल';
+
+  @override
+  String get settingKpiCircumferences => 'बाँह, छाती और जाँघ';
+
+  @override
+  String settingKpiCircumferencesNote(
+    String minimum,
+    String maximum,
+    int weeks,
+    String threshold,
+  ) {
+    return 'लक्ष्य है माप में कमी न आना और हो सके तो $weeks हफ़्तों में $minimum–$maximum cm की बढ़त। सबसे नए माप की तुलना चुनी गई अवधि से पहले के माप से होती है। पर्याप्त रिकॉर्ड न होने पर पहले माप से तुलना होती है। $threshold cm से कम का अंतर बदलाव नहीं माना जाता।';
+  }
+
+  @override
+  String get settingKpiGainMinimum => 'चाही गई न्यूनतम बढ़त';
+
+  @override
+  String get settingKpiGainMaximum => 'चाही गई अधिकतम बढ़त';
+
+  @override
+  String get settingKpiCircumferencesPeriod => 'घेरों की तुलना की अवधि';
+
+  @override
+  String get settingKpiCircumferencesEvery => 'घेरों का माप लेने का अंतराल';
+
+  @override
+  String get settingKpiProgressPhotos => 'प्रगति की फ़ोटो';
+
+  @override
+  String get settingKpiProgressPhotosNote =>
+      'यह डिफ़ॉल्ट रूप से बंद है। पूरे KPI व्यू में फ़ोटो तब तक छिपी रहती हैं जब तक आप उन्हें दिखाते नहीं हैं।';
+
+  @override
+  String get settingKpiShowPhotos => 'पिछली फ़ोटो दिखाएँ';
+
+  @override
+  String get settingKpiPhotosEvery => 'फ़ोटो लेने का अंतराल';
+
+  @override
+  String settingKpiWeeks(int count) {
+    return '$count हफ़्ते';
+  }
+
+  @override
+  String settingKpiDays(int count) {
+    return '$count दिन';
+  }
+
+  @override
+  String settingKpiSummary(
+    String loss,
+    String steady,
+    String weightPeriod,
+    String waistMin,
+    String waistMax,
+    String waistPeriod,
+  ) {
+    return 'वज़न −$loss से +$steady kg / $weightPeriod · कमर $waistMin–$waistMax cm कम / $waistPeriod · बाकी माप स्थिर';
+  }
+
+  @override
   String get settingLanguageTitle => 'भाषा';
 
   @override

@@ -514,6 +514,609 @@ class AppLocalizationsEs extends AppLocalizations {
   String get foodWaterMilliliters => 'Mililitros';
 
   @override
+  String get settingProfileTitle => 'Perfil';
+
+  @override
+  String get settingProfileSubtitle =>
+      'Tus objetivos y planes de entrenamiento';
+
+  @override
+  String get settingProfileStartDate => 'Trabajo en mis objetivos desde';
+
+  @override
+  String settingProfileStartNote(String status) {
+    return 'Los días anteriores no cuentan. Sus indicadores muestran «$status».';
+  }
+
+  @override
+  String get settingProfileGoalsTitle => 'Objetivos y ajustes';
+
+  @override
+  String get settingProfileGoalsNote =>
+      'Los cambios aparecen de inmediato en Inicio y en el entrenamiento.';
+
+  @override
+  String get settingTrainingPlansTitle => 'Planes de entrenamiento';
+
+  @override
+  String get settingTrainingPlansNote =>
+      'Ejercicios, series, repeticiones, instrucciones y vídeos.';
+
+  @override
+  String commonTrainingPlanName(String letter) {
+    return 'Entrenamiento $letter';
+  }
+
+  @override
+  String get settingImportPlans => 'Importar desde archivo';
+
+  @override
+  String get settingImportPlansNote => 'Archivo ZIP con los planes A y B';
+
+  @override
+  String get settingImportOpenFailed => 'No se pudo abrir el archivo.';
+
+  @override
+  String settingImportReplaceTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¿Reemplazar los planes?',
+      one: '¿Reemplazar el plan?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingImportPlanPair(String first, String second) {
+    return '$first y $second';
+  }
+
+  @override
+  String settingImportReplaceMessage(
+    String names,
+    String exercises,
+    String photos,
+  ) {
+    return 'Del archivo: $names, con $exercises y $photos. Se eliminarán los ejercicios actuales de estos planes, junto con sus fotos y las series registradas.';
+  }
+
+  @override
+  String settingImportPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotos',
+      one: '$count foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingImportReplace => 'Reemplazar';
+
+  @override
+  String settingImportSucceeded(String names) {
+    return 'Se importó: $names.';
+  }
+
+  @override
+  String get settingImportFailed => 'No se pudieron importar los planes.';
+
+  @override
+  String settingImportExerciseLocation(String plan, int exercise) {
+    return '$plan, ejercicio $exercise';
+  }
+
+  @override
+  String get settingImportFileLocation => 'Archivo plans.json';
+
+  @override
+  String get settingImportNotArchive => 'Este archivo no es un archivo ZIP.';
+
+  @override
+  String get settingImportNoPlans =>
+      'El archivo no contiene el fichero plans.json.';
+
+  @override
+  String get settingImportUnknownFormat =>
+      'El archivo plans.json no contiene planes de entrenamiento en un formato compatible con esta versión de la aplicación.';
+
+  @override
+  String settingImportInvalidData(String location, String field) {
+    return '$location: falta «$field» o su valor no es válido.';
+  }
+
+  @override
+  String settingImportMissingPhoto(String location, String file) {
+    return '$location: no se encuentra la foto «$file» en el archivo.';
+  }
+
+  @override
+  String settingImportInvalidPhoto(String location, String file) {
+    return '$location: «$file» no es una imagen JPEG, PNG o WebP, o supera los 5 MB.';
+  }
+
+  @override
+  String get settingSleepGoal => 'Objetivo de sueño';
+
+  @override
+  String get settingSleepLatency => 'Tiempo para conciliar el sueño';
+
+  @override
+  String settingSleepMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String settingSleepHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String settingSleepHoursAndMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String settingSleepSummary(String goal, String latency) {
+    return '$goal de sueño · $latency para dormirte';
+  }
+
+  @override
+  String get settingFoodDailyGoals => 'Objetivos diarios';
+
+  @override
+  String get settingFoodGlassesPerDay => 'Vasos al día';
+
+  @override
+  String get settingFoodGlassSize => 'Tamaño del vaso';
+
+  @override
+  String get settingFoodDailyWater => 'Meta diaria de agua';
+
+  @override
+  String settingFoodSummary(String calories, String protein, int glasses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      glasses,
+      locale: localeName,
+      other: '$glasses vasos de agua',
+      one: '$glasses vaso de agua',
+    );
+    return '$calories kcal · $protein g de proteína · $_temp0';
+  }
+
+  @override
+  String get settingSupplementLookNote =>
+      'Toca la ilustración para elegir una forma y un color.';
+
+  @override
+  String get settingSupplementAdd => 'Añadir suplemento';
+
+  @override
+  String get settingSupplementNew => 'Nuevo suplemento';
+
+  @override
+  String get settingSupplementName => 'Nombre del suplemento';
+
+  @override
+  String get settingName => 'Nombre';
+
+  @override
+  String get settingSupplementDose => 'Dosis';
+
+  @override
+  String settingSupplementDoseLabel(String name) {
+    return 'Dosis: $name';
+  }
+
+  @override
+  String settingSupplementRemoveLabel(String name) {
+    return 'Eliminar: $name';
+  }
+
+  @override
+  String settingSupplementLookTitle(String name) {
+    return 'Aspecto: $name';
+  }
+
+  @override
+  String settingSupplementLookLabel(String name, String shape, String color) {
+    return 'Aspecto: $name, $shape, $color';
+  }
+
+  @override
+  String get settingSupplementShape => 'Forma';
+
+  @override
+  String get settingSupplementColor => 'Color';
+
+  @override
+  String get commonDone => 'Listo';
+
+  @override
+  String get settingSupplementReminder => 'Recordatorio';
+
+  @override
+  String get settingSupplementReminderAdd => 'Añadir recordatorio';
+
+  @override
+  String settingSupplementReminderAddLabel(String name) {
+    return 'Añadir recordatorio: $name';
+  }
+
+  @override
+  String settingSupplementReminderLabel(String name, String time) {
+    return 'Recordatorio: $name, $time';
+  }
+
+  @override
+  String settingSupplementReminderRemoveLabel(String name) {
+    return 'Eliminar recordatorio: $name';
+  }
+
+  @override
+  String settingTrainingThisWeek(String range) {
+    return 'Esta semana, $range';
+  }
+
+  @override
+  String get settingTrainingNextWeekNote =>
+      'La próxima semana empezará con los mismos ajustes.';
+
+  @override
+  String get settingTrainingCount => 'Número de entrenamientos';
+
+  @override
+  String get settingTrainingCountHint =>
+      'Como mínimo, tantos como días seleccionados';
+
+  @override
+  String get settingTrainingCountLabel => 'Número de entrenamientos por semana';
+
+  @override
+  String get settingTrainingDays => 'Días de entrenamiento';
+
+  @override
+  String get settingTrainingTimes => 'Horas de inicio';
+
+  @override
+  String settingTrainingDayTime(String weekday) {
+    return 'Hora de inicio, $weekday';
+  }
+
+  @override
+  String settingTrainingWorkoutCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entrenamientos',
+      one: '$count entrenamiento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingTrainingNoDays => 'sin días de entrenamiento';
+
+  @override
+  String get settingPlanFocus => 'Grupos musculares';
+
+  @override
+  String get settingPlanFocusHint => 'p. ej., piernas, espalda';
+
+  @override
+  String get settingPlanExercises => 'Ejercicios';
+
+  @override
+  String get settingPlanExerciseOrder =>
+      'Los ejercicios aparecen en este orden en la pantalla de entrenamiento.';
+
+  @override
+  String get settingPlanExerciseAdd => 'Añadir ejercicio';
+
+  @override
+  String settingPlanExerciseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ejercicios',
+      one: '$count ejercicio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingPlanNoExercises => 'sin ejercicios';
+
+  @override
+  String get settingPlanExerciseRemove => '¿Eliminar el ejercicio?';
+
+  @override
+  String settingPlanExerciseRemoveNamed(String name) {
+    return '¿Eliminar «$name»?';
+  }
+
+  @override
+  String settingPlanExerciseRemoveNote(String plan) {
+    return 'El ejercicio se eliminará de $plan.';
+  }
+
+  @override
+  String get settingPlanGalleryLoadFailed =>
+      'No se pudieron cargar las fotos de la galería.';
+
+  @override
+  String get settingPlanNewExercise => 'Nuevo ejercicio';
+
+  @override
+  String get settingPlanExerciseUnnamed => 'Sin nombre';
+
+  @override
+  String get settingPlanExerciseHasInstructions => 'con instrucciones';
+
+  @override
+  String get settingPlanExerciseHasVideo => 'con vídeo';
+
+  @override
+  String get settingPlanExerciseName => 'Nombre del ejercicio';
+
+  @override
+  String get settingPlanSets => 'Series';
+
+  @override
+  String settingPlanSetTarget(int count, String reps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series',
+      one: '$count serie',
+    );
+    return '$_temp0 × $reps';
+  }
+
+  @override
+  String get settingPlanReps => 'Repeticiones';
+
+  @override
+  String get settingPlanRepsPerSet => 'Repeticiones por serie';
+
+  @override
+  String get settingPlanRepsHint => 'p. ej., 8–10';
+
+  @override
+  String get settingPlanRest => 'Descanso entre series';
+
+  @override
+  String get settingPlanInstructionsLabel => 'Cómo hacerlo: un paso por línea';
+
+  @override
+  String get settingPlanInstructions => 'Cómo hacerlo';
+
+  @override
+  String get settingPlanInstructionsHint =>
+      'P. ej., siéntate con la espalda apoyada.\nEmpuja con toda la planta del pie.';
+
+  @override
+  String get settingPlanVideo => 'Vídeo (enlace)';
+
+  @override
+  String get settingPlanVideoLink => 'Enlace al vídeo';
+
+  @override
+  String get settingPlanMoveUp => 'Subir';
+
+  @override
+  String get settingPlanMoveDown => 'Bajar';
+
+  @override
+  String settingPlanPhotoCount(int count, int max) {
+    return 'Fotos ($count de $max)';
+  }
+
+  @override
+  String settingPlanPhoto(int number) {
+    return 'Foto $number';
+  }
+
+  @override
+  String settingPlanPhotoWithCaption(int number, String caption) {
+    return 'Foto $number: $caption';
+  }
+
+  @override
+  String settingPlanPhotoReplaceLabel(String photo) {
+    return 'Cambiar: $photo';
+  }
+
+  @override
+  String settingPlanPhotoRemoveLabel(String photo) {
+    return 'Eliminar: $photo';
+  }
+
+  @override
+  String settingPlanPhotoCaptionLabel(int number) {
+    return 'Descripción de la foto $number';
+  }
+
+  @override
+  String settingPlanPhotosAddLabel(String exercise) {
+    return 'Añadir fotos: $exercise';
+  }
+
+  @override
+  String get settingPlanPhotoCaption => 'Descripción';
+
+  @override
+  String get settingKpiPlan => 'Plan';
+
+  @override
+  String get settingKpiPlanNote =>
+      'Desde esta fecha, KPI cuenta 12 semanas de plan, con resúmenes tras las semanas 4, 8 y 12.';
+
+  @override
+  String get settingKpiPlanStart => 'Inicio del plan';
+
+  @override
+  String get settingKpiPlanStartHint => 'día de las primeras mediciones';
+
+  @override
+  String get settingKpiWeight => 'Peso';
+
+  @override
+  String settingKpiWeightNote(int weeks, String steady, String loss) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks semanas',
+      one: '$weeks semana',
+    );
+    return 'Objetivo: mantener el peso o perder un poco. Se compara la media semanal con la de hace $_temp0. Un cambio dentro de ±$steady kg es estable. Una pérdida de hasta $loss kg es leve. Una mayor es «demasiado rápida» y un aumento superior a $steady kg se considera una subida.';
+  }
+
+  @override
+  String get settingKpiSteadyWeight => 'Peso estable';
+
+  @override
+  String get settingKpiSteadyWeightHint => 'la media varía como máximo en ±';
+
+  @override
+  String get settingKpiSlightLoss => 'Pérdida leve';
+
+  @override
+  String get settingKpiSlightLossHint => 'la media baja como máximo';
+
+  @override
+  String get settingKpiPeriod => 'Período';
+
+  @override
+  String get settingKpiWeightPeriod => 'Período de comparación del peso';
+
+  @override
+  String get settingKpiWeighDays => 'Días de pesaje';
+
+  @override
+  String get settingKpiWeighDaysNote =>
+      'Pésate 3–4 veces a la semana, los mismos días. La tarjeta te avisa esos días.';
+
+  @override
+  String get settingKpiWaist => 'Contorno de cintura';
+
+  @override
+  String settingKpiWaistNote(
+    String minimum,
+    String maximum,
+    int weeks,
+    String threshold,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks semanas',
+      one: '$weeks semana',
+    );
+    return 'Objetivo: reducir $minimum–$maximum cm en $_temp0. Menos es «demasiado lento» y más es «demasiado rápido». Una diferencia inferior a $threshold cm no cuenta como cambio.';
+  }
+
+  @override
+  String get settingKpiWaistPeriod => 'Período de comparación de la cintura';
+
+  @override
+  String get settingKpiLossMinimum => 'Reducción mínima';
+
+  @override
+  String get settingKpiLossMaximum => 'Reducción máxima';
+
+  @override
+  String get settingKpiMeasureEvery => 'Medir cada';
+
+  @override
+  String get settingKpiMeasurementReminder => 'la tarjeta te lo recordará';
+
+  @override
+  String get settingKpiWaistEvery => 'Intervalo de medición de la cintura';
+
+  @override
+  String get settingKpiCircumferences => 'Brazo, pecho y muslo';
+
+  @override
+  String settingKpiCircumferencesNote(
+    String minimum,
+    String maximum,
+    int weeks,
+    String threshold,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks semanas',
+      one: '$weeks semana',
+    );
+    return 'Objetivo: no reducir las medidas, idealmente ganar $minimum–$maximum cm en $_temp0. Se compara la última medición con la de hace ese período o con la primera si el historial es más corto. Una diferencia inferior a $threshold cm no cuenta como cambio.';
+  }
+
+  @override
+  String get settingKpiGainMinimum => 'Aumento mínimo deseado';
+
+  @override
+  String get settingKpiGainMaximum => 'Aumento máximo deseado';
+
+  @override
+  String get settingKpiCircumferencesPeriod =>
+      'Período de comparación de contornos';
+
+  @override
+  String get settingKpiCircumferencesEvery =>
+      'Intervalo de medición de contornos';
+
+  @override
+  String get settingKpiProgressPhotos => 'Fotos de progreso';
+
+  @override
+  String get settingKpiProgressPhotosNote =>
+      'Desactivado por defecto. Las fotos de la vista completa de KPI permanecen tapadas hasta que las muestres.';
+
+  @override
+  String get settingKpiShowPhotos => 'Mostrar fotos anteriores';
+
+  @override
+  String get settingKpiPhotosEvery => 'Hacer fotos cada';
+
+  @override
+  String settingKpiWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count semanas',
+      one: '$count semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingKpiDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '$count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingKpiSummary(
+    String loss,
+    String steady,
+    String weightPeriod,
+    String waistMin,
+    String waistMax,
+    String waistPeriod,
+  ) {
+    return 'Peso de −$loss a +$steady kg / $weightPeriod · cintura: reducir $waistMin–$waistMax cm / $waistPeriod · mantener los demás contornos';
+  }
+
+  @override
   String get settingLanguageTitle => 'Idioma';
 
   @override

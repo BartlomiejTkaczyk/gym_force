@@ -1,5 +1,6 @@
 import 'package:gym_force/features/setting/domain/entities/sleep_settings.dart';
 import 'package:gym_force/features/setting/presentation/formatters/sleep_settings_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:gym_force/shared/ui/settings/number_stepper.dart';
@@ -34,6 +35,7 @@ class SleepSettingsLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = this.settings;
+    final l10n = context.l10n;
 
     return Stack(
       fit: StackFit.expand,
@@ -46,17 +48,18 @@ class SleepSettingsLayout extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ScreenHeader(title: 'Sen', onBack: onBack),
+                ScreenHeader(title: context.l10n.sleepAreaName, onBack: onBack),
                 if (settings != null) ...[
                   SettingsGroup(
                     children: [
                       SettingsRow(
-                        label: 'Cel snu',
+                        label: context.l10n.settingSleepGoal,
                         child: NumberStepper(
-                          label: 'Cel snu',
+                          label: context.l10n.settingSleepGoal,
                           value: settings.goalMinutes,
                           range: SleepSettings.goalRange,
-                          format: formatSleepDuration,
+                          format: (minutes) =>
+                              formatSleepDuration(minutes, l10n),
                           onChanged: onGoalChanged,
                         ),
                       ),
@@ -65,12 +68,12 @@ class SleepSettingsLayout extends StatelessWidget {
                   SettingsGroup(
                     children: [
                       SettingsRow(
-                        label: 'Czas zasypiania',
+                        label: context.l10n.settingSleepLatency,
                         child: NumberStepper(
-                          label: 'Czas zasypiania',
+                          label: context.l10n.settingSleepLatency,
                           value: settings.fallAsleepMinutes,
                           range: SleepSettings.fallAsleepRange,
-                          format: (minutes) => '$minutes min',
+                          format: l10n.settingSleepMinutes,
                           onChanged: onFallAsleepChanged,
                         ),
                       ),

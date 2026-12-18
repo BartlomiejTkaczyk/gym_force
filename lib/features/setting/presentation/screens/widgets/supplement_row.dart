@@ -1,9 +1,9 @@
 import 'package:gym_force/features/setting/domain/entities/supplement.dart';
-import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
 import 'package:gym_force/shared/supplements/supplement_palette.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/ui/settings/field_box.dart';
 import 'package:gym_force/shared/ui/settings/settings_text_field.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +37,9 @@ class SupplementRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // How screen readers name a supplement without a name yet.
-    final name = supplement.name.isEmpty ? 'nowy suplement' : supplement.name;
+    final name = supplement.name.isEmpty
+        ? context.l10n.settingSupplementNew
+        : supplement.name;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -54,9 +56,9 @@ class SupplementRow extends StatelessWidget {
               ),
               Expanded(
                 child: SettingsTextField(
-                  label: 'Nazwa suplementu',
+                  label: context.l10n.settingSupplementName,
                   value: supplement.name,
-                  placeholder: 'Nazwa',
+                  placeholder: context.l10n.settingName,
                   autofocus: autofocus,
                   onChanged: onNameChanged,
                 ),
@@ -64,9 +66,9 @@ class SupplementRow extends StatelessWidget {
               SizedBox(
                 width: 96,
                 child: SettingsTextField(
-                  label: 'Dawka: $name',
+                  label: context.l10n.settingSupplementDoseLabel(name),
                   value: supplement.dose,
-                  placeholder: 'Dawka',
+                  placeholder: context.l10n.settingSupplementDose,
                   onChanged: onDoseChanged,
                 ),
               ),
@@ -74,7 +76,7 @@ class SupplementRow extends StatelessWidget {
                 icon: Icons.delete_outline,
                 size: 40,
                 color: const Color(0xFF873E2F),
-                semanticLabel: 'Usuń: $name',
+                semanticLabel: context.l10n.settingSupplementRemoveLabel(name),
                 onTap: onDeleted,
               ),
             ],
@@ -105,14 +107,17 @@ class _LookButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final shape = supplement.shape;
     final color = supplement.color;
 
     return Semantics(
       button: true,
-      label:
-          'Wygląd: $name – ${shape.label(context.l10n).toLowerCase()}, '
-          '${color.label(context.l10n).toLowerCase()}',
+      label: l10n.settingSupplementLookLabel(
+        name,
+        shape.label(l10n),
+        color.label(l10n),
+      ),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,
@@ -166,7 +171,7 @@ class _Reminder extends StatelessWidget {
     if (minuteOfDay == null) {
       return Semantics(
         button: true,
-        label: 'Dodaj przypomnienie: $name',
+        label: context.l10n.settingSupplementReminderAddLabel(name),
         // Leaving out what is below takes its tap away from screen readers
         // too.
         excludeSemantics: true,
@@ -174,22 +179,22 @@ class _Reminder extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => onChanged(Supplement.newReminderMinuteOfDay),
-          child: const SizedBox(
+          child: SizedBox(
             height: 36,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 spacing: 6,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.notifications_none,
                     size: 17,
                     color: AppColors.brand600,
                   ),
                   Text(
-                    'Dodaj przypomnienie',
-                    style: TextStyle(
+                    context.l10n.settingSupplementReminderAdd,
+                    style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.brand600,
@@ -203,7 +208,7 @@ class _Reminder extends StatelessWidget {
       );
     }
 
-    final time = formatMinuteOfDay(minuteOfDay);
+    final time = formatLocalTimeOfDay(context, minuteOfDay);
 
     return Row(
       spacing: 8,
@@ -216,15 +221,17 @@ class _Reminder extends StatelessWidget {
             color: AppColors.inkMuted,
           ),
         ),
-        const ExcludeSemantics(
-          child: Text(
-            'Przypomnienie',
-            style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+        Flexible(
+          child: ExcludeSemantics(
+            child: Text(
+              context.l10n.settingSupplementReminder,
+              style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
+            ),
           ),
         ),
         Semantics(
           button: true,
-          label: 'Przypomnienie: $name, $time',
+          label: context.l10n.settingSupplementReminderLabel(name, time),
           // Leaving out what is below takes its tap away from screen readers
           // too.
           excludeSemantics: true,
@@ -256,7 +263,9 @@ class _Reminder extends StatelessWidget {
           icon: Icons.close,
           size: 36,
           color: AppColors.inkMuted,
-          semanticLabel: 'Usuń przypomnienie: $name',
+          semanticLabel: context.l10n.settingSupplementReminderRemoveLabel(
+            name,
+          ),
           onTap: () => onChanged(null),
         ),
       ],

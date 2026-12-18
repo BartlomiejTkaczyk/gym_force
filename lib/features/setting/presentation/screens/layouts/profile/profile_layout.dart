@@ -1,6 +1,7 @@
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/language_group.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/profile_card.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/l10n/domain/enums/language_choice.dart';
 import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
@@ -89,18 +90,21 @@ class ProfileLayout extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ScreenHeader(title: 'Profil', onBack: onBack),
+              ScreenHeader(
+                title: context.l10n.settingProfileTitle,
+                onBack: onBack,
+              ),
               ProfileCard(profile: profile, missing: profileMissing),
               if (profile case final profile?)
                 SettingsGroup(
-                  note:
-                      'Dni przed tą datą nie są liczone: ich kropki pokazują '
-                      '„Nic do zrobienia”.',
+                  note: context.l10n.settingProfileStartNote(
+                    context.l10n.homePebbleNothingToDo,
+                  ),
                   children: [
                     SettingsRow(
-                      label: 'Pracuję nad sobą od',
+                      label: context.l10n.settingProfileStartDate,
                       child: DateField(
-                        label: 'Pracuję nad sobą od',
+                        label: context.l10n.settingProfileStartDate,
                         date: profile.startDate,
                         firstDate: DateTime(2000),
                         lastDate: today,
@@ -110,8 +114,8 @@ class ProfileLayout extends StatelessWidget {
                   ],
                 ),
               SettingsGroup(
-                title: 'Cele i ustawienia',
-                note: 'Zmiany od razu widać na ekranie Start i w treningu.',
+                title: context.l10n.settingProfileGoalsTitle,
+                note: context.l10n.settingProfileGoalsNote,
                 children: [
                   LinkRow(
                     icon: const RowIcon(
@@ -119,7 +123,7 @@ class ProfileLayout extends StatelessWidget {
                       background: AppColors.brand100,
                       foreground: AppColors.brand700,
                     ),
-                    label: 'Sen',
+                    label: context.l10n.sleepAreaName,
                     value: sleepSummary,
                     onTap: onSleepSettingsOpened,
                   ),
@@ -129,7 +133,7 @@ class ProfileLayout extends StatelessWidget {
                       background: Color(0xFFF0DFB1),
                       foreground: Color(0xFF664D18),
                     ),
-                    label: 'Jedzenie',
+                    label: context.l10n.foodAreaName,
                     value: foodSummary,
                     onTap: onFoodSettingsOpened,
                   ),
@@ -139,7 +143,7 @@ class ProfileLayout extends StatelessWidget {
                       background: AppColors.night900,
                       foreground: Color(0xFFFFFFFF),
                     ),
-                    label: 'Trening',
+                    label: context.l10n.trainingAreaName,
                     value: trainingSummary,
                     onTap: onTrainingSettingsOpened,
                   ),
@@ -149,15 +153,15 @@ class ProfileLayout extends StatelessWidget {
                       background: Color(0xFFC8DCD5),
                       foreground: Color(0xFF2E5148),
                     ),
-                    label: 'KPI',
+                    label: context.l10n.kpiAreaName,
                     value: kpiSummary,
                     onTap: onKpiSettingsOpened,
                   ),
                 ],
               ),
               SettingsGroup(
-                title: 'Plany treningowe',
-                note: 'Ćwiczenia, serie, powtórzenia, opisy i filmy.',
+                title: context.l10n.settingTrainingPlansTitle,
+                note: context.l10n.settingTrainingPlansNote,
                 children: [
                   for (final id in TrainingPlanId.values)
                     LinkRow(
@@ -166,7 +170,7 @@ class ProfileLayout extends StatelessWidget {
                         background: AppColors.night900,
                         foreground: const Color(0xFFFFFFFF),
                       ),
-                      label: id.planName,
+                      label: context.l10n.commonTrainingPlanName(id.letter),
                       value: planSummaries[id],
                       onTap: () => onPlanOpened(id),
                     ),
@@ -176,8 +180,8 @@ class ProfileLayout extends StatelessWidget {
                       background: AppColors.mist,
                       foreground: AppColors.ink,
                     ),
-                    label: 'Importuj z pliku',
-                    value: 'Archiwum ZIP z planami A i B',
+                    label: context.l10n.settingImportPlans,
+                    value: context.l10n.settingImportPlansNote,
                     onTap: onPlansImported,
                   ),
                 ],

@@ -32,7 +32,9 @@ class SupplementLookLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = supplement.name.isEmpty ? 'Nowy suplement' : supplement.name;
+    final name = supplement.name.isEmpty
+        ? context.l10n.settingSupplementNew
+        : supplement.name;
     const shapes = SupplementShape.values;
 
     return Container(
@@ -61,7 +63,7 @@ class SupplementLookLayout extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                'Wygląd: $name',
+                context.l10n.settingSupplementLookTitle(name),
                 style: const TextStyle(
                   fontSize: 17,
                   height: 1.25,
@@ -74,7 +76,7 @@ class SupplementLookLayout extends StatelessWidget {
             const SizedBox(height: 12),
             _Preview(supplement: supplement),
             const SizedBox(height: 16),
-            const Text('Kształt', style: _legendStyle),
+            Text(context.l10n.settingSupplementShape, style: _legendStyle),
             const SizedBox(height: 8),
             Column(
               spacing: 8,
@@ -100,7 +102,7 @@ class SupplementLookLayout extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            const Text('Kolor', style: _legendStyle),
+            Text(context.l10n.settingSupplementColor, style: _legendStyle),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -125,9 +127,9 @@ class SupplementLookLayout extends StatelessWidget {
                     color: AppColors.night900,
                     borderRadius: BorderRadius.all(Radius.circular(16)),
                   ),
-                  child: const Text(
-                    'Gotowe',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.commonDone,
+                    style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFFFFFFFF),

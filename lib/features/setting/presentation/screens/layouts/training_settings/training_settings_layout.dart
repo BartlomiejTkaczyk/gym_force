@@ -1,5 +1,6 @@
 import 'package:gym_force/features/setting/domain/entities/training_week.dart';
 import 'package:gym_force/features/setting/presentation/formatters/training_week_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
@@ -56,7 +57,10 @@ class TrainingSettingsLayout extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ScreenHeader(title: 'Trening', onBack: onBack),
+                ScreenHeader(
+                  title: context.l10n.trainingAreaName,
+                  onBack: onBack,
+                ),
                 if (week != null)
                   ..._weekGroups(context, week)
                 else if (failed)
@@ -70,19 +74,20 @@ class TrainingSettingsLayout extends StatelessWidget {
   }
 
   List<Widget> _weekGroups(BuildContext context, TrainingWeek week) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final weekdays = WeekdayNames.of(context);
 
     return [
       SettingsGroup(
-        title: 'Ten tydzień, ${formatWeekRange(week.start, locale)}',
-        note: 'Następny tydzień zacznie się od tych samych ustawień.',
+        title: context.l10n.settingTrainingThisWeek(
+          formatWeekRange(week.start, context.l10n),
+        ),
+        note: context.l10n.settingTrainingNextWeekNote,
         children: [
           SettingsRow(
-            label: 'Liczba treningów',
-            hint: 'Nie mniej niż zaznaczonych dni',
+            label: context.l10n.settingTrainingCount,
+            hint: context.l10n.settingTrainingCountHint,
             child: NumberStepper(
-              label: 'Liczba treningów w tygodniu',
+              label: context.l10n.settingTrainingCountLabel,
               value: week.trainingCount,
               range: week.trainingCountRange,
               format: (count) => '$count',
@@ -90,7 +95,7 @@ class TrainingSettingsLayout extends StatelessWidget {
             ),
           ),
           WeekdayPicker(
-            label: 'Dni treningowe',
+            label: context.l10n.settingTrainingDays,
             selected: {for (final day in week.days) day.weekday},
             onToggled: onDayToggled,
           ),
@@ -98,13 +103,15 @@ class TrainingSettingsLayout extends StatelessWidget {
       ),
       if (week.days.isNotEmpty)
         SettingsGroup(
-          title: 'Godziny',
+          title: context.l10n.settingTrainingTimes,
           children: [
             for (final day in week.days)
               SettingsRow(
                 label: _capitalized(weekdays.full(day.weekday)),
                 child: TimeField(
-                  label: 'Godzina, ${weekdays.full(day.weekday)}',
+                  label: context.l10n.settingTrainingDayTime(
+                    weekdays.full(day.weekday),
+                  ),
                   minuteOfDay: day.startMinuteOfDay,
                   onChanged: (minuteOfDay) =>
                       onStartTimeChanged(day.weekday, minuteOfDay),

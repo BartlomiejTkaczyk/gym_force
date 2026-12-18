@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/setting/presentation/screens/layouts/kpi_settings/kpi_settings_layout.dart';
 import 'package:gym_force/features/setting/presentation/view_models/kpi_settings_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +26,7 @@ class KpiSettingsScreen extends ConsumerWidget {
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
       );
     }
 

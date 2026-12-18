@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/setting/presentation/screens/layouts/supplement_look/supplement_look_layout.dart';
 import 'package:gym_force/features/setting/presentation/view_models/supplements_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens the choice of how the supplement with [supplementId] looks. Each
@@ -48,7 +49,7 @@ class _SupplementLookDialog extends ConsumerWidget {
     Future<void> store(Future<Result<void>> change) async {
       if (await change is! Err<void> || !context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
       );
     }
 

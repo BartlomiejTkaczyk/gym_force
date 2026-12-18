@@ -906,6 +906,855 @@ abstract class AppLocalizations {
   /// **'Mililitry'**
   String get foodWaterMilliliters;
 
+  /// On the main Profile screen: title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Profil'**
+  String get settingProfileTitle;
+
+  /// On the main Profile screen: subtitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje cele i plany treningowe'**
+  String get settingProfileSubtitle;
+
+  /// On the main Profile screen: start date.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pracuję nad sobą od'**
+  String get settingProfileStartDate;
+
+  /// Under the Profile start date. The status is the name of the inactive day marker on Home.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dni przed tą datą nie są liczone: ich kropki pokazują „{status}”.'**
+  String settingProfileStartNote(String status);
+
+  /// On the main Profile screen: goals title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cele i ustawienia'**
+  String get settingProfileGoalsTitle;
+
+  /// On the main Profile screen: goals note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmiany od razu widać na ekranie Start i w treningu.'**
+  String get settingProfileGoalsNote;
+
+  /// In the weekly training settings in Profile: plans title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plany treningowe'**
+  String get settingTrainingPlansTitle;
+
+  /// In the weekly training settings in Profile: plans note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczenia, serie, powtórzenia, opisy i filmy.'**
+  String get settingTrainingPlansNote;
+
+  /// The app-generated name of a training plan, with its stable letter (A or B).
+  ///
+  /// In pl, this message translates to:
+  /// **'Trening {letter}'**
+  String commonTrainingPlanName(String letter);
+
+  /// When importing training plans from a ZIP file in Profile: plans.
+  ///
+  /// In pl, this message translates to:
+  /// **'Importuj z pliku'**
+  String get settingImportPlans;
+
+  /// When importing training plans from a ZIP file in Profile: plans note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Archiwum ZIP z planami A i B'**
+  String get settingImportPlansNote;
+
+  /// When importing training plans from a ZIP file in Profile: open failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się otworzyć pliku.'**
+  String get settingImportOpenFailed;
+
+  /// When importing training plans from a ZIP file in Profile: replace title. Parameters: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{Zastąpić plan?} other{Zastąpić plany?}}'**
+  String settingImportReplaceTitle(int count);
+
+  /// Joins the two display names when plans A and B are both imported.
+  ///
+  /// In pl, this message translates to:
+  /// **'{first} i {second}'**
+  String settingImportPlanPair(String first, String second);
+
+  /// Confirmation before overwriting plans. Names lists the imported plans; exercises and photos are already formatted counts.
+  ///
+  /// In pl, this message translates to:
+  /// **'{names} z pliku: {exercises}, {photos}. Obecne ćwiczenia tych planów znikną razem ze zdjęciami i zapisanymi seriami.'**
+  String settingImportReplaceMessage(
+    String names,
+    String exercises,
+    String photos,
+  );
+
+  /// When importing training plans from a ZIP file in Profile: photo count. Parameters: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} zdjęcie} few{{count} zdjęcia} other{{count} zdjęć}}'**
+  String settingImportPhotoCount(int count);
+
+  /// When importing training plans from a ZIP file in Profile: replace.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zastąp'**
+  String get settingImportReplace;
+
+  /// When importing training plans from a ZIP file in Profile: succeeded. Parameters: names.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaimportowano: {names}.'**
+  String settingImportSucceeded(String names);
+
+  /// When importing training plans from a ZIP file in Profile: failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zaimportować planów.'**
+  String get settingImportFailed;
+
+  /// Identifies the plan and the one-based exercise number in an import error.
+  ///
+  /// In pl, this message translates to:
+  /// **'{plan}, ćwiczenie {exercise}'**
+  String settingImportExerciseLocation(String plan, int exercise);
+
+  /// When importing training plans from a ZIP file in Profile: file location.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plik plans.json'**
+  String get settingImportFileLocation;
+
+  /// When importing training plans from a ZIP file in Profile: not archive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten plik nie jest archiwum ZIP.'**
+  String get settingImportNotArchive;
+
+  /// When importing training plans from a ZIP file in Profile: no plans.
+  ///
+  /// In pl, this message translates to:
+  /// **'W archiwum nie ma pliku plans.json z planami.'**
+  String get settingImportNoPlans;
+
+  /// When importing training plans from a ZIP file in Profile: unknown format.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plik plans.json nie zawiera planów treningowych w formacie, który ta wersja aplikacji zna.'**
+  String get settingImportUnknownFormat;
+
+  /// When importing training plans from a ZIP file in Profile: invalid data. Parameters: location, field.
+  ///
+  /// In pl, this message translates to:
+  /// **'{location}: brak albo błędna wartość „{field}”.'**
+  String settingImportInvalidData(String location, String field);
+
+  /// When importing training plans from a ZIP file in Profile: missing photo. Parameters: location, file.
+  ///
+  /// In pl, this message translates to:
+  /// **'{location}: w archiwum nie ma zdjęcia „{file}”.'**
+  String settingImportMissingPhoto(String location, String file);
+
+  /// When importing training plans from a ZIP file in Profile: invalid photo. Parameters: location, file.
+  ///
+  /// In pl, this message translates to:
+  /// **'{location}: „{file}” nie jest zdjęciem JPEG, PNG ani WebP albo ma ponad 5 MB.'**
+  String settingImportInvalidPhoto(String location, String file);
+
+  /// In sleep settings or its summary in Profile: goal.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cel snu'**
+  String get settingSleepGoal;
+
+  /// In sleep settings or its summary in Profile: latency.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czas zasypiania'**
+  String get settingSleepLatency;
+
+  /// Short sleep duration containing only minutes. Shown in the sleep settings and the Profile summary.
+  ///
+  /// In pl, this message translates to:
+  /// **'{minutes} min'**
+  String settingSleepMinutes(int minutes);
+
+  /// Short sleep duration containing only hours. Shown in the sleep settings and the Profile summary.
+  ///
+  /// In pl, this message translates to:
+  /// **'{hours} h'**
+  String settingSleepHours(int hours);
+
+  /// Short sleep duration containing hours and minutes. Shown in the sleep settings and the Profile summary.
+  ///
+  /// In pl, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String settingSleepHoursAndMinutes(int hours, int minutes);
+
+  /// Summary on the Profile link to Sleep settings. Goal and latency are already formatted durations.
+  ///
+  /// In pl, this message translates to:
+  /// **'{goal} snu · zasypianie {latency}'**
+  String settingSleepSummary(String goal, String latency);
+
+  /// In the daily food settings in Profile: daily goals.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cele na dzień'**
+  String get settingFoodDailyGoals;
+
+  /// In the daily food settings in Profile: glasses per day.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szklanki dziennie'**
+  String get settingFoodGlassesPerDay;
+
+  /// In the daily food settings in Profile: glass size.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jedna szklanka'**
+  String get settingFoodGlassSize;
+
+  /// In the daily food settings in Profile: daily water.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wypijesz dziennie'**
+  String get settingFoodDailyWater;
+
+  /// Summary on the Profile link to Food settings. Calories are in kcal, protein in grams, and glasses is the daily water goal.
+  ///
+  /// In pl, this message translates to:
+  /// **'{calories} kcal · {protein} g białka · {glasses, plural, one{{glasses} szklanka wody} few{{glasses} szklanki wody} other{{glasses} szklanek wody}}'**
+  String settingFoodSummary(String calories, String protein, int glasses);
+
+  /// In the supplement editor in Profile: look note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Stuknij rysunek, żeby wybrać kształt i kolor.'**
+  String get settingSupplementLookNote;
+
+  /// In the supplement editor in Profile: add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj suplement'**
+  String get settingSupplementAdd;
+
+  /// In the supplement editor in Profile: new.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowy suplement'**
+  String get settingSupplementNew;
+
+  /// In the supplement editor in Profile: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa suplementu'**
+  String get settingSupplementName;
+
+  /// The short name placeholder for a supplement in food settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa'**
+  String get settingName;
+
+  /// In the supplement editor in Profile: dose.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dawka'**
+  String get settingSupplementDose;
+
+  /// In the supplement editor in Profile: dose label. Parameters: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dawka: {name}'**
+  String settingSupplementDoseLabel(String name);
+
+  /// In the supplement editor in Profile: remove label. Parameters: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń: {name}'**
+  String settingSupplementRemoveLabel(String name);
+
+  /// In the supplement editor in Profile: look title. Parameters: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wygląd: {name}'**
+  String settingSupplementLookTitle(String name);
+
+  /// In the supplement editor in Profile: look label. Parameters: name, shape, color.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wygląd: {name} – {shape}, {color}'**
+  String settingSupplementLookLabel(String name, String shape, String color);
+
+  /// In the supplement editor in Profile: shape.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kształt'**
+  String get settingSupplementShape;
+
+  /// In the supplement editor in Profile: color.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kolor'**
+  String get settingSupplementColor;
+
+  /// A button that closes a dialog whose changes are already applied.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gotowe'**
+  String get commonDone;
+
+  /// In the supplement editor in Profile: reminder.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przypomnienie'**
+  String get settingSupplementReminder;
+
+  /// In the supplement editor in Profile: reminder add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj przypomnienie'**
+  String get settingSupplementReminderAdd;
+
+  /// In the supplement editor in Profile: reminder add label. Parameters: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj przypomnienie: {name}'**
+  String settingSupplementReminderAddLabel(String name);
+
+  /// In the supplement editor in Profile: reminder label. Parameters: name, time.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przypomnienie: {name}, {time}'**
+  String settingSupplementReminderLabel(String name, String time);
+
+  /// In the supplement editor in Profile: reminder remove label. Parameters: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń przypomnienie: {name}'**
+  String settingSupplementReminderRemoveLabel(String name);
+
+  /// In the weekly training settings in Profile: this week. Parameters: range.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten tydzień, {range}'**
+  String settingTrainingThisWeek(String range);
+
+  /// In the weekly training settings in Profile: next week note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Następny tydzień zacznie się od tych samych ustawień.'**
+  String get settingTrainingNextWeekNote;
+
+  /// In the weekly training settings in Profile: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'Liczba treningów'**
+  String get settingTrainingCount;
+
+  /// In the weekly training settings in Profile: count hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie mniej niż zaznaczonych dni'**
+  String get settingTrainingCountHint;
+
+  /// In the weekly training settings in Profile: count label.
+  ///
+  /// In pl, this message translates to:
+  /// **'Liczba treningów w tygodniu'**
+  String get settingTrainingCountLabel;
+
+  /// In the weekly training settings in Profile: days.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dni treningowe'**
+  String get settingTrainingDays;
+
+  /// In the weekly training settings in Profile: times.
+  ///
+  /// In pl, this message translates to:
+  /// **'Godziny'**
+  String get settingTrainingTimes;
+
+  /// In the weekly training settings in Profile: day time. Parameters: weekday.
+  ///
+  /// In pl, this message translates to:
+  /// **'Godzina, {weekday}'**
+  String settingTrainingDayTime(String weekday);
+
+  /// In the weekly training settings in Profile: workout count. Parameters: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} trening} few{{count} treningi} other{{count} treningów}}'**
+  String settingTrainingWorkoutCount(int count);
+
+  /// In the weekly training settings in Profile: no days.
+  ///
+  /// In pl, this message translates to:
+  /// **'bez dni treningowych'**
+  String get settingTrainingNoDays;
+
+  /// In the training plan editor in Profile: focus.
+  ///
+  /// In pl, this message translates to:
+  /// **'Partie mięśni'**
+  String get settingPlanFocus;
+
+  /// In the training plan editor in Profile: focus hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. Nogi, plecy'**
+  String get settingPlanFocusHint;
+
+  /// In the training plan editor in Profile: exercises.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczenia'**
+  String get settingPlanExercises;
+
+  /// In the training plan editor in Profile: exercise order.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kolejność tutaj to kolejność na ekranie treningu.'**
+  String get settingPlanExerciseOrder;
+
+  /// In the training plan editor in Profile: exercise add.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj ćwiczenie'**
+  String get settingPlanExerciseAdd;
+
+  /// In the training plan editor in Profile: exercise count. Parameters: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} ćwiczenie} few{{count} ćwiczenia} other{{count} ćwiczeń}}'**
+  String settingPlanExerciseCount(int count);
+
+  /// In the training plan editor in Profile: no exercises.
+  ///
+  /// In pl, this message translates to:
+  /// **'bez ćwiczeń'**
+  String get settingPlanNoExercises;
+
+  /// In the training plan editor in Profile: exercise remove.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć ćwiczenie?'**
+  String get settingPlanExerciseRemove;
+
+  /// In the training plan editor in Profile: exercise remove named. Parameters: name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć „{name}”?'**
+  String settingPlanExerciseRemoveNamed(String name);
+
+  /// In the training plan editor in Profile: exercise remove note. Parameters: plan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczenie zniknie z planu {plan}.'**
+  String settingPlanExerciseRemoveNote(String plan);
+
+  /// In the training plan editor in Profile: gallery load failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać zdjęć z galerii.'**
+  String get settingPlanGalleryLoadFailed;
+
+  /// The initial editable name of a newly added exercise in a training plan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe ćwiczenie'**
+  String get settingPlanNewExercise;
+
+  /// In the training plan editor in Profile: exercise unnamed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bez nazwy'**
+  String get settingPlanExerciseUnnamed;
+
+  /// In the training plan editor in Profile: exercise has instructions.
+  ///
+  /// In pl, this message translates to:
+  /// **'ma opis'**
+  String get settingPlanExerciseHasInstructions;
+
+  /// In the training plan editor in Profile: exercise has video.
+  ///
+  /// In pl, this message translates to:
+  /// **'ma film'**
+  String get settingPlanExerciseHasVideo;
+
+  /// In the training plan editor in Profile: exercise name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa ćwiczenia'**
+  String get settingPlanExerciseName;
+
+  /// In the training plan editor in Profile: sets.
+  ///
+  /// In pl, this message translates to:
+  /// **'Serie'**
+  String get settingPlanSets;
+
+  /// On a collapsed exercise in a training plan: number of sets and the repetitions as entered by the user.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} seria} few{{count} serie} other{{count} serii}} × {reps}'**
+  String settingPlanSetTarget(int count, String reps);
+
+  /// In the training plan editor in Profile: reps.
+  ///
+  /// In pl, this message translates to:
+  /// **'Powtórzenia'**
+  String get settingPlanReps;
+
+  /// In the training plan editor in Profile: reps per set.
+  ///
+  /// In pl, this message translates to:
+  /// **'Powtórzenia w serii'**
+  String get settingPlanRepsPerSet;
+
+  /// In the training plan editor in Profile: reps hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. 8–10'**
+  String get settingPlanRepsHint;
+
+  /// In the training plan editor in Profile: rest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przerwa między seriami'**
+  String get settingPlanRest;
+
+  /// In the training plan editor in Profile: instructions label.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak wykonać – każdy krok w osobnej linii'**
+  String get settingPlanInstructionsLabel;
+
+  /// In the training plan editor in Profile: instructions.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak wykonać'**
+  String get settingPlanInstructions;
+
+  /// In the training plan editor in Profile: instructions hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Np. Usiądź głęboko, plecy przy oparciu.\nWypychaj całymi stopami.'**
+  String get settingPlanInstructionsHint;
+
+  /// In the training plan editor in Profile: video.
+  ///
+  /// In pl, this message translates to:
+  /// **'Film (link)'**
+  String get settingPlanVideo;
+
+  /// In the training plan editor in Profile: video link.
+  ///
+  /// In pl, this message translates to:
+  /// **'Link do filmu'**
+  String get settingPlanVideoLink;
+
+  /// In the training plan editor in Profile: move up.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyżej'**
+  String get settingPlanMoveUp;
+
+  /// In the training plan editor in Profile: move down.
+  ///
+  /// In pl, this message translates to:
+  /// **'Niżej'**
+  String get settingPlanMoveDown;
+
+  /// In the training plan editor in Profile: photo count. Parameters: count, max.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia ({count} z {max})'**
+  String settingPlanPhotoCount(int count, int max);
+
+  /// In the training plan editor in Profile: photo. Parameters: number.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcie {number}'**
+  String settingPlanPhoto(int number);
+
+  /// In the training plan editor in Profile: photo with caption. Parameters: number, caption.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcie {number}: {caption}'**
+  String settingPlanPhotoWithCaption(int number, String caption);
+
+  /// In the training plan editor in Profile: photo replace label. Parameters: photo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmień {photo}'**
+  String settingPlanPhotoReplaceLabel(String photo);
+
+  /// In the training plan editor in Profile: photo remove label. Parameters: photo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń {photo}'**
+  String settingPlanPhotoRemoveLabel(String photo);
+
+  /// In the training plan editor in Profile: photo caption label. Parameters: number.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podpis zdjęcia {number}'**
+  String settingPlanPhotoCaptionLabel(int number);
+
+  /// In the training plan editor in Profile: photos add label. Parameters: exercise.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj zdjęcia: {exercise}'**
+  String settingPlanPhotosAddLabel(String exercise);
+
+  /// In the training plan editor in Profile: photo caption.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podpis'**
+  String get settingPlanPhotoCaption;
+
+  /// In KPI settings or its summary in Profile: plan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plan'**
+  String get settingKpiPlan;
+
+  /// In KPI settings or its summary in Profile: plan note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Od tego dnia strona KPI liczy 12 tygodni planu i podsumowania po tygodniu 4, 8 i 12.'**
+  String get settingKpiPlanNote;
+
+  /// In KPI settings or its summary in Profile: plan start.
+  ///
+  /// In pl, this message translates to:
+  /// **'Start planu'**
+  String get settingKpiPlanStart;
+
+  /// In KPI settings or its summary in Profile: plan start hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'dzień pierwszych pomiarów'**
+  String get settingKpiPlanStartHint;
+
+  /// In KPI settings or its summary in Profile: weight.
+  ///
+  /// In pl, this message translates to:
+  /// **'Waga'**
+  String get settingKpiWeight;
+
+  /// Explains weight categories using the period in weeks and the stable and slight-loss thresholds in kilograms.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cel: stała waga albo lekki spadek. Średnią z tygodnia porównuje się ze średnią sprzed {weeks, plural, one{tygodnia} other{{weeks} tygodni}}. Zmiana do ± {steady} kg to waga stała, spadek do {loss} kg – lekki spadek, większy – „za szybko”, wzrost o ponad {steady} kg – „wzrost”.'**
+  String settingKpiWeightNote(int weeks, String steady, String loss);
+
+  /// In KPI settings or its summary in Profile: steady weight.
+  ///
+  /// In pl, this message translates to:
+  /// **'Stała waga'**
+  String get settingKpiSteadyWeight;
+
+  /// In KPI settings or its summary in Profile: steady weight hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'średnia zmienia się najwyżej o ±'**
+  String get settingKpiSteadyWeightHint;
+
+  /// In KPI settings or its summary in Profile: slight loss.
+  ///
+  /// In pl, this message translates to:
+  /// **'Lekki spadek'**
+  String get settingKpiSlightLoss;
+
+  /// In KPI settings or its summary in Profile: slight loss hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'średnia spada najwyżej o'**
+  String get settingKpiSlightLossHint;
+
+  /// In KPI settings or its summary in Profile: period.
+  ///
+  /// In pl, this message translates to:
+  /// **'Okres'**
+  String get settingKpiPeriod;
+
+  /// In KPI settings or its summary in Profile: weight period.
+  ///
+  /// In pl, this message translates to:
+  /// **'Okres porównania wagi'**
+  String get settingKpiWeightPeriod;
+
+  /// In KPI settings or its summary in Profile: weigh days.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dni ważenia'**
+  String get settingKpiWeighDays;
+
+  /// In KPI settings or its summary in Profile: weigh days note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przewodnik: 3–4 razy w tygodniu, w stałe dni. Kafelek przypomina w te dni.'**
+  String get settingKpiWeighDaysNote;
+
+  /// In KPI settings or its summary in Profile: waist.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obwód w pasie'**
+  String get settingKpiWaist;
+
+  /// Explains the target loss in centimetres over the chosen number of weeks. Threshold is the smallest change that counts.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cel: spadek o {minimum}–{maximum} cm w {weeks, plural, one{{weeks} tydzień} few{{weeks} tygodnie} other{{weeks} tygodni}}. Mniej to „za wolno”, więcej – „za szybko”. Zmiana mniejsza niż {threshold} cm to brak zmiany.'**
+  String settingKpiWaistNote(
+    String minimum,
+    String maximum,
+    int weeks,
+    String threshold,
+  );
+
+  /// In KPI settings or its summary in Profile: waist period.
+  ///
+  /// In pl, this message translates to:
+  /// **'Okres porównania talii'**
+  String get settingKpiWaistPeriod;
+
+  /// In KPI settings or its summary in Profile: loss minimum.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spadek co najmniej'**
+  String get settingKpiLossMinimum;
+
+  /// In KPI settings or its summary in Profile: loss maximum.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spadek co najwyżej'**
+  String get settingKpiLossMaximum;
+
+  /// In KPI settings or its summary in Profile: measure every.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomiar co'**
+  String get settingKpiMeasureEvery;
+
+  /// In KPI settings or its summary in Profile: measurement reminder.
+  ///
+  /// In pl, this message translates to:
+  /// **'kafelek przypomni o kolejnym'**
+  String get settingKpiMeasurementReminder;
+
+  /// In KPI settings or its summary in Profile: waist every.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomiar talii co'**
+  String get settingKpiWaistEvery;
+
+  /// In KPI settings or its summary in Profile: circumferences.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ramię, klatka i udo'**
+  String get settingKpiCircumferences;
+
+  /// Explains the target gain in centimetres over the chosen number of weeks. Threshold is the smallest change that counts.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cel: bez spadku, najlepiej +{minimum}–{maximum} cm w {weeks, plural, one{{weeks} tydzień} few{{weeks} tygodnie} other{{weeks} tygodni}}. Ostatni pomiar porównuje się z tym sprzed wybranego okresu (dopóki historia jest krótsza – z pierwszym). Zmiana mniejsza niż {threshold} cm to brak zmiany.'**
+  String settingKpiCircumferencesNote(
+    String minimum,
+    String maximum,
+    int weeks,
+    String threshold,
+  );
+
+  /// In KPI settings or its summary in Profile: gain minimum.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wzrost najlepiej od'**
+  String get settingKpiGainMinimum;
+
+  /// In KPI settings or its summary in Profile: gain maximum.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wzrost najlepiej do'**
+  String get settingKpiGainMaximum;
+
+  /// In KPI settings or its summary in Profile: circumferences period.
+  ///
+  /// In pl, this message translates to:
+  /// **'Okres porównania obwodów'**
+  String get settingKpiCircumferencesPeriod;
+
+  /// In KPI settings or its summary in Profile: circumferences every.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomiar obwodów co'**
+  String get settingKpiCircumferencesEvery;
+
+  /// In KPI settings or its summary in Profile: progress photos.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia sylwetki'**
+  String get settingKpiProgressPhotos;
+
+  /// In KPI settings or its summary in Profile: progress photos note.
+  ///
+  /// In pl, this message translates to:
+  /// **'Domyślnie wyłączone: zdjęcia w pełnym widoku KPI są zasłonięte, dopóki ich nie odsłonisz.'**
+  String get settingKpiProgressPhotosNote;
+
+  /// In KPI settings or its summary in Profile: show photos.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pokazuj poprzednie zdjęcia'**
+  String get settingKpiShowPhotos;
+
+  /// In KPI settings or its summary in Profile: photos every.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia co'**
+  String get settingKpiPhotosEvery;
+
+  /// In KPI settings or its summary in Profile: weeks. Parameters: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count} tyg.'**
+  String settingKpiWeeks(int count);
+
+  /// In KPI settings or its summary in Profile: days. Parameters: count.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} dzień} other{{count} dni}}'**
+  String settingKpiDays(int count);
+
+  /// Summary of weight (kg), waist (cm), and their preformatted comparison periods, on the Profile link to KPI settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Waga od −{loss} do +{steady} kg / {weightPeriod} · talia −{waistMin}–{waistMax} cm / {waistPeriod} · obwody bez spadku'**
+  String settingKpiSummary(
+    String loss,
+    String steady,
+    String weightPeriod,
+    String waistMin,
+    String waistMax,
+    String waistPeriod,
+  );
+
   /// Title of the group on the Profile screen where the user chooses the language of the app.
   ///
   /// In pl, this message translates to:

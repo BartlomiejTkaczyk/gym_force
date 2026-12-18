@@ -1,22 +1,20 @@
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
-/// The plan in one line, e.g. "Nogi, plecy, klatka · 5 ćwiczeń".
-String formatTrainingPlan(TrainingPlan plan) {
+/// The plan's focus and number of exercises on the Profile screen.
+String formatTrainingPlan(TrainingPlan plan, AppLocalizations l10n) {
   final count = plan.exercises.length;
   final exercises = count == 0
-      ? 'bez ćwiczeń'
-      : '$count ${plural(count, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}';
+      ? l10n.settingPlanNoExercises
+      : l10n.settingPlanExerciseCount(count);
   final focus = plan.focus.trim();
   return focus.isEmpty ? exercises : '$focus · $exercises';
 }
 
-/// The sets and repetitions, e.g. "3 serie × 8–10".
-String formatSetsAndReps(PlanExercise exercise) {
-  final sets = exercise.sets;
+/// The sets and repetitions, e.g. "3 sets × 8–10".
+String formatSetsAndReps(PlanExercise exercise, AppLocalizations l10n) {
   final reps = exercise.reps.trim();
-  return '$sets ${plural(sets, 'seria', 'serie', 'serii')} × '
-      '${reps.isEmpty ? '?' : reps}';
+  return l10n.settingPlanSetTarget(exercise.sets, reps.isEmpty ? '?' : reps);
 }
 
 /// The rest between sets, e.g. "1:30" or "0:45".

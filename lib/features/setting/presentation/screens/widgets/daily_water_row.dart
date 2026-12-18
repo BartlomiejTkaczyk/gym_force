@@ -1,4 +1,5 @@
 import 'package:gym_force/features/setting/presentation/formatters/food_formats.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,10 +22,10 @@ class DailyWaterRow extends StatelessWidget {
       child: Row(
         spacing: 12,
         children: [
-          const Expanded(
+          Expanded(
             child: Text(
-              'Wypijesz dziennie',
-              style: TextStyle(
+              context.l10n.settingFoodDailyWater,
+              style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
                 color: AppColors.ink,
@@ -37,7 +38,7 @@ class DailyWaterRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  formatLiters(glasses * glassMl),
+                  formatLiters(glasses * glassMl, context.l10n.localeName),
                   style: const TextStyle(
                     fontSize: 22,
                     height: 1.25,

@@ -37,3 +37,43 @@ jobs:
 
       - name: Test
         run: flutter test
+
+  demo:
+    name: Publish the demo
+    # Only what passed the checks on main reaches the demo.
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      # Pages serves the site under /<repository>/.
+      - name: Build the demo
+        run: >-
+          flutter build web --release
+          --dart-define=DEMO=true
+          --base-href /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

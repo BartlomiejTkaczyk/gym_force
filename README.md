@@ -5,6 +5,10 @@
 Aplikacja mobilna we Flutterze, która pomaga osiągać wyniki na siłowni.
 Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.
 
+**[Wypróbuj w przeglądarce](https://bartlomiejtkaczyk.github.io/gym_force/)**
+— wersja demo z przykładowymi danymi. To, co w niej zmienisz, zostaje tylko
+w twojej przeglądarce.
+
 - Działa na telefonie. Wersja w przeglądarce służy do podglądu podczas pracy,
   żeby nie uruchamiać emulatora.
 - Działa bez internetu: dane są zapisywane lokalnie. Synchronizacja i kopia
@@ -32,6 +36,14 @@ Potrzebny jest Flutter ze stabilnego kanału z Dartem 3.13.4 lub nowszym.
 flutter pub get          # tylko za pierwszym razem i po zmianie pakietów
 flutter run -d chrome    # podgląd w przeglądarce
 flutter run              # telefon lub emulator
+```
+
+Demo w przeglądarce to build z `--dart-define=DEMO=true`: startuje
+z danymi przykładowymi, a na szerokim ekranie pokazuje aplikację w ramce
+telefonu. Po każdym pushu na `main` CI publikuje je na GitHub Pages.
+
+```sh
+flutter run -d chrome --dart-define=DEMO=true
 ```
 
 ## Praca nad kodem

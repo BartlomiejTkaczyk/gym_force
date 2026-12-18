@@ -1,5 +1,7 @@
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/language_group.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/profile_card.dart';
+import 'package:gym_force/shared/l10n/domain/enums/language_choice.dart';
 import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
@@ -11,8 +13,8 @@ import 'package:gym_force/shared/ui/settings/settings_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of Profile: the card with the user's name, the day the
-/// user started working on themselves, the settings of each Area and the
-/// training plans.
+/// user started working on themselves, the settings of each Area, the
+/// training plans and the language of the app.
 ///
 /// A settings row shows its summary once the settings are read.
 class ProfileLayout extends StatelessWidget {
@@ -33,6 +35,8 @@ class ProfileLayout extends StatelessWidget {
     required this.onKpiSettingsOpened,
     required this.onPlanOpened,
     required this.onPlansImported,
+    required this.language,
+    required this.onLanguageChosen,
     required this.onBack,
   });
 
@@ -67,6 +71,10 @@ class ProfileLayout extends StatelessWidget {
 
   /// Imports the plans from a file; null while an import is running.
   final VoidCallback? onPlansImported;
+
+  /// The user's choice of the language of the app.
+  final LanguageChoice language;
+  final ValueChanged<LanguageChoice> onLanguageChosen;
   final VoidCallback onBack;
 
   @override
@@ -174,6 +182,7 @@ class ProfileLayout extends StatelessWidget {
                   ),
                 ],
               ),
+              LanguageGroup(choice: language, onChosen: onLanguageChosen),
             ],
           ),
         ),

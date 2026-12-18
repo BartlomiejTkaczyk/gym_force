@@ -165,4 +165,35 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get homePebbleMissed => 'Niewykonane';
+
+  @override
+  String get settingLanguageTitle => 'Język';
+
+  @override
+  String get settingLanguageSystem => 'Język systemu';
+
+  @override
+  String get settingLanguagePolish => 'Polski';
+
+  @override
+  String get settingLanguageEnglish => 'English';
+
+  @override
+  String get settingLanguageNote =>
+      'Gdy telefon ma inny język niż polski i angielski, aplikacja jest po angielsku.';
+
+  @override
+  String get trainingRestChannelName => 'Koniec przerwy';
+
+  @override
+  String get trainingRestChannelDescription =>
+      'Gdy przerwa między seriami skończy się, kiedy aplikacja jest w tle.';
+
+  @override
+  String get trainingRestNotificationTitle => 'Koniec przerwy';
+
+  @override
+  String trainingRestNotificationBody(int set, String exercise) {
+    return 'Czas na serię $set: $exercise.';
+  }
 }

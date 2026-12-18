@@ -164,4 +164,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homePebbleMissed => 'Missed';
+
+  @override
+  String get settingLanguageTitle => 'Language';
+
+  @override
+  String get settingLanguageSystem => 'System language';
+
+  @override
+  String get settingLanguagePolish => 'Polski';
+
+  @override
+  String get settingLanguageEnglish => 'English';
+
+  @override
+  String get settingLanguageNote =>
+      'If the phone uses a language other than Polish or English, the app is in English.';
+
+  @override
+  String get trainingRestChannelName => 'End of rest';
+
+  @override
+  String get trainingRestChannelDescription =>
+      'When a rest between sets ends while the app is in the background.';
+
+  @override
+  String get trainingRestNotificationTitle => 'Rest is over';
+
+  @override
+  String trainingRestNotificationBody(int set, String exercise) {
+    return 'Time for set $set: $exercise.';
+  }
 }

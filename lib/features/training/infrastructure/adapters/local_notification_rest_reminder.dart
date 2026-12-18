@@ -18,20 +18,27 @@ final class LocalNotificationRestReminder implements RestReminder {
 
   static const _id = 1;
 
-  static const _details = NotificationDetails(
+  /// The Android channel of the notification.
+  static const _channelId = 'rest_end';
+
+  /// The channel's name and description, as given to [changeName].
+  String? _name;
+  String? _description;
+
+  NotificationDetails get _details => NotificationDetails(
     android: AndroidNotificationDetails(
-      'rest_end',
-      'Koniec przerwy',
-      channelDescription:
-          'Gdy przerwa między seriami skończy się, kiedy aplikacja jest '
-          'w tle.',
+      _channelId,
+      // changeName comes first and makes the channel, so this name is used
+      // only if that failed; the id stands in if it never came.
+      _name ?? _channelId,
+      channelDescription: _description,
       importance: Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.reminder,
     ),
     // iOS gives the notification a sound only with presentSound. Shown in
     // the app, where it is never meant to come, it would be heard only.
-    iOS: DarwinNotificationDetails(
+    iOS: const DarwinNotificationDetails(
       presentAlert: false,
       presentBanner: false,
       presentList: false,
@@ -44,6 +51,30 @@ final class LocalNotificationRestReminder implements RestReminder {
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);
+
+  @override
+  Future<Result<void>> changeName({
+    required String name,
+    required String description,
+  }) => _run('Naming the rest notifications', () async {
+    _name = name;
+    _description = description;
+    await _initialize();
+    // Makes the channel, or renames it when it is there. iOS has no
+    // channels.
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(
+          AndroidNotificationChannel(
+            _channelId,
+            name,
+            description: description,
+            importance: Importance.high,
+          ),
+        );
+  });
 
   @override
   Future<Result<void>> requestPermission() => _run(

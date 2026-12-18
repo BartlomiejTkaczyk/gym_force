@@ -19,6 +19,7 @@ import 'package:gym_force/features/setting/presentation/view_models/training_pla
 import 'package:gym_force/features/setting/presentation/view_models/training_week_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/user_profile_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/di/chosen_language_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
@@ -26,8 +27,9 @@ import 'package:gym_force/shared/ui/pick_file.dart';
 import 'package:gym_force/shared/ui/remove_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Profile: who the user is, since when they work on themselves, and the way
-/// to the settings of each Area and to the training plans.
+/// Profile: who the user is, since when they work on themselves, the way
+/// to the settings of each Area and to the training plans, and the language
+/// of the app, which changes at once.
 ///
 /// The callbacks open the settings screens and the plans; [onBack] leaves
 /// the screen. The plans can also be imported here from a ZIP file.
@@ -148,6 +150,9 @@ class ProfileScreen extends ConsumerWidget {
         onKpiSettingsOpened: onKpiSettingsOpened,
         onPlanOpened: onPlanOpened,
         onPlansImported: importing ? null : importPlans,
+        language: ref.watch(chosenLanguageProvider),
+        onLanguageChosen: (choice) =>
+            store(ref.read(chosenLanguageProvider.notifier).choose(choice)),
         onBack: onBack,
       ),
     );

@@ -47,5 +47,14 @@
   "homePebbleJustDone": "Just done",
   "homePebbleDone": "Done",
   "homePebblePostponed": "Postponed",
-  "homePebbleMissed": "Missed"
+  "homePebbleMissed": "Missed",
+  "settingLanguageTitle": "Language",
+  "settingLanguageSystem": "System language",
+  "settingLanguagePolish": "Polski",
+  "settingLanguageEnglish": "English",
+  "settingLanguageNote": "If the phone uses a language other than Polish or English, the app is in English.",
+  "trainingRestChannelName": "End of rest",
+  "trainingRestChannelDescription": "When a rest between sets ends while the app is in the background.",
+  "trainingRestNotificationTitle": "Rest is over",
+  "trainingRestNotificationBody": "Time for set {set}: {exercise}."
 }

@@ -15,7 +15,13 @@ import 'package:gym_force/features/training/domain/ports/rest_reminder.dart';
 import 'package:gym_force/features/training/domain/repositories/training_session_repository.dart';
 import 'package:gym_force/features/training/presentation/alarms/rest_alarm.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/di/chosen_language_provider.dart';
+import 'package:gym_force/shared/l10n/di/language_choice_repository_provider.dart';
+import 'package:gym_force/shared/l10n/di/phone_locales_provider.dart';
+import 'package:gym_force/shared/l10n/domain/enums/language_choice.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../../support/memory_language_choice_repository.dart';
 
 final class _CountingChime implements RestChime {
   int plays = 0;
@@ -29,8 +35,20 @@ final class _CountingChime implements RestChime {
 
 final class _RecordingReminder implements RestReminder {
   final calls = <String>[];
+  final names = <String>[];
   DateTime? at;
+  String? title;
   String? body;
+
+  @override
+  Future<Result<void>> changeName({
+    required String name,
+    required String description,
+  }) async {
+    calls.add('name');
+    names.add(name);
+    return const Ok(null);
+  }
 
   @override
   Future<Result<void>> requestPermission() async {
@@ -46,6 +64,7 @@ final class _RecordingReminder implements RestReminder {
   }) async {
     calls.add('schedule');
     this.at = at;
+    this.title = title;
     this.body = body;
     return const Ok(null);
   }
@@ -158,6 +177,10 @@ void main() {
           restReminderProvider.overrideWithValue(reminder),
           trainingSessionRepositoryProvider.overrideWithValue(repository),
           todayProvider.overrideWithValue(DateTime(2026, 12, 16)),
+          languageChoiceRepositoryProvider.overrideWithValue(
+            MemoryLanguageChoiceRepository(),
+          ),
+          phoneLocalesProvider.overrideWithValue(const [Locale('pl')]),
         ],
         child: const RestAlarm(child: SizedBox()),
       ),
@@ -204,7 +227,7 @@ void main() {
     await pumpAlarm(tester);
     await show(tester, _resting(DateTime.now().add(rest)));
 
-    expect(reminder.calls, ['cancel', 'permission']);
+    expect(reminder.calls, ['cancel', 'name', 'permission']);
     await tester.pump(rest - const Duration(seconds: 1));
     expect(chime.plays, 0);
     await tester.pump(const Duration(seconds: 1));
@@ -242,6 +265,7 @@ void main() {
     await goAway(tester);
     expect(reminder.calls.where((call) => call == 'schedule'), hasLength(1));
     expect(reminder.at, endsAt);
+    expect(reminder.title, 'Koniec przerwy');
     expect(reminder.body, 'Czas na serię 2: Suwnica.');
 
     await tester.pump(rest);
@@ -270,7 +294,20 @@ void main() {
     await goAway(tester);
     await comeBack(tester);
 
-    expect(reminder.calls, ['cancel']);
+    expect(reminder.calls, ['cancel', 'name']);
     expect(chime.plays, 0);
+  });
+
+  testWidgets("names the notifications in the app's language, again when "
+      'it changes', (tester) async {
+    await pumpAlarm(tester);
+    expect(reminder.names, ['Koniec przerwy']);
+
+    await ProviderScope.containerOf(tester.element(find.byType(SizedBox)))
+        .read(chosenLanguageProvider.notifier)
+        .choose(LanguageChoice.english);
+    await tester.pump();
+
+    expect(reminder.names, ['Koniec przerwy', 'End of rest']);
   });
 }

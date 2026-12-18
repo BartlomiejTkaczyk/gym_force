@@ -385,6 +385,60 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Niewykonane'**
   String get homePebbleMissed;
+
+  /// Title of the group on the Profile screen where the user chooses the language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'Język'**
+  String get settingLanguageTitle;
+
+  /// Option in the language group on Profile: the app follows the phone's language.
+  ///
+  /// In pl, this message translates to:
+  /// **'Język systemu'**
+  String get settingLanguageSystem;
+
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'Polski'**
+  String get settingLanguagePolish;
+
+  /// Option in the language group on Profile. The language's own name, the same in every language of the app.
+  ///
+  /// In pl, this message translates to:
+  /// **'English'**
+  String get settingLanguageEnglish;
+
+  /// Note under the language group on Profile: what "System language" gives for a language the app does not have.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gdy telefon ma inny język niż polski i angielski, aplikacja jest po angielsku.'**
+  String get settingLanguageNote;
+
+  /// Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Koniec przerwy'**
+  String get trainingRestChannelName;
+
+  /// Description of the kind of notification that says a rest between sets has ended, shown by the phone in its notification settings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gdy przerwa między seriami skończy się, kiedy aplikacja jest w tle.'**
+  String get trainingRestChannelDescription;
+
+  /// Title of the notification shown when a rest between sets ends while the app is in the background.
+  ///
+  /// In pl, this message translates to:
+  /// **'Koniec przerwy'**
+  String get trainingRestNotificationTitle;
+
+  /// Text of the notification shown when a rest between sets ends while the app is in the background: the number of the next set and the exercise's name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czas na serię {set}: {exercise}.'**
+  String trainingRestNotificationBody(int set, String exercise);
 }
 
 class _AppLocalizationsDelegate

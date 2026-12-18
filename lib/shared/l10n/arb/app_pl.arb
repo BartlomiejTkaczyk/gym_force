@@ -217,5 +217,51 @@
   "homePebbleMissed": "Niewykonane",
   "@homePebbleMissed": {
     "description": "Status of an Area: it was not done."
+  },
+  "settingLanguageTitle": "Język",
+  "@settingLanguageTitle": {
+    "description": "Title of the group on the Profile screen where the user chooses the language of the app."
+  },
+  "settingLanguageSystem": "Język systemu",
+  "@settingLanguageSystem": {
+    "description": "Option in the language group on Profile: the app follows the phone's language."
+  },
+  "settingLanguagePolish": "Polski",
+  "@settingLanguagePolish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageEnglish": "English",
+  "@settingLanguageEnglish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageNote": "Gdy telefon ma inny język niż polski i angielski, aplikacja jest po angielsku.",
+  "@settingLanguageNote": {
+    "description": "Note under the language group on Profile: what \"System language\" gives for a language the app does not have."
+  },
+  "trainingRestChannelName": "Koniec przerwy",
+  "@trainingRestChannelName": {
+    "description": "Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings."
+  },
+  "trainingRestChannelDescription": "Gdy przerwa między seriami skończy się, kiedy aplikacja jest w tle.",
+  "@trainingRestChannelDescription": {
+    "description": "Description of the kind of notification that says a rest between sets has ended, shown by the phone in its notification settings."
+  },
+  "trainingRestNotificationTitle": "Koniec przerwy",
+  "@trainingRestNotificationTitle": {
+    "description": "Title of the notification shown when a rest between sets ends while the app is in the background."
+  },
+  "trainingRestNotificationBody": "Czas na serię {set}: {exercise}.",
+  "@trainingRestNotificationBody": {
+    "description": "Text of the notification shown when a rest between sets ends while the app is in the background: the number of the next set and the exercise's name.",
+    "placeholders": {
+      "set": {
+        "type": "int",
+        "example": "2"
+      },
+      "exercise": {
+        "type": "String",
+        "example": "Suwnica"
+      }
+    }
   }
 }

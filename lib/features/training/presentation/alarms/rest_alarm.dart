@@ -6,6 +6,7 @@ import 'package:gym_force/features/training/di/rest_chime_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/di/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 /// Tells the user that the rest of today's training has run out, on any
@@ -14,7 +15,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// which is taken back when the app returns. A rest ended with "Pomiń" or
 /// shortened to now ends without a word.
 ///
-/// Placed above the app, around [child].
+/// Placed above the app, around [child], so it takes its texts from
+/// [appLocalizationsProvider]. The notification's name in the system
+/// settings follows the app's language.
 class RestAlarm extends HookConsumerWidget {
   const RestAlarm({super.key, required this.child});
 
@@ -29,6 +32,7 @@ class RestAlarm extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final chime = ref.watch(restChimeProvider);
     final reminder = ref.watch(restReminderProvider);
+    final l10n = ref.watch(appLocalizationsProvider);
     final today = ref.watch(todayProvider);
     final last = ref
         .watch(trainingSessionViewModelProvider(today))
@@ -50,6 +54,16 @@ class RestAlarm extends HookConsumerWidget {
       unawaited(reminder.cancel());
       return null;
     }, const []);
+
+    useEffect(() {
+      unawaited(
+        reminder.changeName(
+          name: l10n.trainingRestChannelName,
+          description: l10n.trainingRestChannelDescription,
+        ),
+      );
+      return null;
+    }, [reminder, l10n.localeName]);
 
     useEffect(() {
       if (endsAt != null) unawaited(reminder.requestPermission());
@@ -88,8 +102,11 @@ class RestAlarm extends HookConsumerWidget {
       unawaited(
         reminder.schedule(
           at: rest.rest.endsAt,
-          title: 'Koniec przerwy',
-          body: 'Czas na serię ${rest.index + 2}: ${rest.exercise.name}.',
+          title: l10n.trainingRestNotificationTitle,
+          body: l10n.trainingRestNotificationBody(
+            rest.index + 2,
+            rest.exercise.name,
+          ),
         ),
       );
     });

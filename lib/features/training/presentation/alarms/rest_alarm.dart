@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/training/di/rest_chime_provider.dart';
 import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
+import 'package:gym_force/features/training/domain/entities/training_session.dart';
 import 'package:gym_force/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -16,7 +18,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// shortened to now ends without a word.
 ///
 /// While a rest goes on, the system also counts it down outside the app:
-/// on the Lock Screen and in the Dynamic Island.
+/// on the Lock Screen and in the Dynamic Island. "Pomiń" there ends the
+/// rest as it does in the app.
 ///
 /// Placed above the app, around [child].
 class RestAlarm extends HookConsumerWidget {
@@ -61,21 +64,55 @@ class RestAlarm extends HookConsumerWidget {
       return null;
     }, [endsAt]);
 
+    // Ends [rest] if the user skipped it on the countdown; says whether
+    // they did.
+    Future<bool> endIfSkipped(SessionRest? rest) async {
+      final skippedAt = switch (await countdown.takeSkip()) {
+        Ok(:final value) => value,
+        Err() => null,
+      };
+      if (skippedAt == null ||
+          rest == null ||
+          skippedAt.isBefore(rest.rest.startedAt) ||
+          !rest.rest.isGoingOn(DateTime.now())) {
+        return false;
+      }
+      // The system took the notification back along with the countdown.
+      scheduled.value = false;
+      await ref
+          .read(trainingSessionViewModelProvider(today).notifier)
+          .skipRest(rest.exercise.id, rest.index);
+      return true;
+    }
+
     // Also on the first build: takes away a countdown left by the app
     // closed during a rest.
     useEffect(() {
       final rest = goingOn;
-      unawaited(
-        rest == null
-            ? countdown.end()
-            : countdown.show(
-                startedAt: rest.rest.startedAt,
-                endsAt: rest.rest.endsAt,
-                next: 'Seria ${rest.index + 2} · ${rest.exercise.name}',
-              ),
-      );
+      unawaited(() async {
+        if (rest == null) {
+          await countdown.end();
+          return;
+        }
+        // Skipped with the app closed: it must not be shown again.
+        if (await endIfSkipped(rest)) return;
+        await countdown.show(
+          startedAt: rest.rest.startedAt,
+          endsAt: rest.rest.endsAt,
+          exercise: rest.exercise.name,
+          nextSet: rest.index + 2,
+          setCount: rest.exercise.sets,
+        );
+      }());
       return null;
     }, [endsAt]);
+
+    useEffect(() {
+      final skips = countdown.skips.listen(
+        (_) => unawaited(endIfSkipped(current.value)),
+      );
+      return skips.cancel;
+    }, [countdown]);
 
     useEffect(() {
       if (endsAt == null) return null;
@@ -94,6 +131,8 @@ class RestAlarm extends HookConsumerWidget {
       if (_isOnScreen(state)) {
         if (_isOnScreen(previous)) return;
         returns.value++;
+        // A skip the app was not awake to hear.
+        unawaited(endIfSkipped(current.value));
         if (scheduled.value) {
           scheduled.value = false;
           unawaited(reminder.cancel());

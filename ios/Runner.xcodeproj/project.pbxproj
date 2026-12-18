@@ -16,16 +16,19 @@
 		5781343776B1405E9322A158 /* RestActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 901157EAC096A329683B97DF /* RestActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		617325C1F53443024B620EA1 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EB502D4F67CA46A2132E15D4 /* WidgetKit.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		7619109AB655028B88ED7AFB /* rest_end.wav in Resources */ = {isa = PBXBuildFile; fileRef = CD1B2B2A0E901AC94507138E /* rest_end.wav */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		7C590EF6EC8F0BCBF3A59A8F /* RestCountdownChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A5D3AD0A906DCE21404164 /* RestCountdownChannel.swift */; };
 		857E1B67CDE8280760330E8F /* RestActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087600B79265F4F2FDAF267 /* RestActivityAttributes.swift */; };
 		869AF3614F9BC4667FDB469B /* RestActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A80601EAF954D9673E86E3 /* RestActivityWidget.swift */; };
 		8AD49BBEE211448CFA09D004 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A7538B0B71A297A98CB7728 /* ActivityKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		9286CAEB8DD32A3AFE9AA18D /* RestSkip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B48D02ED1BE51E98D046FFB /* RestSkip.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		BC49D9E63EC0ADD1B5CF2343 /* RestActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087600B79265F4F2FDAF267 /* RestActivityAttributes.swift */; };
+		C2C387FFC25AAFCE082C8766 /* RestSkip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B48D02ED1BE51E98D046FFB /* RestSkip.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -80,6 +83,7 @@
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		5C9659DEE4D1DE0C26695DD8 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
+		6B48D02ED1BE51E98D046FFB /* RestSkip.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RestSkip.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -96,6 +100,7 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9CFD051783300F94C4F66450 /* RestActivityBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RestActivityBundle.swift; sourceTree = "<group>"; };
+		CD1B2B2A0E901AC94507138E /* rest_end.wav */ = {isa = PBXFileReference; includeInIndex = 1; name = rest_end.wav; path = ../../assets/sounds/rest_end.wav; sourceTree = "<group>"; };
 		EB502D4F67CA46A2132E15D4 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
@@ -137,6 +142,7 @@
 				9CFD051783300F94C4F66450 /* RestActivityBundle.swift */,
 				12A80601EAF954D9673E86E3 /* RestActivityWidget.swift */,
 				06A7B6D774DE8EC560E00B8E /* Info.plist */,
+				6B48D02ED1BE51E98D046FFB /* RestSkip.swift */,
 			);
 			name = RestActivity;
 			path = RestActivity;
@@ -198,6 +204,7 @@
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				14A5D3AD0A906DCE21404164 /* RestCountdownChannel.swift */,
+				CD1B2B2A0E901AC94507138E /* rest_end.wav */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -340,6 +347,7 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				7619109AB655028B88ED7AFB /* rest_end.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -397,6 +405,7 @@
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 				857E1B67CDE8280760330E8F /* RestActivityAttributes.swift in Sources */,
 				7C590EF6EC8F0BCBF3A59A8F /* RestCountdownChannel.swift in Sources */,
+				C2C387FFC25AAFCE082C8766 /* RestSkip.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -407,6 +416,7 @@
 				BC49D9E63EC0ADD1B5CF2343 /* RestActivityAttributes.swift in Sources */,
 				0FDF550160411F6708BE25AF /* RestActivityBundle.swift in Sources */,
 				869AF3614F9BC4667FDB469B /* RestActivityWidget.swift in Sources */,
+				9286CAEB8DD32A3AFE9AA18D /* RestSkip.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

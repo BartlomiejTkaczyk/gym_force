@@ -55,4 +55,4 @@ final class RestCountdownProvider
   }
 }
 
-String _$restCountdownHash() => r'b65cecb963e0d88ee62a66bcb1f6a570b353e960';
+String _$restCountdownHash() => r'487e11d1e4b122d91cca9f16f0c9fb066598a3a5';

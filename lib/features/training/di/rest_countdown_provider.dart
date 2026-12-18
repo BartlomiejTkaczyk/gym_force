@@ -7,4 +7,8 @@ part 'rest_countdown_provider.g.dart';
 /// Counts a rest down outside the app: on the Lock Screen and in the
 /// Dynamic Island.
 @Riverpod(keepAlive: true)
-RestCountdown restCountdown(Ref ref) => LiveActivityRestCountdown();
+RestCountdown restCountdown(Ref ref) {
+  final countdown = LiveActivityRestCountdown();
+  ref.onDispose(countdown.dispose);
+  return countdown;
+}

@@ -1,5 +1,6 @@
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
+import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
@@ -24,6 +25,7 @@ class DeveloperScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final countdown = ref.watch(restCountdownProvider);
+    final reminder = ref.watch(restReminderProvider);
 
     Future<void> run(Future<Result<void>> action, String done) async {
       final result = await action;
@@ -37,17 +39,37 @@ class DeveloperScreen extends ConsumerWidget {
       );
     }
 
-    void showRest() {
+    // As in a training: the countdown, and the notification whose sound
+    // says that the rest is over.
+    Future<Result<void>> startRest() async {
       final now = DateTime.now();
-      run(
-        countdown.show(
-          startedAt: now,
-          endsAt: now.add(_rest),
-          next: 'Seria 2 · Suwnica (test)',
-        ),
-        'Przerwa 1:30 ruszyła. Wyjdź z aplikacji, by ją zobaczyć.',
+      final endsAt = now.add(_rest);
+      await reminder.requestPermission();
+      final shown = await countdown.show(
+        startedAt: now,
+        endsAt: endsAt,
+        exercise: 'Suwnica',
+        nextSet: 2,
+        setCount: 3,
       );
+      final scheduled = await reminder.schedule(
+        at: endsAt,
+        title: 'Koniec przerwy',
+        body: 'Czas na serię 2: Suwnica.',
+      );
+      return shown is Err<void> ? shown : scheduled;
     }
+
+    Future<Result<void>> endRest() async {
+      final ended = await countdown.end();
+      final cancelled = await reminder.cancel();
+      return ended is Err<void> ? ended : cancelled;
+    }
+
+    void showRest() => run(
+      startRest(),
+      'Przerwa 1:30 ruszyła. Wyjdź z aplikacji, by ją zobaczyć.',
+    );
 
     return Scaffold(
       backgroundColor: AppColors.mist,
@@ -67,8 +89,8 @@ class DeveloperScreen extends ConsumerWidget {
                     title: 'Dynamic Island',
                     note:
                         'Odliczanie przerwy na ekranie blokady i w Dynamic '
-                        'Island, bez treningu. Działa na iPhonie z iOS 16.2 '
-                        'lub nowszym.',
+                        'Island, bez treningu, z dźwiękiem na koniec. Działa '
+                        'na iPhonie z iOS 16.2 lub nowszym.',
                     children: [
                       LinkRow(
                         icon: const RowIcon(
@@ -87,9 +109,8 @@ class DeveloperScreen extends ConsumerWidget {
                           foreground: AppColors.ink,
                         ),
                         label: 'Zakończ przerwę',
-                        value: 'Zdejmuje odliczanie',
-                        onTap: () =>
-                            run(countdown.end(), 'Odliczanie zakończone.'),
+                        value: 'Zdejmuje odliczanie i powiadomienie',
+                        onTap: () => run(endRest(), 'Odliczanie zakończone.'),
                       ),
                     ],
                   ),

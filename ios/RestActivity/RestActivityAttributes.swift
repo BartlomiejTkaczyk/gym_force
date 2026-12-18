@@ -7,7 +7,11 @@ struct RestActivityAttributes: ActivityAttributes {
   struct ContentState: Codable, Hashable {
     var startedAt: Date
     var endsAt: Date
-    /// The set that comes after the rest, e.g. "Seria 2 · Suwnica".
-    var next: String
+    /// The exercise the rest is in, e.g. "Suwnica".
+    var exercise: String
+    /// The number of the set that comes after the rest, from 1.
+    var nextSet: Int
+    /// How many sets the exercise has.
+    var setCount: Int
   }
 }

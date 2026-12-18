@@ -85,6 +85,10 @@ Start planu KPI (`planStartDate` w `kpi_settings`) jest pusty, dopóki
 użytkownik go nie ustawi. Od niego liczą się tygodnie planu i terminy
 podsumowań.
 
+Wybór języka nie trafia do bazy. To ustawienie urządzenia: zapisujemy je
+w `shared_preferences`, nie synchronizujemy go, a jego zmiana nie wymaga
+migracji ([structure.md](structure.md#języki)).
+
 ## Wpisy dnia
 
 To, co użytkownik zrobił danego dnia, zapisujemy z datą kalendarzową dnia.

@@ -11,6 +11,7 @@ import 'package:gym_force/features/training/presentation/screens/layouts/trainin
 import 'package:gym_force/features/training/presentation/screens/widgets/finish_dialog.dart';
 import 'package:gym_force/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:gym_force/features/training/presentation/view_models/week_plan_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
@@ -55,7 +56,7 @@ class TrainingSessionScreen extends HookConsumerWidget {
       final result = await change;
       if (result is Err<void> && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+          SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
         );
       }
       return result is Ok<void>;
@@ -143,9 +144,9 @@ class _Failed extends StatelessWidget {
             spacing: 16,
             children: [
               BackLink(onTap: onBack),
-              const Text(
-                'Nie udało się wczytać treningu.',
-                style: TextStyle(fontSize: 15, color: AppColors.inkMuted),
+              Text(
+                context.l10n.trainingWorkoutLoadFailed,
+                style: const TextStyle(fontSize: 15, color: AppColors.inkMuted),
               ),
             ],
           ),

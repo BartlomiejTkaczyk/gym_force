@@ -106,7 +106,7 @@ class _PhotoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final caption = photo.caption.trim();
     final named = caption.isEmpty
-        ? context.l10n.settingPlanPhoto(number)
+        ? context.l10n.commonPhotoNumber(number)
         : context.l10n.settingPlanPhotoWithCaption(number, caption);
 
     return Column(

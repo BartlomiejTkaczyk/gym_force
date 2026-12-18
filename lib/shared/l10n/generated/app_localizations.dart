@@ -1322,7 +1322,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Ćwiczenia'**
-  String get settingPlanExercises;
+  String get commonExercises;
 
   /// In the training plan editor in Profile: exercise order.
   ///
@@ -1340,13 +1340,13 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'{count, plural, one{{count} ćwiczenie} few{{count} ćwiczenia} other{{count} ćwiczeń}}'**
-  String settingPlanExerciseCount(int count);
+  String commonExerciseCount(int count);
 
   /// In the training plan editor in Profile: no exercises.
   ///
   /// In pl, this message translates to:
   /// **'bez ćwiczeń'**
-  String get settingPlanNoExercises;
+  String get commonNoExercises;
 
   /// In the training plan editor in Profile: exercise remove.
   ///
@@ -1418,7 +1418,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Powtórzenia'**
-  String get settingPlanReps;
+  String get commonReps;
 
   /// In the training plan editor in Profile: reps per set.
   ///
@@ -1448,7 +1448,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Jak wykonać'**
-  String get settingPlanInstructions;
+  String get commonExerciseInstructions;
 
   /// In the training plan editor in Profile: instructions hint.
   ///
@@ -1490,7 +1490,7 @@ abstract class AppLocalizations {
   ///
   /// In pl, this message translates to:
   /// **'Zdjęcie {number}'**
-  String settingPlanPhoto(int number);
+  String commonPhotoNumber(int number);
 
   /// In the training plan editor in Profile: photo with caption. Parameters: number, caption.
   ///
@@ -2036,6 +2036,360 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Opuszczony'**
   String get trainingWeekStatusMissed;
+
+  /// On the training session or workout choice screen: choice title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Który trening dziś robisz?'**
+  String get trainingChoiceTitle;
+
+  /// On the training session or workout choice screen: choice last workout.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ostatni trening'**
+  String get trainingChoiceLastWorkout;
+
+  /// On the training session or workout choice screen: choice today.
+  ///
+  /// In pl, this message translates to:
+  /// **'dziś'**
+  String get trainingChoiceToday;
+
+  /// On the training session or workout choice screen: choice yesterday.
+  ///
+  /// In pl, this message translates to:
+  /// **'wczoraj'**
+  String get trainingChoiceYesterday;
+
+  /// On the training session or workout choice screen: choice days ago.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} dzień temu} other{{count} dni temu}}'**
+  String trainingChoiceDaysAgo(int count);
+
+  /// On the training session or workout choice screen: choice last date.
+  ///
+  /// In pl, this message translates to:
+  /// **'ostatnio {date}'**
+  String trainingChoiceLastDate(String date);
+
+  /// On the training session or workout choice screen: session finish.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończ trening'**
+  String get trainingSessionFinish;
+
+  /// On the training session or workout choice screen: session exercise of.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczenie {number} z {count}'**
+  String trainingSessionExerciseOf(int number, int count);
+
+  /// On a session exercise: count is the target number of sets and reps is the target or rep range entered in the training plan.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{{count} seria} few{{count} serie} other{{count} serii}} × {reps} powt.'**
+  String trainingSessionSetTarget(int count, String reps);
+
+  /// On the training session or workout choice screen: session empty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten plan nie ma jeszcze ćwiczeń. Dodasz je w Profilu → {plan}.'**
+  String trainingSessionEmpty(String plan);
+
+  /// On the training session or workout choice screen: gallery machine photo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcie maszyny'**
+  String get trainingGalleryMachinePhoto;
+
+  /// On the training session or workout choice screen: gallery photos.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia: {name}'**
+  String trainingGalleryPhotos(String name);
+
+  /// On the training session or workout choice screen: gallery photos and video.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcia i film: {name}'**
+  String trainingGalleryPhotosAndVideo(String name);
+
+  /// For screen readers: the exercise name together with a gallery photo caption.
+  ///
+  /// In pl, this message translates to:
+  /// **'{name}: {caption}'**
+  String trainingGalleryPhotoLabel(String name, String caption);
+
+  /// On the training session or workout choice screen: gallery show photo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pokaż zdjęcie {number}: {caption}'**
+  String trainingGalleryShowPhoto(int number, String caption);
+
+  /// On the training session or workout choice screen: gallery show video.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pokaż film'**
+  String get trainingGalleryShowVideo;
+
+  /// On the training session or workout choice screen: gallery open failed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się otworzyć filmu.'**
+  String get trainingGalleryOpenFailed;
+
+  /// On the training session or workout choice screen: gallery open video.
+  ///
+  /// In pl, this message translates to:
+  /// **'Otwórz film: jak wykonać'**
+  String get trainingGalleryOpenVideo;
+
+  /// On the training session or workout choice screen: gallery video title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Film: jak wykonać'**
+  String get trainingGalleryVideoTitle;
+
+  /// On the training session or workout choice screen: gallery you tube.
+  ///
+  /// In pl, this message translates to:
+  /// **'Otwórz na YouTube'**
+  String get trainingGalleryYouTube;
+
+  /// On the training session or workout choice screen: session exercise name.
+  ///
+  /// In pl, this message translates to:
+  /// **'{number}. {name}'**
+  String trainingSessionExerciseName(int number, String name);
+
+  /// On the training session or workout choice screen: session exercise progress.
+  ///
+  /// In pl, this message translates to:
+  /// **'{done}/{count} serii'**
+  String trainingSessionExerciseProgress(int done, int count);
+
+  /// On the training session or workout choice screen: session sets completed.
+  ///
+  /// In pl, this message translates to:
+  /// **'{done} z {count, plural, one{{count} serii} other{{count} serii}}'**
+  String trainingSessionSetsCompleted(int done, int count);
+
+  /// On the training session or workout choice screen: session completed label.
+  ///
+  /// In pl, this message translates to:
+  /// **'zrobione'**
+  String get trainingSessionCompletedLabel;
+
+  /// On the training session or workout choice screen: finish title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończyć trening?'**
+  String get trainingFinishTitle;
+
+  /// On the training session or workout choice screen: finish message.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{Masz jeszcze {count} serię do zrobienia.} few{Masz jeszcze {count} serie do zrobienia.} other{Masz jeszcze {count} serii do zrobienia.}} Zapisane wyniki zostaną.'**
+  String trainingFinishMessage(int count);
+
+  /// On the training session or workout choice screen: finish continue.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczę dalej'**
+  String get trainingFinishContinue;
+
+  /// On the training session or workout choice screen: finish confirm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończ'**
+  String get trainingFinishConfirm;
+
+  /// On the training session or workout choice screen: history title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Poprzednie treningi'**
+  String get trainingHistoryTitle;
+
+  /// On the training session or workout choice screen: history units.
+  ///
+  /// In pl, this message translates to:
+  /// **'kg × powtórzenia'**
+  String get trainingHistoryUnits;
+
+  /// On the training session or workout choice screen: history date.
+  ///
+  /// In pl, this message translates to:
+  /// **'Data'**
+  String get trainingHistoryDate;
+
+  /// On the training session or workout choice screen: session set.
+  ///
+  /// In pl, this message translates to:
+  /// **'Seria {number}'**
+  String trainingSessionSet(int number);
+
+  /// Above the result entry wheels: set is the complete, separately styled name of the current set; count is the total number of sets.
+  ///
+  /// In pl, this message translates to:
+  /// **'{set} z {count}'**
+  String trainingSessionSetOf(String set, int count);
+
+  /// On the training session or workout choice screen: manual title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Seria {number} – wprowadź ręcznie'**
+  String trainingManualTitle(int number);
+
+  /// On the training session or workout choice screen: manual weight.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciężar'**
+  String get trainingManualWeight;
+
+  /// On the training session or workout choice screen: session reps unit.
+  ///
+  /// In pl, this message translates to:
+  /// **'powt.'**
+  String get trainingSessionRepsUnit;
+
+  /// On the training session or workout choice screen: manual last result.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ostatnio: {weight} kg × {reps}'**
+  String trainingManualLastResult(String weight, int reps);
+
+  /// On the training session or workout choice screen: manual button.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wprowadź ręcznie'**
+  String get trainingManualButton;
+
+  /// On the training session or workout choice screen: session previous result.
+  ///
+  /// In pl, this message translates to:
+  /// **'ostatnio {result}'**
+  String trainingSessionPreviousResult(String result);
+
+  /// On the training session or workout choice screen: rating prompt.
+  ///
+  /// In pl, this message translates to:
+  /// **'{set}: jak było?'**
+  String trainingRatingPrompt(String set);
+
+  /// On the training session or workout choice screen: rating easy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prosta'**
+  String get trainingRatingEasy;
+
+  /// On the training session or workout choice screen: rating right.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odpowiednia'**
+  String get trainingRatingRight;
+
+  /// On the training session or workout choice screen: rating hard.
+  ///
+  /// In pl, this message translates to:
+  /// **'Za ciężka'**
+  String get trainingRatingHard;
+
+  /// On the training session or workout choice screen: rest title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przerwa'**
+  String get trainingRestTitle;
+
+  /// Heading of a session rest panel. Rest is the separately styled title; number is the next set.
+  ///
+  /// In pl, this message translates to:
+  /// **'{rest} przed serią {number}'**
+  String trainingRestBeforeSet(String rest, int number);
+
+  /// On the training session or workout choice screen: rest time left.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zostało {time}'**
+  String trainingRestTimeLeft(String time);
+
+  /// On the training session or workout choice screen: rest shorten.
+  ///
+  /// In pl, this message translates to:
+  /// **'{seconds, plural, one{Skróć o {seconds} sekundę} few{Skróć o {seconds} sekundy} other{Skróć o {seconds} sekund}}'**
+  String trainingRestShorten(int seconds);
+
+  /// On the training session or workout choice screen: rest extend.
+  ///
+  /// In pl, this message translates to:
+  /// **'{seconds, plural, one{Wydłuż o {seconds} sekundę} few{Wydłuż o {seconds} sekundy} other{Wydłuż o {seconds} sekund}}'**
+  String trainingRestExtend(int seconds);
+
+  /// On the training session or workout choice screen: rest skip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomiń'**
+  String get trainingRestSkip;
+
+  /// On the training session or workout choice screen: rest completed.
+  ///
+  /// In pl, this message translates to:
+  /// **'zrobiona'**
+  String get trainingRestCompleted;
+
+  /// On the training session or workout choice screen: wheel weight.
+  ///
+  /// In pl, this message translates to:
+  /// **'Seria {number}: ciężar'**
+  String trainingWheelWeight(int number);
+
+  /// On the training session or workout choice screen: wheel reps.
+  ///
+  /// In pl, this message translates to:
+  /// **'Seria {number}: powtórzenia'**
+  String trainingWheelReps(int number);
+
+  /// On the training session or workout choice screen: session progress.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przebieg ćwiczenia'**
+  String get trainingSessionProgress;
+
+  /// On the training session or workout choice screen: session all exercises done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie ćwiczenia zrobione'**
+  String get trainingSessionAllExercisesDone;
+
+  /// On the training session or workout choice screen: session exercise done.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ćwiczenie zrobione'**
+  String get trainingSessionExerciseDone;
+
+  /// On the training session or workout choice screen: session next exercise.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dalej: {name}'**
+  String trainingSessionNextExercise(String name);
+
+  /// On the training session or workout choice screen: session next.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dalej'**
+  String get trainingSessionNext;
+
+  /// On the training session or workout choice screen: session now.
+  ///
+  /// In pl, this message translates to:
+  /// **'Teraz'**
+  String get trainingSessionNow;
+
+  /// On the training session or workout choice screen: session today.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzisiaj'**
+  String get trainingSessionToday;
 
   /// Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings.
   ///

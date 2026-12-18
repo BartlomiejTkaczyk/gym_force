@@ -253,7 +253,7 @@ class _Fields extends StatelessWidget {
           ),
           Expanded(
             child: _Labeled(
-              label: context.l10n.settingPlanReps,
+              label: context.l10n.commonReps,
               child: SettingsTextField(
                 label: context.l10n.settingPlanRepsPerSet,
                 value: exercise.reps,
@@ -288,7 +288,7 @@ class _Fields extends StatelessWidget {
       _Labeled(
         label: context.l10n.settingPlanInstructionsLabel,
         child: SettingsTextArea(
-          label: context.l10n.settingPlanInstructions,
+          label: context.l10n.commonExerciseInstructions,
           value: exercise.howTo,
           placeholder: context.l10n.settingPlanInstructionsHint,
           onChanged: (howTo) => onChanged((e) => e.withHowTo(howTo)),

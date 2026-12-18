@@ -113,7 +113,7 @@ class ProfileScreen extends ConsumerWidget {
         title: importL10n.settingImportReplaceTitle(plans.plans.length),
         message: importL10n.settingImportReplaceMessage(
           names,
-          importL10n.settingPlanExerciseCount(plans.exerciseCount),
+          importL10n.commonExerciseCount(plans.exerciseCount),
           importL10n.settingImportPhotoCount(plans.photoCount),
         ),
         confirmLabel: importL10n.settingImportReplace,

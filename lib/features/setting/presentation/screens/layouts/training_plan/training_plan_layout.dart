@@ -122,7 +122,7 @@ class TrainingPlanLayout extends StatelessWidget {
         ],
       ),
       SettingsGroup(
-        title: l10n.settingPlanExercises,
+        title: l10n.commonExercises,
         note: l10n.settingPlanExerciseOrder,
         children: [
           for (final (index, exercise) in exercises.indexed)

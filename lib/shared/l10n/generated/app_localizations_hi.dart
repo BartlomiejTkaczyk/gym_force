@@ -780,7 +780,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingPlanFocusHint => 'जैसे पैर, पीठ';
 
   @override
-  String get settingPlanExercises => 'व्यायाम';
+  String get commonExercises => 'व्यायाम';
 
   @override
   String get settingPlanExerciseOrder =>
@@ -790,12 +790,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingPlanExerciseAdd => 'व्यायाम जोड़ें';
 
   @override
-  String settingPlanExerciseCount(int count) {
+  String commonExerciseCount(int count) {
     return '$count व्यायाम';
   }
 
   @override
-  String get settingPlanNoExercises => 'कोई व्यायाम नहीं';
+  String get commonNoExercises => 'कोई व्यायाम नहीं';
 
   @override
   String get settingPlanExerciseRemove => 'व्यायाम हटाएँ?';
@@ -837,7 +837,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get settingPlanReps => 'रेप';
+  String get commonReps => 'रेप';
 
   @override
   String get settingPlanRepsPerSet => 'हर सेट में रेप';
@@ -853,7 +853,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'करने का तरीका — हर कदम अलग लाइन में';
 
   @override
-  String get settingPlanInstructions => 'करने का तरीका';
+  String get commonExerciseInstructions => 'करने का तरीका';
 
   @override
   String get settingPlanInstructionsHint =>
@@ -877,7 +877,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String settingPlanPhoto(int number) {
+  String commonPhotoNumber(int number) {
     return 'फ़ोटो $number';
   }
 
@@ -1209,6 +1209,236 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trainingWeekStatusMissed => 'छूट गया';
+
+  @override
+  String get trainingChoiceTitle => 'आज आप कौन-सा वर्कआउट करेंगे?';
+
+  @override
+  String get trainingChoiceLastWorkout => 'पिछला वर्कआउट';
+
+  @override
+  String get trainingChoiceToday => 'आज';
+
+  @override
+  String get trainingChoiceYesterday => 'कल';
+
+  @override
+  String trainingChoiceDaysAgo(int count) {
+    return '$count दिन पहले';
+  }
+
+  @override
+  String trainingChoiceLastDate(String date) {
+    return 'पिछली बार $date';
+  }
+
+  @override
+  String get trainingSessionFinish => 'वर्कआउट खत्म करें';
+
+  @override
+  String trainingSessionExerciseOf(int number, int count) {
+    return '$count में से व्यायाम $number';
+  }
+
+  @override
+  String trainingSessionSetTarget(int count, String reps) {
+    return '$count सेट × $reps रेप';
+  }
+
+  @override
+  String trainingSessionEmpty(String plan) {
+    return 'इस प्लान में अभी कोई व्यायाम नहीं है। प्रोफ़ाइल → $plan में जोड़ें।';
+  }
+
+  @override
+  String get trainingGalleryMachinePhoto => 'मशीन की फ़ोटो';
+
+  @override
+  String trainingGalleryPhotos(String name) {
+    return 'फ़ोटो: $name';
+  }
+
+  @override
+  String trainingGalleryPhotosAndVideo(String name) {
+    return 'फ़ोटो और वीडियो: $name';
+  }
+
+  @override
+  String trainingGalleryPhotoLabel(String name, String caption) {
+    return '$name: $caption';
+  }
+
+  @override
+  String trainingGalleryShowPhoto(int number, String caption) {
+    return 'फ़ोटो $number दिखाएँ: $caption';
+  }
+
+  @override
+  String get trainingGalleryShowVideo => 'वीडियो दिखाएँ';
+
+  @override
+  String get trainingGalleryOpenFailed => 'वीडियो नहीं खुल सका।';
+
+  @override
+  String get trainingGalleryOpenVideo =>
+      'करने का तरीका दिखाने वाला वीडियो खोलें';
+
+  @override
+  String get trainingGalleryVideoTitle => 'वीडियो: करने का तरीका';
+
+  @override
+  String get trainingGalleryYouTube => 'YouTube पर खोलें';
+
+  @override
+  String trainingSessionExerciseName(int number, String name) {
+    return '$number. $name';
+  }
+
+  @override
+  String trainingSessionExerciseProgress(int done, int count) {
+    return '$done/$count सेट';
+  }
+
+  @override
+  String trainingSessionSetsCompleted(int done, int count) {
+    return '$count में से $done सेट';
+  }
+
+  @override
+  String get trainingSessionCompletedLabel => 'पूरा';
+
+  @override
+  String get trainingFinishTitle => 'वर्कआउट खत्म करें?';
+
+  @override
+  String trainingFinishMessage(int count) {
+    return 'अभी $count सेट बाकी हैं। दर्ज किए गए नतीजे सुरक्षित रहेंगे।';
+  }
+
+  @override
+  String get trainingFinishContinue => 'वर्कआउट जारी रखें';
+
+  @override
+  String get trainingFinishConfirm => 'खत्म करें';
+
+  @override
+  String get trainingHistoryTitle => 'पिछले वर्कआउट';
+
+  @override
+  String get trainingHistoryUnits => 'kg × रेप';
+
+  @override
+  String get trainingHistoryDate => 'तारीख';
+
+  @override
+  String trainingSessionSet(int number) {
+    return 'सेट $number';
+  }
+
+  @override
+  String trainingSessionSetOf(String set, int count) {
+    return '$count में से $set';
+  }
+
+  @override
+  String trainingManualTitle(int number) {
+    return 'सेट $number — हाथ से दर्ज करें';
+  }
+
+  @override
+  String get trainingManualWeight => 'वज़न';
+
+  @override
+  String get trainingSessionRepsUnit => 'रेप';
+
+  @override
+  String trainingManualLastResult(String weight, int reps) {
+    return 'पिछली बार: $weight kg × $reps';
+  }
+
+  @override
+  String get trainingManualButton => 'हाथ से दर्ज करें';
+
+  @override
+  String trainingSessionPreviousResult(String result) {
+    return 'पिछली बार $result';
+  }
+
+  @override
+  String trainingRatingPrompt(String set) {
+    return '$set: कैसा लगा?';
+  }
+
+  @override
+  String get trainingRatingEasy => 'आसान';
+
+  @override
+  String get trainingRatingRight => 'बिल्कुल सही';
+
+  @override
+  String get trainingRatingHard => 'बहुत भारी';
+
+  @override
+  String get trainingRestTitle => 'आराम';
+
+  @override
+  String trainingRestBeforeSet(String rest, int number) {
+    return 'सेट $number से पहले $rest';
+  }
+
+  @override
+  String trainingRestTimeLeft(String time) {
+    return '$time बाकी';
+  }
+
+  @override
+  String trainingRestShorten(int seconds) {
+    return '$seconds सेकंड घटाएँ';
+  }
+
+  @override
+  String trainingRestExtend(int seconds) {
+    return '$seconds सेकंड बढ़ाएँ';
+  }
+
+  @override
+  String get trainingRestSkip => 'छोड़ें';
+
+  @override
+  String get trainingRestCompleted => 'आराम पूरा';
+
+  @override
+  String trainingWheelWeight(int number) {
+    return 'सेट $number: वज़न';
+  }
+
+  @override
+  String trainingWheelReps(int number) {
+    return 'सेट $number: रेप';
+  }
+
+  @override
+  String get trainingSessionProgress => 'व्यायाम की प्रगति';
+
+  @override
+  String get trainingSessionAllExercisesDone => 'सभी व्यायाम पूरे हो गए';
+
+  @override
+  String get trainingSessionExerciseDone => 'व्यायाम पूरा हुआ';
+
+  @override
+  String trainingSessionNextExercise(String name) {
+    return 'आगे: $name';
+  }
+
+  @override
+  String get trainingSessionNext => 'आगे';
+
+  @override
+  String get trainingSessionNow => 'अभी';
+
+  @override
+  String get trainingSessionToday => 'आज';
 
   @override
   String get trainingRestChannelName => 'आराम खत्म';

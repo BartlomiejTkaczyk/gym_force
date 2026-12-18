@@ -1240,8 +1240,8 @@
   "@settingPlanFocusHint": {
     "description": "In the training plan editor in Profile: focus hint."
   },
-  "settingPlanExercises": "Ćwiczenia",
-  "@settingPlanExercises": {
+  "commonExercises": "Ćwiczenia",
+  "@commonExercises": {
     "description": "In the training plan editor in Profile: exercises."
   },
   "settingPlanExerciseOrder": "Kolejność tutaj to kolejność na ekranie treningu.",
@@ -1252,8 +1252,8 @@
   "@settingPlanExerciseAdd": {
     "description": "In the training plan editor in Profile: exercise add."
   },
-  "settingPlanExerciseCount": "{count, plural, one{{count} ćwiczenie} few{{count} ćwiczenia} other{{count} ćwiczeń}}",
-  "@settingPlanExerciseCount": {
+  "commonExerciseCount": "{count, plural, one{{count} ćwiczenie} few{{count} ćwiczenia} other{{count} ćwiczeń}}",
+  "@commonExerciseCount": {
     "description": "In the training plan editor in Profile: exercise count. Parameters: count.",
     "placeholders": {
       "count": {
@@ -1261,8 +1261,8 @@
       }
     }
   },
-  "settingPlanNoExercises": "bez ćwiczeń",
-  "@settingPlanNoExercises": {
+  "commonNoExercises": "bez ćwiczeń",
+  "@commonNoExercises": {
     "description": "In the training plan editor in Profile: no exercises."
   },
   "settingPlanExerciseRemove": "Usunąć ćwiczenie?",
@@ -1327,8 +1327,8 @@
       }
     }
   },
-  "settingPlanReps": "Powtórzenia",
-  "@settingPlanReps": {
+  "commonReps": "Powtórzenia",
+  "@commonReps": {
     "description": "In the training plan editor in Profile: reps."
   },
   "settingPlanRepsPerSet": "Powtórzenia w serii",
@@ -1347,8 +1347,8 @@
   "@settingPlanInstructionsLabel": {
     "description": "In the training plan editor in Profile: instructions label."
   },
-  "settingPlanInstructions": "Jak wykonać",
-  "@settingPlanInstructions": {
+  "commonExerciseInstructions": "Jak wykonać",
+  "@commonExerciseInstructions": {
     "description": "In the training plan editor in Profile: instructions."
   },
   "settingPlanInstructionsHint": "Np. Usiądź głęboko, plecy przy oparciu.\nWypychaj całymi stopami.",
@@ -1383,8 +1383,8 @@
       }
     }
   },
-  "settingPlanPhoto": "Zdjęcie {number}",
-  "@settingPlanPhoto": {
+  "commonPhotoNumber": "Zdjęcie {number}",
+  "@commonPhotoNumber": {
     "description": "In the training plan editor in Profile: photo. Parameters: number.",
     "placeholders": {
       "number": {
@@ -1897,6 +1897,402 @@
   "trainingWeekStatusMissed": "Opuszczony",
   "@trainingWeekStatusMissed": {
     "description": "On Home, in the Training area: week status missed."
+  },
+  "trainingChoiceTitle": "Który trening dziś robisz?",
+  "@trainingChoiceTitle": {
+    "description": "On the training session or workout choice screen: choice title."
+  },
+  "trainingChoiceLastWorkout": "Ostatni trening",
+  "@trainingChoiceLastWorkout": {
+    "description": "On the training session or workout choice screen: choice last workout."
+  },
+  "trainingChoiceToday": "dziś",
+  "@trainingChoiceToday": {
+    "description": "On the training session or workout choice screen: choice today."
+  },
+  "trainingChoiceYesterday": "wczoraj",
+  "@trainingChoiceYesterday": {
+    "description": "On the training session or workout choice screen: choice yesterday."
+  },
+  "trainingChoiceDaysAgo": "{count, plural, one{{count} dzień temu} other{{count} dni temu}}",
+  "@trainingChoiceDaysAgo": {
+    "description": "On the training session or workout choice screen: choice days ago.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingChoiceLastDate": "ostatnio {date}",
+  "@trainingChoiceLastDate": {
+    "description": "On the training session or workout choice screen: choice last date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionFinish": "Zakończ trening",
+  "@trainingSessionFinish": {
+    "description": "On the training session or workout choice screen: session finish."
+  },
+  "trainingSessionExerciseOf": "Ćwiczenie {number} z {count}",
+  "@trainingSessionExerciseOf": {
+    "description": "On the training session or workout choice screen: session exercise of.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionSetTarget": "{count, plural, one{{count} seria} few{{count} serie} other{{count} serii}} × {reps} powt.",
+  "@trainingSessionSetTarget": {
+    "description": "On a session exercise: count is the target number of sets and reps is the target or rep range entered in the training plan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionEmpty": "Ten plan nie ma jeszcze ćwiczeń. Dodasz je w Profilu → {plan}.",
+  "@trainingSessionEmpty": {
+    "description": "On the training session or workout choice screen: session empty.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryMachinePhoto": "Zdjęcie maszyny",
+  "@trainingGalleryMachinePhoto": {
+    "description": "On the training session or workout choice screen: gallery machine photo."
+  },
+  "trainingGalleryPhotos": "Zdjęcia: {name}",
+  "@trainingGalleryPhotos": {
+    "description": "On the training session or workout choice screen: gallery photos.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryPhotosAndVideo": "Zdjęcia i film: {name}",
+  "@trainingGalleryPhotosAndVideo": {
+    "description": "On the training session or workout choice screen: gallery photos and video.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryPhotoLabel": "{name}: {caption}",
+  "@trainingGalleryPhotoLabel": {
+    "description": "For screen readers: the exercise name together with a gallery photo caption.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryShowPhoto": "Pokaż zdjęcie {number}: {caption}",
+  "@trainingGalleryShowPhoto": {
+    "description": "On the training session or workout choice screen: gallery show photo.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryShowVideo": "Pokaż film",
+  "@trainingGalleryShowVideo": {
+    "description": "On the training session or workout choice screen: gallery show video."
+  },
+  "trainingGalleryOpenFailed": "Nie udało się otworzyć filmu.",
+  "@trainingGalleryOpenFailed": {
+    "description": "On the training session or workout choice screen: gallery open failed."
+  },
+  "trainingGalleryOpenVideo": "Otwórz film: jak wykonać",
+  "@trainingGalleryOpenVideo": {
+    "description": "On the training session or workout choice screen: gallery open video."
+  },
+  "trainingGalleryVideoTitle": "Film: jak wykonać",
+  "@trainingGalleryVideoTitle": {
+    "description": "On the training session or workout choice screen: gallery video title."
+  },
+  "trainingGalleryYouTube": "Otwórz na YouTube",
+  "@trainingGalleryYouTube": {
+    "description": "On the training session or workout choice screen: gallery you tube."
+  },
+  "trainingSessionExerciseName": "{number}. {name}",
+  "@trainingSessionExerciseName": {
+    "description": "On the training session or workout choice screen: session exercise name.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionExerciseProgress": "{done}/{count} serii",
+  "@trainingSessionExerciseProgress": {
+    "description": "On the training session or workout choice screen: session exercise progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionSetsCompleted": "{done} z {count, plural, one{{count} serii} other{{count} serii}}",
+  "@trainingSessionSetsCompleted": {
+    "description": "On the training session or workout choice screen: session sets completed.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionCompletedLabel": "zrobione",
+  "@trainingSessionCompletedLabel": {
+    "description": "On the training session or workout choice screen: session completed label."
+  },
+  "trainingFinishTitle": "Zakończyć trening?",
+  "@trainingFinishTitle": {
+    "description": "On the training session or workout choice screen: finish title."
+  },
+  "trainingFinishMessage": "{count, plural, one{Masz jeszcze {count} serię do zrobienia.} few{Masz jeszcze {count} serie do zrobienia.} other{Masz jeszcze {count} serii do zrobienia.}} Zapisane wyniki zostaną.",
+  "@trainingFinishMessage": {
+    "description": "On the training session or workout choice screen: finish message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingFinishContinue": "Ćwiczę dalej",
+  "@trainingFinishContinue": {
+    "description": "On the training session or workout choice screen: finish continue."
+  },
+  "trainingFinishConfirm": "Zakończ",
+  "@trainingFinishConfirm": {
+    "description": "On the training session or workout choice screen: finish confirm."
+  },
+  "trainingHistoryTitle": "Poprzednie treningi",
+  "@trainingHistoryTitle": {
+    "description": "On the training session or workout choice screen: history title."
+  },
+  "trainingHistoryUnits": "kg × powtórzenia",
+  "@trainingHistoryUnits": {
+    "description": "On the training session or workout choice screen: history units."
+  },
+  "trainingHistoryDate": "Data",
+  "@trainingHistoryDate": {
+    "description": "On the training session or workout choice screen: history date."
+  },
+  "trainingSessionSet": "Seria {number}",
+  "@trainingSessionSet": {
+    "description": "On the training session or workout choice screen: session set.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionSetOf": "{set} z {count}",
+  "@trainingSessionSetOf": {
+    "description": "Above the result entry wheels: set is the complete, separately styled name of the current set; count is the total number of sets.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingManualTitle": "Seria {number} – wprowadź ręcznie",
+  "@trainingManualTitle": {
+    "description": "On the training session or workout choice screen: manual title.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingManualWeight": "Ciężar",
+  "@trainingManualWeight": {
+    "description": "On the training session or workout choice screen: manual weight."
+  },
+  "trainingSessionRepsUnit": "powt.",
+  "@trainingSessionRepsUnit": {
+    "description": "On the training session or workout choice screen: session reps unit."
+  },
+  "trainingManualLastResult": "Ostatnio: {weight} kg × {reps}",
+  "@trainingManualLastResult": {
+    "description": "On the training session or workout choice screen: manual last result.",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingManualButton": "Wprowadź ręcznie",
+  "@trainingManualButton": {
+    "description": "On the training session or workout choice screen: manual button."
+  },
+  "trainingSessionPreviousResult": "ostatnio {result}",
+  "@trainingSessionPreviousResult": {
+    "description": "On the training session or workout choice screen: session previous result.",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRatingPrompt": "{set}: jak było?",
+  "@trainingRatingPrompt": {
+    "description": "On the training session or workout choice screen: rating prompt.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRatingEasy": "Prosta",
+  "@trainingRatingEasy": {
+    "description": "On the training session or workout choice screen: rating easy."
+  },
+  "trainingRatingRight": "Odpowiednia",
+  "@trainingRatingRight": {
+    "description": "On the training session or workout choice screen: rating right."
+  },
+  "trainingRatingHard": "Za ciężka",
+  "@trainingRatingHard": {
+    "description": "On the training session or workout choice screen: rating hard."
+  },
+  "trainingRestTitle": "Przerwa",
+  "@trainingRestTitle": {
+    "description": "On the training session or workout choice screen: rest title."
+  },
+  "trainingRestBeforeSet": "{rest} przed serią {number}",
+  "@trainingRestBeforeSet": {
+    "description": "Heading of a session rest panel. Rest is the separately styled title; number is the next set.",
+    "placeholders": {
+      "rest": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingRestTimeLeft": "Zostało {time}",
+  "@trainingRestTimeLeft": {
+    "description": "On the training session or workout choice screen: rest time left.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRestShorten": "{seconds, plural, one{Skróć o {seconds} sekundę} few{Skróć o {seconds} sekundy} other{Skróć o {seconds} sekund}}",
+  "@trainingRestShorten": {
+    "description": "On the training session or workout choice screen: rest shorten.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingRestExtend": "{seconds, plural, one{Wydłuż o {seconds} sekundę} few{Wydłuż o {seconds} sekundy} other{Wydłuż o {seconds} sekund}}",
+  "@trainingRestExtend": {
+    "description": "On the training session or workout choice screen: rest extend.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingRestSkip": "Pomiń",
+  "@trainingRestSkip": {
+    "description": "On the training session or workout choice screen: rest skip."
+  },
+  "trainingRestCompleted": "zrobiona",
+  "@trainingRestCompleted": {
+    "description": "On the training session or workout choice screen: rest completed."
+  },
+  "trainingWheelWeight": "Seria {number}: ciężar",
+  "@trainingWheelWeight": {
+    "description": "On the training session or workout choice screen: wheel weight.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingWheelReps": "Seria {number}: powtórzenia",
+  "@trainingWheelReps": {
+    "description": "On the training session or workout choice screen: wheel reps.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionProgress": "Przebieg ćwiczenia",
+  "@trainingSessionProgress": {
+    "description": "On the training session or workout choice screen: session progress."
+  },
+  "trainingSessionAllExercisesDone": "Wszystkie ćwiczenia zrobione",
+  "@trainingSessionAllExercisesDone": {
+    "description": "On the training session or workout choice screen: session all exercises done."
+  },
+  "trainingSessionExerciseDone": "Ćwiczenie zrobione",
+  "@trainingSessionExerciseDone": {
+    "description": "On the training session or workout choice screen: session exercise done."
+  },
+  "trainingSessionNextExercise": "Dalej: {name}",
+  "@trainingSessionNextExercise": {
+    "description": "On the training session or workout choice screen: session next exercise.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionNext": "Dalej",
+  "@trainingSessionNext": {
+    "description": "On the training session or workout choice screen: session next."
+  },
+  "trainingSessionNow": "Teraz",
+  "@trainingSessionNow": {
+    "description": "On the training session or workout choice screen: session now."
+  },
+  "trainingSessionToday": "Dzisiaj",
+  "@trainingSessionToday": {
+    "description": "On the training session or workout choice screen: session today."
   },
   "trainingRestChannelName": "Koniec przerwy",
   "@trainingRestChannelName": {

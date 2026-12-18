@@ -1,8 +1,8 @@
 import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +25,6 @@ class TrainingChoiceLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final done = [
       for (final plan in plans)
         if (plan.lastDate != null) plan,
@@ -50,9 +49,9 @@ class TrainingChoiceLayout extends StatelessWidget {
                     BackLink(onTap: onBack),
                     Semantics(
                       header: true,
-                      child: const Text(
-                        'Który trening dziś robisz?',
-                        style: TextStyle(
+                      child: Text(
+                        context.l10n.trainingChoiceTitle,
+                        style: const TextStyle(
                           fontSize: 28,
                           height: 1.25,
                           fontWeight: FontWeight.w700,
@@ -66,18 +65,10 @@ class TrainingChoiceLayout extends StatelessWidget {
                 if (last != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: _LastTraining(
-                      plan: last,
-                      today: today,
-                      locale: locale,
-                    ),
+                    child: _LastTraining(plan: last, today: today),
                   ),
                 for (final plan in plans)
-                  _PlanCard(
-                    plan: plan,
-                    locale: locale,
-                    onTap: () => onChosen(plan),
-                  ),
+                  _PlanCard(plan: plan, onTap: () => onChosen(plan)),
               ],
             ),
           ),
@@ -89,18 +80,14 @@ class TrainingChoiceLayout extends StatelessWidget {
 
 /// "Ostatni trening": which plan and on which day, and how long ago.
 class _LastTraining extends StatelessWidget {
-  const _LastTraining({
-    required this.plan,
-    required this.today,
-    required this.locale,
-  });
+  const _LastTraining({required this.plan, required this.today});
 
   final SessionPlan plan;
   final DateTime today;
-  final String locale;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final date = plan.lastDate!;
 
     return GlassCard(
@@ -125,9 +112,9 @@ class _LastTraining extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Ostatni trening',
-                  style: TextStyle(
+                Text(
+                  context.l10n.trainingChoiceLastWorkout,
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppColors.inkMuted,
@@ -137,12 +124,14 @@ class _LastTraining extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: plan.name,
+                        text: context.l10n.commonTrainingPlanName(plan.letter),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      TextSpan(text: ' · ${formatWeekdayDate(date, locale)} '),
                       TextSpan(
-                        text: '(${formatDaysAgo(date, today)})',
+                        text: ' · ${formatWeekdayDate(date, l10n.localeName)} ',
+                      ),
+                      TextSpan(
+                        text: '(${formatDaysAgo(date, today, l10n)})',
                         style: const TextStyle(color: AppColors.inkMuted),
                       ),
                     ],
@@ -164,18 +153,14 @@ class _LastTraining extends StatelessWidget {
 
 /// A plan to choose: its letter, name, muscle groups and exercises.
 class _PlanCard extends StatelessWidget {
-  const _PlanCard({
-    required this.plan,
-    required this.locale,
-    required this.onTap,
-  });
+  const _PlanCard({required this.plan, required this.onTap});
 
   final SessionPlan plan;
-  final String locale;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.l10n.localeName;
     final count = plan.exercises.length;
     final lastDate = plan.lastDate;
 
@@ -216,7 +201,7 @@ class _PlanCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            plan.name,
+                            context.l10n.commonTrainingPlanName(plan.letter),
                             style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w600,
@@ -257,10 +242,12 @@ class _PlanCard extends StatelessWidget {
                 Text(
                   [
                     count == 0
-                        ? 'Bez ćwiczeń'
-                        : '$count ${plural(count, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}',
+                        ? context.l10n.commonNoExercises
+                        : context.l10n.commonExerciseCount(count),
                     if (lastDate != null)
-                      'ostatnio ${formatShortDate(lastDate, locale)}',
+                      context.l10n.trainingChoiceLastDate(
+                        formatShortDate(lastDate, locale),
+                      ),
                   ].join(' · '),
                   style: const TextStyle(
                     fontSize: 12,

@@ -10,9 +10,9 @@ import 'package:gym_force/features/training/presentation/screens/widgets/how_to.
 import 'package:gym_force/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_bar.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/today_card.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
@@ -98,7 +98,11 @@ class TrainingSessionLayout extends HookWidget {
               children: [
                 _Header(plan: session.plan, onBack: onBack, onFinish: onFinish),
                 if (exercise == null)
-                  _NoExercises(planName: session.plan.name)
+                  _NoExercises(
+                    planName: context.l10n.commonTrainingPlanName(
+                      session.plan.letter,
+                    ),
+                  )
                 else ...[
                   const SizedBox(height: 16),
                   ExerciseTiles(session: session, onOpened: onExerciseOpened),
@@ -175,12 +179,12 @@ class _Header extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: onFinish,
-                child: const SizedBox(
+                child: SizedBox(
                   height: 44,
                   child: Center(
                     child: Text(
-                      'Zakończ trening',
-                      style: TextStyle(
+                      context.l10n.trainingSessionFinish,
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: AppColors.brand600,
@@ -204,7 +208,7 @@ class _Header extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            plan.name,
+            context.l10n.commonTrainingPlanName(plan.letter),
             style: const TextStyle(
               fontSize: 28,
               height: 1.25,
@@ -267,7 +271,7 @@ class _OpenExercise extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Ćwiczenie $number z $count',
+                      context.l10n.trainingSessionExerciseOf(number, count),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -290,9 +294,10 @@ class _OpenExercise extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${exercise.sets} '
-                      '${plural(exercise.sets, 'seria', 'serie', 'serii')} × '
-                      '${exercise.reps} powtórzeń',
+                      context.l10n.trainingSessionSetTarget(
+                        exercise.sets,
+                        exercise.reps,
+                      ),
                       style: const TextStyle(
                         fontSize: 13,
                         color: AppColors.inkMuted,
@@ -371,7 +376,7 @@ class _NoExercises extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(28)),
         ),
         child: Text(
-          'Ten plan nie ma jeszcze ćwiczeń. Dodasz je w Profilu → $planName.',
+          context.l10n.trainingSessionEmpty(planName),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 14, color: AppColors.inkMuted),
         ),

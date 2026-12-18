@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,9 +59,9 @@ class NowBadge extends StatelessWidget {
       color: AppColors.brand600,
       borderRadius: BorderRadius.all(Radius.circular(99)),
     ),
-    child: const Text(
-      'Teraz',
-      style: TextStyle(
+    child: Text(
+      context.l10n.trainingSessionNow,
+      style: const TextStyle(
         fontSize: 10.5,
         height: 1.3,
         fontWeight: FontWeight.w600,

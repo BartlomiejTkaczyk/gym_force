@@ -1,6 +1,7 @@
 import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/rating_icon.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How a set felt: three coloured icons; the chosen one grows and shows
@@ -29,7 +30,7 @@ class RatingPicker extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: '$setLabel: jak było?',
+      label: context.l10n.trainingRatingPrompt(setLabel),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 4,
@@ -67,7 +68,7 @@ class _Choice extends StatelessWidget {
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: chosen,
-      label: ratingLabel(rating),
+      label: ratingLabel(rating, context.l10n),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,
@@ -111,7 +112,7 @@ class _Choice extends StatelessWidget {
                       ? Padding(
                           padding: const EdgeInsets.only(left: 4),
                           child: Text(
-                            ratingLabel(rating),
+                            ratingLabel(rating, context.l10n),
                             maxLines: 1,
                             style: TextStyle(
                               fontSize: 12,

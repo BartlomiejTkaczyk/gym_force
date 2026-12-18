@@ -4,7 +4,9 @@ import 'package:gym_force/features/training/presentation/formatters/session_form
 import 'package:gym_force/features/training/presentation/screens/widgets/manual_entry_dialog.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/result_wheels.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/step_panel.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The result of the set to do: kilograms and repetitions picked on the
@@ -53,6 +55,7 @@ class SetEntry extends HookWidget {
     final weightKg = useState(ResultWheels.weightValues[weights.initialItem]);
     final repCount = useState(ResultWheels.repsValues[reps.initialItem]);
     final lastTime = this.lastTime;
+    final heading = context.l10n.trainingSessionSet(number);
 
     Future<void> typeIn() async {
       final typed = await showManualEntryDialog(
@@ -75,27 +78,30 @@ class SetEntry extends HookWidget {
               Expanded(
                 child: Text.rich(
                   TextSpan(
-                    text: 'Seria $number ',
-                    children: [
-                      TextSpan(
-                        text: 'z $count',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.inkMuted,
-                        ),
+                    children: emphasizedSpans(
+                      context.l10n.trainingSessionSetOf(heading, count),
+                      heading,
+                      const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.ink,
                       ),
-                    ],
+                    ),
                   ),
                   style: const TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink,
+                    color: AppColors.inkMuted,
                   ),
                 ),
               ),
               if (lastTime != null)
                 Text(
-                  'ostatnio ${formatResult(lastTime.weightKg, lastTime.reps)}',
+                  context.l10n.trainingSessionPreviousResult(
+                    formatResult(
+                      lastTime.weightKg,
+                      lastTime.reps,
+                      context.l10n.localeName,
+                    ),
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.inkMuted,
@@ -122,8 +128,8 @@ class SetEntry extends HookWidget {
             spacing: 8,
             children: [
               Expanded(
-                child: SizedBox(
-                  height: 48,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: FilledButton(
                     onPressed: typeIn,
                     style: FilledButton.styleFrom(
@@ -138,20 +144,23 @@ class SetEntry extends HookWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    child: const Text('Wprowadź ręcznie', maxLines: 1),
+                    child: Text(
+                      context.l10n.trainingManualButton,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ),
               Expanded(
-                child: SizedBox(
-                  height: 48,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: FilledButton.icon(
                     onPressed: () => onSaved((
                       weightKg: weightKg.value,
                       reps: repCount.value,
                     )),
                     icon: const Icon(Icons.check, size: 18),
-                    label: const Text('Zapisz'),
+                    label: Text(context.l10n.commonSave),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.night900,
                       foregroundColor: const Color(0xFFFFFFFF),

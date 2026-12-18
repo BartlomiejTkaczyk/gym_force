@@ -1,4 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,10 +42,10 @@ class HowTo extends HookWidget {
                         size: 16,
                         color: AppColors.inkMuted,
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Jak wykonać',
-                          style: TextStyle(
+                          context.l10n.commonExerciseInstructions,
+                          style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.ink,

@@ -4,6 +4,7 @@ import 'package:gym_force/features/training/domain/entities/training_session.dar
 import 'package:gym_force/features/training/presentation/screens/widgets/photo_placeholder.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_photo_image.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,9 +64,9 @@ class ExerciseTiles extends HookWidget {
           padding: const EdgeInsets.symmetric(horizontal: _side),
           child: Semantics(
             header: true,
-            child: const Text(
-              'Ćwiczenia',
-              style: TextStyle(
+            child: Text(
+              context.l10n.commonExercises,
+              style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.2,
@@ -127,9 +128,9 @@ class _ExerciseTile extends StatelessWidget {
       button: true,
       selected: current,
       label: [
-        '$number. ${exercise.name}',
-        '${log.doneCount} z ${exercise.sets} serii',
-        if (finished) 'zrobione',
+        context.l10n.trainingSessionExerciseName(number, exercise.name),
+        context.l10n.trainingSessionSetsCompleted(log.doneCount, exercise.sets),
+        if (finished) context.l10n.trainingSessionCompletedLabel,
       ].join(', '),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
@@ -185,7 +186,10 @@ class _ExerciseTile extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
                 child: Text(
-                  '$number. ${exercise.name}',
+                  context.l10n.trainingSessionExerciseName(
+                    number,
+                    exercise.name,
+                  ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -200,7 +204,10 @@ class _ExerciseTile extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
                 child: Text(
-                  '${log.doneCount}/${exercise.sets} serii',
+                  context.l10n.trainingSessionExerciseProgress(
+                    log.doneCount,
+                    exercise.sets,
+                  ),
                   style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.inkMuted,

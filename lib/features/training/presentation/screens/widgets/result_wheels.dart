@@ -1,4 +1,5 @@
 import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,10 +55,13 @@ class ResultWheels extends StatelessWidget {
             flex: 23,
             child: _Wheel(
               controller: weights,
-              labels: [for (final kg in weightValues) formatWeight(kg)],
+              labels: [
+                for (final kg in weightValues)
+                  formatWeight(kg, context.l10n.localeName),
+              ],
               unit: 'kg',
               unitWidth: 36,
-              label: 'Seria $number: ciężar',
+              label: context.l10n.trainingWheelWeight(number),
               onChanged: (index) => onWeightChanged(weightValues[index]),
             ),
           ),
@@ -66,9 +70,9 @@ class ResultWheels extends StatelessWidget {
             child: _Wheel(
               controller: reps,
               labels: [for (final count in repsValues) '$count'],
-              unit: 'powt.',
+              unit: context.l10n.trainingSessionRepsUnit,
               unitWidth: 48,
-              label: 'Seria $number: powtórzenia',
+              label: context.l10n.trainingWheelReps(number),
               onChanged: (index) => onRepsChanged(repsValues[index]),
             ),
           ),

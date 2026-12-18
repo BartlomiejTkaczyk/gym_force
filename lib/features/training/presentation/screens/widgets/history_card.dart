@@ -3,6 +3,7 @@ import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_card_header.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,7 +22,7 @@ class HistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (history.isEmpty) return const SizedBox.shrink();
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final locale = context.l10n.localeName;
     final times = history.take(_shown).toList();
     final setCount = times.first.sets.length;
 
@@ -30,10 +31,10 @@ class HistoryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SessionCardHeader(
+          SessionCardHeader(
             icon: Icons.history,
-            title: 'Poprzednie treningi',
-            note: 'kg × powtórzenia',
+            title: context.l10n.trainingHistoryTitle,
+            note: context.l10n.trainingHistoryUnits,
           ),
           const SizedBox(height: 8),
           DefaultTextStyle.merge(
@@ -51,9 +52,12 @@ class HistoryCard extends StatelessWidget {
               children: [
                 TableRow(
                   children: [
-                    const _HeadCell('Data', alignEnd: false),
+                    _HeadCell(
+                      context.l10n.trainingHistoryDate,
+                      alignEnd: false,
+                    ),
                     for (var set = 0; set < setCount; set++)
-                      _HeadCell('Seria ${set + 1}'),
+                      _HeadCell(context.l10n.trainingSessionSet(set + 1)),
                   ],
                 ),
                 for (final time in times)
@@ -88,7 +92,7 @@ class HistoryCard extends StatelessWidget {
                     children: [
                       RatingDot(rating),
                       Text(
-                        ratingLabel(rating),
+                        ratingLabel(rating, context.l10n),
                         style: const TextStyle(
                           fontSize: 11.5,
                           color: AppColors.inkMuted,
@@ -142,10 +146,14 @@ class _ResultCell extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         spacing: 6,
         children: [
-          Text(set == null ? '–' : formatResult(set.weightKg, set.reps)),
+          Text(
+            set == null
+                ? '–'
+                : formatResult(set.weightKg, set.reps, context.l10n.localeName),
+          ),
           if (set?.rating case final rating?)
             Semantics(
-              label: '(${ratingLabel(rating).toLowerCase()})',
+              label: '(${ratingLabel(rating, context.l10n)})',
               child: RatingDot(rating),
             ),
         ],

@@ -5,8 +5,8 @@ import 'package:gym_force/shared/l10n/l10n.dart';
 String formatTrainingPlan(TrainingPlan plan, AppLocalizations l10n) {
   final count = plan.exercises.length;
   final exercises = count == 0
-      ? l10n.settingPlanNoExercises
-      : l10n.settingPlanExerciseCount(count);
+      ? l10n.commonNoExercises
+      : l10n.commonExerciseCount(count);
   final focus = plan.focus.trim();
   return focus.isEmpty ? exercises : '$focus · $exercises';
 }

@@ -806,7 +806,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingPlanFocusHint => 'p. ej., piernas, espalda';
 
   @override
-  String get settingPlanExercises => 'Ejercicios';
+  String get commonExercises => 'Ejercicios';
 
   @override
   String get settingPlanExerciseOrder =>
@@ -816,7 +816,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingPlanExerciseAdd => 'Añadir ejercicio';
 
   @override
-  String settingPlanExerciseCount(int count) {
+  String commonExerciseCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -827,7 +827,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get settingPlanNoExercises => 'sin ejercicios';
+  String get commonNoExercises => 'sin ejercicios';
 
   @override
   String get settingPlanExerciseRemove => '¿Eliminar el ejercicio?';
@@ -876,7 +876,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get settingPlanReps => 'Repeticiones';
+  String get commonReps => 'Repeticiones';
 
   @override
   String get settingPlanRepsPerSet => 'Repeticiones por serie';
@@ -891,7 +891,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingPlanInstructionsLabel => 'Cómo hacerlo: un paso por línea';
 
   @override
-  String get settingPlanInstructions => 'Cómo hacerlo';
+  String get commonExerciseInstructions => 'Cómo hacerlo';
 
   @override
   String get settingPlanInstructionsHint =>
@@ -915,7 +915,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String settingPlanPhoto(int number) {
+  String commonPhotoNumber(int number) {
     return 'Foto $number';
   }
 
@@ -1281,6 +1281,272 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trainingWeekStatusMissed => 'Perdido';
+
+  @override
+  String get trainingChoiceTitle => '¿Qué entrenamiento harás hoy?';
+
+  @override
+  String get trainingChoiceLastWorkout => 'Último entrenamiento';
+
+  @override
+  String get trainingChoiceToday => 'hoy';
+
+  @override
+  String get trainingChoiceYesterday => 'ayer';
+
+  @override
+  String trainingChoiceDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hace $count días',
+      one: 'hace $count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trainingChoiceLastDate(String date) {
+    return 'última vez el $date';
+  }
+
+  @override
+  String get trainingSessionFinish => 'Finalizar entrenamiento';
+
+  @override
+  String trainingSessionExerciseOf(int number, int count) {
+    return 'Ejercicio $number de $count';
+  }
+
+  @override
+  String trainingSessionSetTarget(int count, String reps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series',
+      one: '$count serie',
+    );
+    return '$_temp0 × $reps rep.';
+  }
+
+  @override
+  String trainingSessionEmpty(String plan) {
+    return 'Este plan aún no tiene ejercicios. Añádelos en Perfil → $plan.';
+  }
+
+  @override
+  String get trainingGalleryMachinePhoto => 'Foto de la máquina';
+
+  @override
+  String trainingGalleryPhotos(String name) {
+    return 'Fotos: $name';
+  }
+
+  @override
+  String trainingGalleryPhotosAndVideo(String name) {
+    return 'Fotos y vídeo: $name';
+  }
+
+  @override
+  String trainingGalleryPhotoLabel(String name, String caption) {
+    return '$name: $caption';
+  }
+
+  @override
+  String trainingGalleryShowPhoto(int number, String caption) {
+    return 'Mostrar foto $number: $caption';
+  }
+
+  @override
+  String get trainingGalleryShowVideo => 'Mostrar vídeo';
+
+  @override
+  String get trainingGalleryOpenFailed => 'No se pudo abrir el vídeo.';
+
+  @override
+  String get trainingGalleryOpenVideo => 'Abrir vídeo: cómo hacerlo';
+
+  @override
+  String get trainingGalleryVideoTitle => 'Vídeo: cómo hacerlo';
+
+  @override
+  String get trainingGalleryYouTube => 'Abrir en YouTube';
+
+  @override
+  String trainingSessionExerciseName(int number, String name) {
+    return '$number. $name';
+  }
+
+  @override
+  String trainingSessionExerciseProgress(int done, int count) {
+    return '$done/$count series';
+  }
+
+  @override
+  String trainingSessionSetsCompleted(int done, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series',
+      one: '$count serie',
+    );
+    return '$done de $_temp0';
+  }
+
+  @override
+  String get trainingSessionCompletedLabel => 'completado';
+
+  @override
+  String get trainingFinishTitle => '¿Finalizar el entrenamiento?';
+
+  @override
+  String trainingFinishMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te quedan $count series.',
+      one: 'Te queda $count serie.',
+    );
+    return '$_temp0 Se conservarán los resultados registrados.';
+  }
+
+  @override
+  String get trainingFinishContinue => 'Seguir entrenando';
+
+  @override
+  String get trainingFinishConfirm => 'Finalizar';
+
+  @override
+  String get trainingHistoryTitle => 'Entrenamientos anteriores';
+
+  @override
+  String get trainingHistoryUnits => 'kg × repeticiones';
+
+  @override
+  String get trainingHistoryDate => 'Fecha';
+
+  @override
+  String trainingSessionSet(int number) {
+    return 'Serie $number';
+  }
+
+  @override
+  String trainingSessionSetOf(String set, int count) {
+    return '$set de $count';
+  }
+
+  @override
+  String trainingManualTitle(int number) {
+    return 'Serie $number: entrada manual';
+  }
+
+  @override
+  String get trainingManualWeight => 'Peso';
+
+  @override
+  String get trainingSessionRepsUnit => 'rep.';
+
+  @override
+  String trainingManualLastResult(String weight, int reps) {
+    return 'Última vez: $weight kg × $reps';
+  }
+
+  @override
+  String get trainingManualButton => 'Introducir a mano';
+
+  @override
+  String trainingSessionPreviousResult(String result) {
+    return 'última vez $result';
+  }
+
+  @override
+  String trainingRatingPrompt(String set) {
+    return '$set: ¿qué tal?';
+  }
+
+  @override
+  String get trainingRatingEasy => 'Fácil';
+
+  @override
+  String get trainingRatingRight => 'Adecuada';
+
+  @override
+  String get trainingRatingHard => 'Demasiado pesada';
+
+  @override
+  String get trainingRestTitle => 'Descanso';
+
+  @override
+  String trainingRestBeforeSet(String rest, int number) {
+    return '$rest antes de la serie $number';
+  }
+
+  @override
+  String trainingRestTimeLeft(String time) {
+    return 'Quedan $time';
+  }
+
+  @override
+  String trainingRestShorten(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Acortar $seconds segundos',
+      one: 'Acortar $seconds segundo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trainingRestExtend(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Alargar $seconds segundos',
+      one: 'Alargar $seconds segundo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainingRestSkip => 'Omitir';
+
+  @override
+  String get trainingRestCompleted => 'descanso completado';
+
+  @override
+  String trainingWheelWeight(int number) {
+    return 'Serie $number: peso';
+  }
+
+  @override
+  String trainingWheelReps(int number) {
+    return 'Serie $number: repeticiones';
+  }
+
+  @override
+  String get trainingSessionProgress => 'Progreso del ejercicio';
+
+  @override
+  String get trainingSessionAllExercisesDone =>
+      'Todos los ejercicios completados';
+
+  @override
+  String get trainingSessionExerciseDone => 'Ejercicio completado';
+
+  @override
+  String trainingSessionNextExercise(String name) {
+    return 'Siguiente: $name';
+  }
+
+  @override
+  String get trainingSessionNext => 'Siguiente';
+
+  @override
+  String get trainingSessionNow => 'Ahora';
+
+  @override
+  String get trainingSessionToday => 'Hoy';
 
   @override
   String get trainingRestChannelName => 'Fin del descanso';

@@ -14,6 +14,7 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_
 import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The measurements of one body part on the chart of the circumferences,
@@ -261,9 +262,9 @@ class CircumferencesChart extends HookWidget {
 
 /// A change on the axis: "+1", "0", "−2".
 String _signedTick(double value, String locale) => value > 0
-    ? '+${formatKpiNumber(value, locale)}'
+    ? '+${formatDecimal(value, locale)}'
     : value < 0
-    ? '−${formatKpiNumber(-value, locale)}'
+    ? '−${formatDecimal(-value, locale)}'
     : '0';
 
 /// When a line reaches [share] of its way (0–1), in milliseconds after it

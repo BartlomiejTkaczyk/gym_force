@@ -11,6 +11,7 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_pla
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_series.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Siła as a chart: a line per exercise through its heaviest weight on each
@@ -307,7 +308,7 @@ class _StrengthPainter extends CustomPainter {
       canvas,
       plot,
       steps: ticks,
-      tick: (value) => formatKpiNumber(value, locale),
+      tick: (value) => formatDecimal(value, locale),
       locale: locale,
       unit: 'kg',
       marks: marks,

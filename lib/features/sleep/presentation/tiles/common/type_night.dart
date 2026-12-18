@@ -1,10 +1,11 @@
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/sleep/domain/entities/night.dart';
-import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_provider.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry_dialog.dart';
 import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -42,17 +43,19 @@ Future<void> typeNight(
   final (:asleepAt, :wokeAt) = entry.timesOf(draft, now);
   await storeNightChange(
     context,
-    ref.read(nightViewModelProvider.notifier).typeNight(
-      night,
-      asleepAt: asleepAt,
-      wokeAt: wokeAt,
-      now: now,
-    ),
+    ref
+        .read(nightViewModelProvider.notifier)
+        .typeNight(night, asleepAt: asleepAt, wokeAt: wokeAt, now: now),
     done: wokeAt == null
-        ? context.l10n.sleepNightSavedAsleep(formatClock(asleepAt))
+        ? context.l10n.sleepNightSavedAsleep(
+            formatLocalClock(context, asleepAt),
+          )
         : context.l10n.sleepNightSaved(
             nightName(day, WeekdayNames.of(context)),
-            formatDuration(wokeAt.difference(asleepAt).inMinutes),
+            formatDurationMinutes(
+              wokeAt.difference(asleepAt).inMinutes,
+              context.l10n,
+            ),
           ),
   );
 }

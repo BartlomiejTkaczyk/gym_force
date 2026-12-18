@@ -3021,6 +3021,24 @@ abstract class AppLocalizations {
   /// **'więcej niż poprzednio: {results}'**
   String kpiStrengthImprovedResult(String results);
 
+  /// The short hours unit printed beside a large sleep duration.
+  ///
+  /// In pl, this message translates to:
+  /// **'h'**
+  String get commonHourUnit;
+
+  /// The short minutes unit printed beside a large sleep duration.
+  ///
+  /// In pl, this message translates to:
+  /// **'min'**
+  String get commonMinuteUnit;
+
+  /// For screen readers on the Home area bar: the area name and its current status.
+  ///
+  /// In pl, this message translates to:
+  /// **'{name}: {status}'**
+  String homeAreaState(String name, String status);
+
   /// Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings.
   ///
   /// In pl, this message translates to:

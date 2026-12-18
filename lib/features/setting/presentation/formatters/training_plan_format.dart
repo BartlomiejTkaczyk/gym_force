@@ -16,7 +16,3 @@ String formatSetsAndReps(PlanExercise exercise, AppLocalizations l10n) {
   final reps = exercise.reps.trim();
   return l10n.settingPlanSetTarget(exercise.sets, reps.isEmpty ? '?' : reps);
 }
-
-/// The rest between sets, e.g. "1:30" or "0:45".
-String formatRest(int seconds) =>
-    '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';

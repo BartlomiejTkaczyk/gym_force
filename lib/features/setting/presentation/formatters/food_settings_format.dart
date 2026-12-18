@@ -1,13 +1,12 @@
 import 'package:gym_force/features/setting/domain/entities/food_settings.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
-import 'package:intl/intl.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 
 /// The daily calorie, protein and water goals on the Profile screen.
 String formatFoodSettings(FoodSettings settings, AppLocalizations l10n) {
-  final whole = NumberFormat.decimalPattern(l10n.localeName);
   return l10n.settingFoodSummary(
-    whole.format(settings.caloriesKcal),
-    whole.format(settings.proteinGrams),
+    formatWhole(settings.caloriesKcal, l10n.localeName),
+    formatWhole(settings.proteinGrams, l10n.localeName),
     settings.waterGlasses,
   );
 }

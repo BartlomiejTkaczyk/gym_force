@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
 import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
-import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_horizon.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_rating.dart';
@@ -9,6 +8,8 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_span.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
@@ -66,7 +67,10 @@ class NightCard extends StatelessWidget {
       tween: SkyInkTween(end: SkyInk.of(light)),
       duration: const Duration(milliseconds: 500),
       builder: (context, ink, _) => DecoratedBox(
-        decoration: BoxDecoration(borderRadius: _radius, boxShadow: ink.cardShadows),
+        decoration: BoxDecoration(
+          borderRadius: _radius,
+          boxShadow: ink.cardShadows,
+        ),
         child: ClipRRect(
           borderRadius: _radius,
           child: Stack(
@@ -81,7 +85,11 @@ class NightCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _Header(day: view.day, goalMinutes: targets.goalMinutes, ink: ink),
+                      _Header(
+                        day: view.day,
+                        goalMinutes: targets.goalMinutes,
+                        ink: ink,
+                      ),
                       const SizedBox(height: 16),
                       NightSpan(
                         view: view,
@@ -92,9 +100,13 @@ class NightCard extends StatelessWidget {
                         onEdit: onEdit,
                       ),
                       _Read(
-                        caption: _caption(context.l10n),
+                        caption: _caption(context),
                         rating: view.phase == NightPhase.ended
-                            ? NightRating(value: view.night!.rating, ink: ink, onChanged: onRate)
+                            ? NightRating(
+                                value: view.night!.rating,
+                                ink: ink,
+                                onChanged: onRate,
+                              )
                             : null,
                         ink: ink,
                       ),
@@ -102,7 +114,8 @@ class NightCard extends StatelessWidget {
                         light: light,
                         ink: ink,
                         knob: switch (view.phase) {
-                          NightPhase.falling || NightPhase.sleeping => NightKnob.sleep,
+                          NightPhase.falling ||
+                          NightPhase.sleeping => NightKnob.sleep,
                           NightPhase.ended => NightKnob.wake,
                           NightPhase.empty => null,
                         },
@@ -123,19 +136,22 @@ class NightCard extends StatelessWidget {
   }
 
   /// What the figure means, or what to do; null once the night has ended.
-  String? _caption(AppLocalizations l10n) {
+  String? _caption(BuildContext context) {
+    final l10n = context.l10n;
     final goal = targets.goalMinutes;
     return switch (view.phase) {
-      NightPhase.falling => l10n.sleepNightTileFallingCaption(formatClock(view.asleepAt!)),
+      NightPhase.falling => l10n.sleepNightTileFallingCaption(
+        formatLocalClock(context, view.asleepAt!),
+      ),
       NightPhase.sleeping =>
         view.minutes >= goal
-            ? l10n.sleepNightTileGoalReached(formatDuration(goal))
+            ? l10n.sleepNightTileGoalReached(formatDurationMinutes(goal, l10n))
             : l10n.sleepNightTileSleepingCaption,
       NightPhase.ended => null,
       // In the evening, and in the small hours, the night is still to come.
       NightPhase.empty when view.day.day != now.day || now.hour < 4 =>
         l10n.sleepNightTileBedNowCaption(
-          formatClock(now.add(targets.latency + targets.goal)),
+          formatLocalClock(context, now.add(targets.latency + targets.goal)),
         ),
       NightPhase.empty => l10n.sleepNightTileEmptyCaption,
     };
@@ -144,7 +160,11 @@ class NightCard extends StatelessWidget {
 
 /// The night the card is about, and the goal.
 class _Header extends StatelessWidget {
-  const _Header({required this.day, required this.goalMinutes, required this.ink});
+  const _Header({
+    required this.day,
+    required this.goalMinutes,
+    required this.ink,
+  });
 
   final DateTime day;
   final int goalMinutes;
@@ -162,7 +182,9 @@ class _Header extends StatelessWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  l10n.sleepNightTitle(nightName(day, WeekdayNames.of(context))),
+                  l10n.sleepNightTitle(
+                    nightName(day, WeekdayNames.of(context)),
+                  ),
                   style: TextStyle(
                     fontSize: 15,
                     height: 1.3,
@@ -174,15 +196,26 @@ class _Header extends StatelessWidget {
                 ),
               ),
               Text(
-                l10n.sleepNightWakeDate(DateFormat.MMMMd(l10n.localeName).format(day)),
-                style: TextStyle(fontSize: 11, height: 1.3, color: ink.soft, shadows: ink.textHalo),
+                l10n.sleepNightWakeDate(
+                  DateFormat.MMMMd(l10n.localeName).format(day),
+                ),
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.3,
+                  color: ink.soft,
+                  shadows: ink.textHalo,
+                ),
               ),
             ],
           ),
         ),
         Text(
-          l10n.sleepNightTileGoal(formatDuration(goalMinutes)),
-          style: TextStyle(fontSize: 12, color: ink.soft, shadows: ink.textHalo),
+          l10n.sleepNightTileGoal(formatDurationMinutes(goalMinutes, l10n)),
+          style: TextStyle(
+            fontSize: 12,
+            color: ink.soft,
+            shadows: ink.textHalo,
+          ),
         ),
       ],
     );
@@ -228,7 +261,10 @@ class _Read extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 34),
               child: rating == null
                   ? const SizedBox(width: double.infinity)
-                  : Padding(padding: const EdgeInsets.only(top: 6), child: rating),
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: rating,
+                    ),
             ),
           ),
         ],

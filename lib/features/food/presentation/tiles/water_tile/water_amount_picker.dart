@@ -1,6 +1,7 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Any amount of water to add: picked on two wheels, litres and millilitres,
@@ -143,7 +144,7 @@ class _Wheel extends StatelessWidget {
                       Align(
                         alignment: Alignment.centerRight,
                         child: Text(
-                          '$value',
+                          formatWhole(value, context.l10n.localeName),
                           style: const TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w600,

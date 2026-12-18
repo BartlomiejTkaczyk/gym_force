@@ -1,8 +1,8 @@
 import 'package:gym_force/features/training/domain/entities/training_session.dart';
-import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/step_panel.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -81,10 +81,12 @@ class RestPanel extends StatelessWidget {
           const SizedBox(height: 10),
           Semantics(
             liveRegion: true,
-            label: context.l10n.trainingRestTimeLeft(formatClock(left)),
+            label: context.l10n.trainingRestTimeLeft(
+              formatTimer(left.inSeconds, context.l10n.localeName),
+            ),
             excludeSemantics: true,
             child: Text(
-              formatClock(left),
+              formatTimer(left.inSeconds, context.l10n.localeName),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 44,

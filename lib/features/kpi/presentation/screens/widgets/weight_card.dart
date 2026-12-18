@@ -10,6 +10,7 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Waga on the full view of KPI: a dot per weigh-in, joined by a line, on a
@@ -266,7 +267,7 @@ class _WeightPainter extends CustomPainter {
       canvas,
       plot,
       steps: ticks,
-      tick: (value) => formatKpiNumber(value, locale),
+      tick: (value) => formatDecimal(value, locale),
       locale: locale,
       unit: 'kg',
       marks: marks,
@@ -295,8 +296,8 @@ class _WeightPainter extends CustomPainter {
       ..color = chartLimitColor.withValues(alpha: chartLimitColor.a * fade)
       ..strokeWidth = 1.25;
     for (final (steps, name) in [
-      (upper, '+${formatKpiNumber(0.5, locale)} kg'),
-      (lower, '−${formatKpiNumber(0.5, locale)} kg'),
+      (upper, '+${formatDecimal(0.5, locale)} kg'),
+      (lower, '−${formatDecimal(0.5, locale)} kg'),
     ]) {
       for (final step in steps) {
         paintChartDashes(

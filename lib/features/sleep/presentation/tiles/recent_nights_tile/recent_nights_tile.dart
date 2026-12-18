@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/features/sleep/domain/entities/night.dart';
 import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
-import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/providers/sleep_targets_provider.dart';
 import 'package:gym_force/features/sleep/presentation/states/night_state.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
@@ -10,6 +9,7 @@ import 'package:gym_force/features/sleep/presentation/tiles/common/nights_load_e
 import 'package:gym_force/features/sleep/presentation/tiles/common/type_night.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/recent_nights_tile/night_range_chart.dart';
 import 'package:gym_force/features/sleep/presentation/view_models/night_view_model.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
@@ -93,14 +93,20 @@ class _Chart extends StatelessWidget {
 
     final count = days.length;
     final minutes = [for (final i in filled) columns[i].to! - columns[i].from!];
-    final goal = l10n.sleepRecentNightsGoal(formatDuration(targets.goalMinutes));
+    final goal = l10n.sleepRecentNightsGoal(
+      formatDurationMinutes(targets.goalMinutes, l10n),
+    );
     // From the full hour half an hour before the earliest falling asleep to
     // the one half an hour after the latest waking up; a line every 2 hours.
     var top = _emptyTop;
     var bottom = _emptyBottom;
     if (filled.isNotEmpty) {
-      final earliest = filled.map((i) => columns[i].from!).reduce((a, b) => a < b ? a : b);
-      final latest = filled.map((i) => columns[i].to!).reduce((a, b) => a > b ? a : b);
+      final earliest = filled
+          .map((i) => columns[i].from!)
+          .reduce((a, b) => a < b ? a : b);
+      final latest = filled
+          .map((i) => columns[i].to!)
+          .reduce((a, b) => a > b ? a : b);
       top = ((earliest - 30) / 60).floor() * 60;
       bottom = ((latest + 30) / 60).ceil() * 60;
     }
@@ -130,8 +136,12 @@ class _Chart extends StatelessWidget {
               Text(
                 minutes.isEmpty
                     ? goal
-                    : '${l10n.sleepRecentNightsAverage(formatDuration((minutes.reduce((a, b) => a + b) / minutes.length).round()))} · $goal',
-                style: const TextStyle(fontSize: 12, height: 1.5, color: AppColors.inkMuted),
+                    : '${l10n.sleepRecentNightsAverage(formatDurationMinutes((minutes.reduce((a, b) => a + b) / minutes.length).round(), l10n))} · $goal',
+                style: const TextStyle(
+                  fontSize: 12,
+                  height: 1.5,
+                  color: AppColors.inkMuted,
+                ),
               ),
             ],
           ),
@@ -155,7 +165,12 @@ class _Chart extends StatelessWidget {
   }
 
   /// The column of [day], with its [night] if there is one.
-  NightColumn _column(DateTime day, Night? night, AppLocalizations l10n, WeekdayNames weekdays) {
+  NightColumn _column(
+    DateTime day,
+    Night? night,
+    AppLocalizations l10n,
+    WeekdayNames weekdays,
+  ) {
     final label = weekdays.short(day.weekday);
     final name = l10n.sleepNightTitle(nightName(day, weekdays));
     String spoken(String value) =>
@@ -168,7 +183,7 @@ class _Chart extends StatelessWidget {
     final from = _sinceNoon(night.asleepAt(targets.latency, end: wokeAt));
     return NightColumn(
       label: label,
-      spoken: spoken(formatDuration(minutes)),
+      spoken: spoken(formatDurationMinutes(minutes, l10n)),
       from: from,
       to: from + minutes,
     );

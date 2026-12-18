@@ -4,6 +4,7 @@ import 'package:gym_force/features/home/presentation/screens/widgets/day_goals.d
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _radius = BorderRadius.all(Radius.circular(28));
@@ -230,7 +231,7 @@ class _Day extends StatelessWidget {
                           markSize: _markSize,
                         ),
                     Text(
-                      '${date.day}',
+                      formatWhole(date.day, context.l10n.localeName),
                       style: TextStyle(
                         fontSize: 14,
                         height: 1,
@@ -257,7 +258,7 @@ String _spokenName(
   DateTime date,
   DayGoals? goals,
 ) {
-  final day = '$label ${date.day}';
+  final day = '$label ${formatWhole(date.day, l10n.localeName)}';
   if (goals == null) return day;
 
   final met = goals.values.where((state) => state == DayGoalState.met).length;

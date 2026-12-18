@@ -1975,6 +1975,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get commonHourUnit => 'h';
+
+  @override
+  String get commonMinuteUnit => 'min';
+
+  @override
+  String homeAreaState(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
   String get trainingRestChannelName => 'Fin del descanso';
 
   @override

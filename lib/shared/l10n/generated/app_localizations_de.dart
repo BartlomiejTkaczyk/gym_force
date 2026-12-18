@@ -1985,6 +1985,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get commonHourUnit => 'Std.';
+
+  @override
+  String get commonMinuteUnit => 'Min.';
+
+  @override
+  String homeAreaState(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
   String get trainingRestChannelName => 'Pausenende';
 
   @override

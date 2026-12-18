@@ -1,7 +1,8 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 
 /// Colours of the night card.
@@ -80,7 +81,8 @@ class _ShadowsTween extends Tween<List<BoxShadow>> {
   _ShadowsTween({super.end});
 
   @override
-  List<BoxShadow> lerp(double t) => BoxShadow.lerpList(begin, end, t) ?? const [];
+  List<BoxShadow> lerp(double t) =>
+      BoxShadow.lerpList(begin, end, t) ?? const [];
 }
 
 class _OuterShadowPainter extends CustomPainter {
@@ -91,7 +93,10 @@ class _OuterShadowPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final box = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius));
+    final box = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
     canvas
       ..save()
       // Everything but the box itself.
@@ -158,7 +163,8 @@ class DurationFigure extends StatelessWidget {
       color: minutes == null ? soft : ink,
       shadows: [
         ...halo,
-        if (lifted) const Shadow(color: Color(0x8CFFFFFF), offset: Offset(0, 1)),
+        if (lifted)
+          const Shadow(color: Color(0x8CFFFFFF), offset: Offset(0, 1)),
       ],
     );
     final unit = TextStyle(
@@ -168,16 +174,24 @@ class DurationFigure extends StatelessWidget {
       color: soft,
       shadows: halo,
     );
+    final l10n = context.l10n;
+    Widget digits(int value) =>
+        Text(formatWhole(value, l10n.localeName), style: number);
     final List<(Widget, String)> parts = minutes == null
-        ? [(_Blank(style: number), 'h'), (_Blank(style: number), 'min')]
+        ? [
+            (_Blank(style: number), l10n.commonHourUnit),
+            (_Blank(style: number), l10n.commonMinuteUnit),
+          ]
         : [
-            if (minutes ~/ 60 > 0) (Text('${minutes ~/ 60}', style: number), 'h'),
+            if (minutes ~/ 60 > 0) (digits(minutes ~/ 60), l10n.commonHourUnit),
             if (minutes % 60 > 0 || minutes ~/ 60 == 0)
-              (Text('${minutes % 60}', style: number), 'min'),
+              (digits(minutes % 60), l10n.commonMinuteUnit),
           ];
 
     return Semantics(
-      label: minutes == null ? context.l10n.sleepNoEntry : formatDuration(minutes),
+      label: minutes == null
+          ? l10n.sleepNoEntry
+          : formatDurationMinutes(minutes, l10n),
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -191,7 +205,10 @@ class DurationFigure extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               spacing: 2,
-              children: [value, Text(name, style: unit)],
+              children: [
+                value,
+                Text(name, style: unit),
+              ],
             ),
         ],
       ),
@@ -215,7 +232,10 @@ class _Blank extends StatelessWidget {
         Text(
           '0',
           softWrap: false,
-          style: style.copyWith(color: const Color(0x00000000), shadows: const []),
+          style: style.copyWith(
+            color: const Color(0x00000000),
+            shadows: const [],
+          ),
         ),
         Positioned(
           left: 1,

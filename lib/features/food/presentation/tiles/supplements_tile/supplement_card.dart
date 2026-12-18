@@ -640,35 +640,36 @@ class _ReminderChip extends StatelessWidget {
   final int minuteOfDay;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-    decoration: BoxDecoration(
-      color: const Color(0xB3FFFFFF),
-      borderRadius: const BorderRadius.all(Radius.circular(999)),
-      border: Border.all(color: const Color(0x1A292B26)),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 4,
-      children: [
-        const Icon(
-          Icons.notifications_none,
-          size: 11,
-          color: AppColors.inkMuted,
-        ),
-        Text(
-          formatMinuteOfDay(minuteOfDay),
-          semanticsLabel: context.l10n.foodSupplementReminder(
-            formatMinuteOfDay(minuteOfDay),
-          ),
-          style: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            fontFeatures: [FontFeature.tabularFigures()],
+  Widget build(BuildContext context) {
+    final time = formatLocalTimeOfDay(context, minuteOfDay);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xB3FFFFFF),
+        borderRadius: const BorderRadius.all(Radius.circular(999)),
+        border: Border.all(color: const Color(0x1A292B26)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 4,
+        children: [
+          const Icon(
+            Icons.notifications_none,
+            size: 11,
             color: AppColors.inkMuted,
           ),
-        ),
-      ],
-    ),
-  );
+          Text(
+            time,
+            semanticsLabel: context.l10n.foodSupplementReminder(time),
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              fontFeatures: [FontFeature.tabularFigures()],
+              color: AppColors.inkMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

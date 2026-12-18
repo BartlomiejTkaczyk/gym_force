@@ -1,6 +1,7 @@
 import 'package:gym_force/features/kpi/domain/enums/body_part.dart';
 import 'package:gym_force/features/kpi/domain/enums/measurement_kind.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:intl/intl.dart';
 
 /// A short date with the day and abbreviated month in local order.
@@ -11,16 +12,12 @@ String formatShortDate(DateTime date, String locale) =>
 String formatAxisDate(DateTime date, String locale) =>
     DateFormat.Md(locale).format(date);
 
-/// Format a measurement without its unit, in the chosen language.
-String formatKpiNumber(num value, String locale) =>
-    NumberFormat('0.##', locale).format(value);
-
 extension KpiFormat on AppLocalizations {
   /// Grams as kilograms without the unit.
-  String formatKg(int grams) => formatKpiNumber(grams / 1000, localeName);
+  String formatKg(int grams) => formatDecimal(grams / 1000, localeName);
 
   /// Millimetres as centimetres without the unit.
-  String formatCm(int mm) => formatKpiNumber(mm / 10, localeName);
+  String formatCm(int mm) => formatDecimal(mm / 10, localeName);
 
   /// A difference displayed alongside its sign, including ± for zero.
   String formatSigned(num value) {
@@ -30,7 +27,7 @@ extension KpiFormat on AppLocalizations {
         : rounded < 0
         ? '−'
         : '±';
-    return '$sign${formatKpiNumber(rounded.abs(), localeName)}';
+    return '$sign${formatDecimal(rounded.abs(), localeName)}';
   }
 
   /// The name of a measurement in a list or dialog.

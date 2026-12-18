@@ -65,9 +65,15 @@ void main() {
     expect(_calls, ['sleep']);
   });
 
-  testWidgets('after "Idę spać" it counts down to falling asleep', (tester) async {
+  testWidgets('after "Idę spać" it counts down to falling asleep', (
+    tester,
+  ) async {
     final night = Night(id: 'n', markedAt: evening);
-    await _pumpCard(tester, NightState(current: night), evening.add(const Duration(seconds: 3)));
+    await _pumpCard(
+      tester,
+      NightState(current: night),
+      evening.add(const Duration(seconds: 3)),
+    );
     expect(find.text('zaśniesz za 14:57'), findsOneWidget);
     expect(find.text('Czas snu zacznie się liczyć o 22:45.'), findsOneWidget);
     expect(find.text('planowana'), findsOneWidget);
@@ -80,7 +86,11 @@ void main() {
 
   testWidgets('asleep, it counts the sleep', (tester) async {
     final night = Night(id: 'n', markedAt: evening);
-    await _pumpCard(tester, NightState(current: night), DateTime(2026, 12, 15, 2, 45));
+    await _pumpCard(
+      tester,
+      NightState(current: night),
+      DateTime(2026, 12, 15, 2, 45),
+    );
     expect(find.text('Tyle już śpisz.'), findsOneWidget);
 
     await tester.tap(find.text('Wstaję'));
@@ -119,7 +129,10 @@ void main() {
     expect(find.text('wake-up on December 15'), findsOneWidget);
     expect(find.text('goal: 8 h of sleep'), findsOneWidget);
     expect(find.text('asleep in 14:57'), findsOneWidget);
-    expect(find.text('Sleep time starts counting at 22:45.'), findsOneWidget);
+    expect(
+      find.text('Sleep time starts counting at 10:45 PM.'),
+      findsOneWidget,
+    );
     expect(find.text('Going to sleep'), findsOneWidget);
     expect(find.text('Getting up'), findsOneWidget);
   });

@@ -4,6 +4,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/arc_drag.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/slider_knob.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/use_glide.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A gauge on a half circle filled from its left end, with a dot at the tip
@@ -80,7 +82,7 @@ class HalfCircleGauge extends HookWidget {
     return Semantics(
       slider: true,
       label: label,
-      value: '$value $unit',
+      value: '${formatWhole(value, context.l10n.localeName)} $unit',
       increasedValue: '${math.min(max, value + 1)} $unit',
       decreasedValue: '${math.max(0, value - 1)} $unit',
       onIncrease: () => onChangeEnd(math.min(max, value + 1)),

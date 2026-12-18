@@ -3,6 +3,7 @@ import 'package:gym_force/features/setting/presentation/formatters/training_plan
 import 'package:gym_force/features/setting/presentation/screens/widgets/exercise_photos_field.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/settings/number_stepper.dart';
 import 'package:gym_force/shared/ui/settings/settings_text_area.dart';
 import 'package:gym_force/shared/ui/settings/settings_text_field.dart';
@@ -270,7 +271,7 @@ class _Fields extends StatelessWidget {
           label: context.l10n.settingPlanRest,
           value: exercise.restSeconds,
           range: PlanExercise.restRange,
-          format: formatRest,
+          format: (seconds) => formatTimer(seconds, context.l10n.localeName),
           onChanged: (seconds) => onChanged((e) => e.withRest(seconds)),
         ),
       ),

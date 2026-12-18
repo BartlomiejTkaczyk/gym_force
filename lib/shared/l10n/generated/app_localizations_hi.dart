@@ -1831,6 +1831,17 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get commonHourUnit => 'घं.';
+
+  @override
+  String get commonMinuteUnit => 'मि.';
+
+  @override
+  String homeAreaState(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
   String get trainingRestChannelName => 'आराम खत्म';
 
   @override

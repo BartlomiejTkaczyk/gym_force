@@ -2924,6 +2924,26 @@
       }
     }
   },
+  "commonHourUnit": "h",
+  "@commonHourUnit": {
+    "description": "The short hours unit printed beside a large sleep duration."
+  },
+  "commonMinuteUnit": "min",
+  "@commonMinuteUnit": {
+    "description": "The short minutes unit printed beside a large sleep duration."
+  },
+  "homeAreaState": "{name}: {status}",
+  "@homeAreaState": {
+    "description": "For screen readers on the Home area bar: the area name and its current status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "trainingRestChannelName": "Koniec przerwy",
   "@trainingRestChannelName": {
     "description": "Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings."

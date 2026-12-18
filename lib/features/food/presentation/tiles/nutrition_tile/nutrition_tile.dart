@@ -325,37 +325,40 @@ class _Calories extends StatelessWidget {
   final int eaten;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: context.l10n.foodCaloriesEaten('$eaten kcal'),
-    excludeSemantics: true,
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 8,
-      children: [
-        const FlameMark(size: 28),
-        DefaultTextStyle.merge(
-          style: const TextStyle(
-            fontSize: 38,
-            height: 1,
-            letterSpacing: -0.8,
-            color: AppColors.ink,
+  Widget build(BuildContext context) {
+    final shown = formatWhole(eaten, context.l10n.localeName);
+    return Semantics(
+      label: context.l10n.foodCaloriesEaten('$shown kcal'),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 8,
+        children: [
+          const FlameMark(size: 28),
+          DefaultTextStyle.merge(
+            style: const TextStyle(
+              fontSize: 38,
+              height: 1,
+              letterSpacing: -0.8,
+              color: AppColors.ink,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              spacing: 8,
+              children: [
+                Text(
+                  shown,
+                  style: _editable.copyWith(fontWeight: FontWeight.w500),
+                ),
+                const Text('kcal'),
+              ],
+            ),
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            spacing: 8,
-            children: [
-              Text(
-                '$eaten',
-                style: _editable.copyWith(fontWeight: FontWeight.w500),
-              ),
-              const Text('kcal'),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 /// A macro: its half circle with the grams inside, its name and its goal.
@@ -387,7 +390,7 @@ class _MacroColumn extends StatelessWidget {
         onChanged: onChanged,
         onChangeEnd: onChangeEnd,
         child: Text(
-          '$eaten',
+          formatWhole(eaten, context.l10n.localeName),
           style: _editable.copyWith(
             fontSize: 18,
             height: 1.25,

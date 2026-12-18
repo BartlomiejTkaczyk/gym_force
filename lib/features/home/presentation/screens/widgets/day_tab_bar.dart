@@ -172,7 +172,10 @@ class _Tab extends ConsumerWidget {
       selected: selected,
       label: status == null
           ? name
-          : '$name: ${pebbleStatusLabel(context.l10n, status, frozen: frozen)}',
+          : context.l10n.homeAreaState(
+              name,
+              pebbleStatusLabel(context.l10n, status, frozen: frozen),
+            ),
       excludeSemantics: true,
       // Leaving out what is below takes its tap away from screen readers too.
       onTap: onTap,

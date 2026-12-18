@@ -10,6 +10,7 @@ import 'package:gym_force/features/training/presentation/screens/widgets/session
 import 'package:gym_force/features/training/presentation/screens/widgets/set_entry.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -310,10 +311,13 @@ class _RestStep extends StatelessWidget {
     final done = rest != null && !isNow;
     final time = switch (rest) {
       final rest? when isNow => context.l10n.trainingRestTimeLeft(
-        formatClock(_left(rest)),
+        formatTimer(_left(rest).inSeconds, context.l10n.localeName),
       ),
-      final rest? => formatClock(rest.length),
-      null => formatClock(Duration(seconds: plannedSeconds)),
+      final rest? => formatTimer(
+        rest.length.inSeconds,
+        context.l10n.localeName,
+      ),
+      null => formatTimer(plannedSeconds, context.l10n.localeName),
     };
 
     return Container(

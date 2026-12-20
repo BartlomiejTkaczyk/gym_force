@@ -44,7 +44,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -90,7 +90,11 @@ class AppDatabase extends _$AppDatabase {
       if (from >= 2 && from < 16) {
         await migrator.addColumn(userProfiles, userProfiles.startDate);
       }
-      if (from < 17) {
+      // Training logs made above already have the column.
+      if (from >= 13 && from < 17) {
+        await migrator.addColumn(trainingLogs, trainingLogs.isExtra);
+      }
+      if (from < 18) {
         await migrator.createTable(syncStates);
         await migrator.createTable(syncChanges);
       }

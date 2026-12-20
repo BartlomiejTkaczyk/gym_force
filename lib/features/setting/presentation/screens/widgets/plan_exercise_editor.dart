@@ -1,7 +1,9 @@
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 import 'package:gym_force/features/setting/presentation/formatters/training_plan_format.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/exercise_photos_field.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/settings/number_stepper.dart';
 import 'package:gym_force/shared/ui/settings/settings_text_area.dart';
 import 'package:gym_force/shared/ui/settings/settings_text_field.dart';
@@ -134,7 +136,9 @@ class _Header extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        name.isEmpty ? 'Bez nazwy' : name,
+                        name.isEmpty
+                            ? context.l10n.settingPlanExerciseUnnamed
+                            : name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -145,16 +149,18 @@ class _Header extends StatelessWidget {
                       ),
                       Semantics(
                         label: [
-                          formatSetsAndReps(exercise),
-                          if (hasHowTo) 'ma opis',
-                          if (hasVideo) 'ma film',
+                          formatSetsAndReps(exercise, context.l10n),
+                          if (hasHowTo)
+                            context.l10n.settingPlanExerciseHasInstructions,
+                          if (hasVideo)
+                            context.l10n.settingPlanExerciseHasVideo,
                         ].join(', '),
                         excludeSemantics: true,
                         child: Row(
                           spacing: 6,
                           children: [
                             Text(
-                              formatSetsAndReps(exercise),
+                              formatSetsAndReps(exercise, context.l10n),
                               style: const TextStyle(
                                 fontSize: 12.5,
                                 color: AppColors.inkMuted,
@@ -223,11 +229,11 @@ class _Fields extends StatelessWidget {
     spacing: 12,
     children: [
       _Labeled(
-        label: 'Nazwa',
+        label: context.l10n.settingName,
         child: SettingsTextField(
-          label: 'Nazwa ćwiczenia',
+          label: context.l10n.settingPlanExerciseName,
           value: exercise.name,
-          placeholder: 'Nazwa ćwiczenia',
+          placeholder: context.l10n.settingPlanExerciseName,
           autofocus: focusName,
           onChanged: (name) => onChanged((e) => e.withName(name)),
         ),
@@ -237,9 +243,9 @@ class _Fields extends StatelessWidget {
         spacing: 12,
         children: [
           _Labeled(
-            label: 'Serie',
+            label: context.l10n.settingPlanSets,
             child: NumberStepper(
-              label: 'Serie',
+              label: context.l10n.settingPlanSets,
               value: exercise.sets,
               range: PlanExercise.setsRange,
               format: (sets) => '$sets',
@@ -248,11 +254,11 @@ class _Fields extends StatelessWidget {
           ),
           Expanded(
             child: _Labeled(
-              label: 'Powtórzenia',
+              label: context.l10n.commonReps,
               child: SettingsTextField(
-                label: 'Powtórzenia w serii',
+                label: context.l10n.settingPlanRepsPerSet,
                 value: exercise.reps,
-                placeholder: 'np. 8–10',
+                placeholder: context.l10n.settingPlanRepsHint,
                 onChanged: (reps) => onChanged((e) => e.withReps(reps)),
               ),
             ),
@@ -260,17 +266,19 @@ class _Fields extends StatelessWidget {
         ],
       ),
       _Labeled(
-        label: 'Przerwa między seriami',
+        label: context.l10n.settingPlanRest,
         child: NumberStepper(
-          label: 'Przerwa między seriami',
+          label: context.l10n.settingPlanRest,
           value: exercise.restSeconds,
           range: PlanExercise.restRange,
-          format: formatRest,
+          format: (seconds) => formatTimer(seconds, context.l10n.localeName),
           onChanged: (seconds) => onChanged((e) => e.withRest(seconds)),
         ),
       ),
       ExercisePhotosField(
-        exerciseName: exercise.name,
+        exerciseName: exercise.name.trim().isEmpty
+            ? context.l10n.settingPlanExerciseUnnamed
+            : exercise.name,
         photos: exercise.photos,
         onAdded: onPhotosAdded,
         onReplaced: onPhotoReplaced,
@@ -279,20 +287,18 @@ class _Fields extends StatelessWidget {
         onRemoved: (photoId) => onChanged((e) => e.withPhotoRemoved(photoId)),
       ),
       _Labeled(
-        label: 'Jak wykonać – każdy krok w osobnej linii',
+        label: context.l10n.settingPlanInstructionsLabel,
         child: SettingsTextArea(
-          label: 'Jak wykonać',
+          label: context.l10n.commonExerciseInstructions,
           value: exercise.howTo,
-          placeholder:
-              'Np. Usiądź głęboko, plecy przy oparciu.\n'
-              'Wypychaj całymi stopami.',
+          placeholder: context.l10n.settingPlanInstructionsHint,
           onChanged: (howTo) => onChanged((e) => e.withHowTo(howTo)),
         ),
       ),
       _Labeled(
-        label: 'Film (link)',
+        label: context.l10n.settingPlanVideo,
         child: SettingsTextField(
-          label: 'Link do filmu',
+          label: context.l10n.settingPlanVideoLink,
           value: exercise.videoUrl ?? '',
           placeholder: 'https://youtube.com/…',
           keyboardType: TextInputType.url,
@@ -302,20 +308,27 @@ class _Fields extends StatelessWidget {
       Row(
         spacing: 6,
         children: [
-          _SmallButton(
-            icon: Icons.arrow_upward,
-            label: 'Wyżej',
-            onTap: onMovedUp,
+          Expanded(
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                _SmallButton(
+                  icon: Icons.arrow_upward,
+                  label: context.l10n.settingPlanMoveUp,
+                  onTap: onMovedUp,
+                ),
+                _SmallButton(
+                  icon: Icons.arrow_downward,
+                  label: context.l10n.settingPlanMoveDown,
+                  onTap: onMovedDown,
+                ),
+              ],
+            ),
           ),
-          _SmallButton(
-            icon: Icons.arrow_downward,
-            label: 'Niżej',
-            onTap: onMovedDown,
-          ),
-          const Spacer(),
           _SmallButton(
             icon: Icons.delete_outline,
-            label: 'Usuń',
+            label: context.l10n.commonRemove,
             danger: true,
             onTap: onRemoved,
           ),
@@ -384,8 +397,8 @@ class _SmallButton extends StatelessWidget {
         child: Opacity(
           opacity: onTap == null ? 0.3 : 1,
           child: Container(
-            height: 40,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            constraints: const BoxConstraints(minHeight: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: danger
                 ? null
                 : BoxDecoration(
@@ -398,12 +411,14 @@ class _SmallButton extends StatelessWidget {
               spacing: 6,
               children: [
                 Icon(icon, size: 16, color: color),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: color,
+                Flexible(
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
                   ),
                 ),
               ],

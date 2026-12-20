@@ -56,6 +56,30 @@ extension WeekPlanWithLogRows on WeekPlan {
   );
 }
 
+/// Puts the extra trainings on a week.
+extension WeekPlanWithExtraRows on WeekPlan {
+  /// The plan with an extra training for each log of [logs] marked as
+  /// extra, on a day without a training of the week. One on such a day
+  /// already counts as that day's training.
+  WeekPlan withExtraRows(List<TrainingLogRow> logs) {
+    final days = {for (final training in trainings) ?training.weekday};
+    return copyWith(
+      extras: [
+        for (final log in logs)
+          if (log.isExtra && !days.contains(log.trainingDate.weekday))
+            WeekTraining(
+              weekday: log.trainingDate.weekday,
+              status: WeekTrainingStatus.values.byName(log.status),
+              startedAt: log.startedAt,
+              finishedAt: log.finishedAt,
+              logId: log.id,
+              isExtra: true,
+            ),
+      ],
+    );
+  }
+}
+
 /// Turns the domain model, or what changed in it, into the rows to store.
 extension WeekPlanToRows on WeekPlan {
   /// Whether the number of trainings, the days with one or their start
@@ -101,8 +125,8 @@ extension WeekPlanToRows on WeekPlan {
   }
 
   /// A row for each training going on, done or missed that is new since
-  /// [previous] or changed in it. The plan chosen for it and the exercise
-  /// open are left out, so storing the rows keeps them.
+  /// [previous] or changed in it, extra ones too. The plan chosen for it
+  /// and the exercise open are left out, so storing the rows keeps them.
   List<TrainingLogsCompanion> toLogRowsChangedSince(
     WeekPlan previous, {
     required DateTime updatedAt,
@@ -117,6 +141,7 @@ extension WeekPlanToRows on WeekPlan {
             status: training.status.name,
             startedAt: Value(training.startedAt),
             finishedAt: Value(training.finishedAt),
+            isExtra: Value(training.isExtra),
             updatedAt: Value(updatedAt),
           ),
     ];
@@ -128,10 +153,10 @@ extension WeekPlanToRows on WeekPlan {
       ?training.weekday: training.startMinuteOfDay ?? WeekPlan.defaultStart,
   };
 
-  /// The trainings on a day going on, done or missed, by the id of their
-  /// log. One still ahead has no log.
+  /// The trainings on a day going on, done or missed, extra ones too, by
+  /// the id of their log. One still ahead has no log.
   Map<String, WeekTraining> get _logged => {
-    for (final training in trainings)
+    for (final training in [...trainings, ...extras])
       if (training case WeekTraining(weekday: _?, logId: final logId?)
           when training.status != WeekTrainingStatus.planned)
         logId: training,

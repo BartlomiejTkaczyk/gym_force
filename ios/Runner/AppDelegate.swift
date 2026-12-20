@@ -16,5 +16,9 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // The countdown of a rest on the Lock Screen and in the Dynamic Island.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RestCountdown") {
+      RestCountdownChannel.register(with: registrar.messenger())
+    }
   }
 }

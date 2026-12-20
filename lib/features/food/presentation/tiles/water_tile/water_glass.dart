@@ -1,5 +1,6 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/food/presentation/tiles/water_tile/water_colors.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/svg_path.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,7 +42,7 @@ class WaterGlassButton extends HookWidget {
     return Semantics(
       button: true,
       toggled: level >= 1,
-      label: 'Szklanka $number',
+      label: context.l10n.foodWaterGlass(number),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,

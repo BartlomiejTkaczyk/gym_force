@@ -6,20 +6,24 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_cha
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_series.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_table.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/swap_in.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How Siła shows the results.
 enum _View {
-  table('Tabela', 'Wszystkie serie, od najnowszego treningu'),
-  chart('Wykres', 'Najwyższy ciężar na treningu i powtórzenia z nim');
+  table,
+  chart;
 
-  const _View(this.label, this.note);
+  String label(AppLocalizations l10n) => switch (this) {
+    table => l10n.kpiStrengthTable,
+    chart => l10n.kpiStrengthChart,
+  };
 
-  final String label;
-
-  /// The line under the card's title.
-  final String note;
+  String note(AppLocalizations l10n) => switch (this) {
+    table => l10n.kpiStrengthTableNote,
+    chart => l10n.kpiStrengthChartNote,
+  };
 }
 
 /// Siła on the full view of KPI: every exercise training by training, as a
@@ -67,11 +71,11 @@ class StrengthCard extends HookWidget {
         children: [
           CardHead(
             icon: Icons.fitness_center,
-            title: 'Siła',
-            note: view.value.note,
+            title: context.l10n.kpiStrengthTitle,
+            note: view.value.note(context.l10n),
           ),
           if (plans.isEmpty)
-            const CardEmptyNote('Po pierwszym treningu pojawią się tu wyniki.')
+            CardEmptyNote(context.l10n.kpiStrengthEmpty)
           else ...[
             Padding(
               padding: const EdgeInsets.only(top: 14),
@@ -83,18 +87,20 @@ class StrengthCard extends HookWidget {
                 runSpacing: 8,
                 children: [
                   SlideSegmented<_View>(
-                    label: 'Widok',
+                    label: context.l10n.kpiStrengthView,
                     options: [
-                      for (final view in _View.values) (view, view.label),
+                      for (final view in _View.values)
+                        (view, view.label(context.l10n)),
                     ],
                     value: view.value,
                     onChanged: (next) => view.value = next,
                   ),
                   SlideSegmented<String?>(
-                    label: 'Trening',
+                    label: context.l10n.trainingAreaName,
                     options: [
                       for (final plan in plans) (plan.id, plan.id),
-                      if (plans.length > 1) (null, 'Oba'),
+                      if (plans.length > 1)
+                        (null, context.l10n.kpiStrengthBothPlans),
                     ],
                     value: plans.length > 1 ? planId : plans.single.id,
                     onChanged: (next) {

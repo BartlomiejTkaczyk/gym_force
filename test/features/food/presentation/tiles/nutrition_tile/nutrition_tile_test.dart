@@ -11,6 +11,8 @@ import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/nutrit
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../support/test_app.dart';
+
 /// Keeps one day in memory.
 class _MemoryRepository implements DayNutritionRepository {
   _MemoryRepository(this.day);
@@ -54,10 +56,7 @@ Future<_MemoryRepository> _pumpTile(WidgetTester tester, NutritionAmounts eaten)
         dayNutritionRepositoryProvider.overrideWithValue(repository),
         todayProvider.overrideWithValue(DateTime(2026, 12, 15)),
       ],
-      child: const MaterialApp(
-        locale: Locale('pl'),
-        supportedLocales: [Locale('pl')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      child: const TestApp(
         home: Scaffold(
           body: SingleChildScrollView(
             padding: EdgeInsets.all(16),

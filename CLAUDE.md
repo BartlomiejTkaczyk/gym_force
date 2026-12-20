@@ -23,6 +23,8 @@ training, sleep, food and body measurements (KPI) day by day.
   on every change; see "Code generation" below
 - `flutter analyze` — Dart, Flutter and Riverpod lints
 - `flutter test` — all tests under `test/`
+- `flutter gen-l10n` — regenerate `lib/shared/l10n/generated/` after an ARB
+  file changes; the build_runner watcher does not do it
 - `flutter run -d chrome` — preview in the browser
 
 ## Code generation
@@ -75,7 +77,10 @@ Pebble is the Area's status marker. Most features have no screen of their own.
 
 ## Conventions
 
-- Identifiers and comments are English; UI texts are Polish. The documents in
+- Identifiers and comments are English. UI texts live in the ARB files in
+  `lib/shared/l10n/arb/`, never in code: Polish (`app_pl.arb`) is the
+  template and every other `app_<language>.arb` its translation (English,
+  German, Spanish, French, Portuguese and Hindi). The documents in
   `docs/architecture/` are Polish.
 - Material widgets come from `package:material_ui/material_ui.dart`, never
   from `package:flutter/material.dart` or `package:flutter/cupertino.dart`.
@@ -83,7 +88,8 @@ Pebble is the Area's status marker. Most features have no screen of their own.
   `TabController`…) that do not mix.
 - Riverpod providers are declared with codegen (`@riverpod`). Flutter Hooks
   are the default for local UI state. Complex state uses Freezed.
-- Never edit generated files (`*.g.dart`, `*.freezed.dart`) by hand.
+- Never edit generated files (`*.g.dart`, `*.freezed.dart`,
+  `lib/shared/l10n/generated/`) by hand.
 - `riverpod_lint` runs as an analyzer plugin configured in
   `analysis_options.yaml`, so `flutter analyze` reports its lints too.
 

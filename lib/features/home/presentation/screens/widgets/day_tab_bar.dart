@@ -5,6 +5,7 @@ import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebb
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble_status.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,7 +51,7 @@ class DayTabBar extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: 'Obszary dnia',
+      label: context.l10n.homeAreasLabel,
       child: DecoratedBox(
         decoration: const BoxDecoration(
           borderRadius: _radius,
@@ -164,13 +165,17 @@ class _Tab extends ConsumerWidget {
         ? DayAreaStatus.none
         : ref.watch(area.statusProvider(date)).value;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final name = area.name(context.l10n);
 
     return Semantics(
       button: true,
       selected: selected,
       label: status == null
-          ? area.name
-          : '${area.name}: ${pebbleStatusLabel(status, frozen: frozen)}',
+          ? name
+          : context.l10n.homeAreaState(
+              name,
+              pebbleStatusLabel(context.l10n, status, frozen: frozen),
+            ),
       excludeSemantics: true,
       // Leaving out what is below takes its tap away from screen readers too.
       onTap: onTap,
@@ -215,11 +220,7 @@ class _Tab extends ConsumerWidget {
                   fontWeight: FontWeight.w600,
                   color: selected ? AppColors.surface : AppColors.inkMuted,
                 ),
-                child: Text(
-                  area.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
             ],
           ),

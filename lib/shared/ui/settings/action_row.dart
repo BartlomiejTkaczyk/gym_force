@@ -1,8 +1,8 @@
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A settings row that does something at once, e.g. "Wyślij kod" or
-/// "Wyloguj".
+/// A settings row that does something at once, e.g. "Send code" or
+/// "Sign out".
 ///
 /// Without [onTap] the row is greyed out and does not react to a tap.
 class ActionRow extends StatelessWidget {

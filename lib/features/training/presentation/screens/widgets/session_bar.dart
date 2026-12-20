@@ -1,5 +1,6 @@
 import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,7 +20,7 @@ class SessionBar extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: 'Przebieg ćwiczenia',
+      label: context.l10n.trainingSessionProgress,
       child: DecoratedBox(
         decoration: const BoxDecoration(
           borderRadius: _radius,
@@ -113,8 +114,8 @@ class DonePanel extends StatelessWidget {
             children: [
               Text(
                 next == null
-                    ? 'Wszystkie ćwiczenia zrobione'
-                    : 'Ćwiczenie zrobione',
+                    ? context.l10n.trainingSessionAllExercisesDone
+                    : context.l10n.trainingSessionExerciseDone,
                 style: const TextStyle(
                   fontSize: 14,
                   height: 1.25,
@@ -124,7 +125,7 @@ class DonePanel extends StatelessWidget {
               ),
               if (next != null)
                 Text(
-                  'Dalej: ${next.name}',
+                  context.l10n.trainingSessionNextExercise(next.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -137,12 +138,15 @@ class DonePanel extends StatelessWidget {
         ),
         if (next != null)
           _PillButton(
-            label: 'Dalej',
+            label: context.l10n.trainingSessionNext,
             trailingIcon: Icons.chevron_right,
             onTap: onNext,
           )
         else
-          _PillButton(label: 'Zakończ trening', onTap: onFinished),
+          _PillButton(
+            label: context.l10n.trainingSessionFinish,
+            onTap: onFinished,
+          ),
       ],
     );
   }

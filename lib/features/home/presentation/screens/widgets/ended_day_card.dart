@@ -1,5 +1,6 @@
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:intl/intl.dart';
@@ -52,10 +53,10 @@ class EndedDayCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Ten dzień się skończył, jego wynik jest już ustalony.',
+        Text(
+          context.l10n.homeDayEnded,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 13.5,
             height: 1.375,
             color: AppColors.inkMuted,
@@ -88,11 +89,11 @@ class EndedDayCard extends StatelessWidget {
                 ],
               ),
               // Only as wide as its text.
-              child: const Center(
+              child: Center(
                 widthFactor: 1,
                 child: Text(
-                  'Wróć do dziś',
-                  style: TextStyle(
+                  context.l10n.homeBackToToday,
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFFFFFFFF),
@@ -107,10 +108,11 @@ class EndedDayCard extends StatelessWidget {
   );
 }
 
-/// E.g. "Środa, 25 listopada".
+/// E.g. "Środa, 25 listopada", "Wednesday, November 25".
 String _longDate(BuildContext context, DateTime date) {
-  final locale = Localizations.localeOf(context).toLanguageTag();
+  final locale = context.l10n.localeName;
   return toBeginningOfSentenceCase(
-    DateFormat('EEEE, d MMMM', locale).format(date),
+    DateFormat.MMMMEEEEd(locale).format(date),
+    locale,
   );
 }

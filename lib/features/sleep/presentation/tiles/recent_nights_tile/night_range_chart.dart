@@ -1,14 +1,17 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 
 /// One day in the chart: its night as a column from [from] to [to], in
 /// minutes since noon, or an empty place when there is none.
 class NightColumn {
   const NightColumn({
     required this.label,
-    required this.title,
-    this.value,
+    required this.spoken,
     this.from,
     this.to,
     this.accent = false,
@@ -17,11 +20,9 @@ class NightColumn {
   /// Under the axis, e.g. "Pt".
   final String label;
 
-  /// For screen readers, e.g. "Noc czw. → pt.".
-  final String title;
-
-  /// How long the night was, e.g. "7 h 20 min"; null without a night.
-  final String? value;
+  /// For screen readers: the night's name, how long it was and what a tap
+  /// does.
+  final String spoken;
 
   final int? from;
   final int? to;
@@ -60,9 +61,33 @@ class NightRangeChart extends HookWidget {
 
   static const _height = 168.0;
 
+  static const _tickStyle = TextStyle(
+    fontSize: 10.5,
+    color: AppColors.inkMuted,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  double _axisWidth(Iterable<String> labels) {
+    final painter = TextPainter(textDirection: TextDirection.ltr);
+    var largest = 0.0;
+    for (final label in labels) {
+      painter
+        ..text = TextSpan(text: label, style: _tickStyle)
+        ..layout();
+      largest = math.max(largest, painter.width);
+    }
+    painter.dispose();
+    return math.max(38, largest.ceilToDouble() + 8);
+  }
+
   @override
   Widget build(BuildContext context) {
     final hovered = useState<int?>(null);
+    final ticks = {
+      for (var value = (top / 120).ceil() * 120; value <= bottom; value += 120)
+        value: formatLocalTimeOfDay(context, value + 720),
+    };
+    final axisWidth = _axisWidth(ticks.values);
     return Semantics(
       container: true,
       label: label,
@@ -71,6 +96,7 @@ class NightRangeChart extends HookWidget {
           final geometry = _ChartGeometry(
             width: constraints.maxWidth,
             count: columns.length,
+            padLeft: axisWidth,
           );
           return SizedBox(
             height: _height,
@@ -84,11 +110,12 @@ class NightRangeChart extends HookWidget {
                       bottom: bottom,
                       hovered: hovered.value,
                       geometry: geometry,
+                      ticks: ticks,
                     ),
                   ),
                 ),
                 Positioned(
-                  left: _ChartGeometry.padLeft,
+                  left: geometry.padLeft,
                   right: 0,
                   top: 0,
                   bottom: 0,
@@ -98,9 +125,7 @@ class NightRangeChart extends HookWidget {
                         Expanded(
                           child: Semantics(
                             button: true,
-                            label:
-                                '${columns[i].title}: '
-                                '${columns[i].value ?? 'brak wpisu'}. Wpisz ręcznie.',
+                            label: columns[i].spoken,
                             excludeSemantics: true,
                             child: MouseRegion(
                               cursor: SystemMouseCursors.click,
@@ -129,7 +154,11 @@ class NightRangeChart extends HookWidget {
 
 /// Where things stand in the chart.
 class _ChartGeometry {
-  _ChartGeometry({required this.width, required this.count});
+  _ChartGeometry({
+    required this.width,
+    required this.count,
+    required this.padLeft,
+  });
 
   final double width;
   final int count;
@@ -138,7 +167,7 @@ class _ChartGeometry {
   static const padBottom = 22.0;
 
   /// Room for the scale's labels.
-  static const padLeft = 38.0;
+  final double padLeft;
 
   /// The widest a column gets; the rest of its slot is air.
   static const maxBar = 20.0;
@@ -155,6 +184,7 @@ class _RangePainter extends CustomPainter {
     required this.bottom,
     required this.hovered,
     required this.geometry,
+    required this.ticks,
   });
 
   final List<NightColumn> columns;
@@ -162,6 +192,7 @@ class _RangePainter extends CustomPainter {
   final int bottom;
   final int? hovered;
   final _ChartGeometry geometry;
+  final Map<int, String> ticks;
 
   static const _shadeTop = Color(0xFF4338CA);
   static const _shadeBottom = Color(0xFF818CF8);
@@ -174,11 +205,12 @@ class _RangePainter extends CustomPainter {
     final plotHeight =
         size.height - _ChartGeometry.padTop - _ChartGeometry.padBottom;
     final span = bottom - top == 0 ? 1 : bottom - top;
-    double y(int value) => _ChartGeometry.padTop + (value - top) / span * plotHeight;
+    double y(int value) =>
+        _ChartGeometry.padTop + (value - top) / span * plotHeight;
 
     // The day under the pointer, lightly.
     if (hovered case final hovered?) {
-      final left = _ChartGeometry.padLeft + geometry.slot * hovered;
+      final left = geometry.padLeft + geometry.slot * hovered;
       canvas.drawRRect(
         RRect.fromLTRBR(
           left + 3,
@@ -193,23 +225,18 @@ class _RangePainter extends CustomPainter {
 
     // A hairline every two hours, with its time.
     final line = Paint()..color = const Color(0x12141833);
-    for (var value = (top / 120).ceil() * 120; value <= bottom; value += 120) {
+    for (final MapEntry(key: value, value: label) in ticks.entries) {
       final lineY = y(value);
       canvas.drawLine(
-        Offset(_ChartGeometry.padLeft, lineY),
+        Offset(geometry.padLeft, lineY),
         Offset(size.width, lineY),
         line,
       );
-      final hour = ((value / 60 + 12) % 24).floor().toString().padLeft(2, '0');
       _text(
         canvas,
-        '$hour:00',
-        const TextStyle(
-          fontSize: 10.5,
-          color: AppColors.inkMuted,
-          fontFeatures: [FontFeature.tabularFigures()],
-        ),
-        Offset(_ChartGeometry.padLeft - 8, lineY),
+        label,
+        NightRangeChart._tickStyle,
+        Offset(geometry.padLeft - 8, lineY),
         Alignment.centerRight,
       );
     }
@@ -218,16 +245,26 @@ class _RangePainter extends CustomPainter {
       final column = columns[i];
       final x = geometry.center(i) - geometry.bar / 2;
       if (column.empty) {
-        _hole(canvas, Rect.fromCenter(
-          center: Offset(geometry.center(i), _ChartGeometry.padTop + plotHeight / 2),
-          width: geometry.bar,
-          height: _holeHeight,
-        ));
+        _hole(
+          canvas,
+          Rect.fromCenter(
+            center: Offset(
+              geometry.center(i),
+              _ChartGeometry.padTop + plotHeight / 2,
+            ),
+            width: geometry.bar,
+            height: _holeHeight,
+          ),
+        );
       } else {
         final columnTop = y(column.from!);
         final height = (y(column.to!) - columnTop).clamp(2.0, double.infinity);
         final rect = Rect.fromLTWH(x, columnTop, geometry.bar, height);
-        final radius = [4.0, geometry.bar / 2, height / 2].reduce((a, b) => a < b ? a : b);
+        final radius = [
+          4.0,
+          geometry.bar / 2,
+          height / 2,
+        ].reduce((a, b) => a < b ? a : b);
         final opacity = hovered == i || column.accent ? 1.0 : 0.55;
         canvas.drawRRect(
           RRect.fromRectAndRadius(rect, Radius.circular(radius)),
@@ -280,7 +317,13 @@ class _RangePainter extends CustomPainter {
   }
 
   /// Paints [text] with its [anchor] point at [at].
-  void _text(Canvas canvas, String text, TextStyle style, Offset at, Alignment anchor) {
+  void _text(
+    Canvas canvas,
+    String text,
+    TextStyle style,
+    Offset at,
+    Alignment anchor,
+  ) {
     final painter = TextPainter(
       text: TextSpan(text: text, style: style),
       textDirection: TextDirection.ltr,
@@ -297,5 +340,7 @@ class _RangePainter extends CustomPainter {
       old.top != top ||
       old.bottom != bottom ||
       old.hovered != hovered ||
-      old.geometry.width != geometry.width;
+      old.geometry.width != geometry.width ||
+      old.geometry.padLeft != geometry.padLeft ||
+      !mapEquals(old.ticks, ticks);
 }

@@ -8,6 +8,7 @@ import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/fake_account_repository.dart';
+import '../../support/test_app.dart';
 
 void main() {
   late FakeAccountRepository accounts;
@@ -25,7 +26,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(home: AccountScreen(onBack: () {})),
+        child: TestApp(home: AccountScreen(onBack: () {})),
       ),
     );
     await tester.pumpAndSettle();

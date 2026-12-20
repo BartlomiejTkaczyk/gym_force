@@ -2,7 +2,9 @@
 
 - Identyfikatory piszemy po angielsku.
 - Komentarze piszemy po angielsku.
-- Teksty UI piszemy po polsku.
+- Teksty UI trzymamy w plikach ARB, a nie w kodzie. Wzorcem jest polski,
+  pozostałe języki są jego tłumaczeniami. Zasady opisuje sekcja
+  [Teksty UI](#teksty-ui).
 
 Przykłady pokazują konwencję. Nie oznaczają, że dana klasa już istnieje.
 
@@ -112,6 +114,25 @@ Rozróżniamy role:
 
 Nie tworzymy osobnego modelu dla każdej roli, jeśli nie jest potrzebny.
 
+## Teksty UI
+
+Każdy tekst widoczny dla użytkownika, także etykieta dostępności, jest
+kluczem w `shared/l10n/arb/app_pl.arb` i ma tłumaczenie w każdym
+pozostałym pliku ARB.
+
+- Klucz zaczyna się od nazwy feature’a lub modułu, a dalej opisuje miejsce
+  i rolę tekstu: `sleepNightTileStartButton`, `settingProfileTitle`.
+- Tekst używany w kilku feature’ach ma prefiks `common`: `commonBack`,
+  `commonRemove`.
+- Klucz w `app_pl.arb` ma opis (`description`): gdzie tekst się pokazuje
+  i co oznaczają jego parametry.
+- Liczbę mnogą zapisujemy w ARB składnią ICU (`{count, plural, …}`),
+  a nie warunkami w kodzie.
+- Daty i liczby formatuje `intl` z bieżącym locale, a nie z locale
+  wpisanym na sztywno.
+- Dane użytkownika, np. nazwy ćwiczeń i suplementów, nie są tekstami UI;
+  nie tłumaczymy ich.
+
 ## Błędy
 
 Typy błędów mają sufiks `Error`, np.:
@@ -129,6 +150,7 @@ w warstwie prezentacji.
 - Testy trzymamy w `test/`; nie wymagamy odtwarzania całego drzewa `lib/`.
 - Repozytoria testowe i dane przykładowe trafiają do `test/support/`.
 - Pliki generowane zachowują nazwy wymagane przez generator,
-  np. `.g.dart` i `.freezed.dart`. Nie edytujemy ich ręcznie.
+  np. `.g.dart`, `.freezed.dart` i pliki w `shared/l10n/generated/`.
+  Nie edytujemy ich ręcznie.
 - Po zmianie nazwy objętej codegenem aktualizujemy odwołania
   i deklaracje `part` oraz generujemy kod ponownie.

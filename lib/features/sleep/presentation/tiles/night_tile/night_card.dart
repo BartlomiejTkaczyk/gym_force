@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
 import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
-import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_horizon.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_rating.dart';
@@ -9,6 +8,10 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_span.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:intl/intl.dart';
 
 /// The night card: one card for going to sleep, getting up and typing the
@@ -17,7 +20,7 @@ import 'package:intl/intl.dart';
 /// At the top the night it is about. Under it how long the night is, and a
 /// bar from falling asleep to waking up, each a dot with its time; a tap on
 /// a time opens the dialog to type the night in. Once the night has ended,
-/// "Jak się spało?". At the bottom the switch, "Idę spać" and "Wstaję",
+/// "How did you sleep?". At the bottom the switch, "Going to sleep" and "Getting up",
 /// with the sun and the moon over it.
 class NightCard extends StatelessWidget {
   const NightCard({
@@ -39,10 +42,10 @@ class NightCard extends StatelessWidget {
   /// The time the card shows.
   final DateTime now;
 
-  /// "Idę spać": the night starts, or is taken back when it goes on.
+  /// "Going to sleep": the night starts, or is taken back when it goes on.
   final VoidCallback onSleep;
 
-  /// "Wstaję": the night ends, or goes on again when it has ended.
+  /// "Getting up": the night ends, or goes on again when it has ended.
   final VoidCallback onWake;
 
   /// "−10" and "+10".
@@ -64,7 +67,10 @@ class NightCard extends StatelessWidget {
       tween: SkyInkTween(end: SkyInk.of(light)),
       duration: const Duration(milliseconds: 500),
       builder: (context, ink, _) => DecoratedBox(
-        decoration: BoxDecoration(borderRadius: _radius, boxShadow: ink.cardShadows),
+        decoration: BoxDecoration(
+          borderRadius: _radius,
+          boxShadow: ink.cardShadows,
+        ),
         child: ClipRRect(
           borderRadius: _radius,
           child: Stack(
@@ -79,7 +85,11 @@ class NightCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _Header(day: view.day, goalMinutes: targets.goalMinutes, ink: ink),
+                      _Header(
+                        day: view.day,
+                        goalMinutes: targets.goalMinutes,
+                        ink: ink,
+                      ),
                       const SizedBox(height: 16),
                       NightSpan(
                         view: view,
@@ -90,9 +100,13 @@ class NightCard extends StatelessWidget {
                         onEdit: onEdit,
                       ),
                       _Read(
-                        caption: _caption(),
+                        caption: _caption(context),
                         rating: view.phase == NightPhase.ended
-                            ? NightRating(value: view.night!.rating, ink: ink, onChanged: onRate)
+                            ? NightRating(
+                                value: view.night!.rating,
+                                ink: ink,
+                                onChanged: onRate,
+                              )
                             : null,
                         ink: ink,
                       ),
@@ -100,7 +114,8 @@ class NightCard extends StatelessWidget {
                         light: light,
                         ink: ink,
                         knob: switch (view.phase) {
-                          NightPhase.falling || NightPhase.sleeping => NightKnob.sleep,
+                          NightPhase.falling ||
+                          NightPhase.sleeping => NightKnob.sleep,
                           NightPhase.ended => NightKnob.wake,
                           NightPhase.empty => null,
                         },
@@ -121,25 +136,35 @@ class NightCard extends StatelessWidget {
   }
 
   /// What the figure means, or what to do; null once the night has ended.
-  String? _caption() {
+  String? _caption(BuildContext context) {
+    final l10n = context.l10n;
     final goal = targets.goalMinutes;
     return switch (view.phase) {
-      NightPhase.falling => 'Czas snu zacznie się liczyć o ${formatClock(view.asleepAt!)}.',
+      NightPhase.falling => l10n.sleepNightTileFallingCaption(
+        formatLocalClock(context, view.asleepAt!),
+      ),
       NightPhase.sleeping =>
-        view.minutes >= goal ? 'Cel ${formatDuration(goal)} osiągnięty.' : 'Tyle już śpisz.',
+        view.minutes >= goal
+            ? l10n.sleepNightTileGoalReached(formatDurationMinutes(goal, l10n))
+            : l10n.sleepNightTileSleepingCaption,
       NightPhase.ended => null,
       // In the evening, and in the small hours, the night is still to come.
       NightPhase.empty when view.day.day != now.day || now.hour < 4 =>
-        'Idąc spać teraz, wyśpisz się do '
-            '${formatClock(now.add(targets.latency + targets.goal))}.',
-      NightPhase.empty => 'Ta noc nie ma jeszcze wpisu. Dotknij godziny, żeby ją wpisać.',
+        l10n.sleepNightTileBedNowCaption(
+          formatLocalClock(context, now.add(targets.latency + targets.goal)),
+        ),
+      NightPhase.empty => l10n.sleepNightTileEmptyCaption,
     };
   }
 }
 
 /// The night the card is about, and the goal.
 class _Header extends StatelessWidget {
-  const _Header({required this.day, required this.goalMinutes, required this.ink});
+  const _Header({
+    required this.day,
+    required this.goalMinutes,
+    required this.ink,
+  });
 
   final DateTime day;
   final int goalMinutes;
@@ -147,7 +172,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
@@ -157,7 +182,9 @@ class _Header extends StatelessWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  'Noc ${nightName(day)}',
+                  l10n.sleepNightTitle(
+                    nightName(day, WeekdayNames.of(context)),
+                  ),
                   style: TextStyle(
                     fontSize: 15,
                     height: 1.3,
@@ -169,15 +196,26 @@ class _Header extends StatelessWidget {
                 ),
               ),
               Text(
-                'pobudka ${DateFormat('d MMMM', locale).format(day)}',
-                style: TextStyle(fontSize: 11, height: 1.3, color: ink.soft, shadows: ink.textHalo),
+                l10n.sleepNightWakeDate(
+                  DateFormat.MMMMd(l10n.localeName).format(day),
+                ),
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.3,
+                  color: ink.soft,
+                  shadows: ink.textHalo,
+                ),
               ),
             ],
           ),
         ),
         Text(
-          'cel: ${formatDuration(goalMinutes)} snu',
-          style: TextStyle(fontSize: 12, color: ink.soft, shadows: ink.textHalo),
+          l10n.sleepNightTileGoal(formatDurationMinutes(goalMinutes, l10n)),
+          style: TextStyle(
+            fontSize: 12,
+            color: ink.soft,
+            shadows: ink.textHalo,
+          ),
         ),
       ],
     );
@@ -223,7 +261,10 @@ class _Read extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 34),
               child: rating == null
                   ? const SizedBox(width: double.infinity)
-                  : Padding(padding: const EdgeInsets.only(top: 6), child: rating),
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: rating,
+                    ),
             ),
           ),
         ],

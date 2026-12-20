@@ -1,6 +1,6 @@
 import 'package:gym_force/features/training/presentation/screens/widgets/session_dialog.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Zakończyć trening?", asked when [setsLeft] sets are still to do.
@@ -13,15 +13,13 @@ Future<bool> showFinishDialog(
   final finish = await showSessionDialog<bool>(
     context,
     builder: (context) => SessionDialogFrame(
-      title: 'Zakończyć trening?',
+      title: context.l10n.trainingFinishTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 8),
           Text(
-            'Masz jeszcze $setsLeft '
-            '${plural(setsLeft, 'serię', 'serie', 'serii')} do zrobienia. '
-            'Zapisane wyniki zostaną.',
+            context.l10n.trainingFinishMessage(setsLeft),
             style: const TextStyle(
               fontSize: 14,
               height: 1.35,
@@ -30,9 +28,9 @@ Future<bool> showFinishDialog(
           ),
           const SizedBox(height: 20),
           SessionDialogButtons(
-            cancelLabel: 'Ćwiczę dalej',
+            cancelLabel: context.l10n.trainingFinishContinue,
             onCancel: () => Navigator.pop(context, false),
-            confirmLabel: 'Zakończ',
+            confirmLabel: context.l10n.trainingFinishConfirm,
             onConfirm: () => Navigator.pop(context, true),
           ),
         ],

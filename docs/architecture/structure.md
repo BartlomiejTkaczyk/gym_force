@@ -272,6 +272,34 @@ Zależności obsługuje Riverpod. Providery deklarujemy przez codegen (`@riverpo
   przed utworzeniem `ProviderScope` oraz infrastruktura, która nie ma `Ref`.
   Obserwatory Riverpoda i tras podłącza do niego `app/`.
 
+## Języki
+
+Teksty UI i wybór języka należą do wspólnego modułu `shared/l10n/`.
+Zasady kluczy opisuje [naming.md](naming.md#teksty-ui).
+
+```text
+shared/l10n/
+├── arb/             # Teksty UI: app_pl.arb (wzorzec) i jego tłumaczenia,
+│                    # po jednym pliku app_<język>.arb.
+├── generated/       # AppLocalizations z `flutter gen-l10n`.
+├── domain/          # Wybór języka i kontrakt jego zapisu.
+├── infrastructure/  # Zapis wyboru w shared_preferences.
+└── di/              # Providery zapisu, locale i tekstów.
+```
+
+- Aplikacja ma jeden bieżący locale. Wynika z wyboru użytkownika, a przy
+  „Języku systemu” z języka telefonu. Język, którego aplikacja nie
+  obsługuje, daje angielski.
+- Z bieżącego locale korzystają `MaterialApp`, formatowanie dat i liczb
+  oraz kod bez `BuildContext`.
+- Widget czyta teksty przez `context.l10n`. Provider bez `BuildContext`,
+  np. alarm końca przerwy, czyta je z `appLocalizationsProvider`.
+- Formattery dostają locale albo gotowe teksty w parametrach.
+- Domena i infrastruktura nie zawierają tekstów UI. Port, który pokazuje
+  tekst poza aplikacją, np. w powiadomieniu, dostaje go w parametrach.
+- Wybór języka zmienia ekran Profilu (`features/setting/`) przez kontrakt
+  modułu `shared/l10n/`.
+
 ## Zależności między warstwami
 
 | Warstwa | Dozwolone zależności |

@@ -11,7 +11,7 @@ abstract class DaySupplement with _$DaySupplement {
     required String id,
     required String name,
 
-    /// As the user wrote it, e.g. "5 g" or "1 kapsułka".
+    /// As the user wrote it, e.g. "5 g" or "1 capsule".
     required String dose,
     required SupplementShape shape,
     required SupplementColor color,

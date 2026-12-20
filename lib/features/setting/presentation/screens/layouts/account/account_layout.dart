@@ -1,4 +1,5 @@
 import 'package:gym_force/shared/account/domain/entities/account.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
@@ -72,6 +73,7 @@ class AccountLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final account = this.account;
     final codeSentTo = this.codeSentTo;
+    final l10n = context.l10n;
 
     return Stack(
       fit: StackFit.expand,
@@ -84,7 +86,7 @@ class AccountLayout extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ScreenHeader(title: 'Konto', onBack: onBack),
+                ScreenHeader(title: l10n.settingAccountTitle, onBack: onBack),
                 if (!ready)
                   const SizedBox.shrink()
                 else if (account != null) ...[
@@ -96,18 +98,14 @@ class AccountLayout extends StatelessWidget {
                           background: AppColors.brand100,
                           foreground: AppColors.brand700,
                         ),
-                        label: 'Zalogowano',
+                        label: l10n.settingAccountSignedIn,
                         value: account.email,
                       ),
                     ],
                   ),
                   SettingsGroup(
-                    title: 'Synchronizacja',
-                    note:
-                        'Dane są zapisane na telefonie. Na konto trafiają, '
-                        'gdy jest internet, i stamtąd na inne Twoje '
-                        'urządzenia. Zdjęcia zostają na razie tylko na '
-                        'telefonie.',
+                    title: l10n.settingSyncTitle,
+                    note: l10n.settingSyncNote,
                     children: [
                       LinkRow(
                         icon: const RowIcon(
@@ -115,20 +113,20 @@ class AccountLayout extends StatelessWidget {
                           background: AppColors.sageLight,
                           foreground: AppColors.sageInk,
                         ),
-                        label: 'Stan',
+                        label: l10n.settingSyncState,
                         value: syncStatus,
                       ),
                       ActionRow(
-                        label: 'Synchronizuj teraz',
+                        label: l10n.settingSyncNow,
                         onTap: onSyncRequested,
                       ),
                     ],
                   ),
                   SettingsGroup(
-                    note: 'Po wylogowaniu dane zostają na tym telefonie.',
+                    note: l10n.settingAccountSignOutNote,
                     children: [
                       ActionRow(
-                        label: 'Wyloguj',
+                        label: l10n.settingAccountSignOut,
                         destructive: true,
                         onTap: onSignedOut,
                       ),
@@ -139,27 +137,25 @@ class AccountLayout extends StatelessWidget {
                     // Its own key, so the code's field does not start with
                     // the text of this one.
                     key: const ValueKey('email'),
-                    note:
-                        'Na ten adres przyjdzie kod do logowania, bez '
-                        'hasła. Pierwsze logowanie zakłada konto. Konto '
-                        'trzyma kopię Twoich danych i przenosi je między '
-                        'urządzeniami.',
+                    note: l10n.settingAccountEmailNote,
                     children: [
                       SettingsRow(
-                        label: 'E-mail',
+                        label: l10n.settingAccountEmail,
                         child: SizedBox(
                           width: 210,
                           child: SettingsTextField(
-                            label: 'Adres e-mail',
+                            label: l10n.settingAccountEmailField,
                             value: email,
-                            placeholder: 'ty@example.com',
+                            placeholder: l10n.settingAccountEmailPlaceholder,
                             keyboardType: TextInputType.emailAddress,
                             onChanged: onEmailChanged,
                           ),
                         ),
                       ),
                       ActionRow(
-                        label: busy ? 'Wysyłam…' : 'Wyślij kod',
+                        label: busy
+                            ? l10n.settingAccountSending
+                            : l10n.settingAccountSendCode,
                         onTap: busy ? null : onCodeRequested,
                       ),
                     ],
@@ -167,14 +163,14 @@ class AccountLayout extends StatelessWidget {
                 else
                   SettingsGroup(
                     key: const ValueKey('code'),
-                    note: 'Kod wysłaliśmy na adres $codeSentTo.',
+                    note: l10n.settingAccountCodeSent(codeSentTo),
                     children: [
                       SettingsRow(
-                        label: 'Kod z e-maila',
+                        label: l10n.settingAccountCode,
                         child: SizedBox(
                           width: 130,
                           child: SettingsTextField(
-                            label: 'Kod z e-maila',
+                            label: l10n.settingAccountCode,
                             value: code,
                             autofocus: true,
                             keyboardType: TextInputType.number,
@@ -183,11 +179,13 @@ class AccountLayout extends StatelessWidget {
                         ),
                       ),
                       ActionRow(
-                        label: busy ? 'Loguję…' : 'Zaloguj',
+                        label: busy
+                            ? l10n.settingAccountSigningIn
+                            : l10n.settingAccountSignIn,
                         onTap: busy ? null : onSignedIn,
                       ),
                       ActionRow(
-                        label: 'Zmień adres',
+                        label: l10n.settingAccountChangeEmail,
                         onTap: busy ? null : onEmailCorrected,
                       ),
                     ],

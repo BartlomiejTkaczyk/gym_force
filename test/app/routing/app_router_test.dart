@@ -8,6 +8,7 @@ import 'package:gym_force/features/home/presentation/screens/home_screen.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
+import 'package:gym_force/shared/l10n/di/app_locale_provider.dart';
 import 'package:gym_force/shared/profile/di/user_profile_repository_provider.dart';
 import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:gym_force/shared/profile/domain/repositories/user_profile_repository.dart';
@@ -28,7 +29,7 @@ final _sleepStatusProvider = FutureProvider<DayAreaStatus>(
 
 final _sleepArea = DayArea(
   id: 'sleep',
-  name: 'Sen',
+  name: (_) => 'Sen',
   icon: Icons.bedtime_outlined,
   statusProvider: (date) => _sleepStatusProvider,
 );
@@ -45,6 +46,7 @@ void main() {
     final container = ProviderContainer.test(
       overrides: [
         dayAreasProvider.overrideWithValue([_sleepArea]),
+        appLocaleProvider.overrideWithValue(const Locale('pl')),
         // The real one opens the database file.
         userProfileRepositoryProvider.overrideWithValue(_NoProfileRepository()),
         // The real one keeps a timer running until midnight.

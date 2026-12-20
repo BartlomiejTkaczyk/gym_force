@@ -10,6 +10,10 @@ dependencies:
   # Flutter SDK
   flutter:
     sdk: flutter
+  # Imported by the AppLocalizations that `flutter gen-l10n` generates. The
+  # app takes the Material and Cupertino delegates from material_ui instead.
+  flutter_localizations:
+    sdk: flutter
 
   # Design library, used instead of package:flutter/material.dart
   material_ui: ^1.12.0
@@ -49,6 +53,7 @@ dependencies:
   # Utils
   intl: ^0.20.3
   uuid: ^4.6.0
+  # Device settings kept outside the database, e.g. the chosen language.
   shared_preferences: ^2.5.6
   talker: ^5.3.0
   talker_flutter: ^5.3.0
@@ -72,6 +77,8 @@ dev_dependencies:
   # Testing
   mocktail: ^1.0.5
   fake_async: ^1.3.3
+  # In-memory shared_preferences for the tests.
+  shared_preferences_platform_interface: ^2.4.1
 
   # Linting
   flutter_lints: ^6.0.0
@@ -86,6 +93,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Regenerates AppLocalizations from the ARB files; see l10n.yaml.
+  generate: true
 
   assets:
     - assets/sounds/rest_end.wav

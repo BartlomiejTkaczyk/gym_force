@@ -4,6 +4,14 @@ import 'package:gym_force/core/result/result.dart';
 /// is not on the screen. There is one at a time: a new one takes the place
 /// of the last.
 abstract interface class RestReminder {
+  /// Names these notifications where the system lists them, e.g. in its
+  /// notification settings: [name], with [description] under it. Given
+  /// again when the app's language changes.
+  Future<Result<void>> changeName({
+    required String name,
+    required String description,
+  });
+
   /// Asks the user to allow notifications; the system asks only the first
   /// time.
   Future<Result<void>> requestPermission();

@@ -5,15 +5,22 @@ import 'package:gym_force/features/kpi/domain/entities/progress_photo.dart';
 import 'package:gym_force/features/kpi/domain/values/calendar_day.dart';
 import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/photo_picture.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "tydzień 3" for a day of the plan that starts on [planStartDate],
 /// "przed planem" for a day before it; null without a start.
-String? planWeekLabel(DateTime date, DateTime? planStartDate) {
+String? planWeekLabel(
+  DateTime date,
+  DateTime? planStartDate,
+  AppLocalizations l10n,
+) {
   if (planStartDate == null) return null;
   final days = planStartDate.daysUntil(date);
-  return days < 0 ? 'przed planem' : 'tydzień ${days ~/ 7 + 1}';
+  return days < 0
+      ? l10n.kpiPhotosBeforePlan
+      : l10n.kpiPhotosPlanWeek(days ~/ 7 + 1);
 }
 
 /// The photo sessions as columns on a line, oldest first, [width] wide. It
@@ -166,9 +173,17 @@ class PhotosTimeline extends HookWidget {
             ),
           ),
           if (more.value.left)
-            _Edge(left: true, label: 'Starsze zdjęcia', onTap: () => page(-1)),
+            _Edge(
+              left: true,
+              label: context.l10n.kpiPhotosOlder,
+              onTap: () => page(-1),
+            ),
           if (more.value.right)
-            _Edge(left: false, label: 'Nowsze zdjęcia', onTap: () => page(1)),
+            _Edge(
+              left: false,
+              label: context.l10n.kpiPhotosNewer,
+              onTap: () => page(1),
+            ),
         ],
       ),
     );
@@ -204,7 +219,7 @@ class _Session extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final day = formatShortDate(photos.first.date, locale);
-    final week = planWeekLabel(photos.first.date, planStartDate);
+    final week = planWeekLabel(photos.first.date, planStartDate, context.l10n);
     final emptyBoxes = this.emptyBoxes;
 
     return Column(
@@ -246,7 +261,7 @@ class _Session extends StatelessWidget {
               child: PhotoPicture(
                 key: ValueKey(photo.id),
                 photoId: photo.id,
-                label: 'Zdjęcie ${index + 1} z $day',
+                label: context.l10n.kpiPhotosDateLabel(index + 1, day),
                 turn: firstTurn + index,
                 onTap: () => onPhotoTap(photo),
               ),

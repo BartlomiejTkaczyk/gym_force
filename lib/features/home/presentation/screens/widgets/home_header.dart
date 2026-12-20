@@ -1,3 +1,4 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +51,9 @@ class HomeHeader extends StatelessWidget {
         Expanded(
           child: Text.rich(
             TextSpan(
-              text: hasName ? 'Dzień dobry, ' : 'Dzień dobry',
+              text: hasName
+                  ? '${context.l10n.homeGreeting}, '
+                  : context.l10n.homeGreeting,
               children: [
                 if (profile != null)
                   TextSpan(text: profile.firstName, style: _nameStyle),
@@ -93,7 +96,7 @@ class _Avatar extends StatelessWidget {
     final initials = this.initials;
 
     return Semantics(
-      label: 'Twój profil',
+      label: context.l10n.homeProfileButton,
       button: true,
       child: GestureDetector(
         onTap: onTap,

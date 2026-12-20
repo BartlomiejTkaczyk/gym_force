@@ -1,7 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/features/sleep/domain/entities/night.dart';
 import 'package:gym_force/features/sleep/domain/entities/sleep_targets.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 const _targets = SleepTargets.initial; // 8 h of sleep, 15 min to fall asleep
 
@@ -32,22 +37,22 @@ void main() {
     });
 
     test('needs the time of waking up', () {
-      expect(entry.problemOf(NightDraft(asleep: _clock(23)), now)?.message, 'Podaj godzinę pobudki.');
+      expect(entry.problemOf(NightDraft(asleep: _clock(23)), now)?.fault, NightFault.wakeMissing);
     });
 
     test('cannot wake up at the time of falling asleep or a little before it', () {
       for (final woke in [_clock(23), _clock(22)]) {
         expect(
-          entry.problemOf(NightDraft(asleep: _clock(23), woke: woke), now)?.message,
-          'Pobudka musi być po zaśnięciu.',
+          entry.problemOf(NightDraft(asleep: _clock(23), woke: woke), now)?.fault,
+          NightFault.wakeNotAfterAsleep,
         );
       }
     });
 
     test('lasts 16 h at most', () {
       expect(
-        entry.problemOf(NightDraft(asleep: _clock(12), woke: _clock(6)), now)?.message,
-        'Wychodzi ponad 16 h snu. Sprawdź obie godziny.',
+        entry.problemOf(NightDraft(asleep: _clock(12), woke: _clock(6)), now)?.fault,
+        NightFault.tooLong,
       );
       expect(entry.problemOf(NightDraft(asleep: _clock(14), woke: _clock(6)), now), isNull);
     });
@@ -92,8 +97,8 @@ void main() {
       final now = DateTime(2026, 12, 15, 2);
       final entry = NightEntry(day: Night.dayOf(now), current: true, targets: _targets);
       expect(
-        entry.problemOf(NightDraft(asleep: _clock(23), woke: _clock(3)), now)?.message,
-        'Pobudka nie może być później niż teraz.',
+        entry.problemOf(NightDraft(asleep: _clock(23), woke: _clock(3)), now)?.fault,
+        NightFault.wakeAhead,
       );
     });
   });
@@ -111,7 +116,10 @@ void main() {
     expect(Night.dayOf(DateTime(2026, 12, 31, 23)), DateTime(2027));
   });
 
-  test('a night is named by the days around it', () {
-    expect(nightName(DateTime(2026, 12, 14)), 'niedz. → pon.');
+  test('a night is named by the days around it', () async {
+    await initializeDateFormatting('pl');
+    final weekdays = WeekdayNames(lookupAppLocalizations(const Locale('pl')));
+
+    expect(nightName(DateTime(2026, 12, 14), weekdays), 'niedz. → pon.');
   });
 }

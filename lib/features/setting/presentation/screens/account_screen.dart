@@ -5,8 +5,10 @@ import 'package:gym_force/features/setting/presentation/mappers/account_message.
 import 'package:gym_force/features/setting/presentation/screens/layouts/account/account_layout.dart';
 import 'package:gym_force/features/setting/presentation/view_models/account_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/sync/sync_runner.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,6 +30,7 @@ class AccountScreen extends HookConsumerWidget {
     final code = useState('');
     final codeSentTo = useState<String?>(null);
     final busy = useState(false);
+    final l10n = context.l10n;
 
     void say(String text) =>
         ScaffoldMessenger.of(context)
@@ -47,14 +50,14 @@ class AccountScreen extends HookConsumerWidget {
         case Ok():
           then();
         case Err(:final error):
-          say(signInMessage(error));
+          say(signInMessage(error, l10n));
       }
     }
 
     void requestCode() {
       final address = email.value.trim();
       if (!_looksLikeEmail(address)) {
-        say('Wpisz swój adres e-mail.');
+        say(l10n.settingAccountEnterEmail);
         return;
       }
       send(
@@ -70,7 +73,7 @@ class AccountScreen extends HookConsumerWidget {
       final address = codeSentTo.value;
       if (address == null) return;
       if (code.value.trim().isEmpty) {
-        say('Wpisz kod z e-maila.');
+        say(l10n.settingAccountEnterCode);
         return;
       }
       // The account shows by itself; the form starts anew for a later
@@ -86,7 +89,7 @@ class AccountScreen extends HookConsumerWidget {
 
     Future<void> signOut() async {
       if (await viewModel.signOut() is! Err<void> || !context.mounted) return;
-      say('Nie udało się wylogować.');
+      say(l10n.settingAccountSignOutFailed);
     }
 
     return Scaffold(
@@ -106,6 +109,8 @@ class AccountScreen extends HookConsumerWidget {
         syncStatus: formatSyncStatus(
           syncStatus,
           today: ref.watch(todayProvider),
+          l10n: l10n,
+          clock: (moment) => formatLocalClock(context, moment),
         ),
         onSyncRequested: syncStatus.running
             ? null

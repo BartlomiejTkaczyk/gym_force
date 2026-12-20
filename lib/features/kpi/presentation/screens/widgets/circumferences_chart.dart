@@ -12,7 +12,9 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_scale.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/circumferences_limits.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The measurements of one body part on the chart of the circumferences,
@@ -97,9 +99,10 @@ class CircumferencesChart extends HookWidget {
   ];
 
   /// A measurement against its reference, e.g. "−3,6 cm".
-  static String _against(_Reading reading) => reading.isReference
-      ? 'odniesienie'
-      : '${formatSigned(reading.change)} cm';
+  static String _against(_Reading reading, AppLocalizations l10n) =>
+      reading.isReference
+      ? l10n.kpiCircumferencesReference
+      : '${l10n.formatSigned(reading.change)} cm';
 
   @override
   Widget build(BuildContext context) {
@@ -181,7 +184,7 @@ class CircumferencesChart extends HookWidget {
       curve: Curves.ease,
       builder: (context, standing, _) => ChartBox(
         height: _height,
-        label: 'Zmiana obwodów',
+        label: context.l10n.kpiCircumferencesChart,
         drawMs: chartDrawTime(lastStartMs),
         builder: (width, active, elapsedMs) {
           final plot = ChartPlot(
@@ -207,14 +210,17 @@ class CircumferencesChart extends HookWidget {
           ];
           final spoken = [
             for (final row in rows)
-              '${bodyPartLabel(row.line.part)} '
-                  '${formatCm(row.reading.entry.mm)} cm, '
-                  '${_against(row.reading)}',
+              context.l10n.kpiCircumferencesReading(
+                context.l10n.bodyPartLabel(row.line.part),
+                '${context.l10n.formatCm(row.reading.entry.mm)} cm',
+                _against(row.reading, context.l10n),
+              ),
           ];
 
           return ChartView(
             stops: [for (final day in days) plot.x(day)],
             painter: _CircumferencesPainter(
+              locale: locale,
               plot: plot,
               steps: steps,
               marks: marks,
@@ -239,9 +245,10 @@ class CircumferencesChart extends HookWidget {
                       for (final row in rows)
                         _ReadingRow(
                           color: row.line.color,
-                          name: bodyPartLabel(row.line.part),
-                          change: _against(row.reading),
-                          value: '${formatCm(row.reading.entry.mm)} cm',
+                          name: context.l10n.bodyPartLabel(row.line.part),
+                          change: _against(row.reading, context.l10n),
+                          value:
+                              '${context.l10n.formatCm(row.reading.entry.mm)} cm',
                           dimmed: focus != null && focus != row.line.part,
                         ),
                     ],
@@ -254,10 +261,10 @@ class CircumferencesChart extends HookWidget {
 }
 
 /// A change on the axis: "+1", "0", "−2".
-String _signedTick(double value) => value > 0
-    ? '+${formatDecimal(value)}'
+String _signedTick(double value, String locale) => value > 0
+    ? '+${formatDecimal(value, locale)}'
     : value < 0
-    ? '−${formatDecimal(-value)}'
+    ? '−${formatDecimal(-value, locale)}'
     : '0';
 
 /// When a line reaches [share] of its way (0–1), in milliseconds after it
@@ -281,6 +288,7 @@ class _StandingTween extends Tween<List<double>> {
 
 class _CircumferencesPainter extends CustomPainter {
   const _CircumferencesPainter({
+    required this.locale,
     required this.plot,
     required this.steps,
     required this.marks,
@@ -291,6 +299,7 @@ class _CircumferencesPainter extends CustomPainter {
     required this.elapsedMs,
   });
 
+  final String locale;
   final ChartPlot plot;
   final List<double> steps;
   final List<DateTime> marks;
@@ -319,7 +328,8 @@ class _CircumferencesPainter extends CustomPainter {
       canvas,
       plot,
       steps: steps,
-      tick: _signedTick,
+      tick: (value) => _signedTick(value, locale),
+      locale: locale,
       unit: 'cm',
       marks: marks,
       strong: (value) => value == 0,
@@ -344,7 +354,7 @@ class _CircumferencesPainter extends CustomPainter {
         );
         paintChartText(
           canvas,
-          '${_signedTick(change)} cm',
+          '${_signedTick(change, locale)} cm',
           Offset(right + 5, y),
           style: chartUnitStyle.copyWith(
             color: AppColors.inkMuted.withValues(alpha: opacity),
@@ -432,6 +442,7 @@ class _CircumferencesPainter extends CustomPainter {
   // lines, so the lines stand for them.
   @override
   bool shouldRepaint(_CircumferencesPainter oldDelegate) =>
+      oldDelegate.locale != locale ||
       oldDelegate.elapsedMs != elapsedMs ||
       oldDelegate.day != day ||
       oldDelegate.plot.width != plot.width ||

@@ -5,6 +5,7 @@ import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 import 'package:gym_force/features/setting/presentation/screens/layouts/training_plan/training_plan_layout.dart';
 import 'package:gym_force/features/setting/presentation/view_models/training_plan_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/pick_photos.dart';
 import 'package:gym_force/shared/ui/remove_dialog.dart';
@@ -27,6 +28,7 @@ class TrainingPlanScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final planName = context.l10n.commonTrainingPlanName(planId.letter);
     final provider = trainingPlanViewModelProvider(planId);
     final plan = ref.watch(provider);
     final viewModel = ref.read(provider.notifier);
@@ -37,7 +39,7 @@ class TrainingPlanScreen extends HookConsumerWidget {
     Future<void> store(Future<Result<void>> change) async {
       if (await change is! Err<void> || !context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nie udało się zapisać zmiany.')),
+        SnackBar(content: Text(context.l10n.commonChangeSaveFailed)),
       );
     }
 
@@ -45,8 +47,10 @@ class TrainingPlanScreen extends HookConsumerWidget {
       final name = exercise.name.trim();
       final confirmed = await showRemoveDialog(
         context,
-        title: name.isEmpty ? 'Usunąć ćwiczenie?' : 'Usunąć „$name”?',
-        message: 'Ćwiczenie zniknie z planu ${planId.planName}.',
+        title: name.isEmpty
+            ? context.l10n.settingPlanExerciseRemove
+            : context.l10n.settingPlanExerciseRemoveNamed(name),
+        message: context.l10n.settingPlanExerciseRemoveNote(planName),
       );
       if (!confirmed) return;
       await store(viewModel.removeExercise(exercise.id));
@@ -61,9 +65,7 @@ class TrainingPlanScreen extends HookConsumerWidget {
         case Err():
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Nie udało się wczytać zdjęć z galerii.'),
-              ),
+              SnackBar(content: Text(context.l10n.commonPhotosLoadFailed)),
             );
           }
           return const [];
@@ -86,7 +88,7 @@ class TrainingPlanScreen extends HookConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.mist,
       body: TrainingPlanLayout(
-        title: planId.planName,
+        title: planName,
         // A plan that was read once stays on screen if reading it again fails.
         plan: plan.value,
         failed: plan.hasError && !plan.hasValue,
@@ -102,7 +104,9 @@ class TrainingPlanScreen extends HookConsumerWidget {
         onExerciseMoved: (id, by) => store(viewModel.moveExercise(id, by)),
         onExerciseRemoved: remove,
         onExerciseAdded: () {
-          final added = viewModel.addExercise();
+          final added = viewModel.addExercise(
+            name: context.l10n.settingPlanNewExercise,
+          );
           openExerciseId.value = added.id;
           addedExerciseId.value = added.id;
           store(added.saved);

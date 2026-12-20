@@ -12,6 +12,8 @@ import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_shape.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../support/test_app.dart';
+
 /// Keeps one day's supplements in memory.
 class _MemoryRepository implements DaySupplementRepository {
   _MemoryRepository(this.supplements);
@@ -67,7 +69,7 @@ Future<_MemoryRepository> _pumpTile(WidgetTester tester) async {
         daySupplementRepositoryProvider.overrideWithValue(repository),
         todayProvider.overrideWithValue(DateTime(2026, 12, 16)),
       ],
-      child: const MaterialApp(
+      child: const TestApp(
         home: Scaffold(
           body: SingleChildScrollView(
             padding: EdgeInsets.all(16),

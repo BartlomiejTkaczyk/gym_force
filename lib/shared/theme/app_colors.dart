@@ -20,6 +20,9 @@ abstract final class AppColors {
   static const sageLight = Color(0xFFE2EADD);
   static const sageInk = Color(0xFF48604A);
 
+  /// Gold: what was done beyond the plan, such as an extra training.
+  static const gold = Color(0xFFF2C14E);
+
   /// Dark accent surfaces.
   static const night900 = Color(0xFF30332C);
 

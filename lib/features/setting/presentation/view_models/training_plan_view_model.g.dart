@@ -57,7 +57,7 @@ final class TrainingPlanViewModelProvider
 }
 
 String _$trainingPlanViewModelHash() =>
-    r'287ce52dfa93d3613a0db9820d8db1cd3f4302a5';
+    r'78a630acd6101115fa35cf4224f539f77387cef1';
 
 /// The training plan [id] and its changes. Each change is shown at once and
 /// stored in turn; see [ChangeQueue].

@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_paint.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -103,7 +104,7 @@ class ChartBox extends HookWidget {
         return TapRegion(
           onTapOutside: (_) => letGo(),
           child: Semantics(
-            label: '$label: wykres',
+            label: context.l10n.kpiChartSemanticLabel(label),
             value: view.spoken,
             liveRegion: true,
             child: GestureDetector(

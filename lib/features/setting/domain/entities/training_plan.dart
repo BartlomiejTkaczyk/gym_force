@@ -13,9 +13,6 @@ enum TrainingPlanId {
   /// How the plan is named and stored: 'A' or 'B'.
   final String letter;
 
-  /// "Trening A" or "Trening B".
-  String get planName => 'Trening $letter';
-
   /// The plan with [letter], or null when there is none.
   static TrainingPlanId? fromLetter(String? letter) =>
       values.where((id) => id.letter == letter).firstOrNull;
@@ -59,9 +56,9 @@ abstract class PlanExercise with _$PlanExercise {
   const PlanExercise._();
 
   /// An exercise just added to a plan, before the user names it.
-  factory PlanExercise.added(String id) => PlanExercise(
+  factory PlanExercise.added(String id, {required String name}) => PlanExercise(
     id: id,
-    name: 'Nowe ćwiczenie',
+    name: name,
     sets: 3,
     reps: '10',
     howTo: '',
@@ -140,9 +137,6 @@ abstract class TrainingPlan with _$TrainingPlan {
   /// A plan nothing was set in yet.
   factory TrainingPlan.empty(TrainingPlanId id) =>
       TrainingPlan(id: id, focus: '', exercises: const []);
-
-  /// "Trening A" or "Trening B".
-  String get name => id.planName;
 
   TrainingPlan withFocus(String focus) => copyWith(focus: focus);
 

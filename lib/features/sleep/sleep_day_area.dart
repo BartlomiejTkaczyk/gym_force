@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// The Sleep Area on Home: the night card, then the last seven nights.
 final sleepDayArea = DayArea(
   id: 'sleep',
-  name: 'Sen',
+  name: (l10n) => l10n.sleepAreaName,
   icon: Icons.bedtime_outlined,
   statusProvider: sleepStatusProvider.call,
   tilesBuilder: (ref) => const [NightTile(), RecentNightsTile()],

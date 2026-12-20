@@ -247,7 +247,7 @@ void main() {
     }
   });
 
-  test('an upgrade from version 16 adds the queue and the triggers', () async {
+  test('an upgrade from version 17 adds the queue and the triggers', () async {
     // This test opens its own databases, one at a time.
     await database.close();
     final file = sqlite3.openInMemory();
@@ -255,7 +255,7 @@ void main() {
     AppDatabase open() =>
         AppDatabase(NativeDatabase.opened(file, closeUnderlyingOnClose: false));
 
-    // The newest schema taken back to what version 16 had of it.
+    // The newest schema taken back to what version 17 had of it.
     final created = open();
     await created.customSelect('SELECT 1').get();
     await created.close();
@@ -273,7 +273,7 @@ void main() {
         "INSERT INTO water_intakes (intake_date, drunk_ml, updated_at) "
         "VALUES ('2026-12-14', 500, 0)",
       )
-      ..execute('PRAGMA user_version = 16');
+      ..execute('PRAGMA user_version = 17');
 
     final upgraded = open();
     addTearDown(upgraded.close);

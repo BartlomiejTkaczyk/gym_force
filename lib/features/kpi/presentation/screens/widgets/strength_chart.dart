@@ -9,7 +9,9 @@ import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/chart_
 import 'package:gym_force/features/kpi/presentation/screens/widgets/chart/legend_chip.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_plan_name.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_series.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/number_format.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Siła as a chart: a line per exercise through its heaviest weight on each
@@ -45,7 +47,7 @@ class StrengthChart extends StatelessWidget {
         _Plot(plans: plans, chosenId: chosenId),
         const SizedBox(height: 12),
         for (final plan in plans) ...[
-          StrengthPlanName(name: plan.name),
+          StrengthPlanName(name: context.l10n.commonTrainingPlanName(plan.id)),
           Padding(
             padding: const EdgeInsets.only(top: 5, bottom: 10),
             child: Wrap(
@@ -65,10 +67,7 @@ class StrengthChart extends StatelessWidget {
             ),
           ),
         ],
-        const LegendHint(
-          'Dotknij ćwiczenia, aby wyróżnić jego linię i zobaczyć '
-          'powtórzenia. Przesuń palcem po wykresie, aby odczytać trening.',
-        ),
+        LegendHint(context.l10n.kpiStrengthChartHint),
       ],
     ),
   );
@@ -99,8 +98,8 @@ class _Plot extends HookWidget {
   static const _lineGapMs = 45.0;
   static const _tipWidth = 264.0;
 
-  static String _resultOf(StrengthPoint point) =>
-      '${formatKg(point.topWeightGrams)} kg × ${point.topReps}';
+  static String _resultOf(StrengthPoint point, AppLocalizations l10n) =>
+      '${l10n.formatKg(point.topWeightGrams)} kg × ${point.topReps}';
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +165,7 @@ class _Plot extends HookWidget {
 
     return ChartBox(
       height: _height,
-      label: 'Najwyższy ciężar na treningach',
+      label: context.l10n.kpiStrengthChartLabel,
       drawMs: chartDrawTime((exercises.length - 1) * _lineGapMs),
       builder: (width, active, elapsedMs) {
         final plot = ChartPlot(
@@ -192,13 +191,14 @@ class _Plot extends HookWidget {
             ? ''
             : plans
                   .where((plan) => plan.dates.any(day.isSameDay))
-                  .map((plan) => plan.name)
+                  .map((plan) => context.l10n.commonTrainingPlanName(plan.id))
                   .join(', ');
 
         return ChartView(
           stops: [for (final day in days) plot.x(day)],
           tipWidth: _tipWidth,
           painter: _StrengthPainter(
+            locale: locale,
             plot: plot,
             ticks: ticks,
             marks: chartWeekMarks(days.first, to),
@@ -212,9 +212,16 @@ class _Plot extends HookWidget {
           ),
           spoken: day == null
               ? null
-              : '${formatShortDate(day, locale)}, $dayPlans: '
-                    '${results.map((result) => '${result.exercise.name} '
-                        '${_resultOf(result.point)}').join(', ')}',
+              : context.l10n.kpiStrengthChartReading(
+                  formatShortDate(day, locale),
+                  dayPlans,
+                  results
+                      .map(
+                        (result) =>
+                            '${result.exercise.name} ${_resultOf(result.point, context.l10n)}',
+                      )
+                      .join(', '),
+                ),
           tip: day == null
               ? null
               : ChartTip(
@@ -227,7 +234,7 @@ class _Plot extends HookWidget {
                       ChartTipRow(
                         color: result.exercise.color,
                         name: result.exercise.name,
-                        value: _resultOf(result.point),
+                        value: _resultOf(result.point, context.l10n),
                         dimmed:
                             chosenId != null && chosenId != result.exercise.id,
                       ),
@@ -241,6 +248,7 @@ class _Plot extends HookWidget {
 
 class _StrengthPainter extends CustomPainter {
   _StrengthPainter({
+    required this.locale,
     required this.plot,
     required this.ticks,
     required this.marks,
@@ -253,6 +261,7 @@ class _StrengthPainter extends CustomPainter {
     required this.elapsedMs,
   }) : super(repaint: Listenable.merge([fade, swell]));
 
+  final String locale;
   final ChartPlot plot;
   final List<double> ticks;
   final List<DateTime> marks;
@@ -299,7 +308,8 @@ class _StrengthPainter extends CustomPainter {
       canvas,
       plot,
       steps: ticks,
-      tick: formatDecimal,
+      tick: (value) => formatDecimal(value, locale),
+      locale: locale,
       unit: 'kg',
       marks: marks,
     );
@@ -439,6 +449,7 @@ class _StrengthPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_StrengthPainter oldDelegate) =>
+      oldDelegate.locale != locale ||
       oldDelegate.elapsedMs != elapsedMs ||
       oldDelegate.activeDay != activeDay ||
       oldDelegate.heldId != heldId ||

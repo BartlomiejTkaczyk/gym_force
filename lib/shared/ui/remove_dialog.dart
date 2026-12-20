@@ -1,16 +1,18 @@
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Asks the user to confirm removing something for good: [title] as the
-/// question, [message] with what goes with it, "Anuluj" and [confirmLabel].
+/// question, [message] with what goes with it, a cancel button and
+/// [confirmLabel], "Usuń" unless given.
 ///
 /// Completes with true only when the user confirms; a tap outside or the
-/// back button counts as "Anuluj".
+/// back button counts as cancelling.
 Future<bool> showRemoveDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Usuń',
+  String? confirmLabel,
 }) async {
   final confirmed = await showDialog<bool>(
     context: context,
@@ -18,7 +20,7 @@ Future<bool> showRemoveDialog(
     builder: (context) => _RemoveDialog(
       title: title,
       message: message,
-      confirmLabel: confirmLabel,
+      confirmLabel: confirmLabel ?? context.l10n.commonRemove,
     ),
   );
   return confirmed ?? false;
@@ -80,7 +82,7 @@ class _RemoveDialog extends StatelessWidget {
               children: [
                 Expanded(
                   child: _DialogButton(
-                    label: 'Anuluj',
+                    label: context.l10n.commonCancel,
                     background: const Color(0xFFFFFFFF),
                     foreground: AppColors.ink,
                     onTap: () => Navigator.of(context).pop(false),

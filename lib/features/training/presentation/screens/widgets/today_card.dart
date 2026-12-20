@@ -8,7 +8,9 @@ import 'package:gym_force/features/training/presentation/screens/widgets/rest_pa
 import 'package:gym_force/features/training/presentation/screens/widgets/session_card_header.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_colors.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/set_entry.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/glass_card.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,8 +66,11 @@ class TodayCard extends StatelessWidget {
         children: [
           SessionCardHeader(
             icon: Icons.checklist,
-            title: 'Dzisiaj',
-            note: '${log.doneCount} z ${log.sets.length} serii',
+            title: context.l10n.trainingSessionToday,
+            note: context.l10n.trainingSessionSetsCompleted(
+              log.doneCount,
+              log.sets.length,
+            ),
           ),
           const SizedBox(height: 8),
           Stack(
@@ -202,11 +207,13 @@ class _SetStep extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
                       spacing: 6,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          'Seria $number',
+                          context.l10n.trainingSessionSet(number),
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
@@ -218,7 +225,7 @@ class _SetStep extends StatelessWidget {
                     ),
                     if (weightKg != null && reps != null)
                       Text(
-                        '${formatWeight(weightKg)} kg × $reps',
+                        '${formatWeight(weightKg, context.l10n.localeName)} kg × $reps',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -228,7 +235,13 @@ class _SetStep extends StatelessWidget {
                       )
                     else if (lastTime != null)
                       Text(
-                        'ostatnio ${formatResult(lastTime.weightKg, lastTime.reps)}',
+                        context.l10n.trainingSessionPreviousResult(
+                          formatResult(
+                            lastTime.weightKg,
+                            lastTime.reps,
+                            context.l10n.localeName,
+                          ),
+                        ),
                         style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.inkSubtle,
@@ -240,7 +253,7 @@ class _SetStep extends StatelessWidget {
               ),
               if (set.isDone)
                 RatingPicker(
-                  setLabel: 'Seria $number',
+                  setLabel: context.l10n.trainingSessionSet(number),
                   value: set.rating,
                   onChanged: onRated,
                 ),
@@ -299,9 +312,14 @@ class _RestStep extends StatelessWidget {
     final rest = this.rest;
     final done = rest != null && !isNow;
     final time = switch (rest) {
-      final rest? when isNow => 'zostało ${formatClock(_left(rest))}',
-      final rest? => formatClock(rest.length),
-      null => formatClock(Duration(seconds: plannedSeconds)),
+      final rest? when isNow => context.l10n.trainingRestTimeLeft(
+        formatTimer(_left(rest).inSeconds, context.l10n.localeName),
+      ),
+      final rest? => formatTimer(
+        rest.length.inSeconds,
+        context.l10n.localeName,
+      ),
+      null => formatTimer(plannedSeconds, context.l10n.localeName),
     };
 
     return Container(
@@ -328,13 +346,13 @@ class _RestStep extends StatelessWidget {
             child: Row(
               spacing: 6,
               children: [
-                const Text('Przerwa'),
+                Text(context.l10n.trainingRestTitle),
                 if (isNow) const NowBadge(),
                 const Spacer(),
                 Text(time),
                 if (done)
                   Semantics(
-                    label: 'zrobiona',
+                    label: context.l10n.trainingRestCompleted,
                     child: const Icon(
                       Icons.check,
                       size: 14,

@@ -2,6 +2,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/session_dialog.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +41,7 @@ class _ManualEntryDialog extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final weightText = formatWeight(start.weightKg);
+    final weightText = formatWeight(start.weightKg, context.l10n.localeName);
     final weight = useTextEditingController.fromValue(
       TextEditingValue(
         text: weightText,
@@ -66,7 +67,7 @@ class _ManualEntryDialog extends HookWidget {
     }
 
     return SessionDialogFrame(
-      title: 'Seria $number – wprowadź ręcznie',
+      title: context.l10n.trainingManualTitle(number),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -77,7 +78,7 @@ class _ManualEntryDialog extends HookWidget {
             children: [
               Expanded(
                 child: _Field(
-                  label: 'Ciężar',
+                  label: context.l10n.trainingManualWeight,
                   unit: 'kg',
                   controller: weight,
                   valid: typedWeight != null,
@@ -93,8 +94,8 @@ class _ManualEntryDialog extends HookWidget {
               ),
               Expanded(
                 child: _Field(
-                  label: 'Powtórzenia',
-                  unit: 'powt.',
+                  label: context.l10n.commonReps,
+                  unit: context.l10n.trainingSessionRepsUnit,
                   controller: reps,
                   valid: typedReps != null,
                   decimal: false,
@@ -106,8 +107,10 @@ class _ManualEntryDialog extends HookWidget {
           if (lastTime != null) ...[
             const SizedBox(height: 8),
             Text(
-              'Ostatnio: ${formatWeight(lastTime.weightKg)} kg × '
-              '${lastTime.reps}',
+              context.l10n.trainingManualLastResult(
+                formatWeight(lastTime.weightKg, context.l10n.localeName),
+                lastTime.reps,
+              ),
               style: const TextStyle(
                 fontSize: 12,
                 color: AppColors.inkMuted,
@@ -117,9 +120,9 @@ class _ManualEntryDialog extends HookWidget {
           ],
           const SizedBox(height: 20),
           SessionDialogButtons(
-            cancelLabel: 'Anuluj',
+            cancelLabel: context.l10n.commonCancel,
             onCancel: () => Navigator.pop(context),
-            confirmLabel: 'Zapisz',
+            confirmLabel: context.l10n.commonSave,
             onConfirm: typedWeight == null || typedReps == null ? null : save,
           ),
         ],

@@ -3,14 +3,14 @@ import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
 
 part 'night.freezed.dart';
 
-/// One night: from "Idę spać" to "Wstaję", or typed in by hand, and how it
+/// One night: from "Going to sleep" to "Getting up", or typed in by hand, and how it
 /// felt.
 @freezed
 abstract class Night with _$Night {
   const factory Night({
     required String id,
 
-    /// When "Idę spać" was pressed. A night typed in by hand whole has its
+    /// When "Going to sleep" was pressed. A night typed in by hand whole has its
     /// time of falling asleep here; one typed in without waking up, the
     /// moment it was typed in.
     required DateTime markedAt,
@@ -54,7 +54,7 @@ abstract class Night with _$Night {
   DateTime get forgottenAt => markedAt.add(forgottenAfter);
 
   /// When sleep starts or started: typed in by hand, or [latency] after
-  /// "Idę spać". It may still be ahead.
+  /// "Going to sleep". It may still be ahead.
   DateTime plannedAsleepAt(Duration latency) =>
       typedAsleepAt ?? markedAt.add(latency);
 

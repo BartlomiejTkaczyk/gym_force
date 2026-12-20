@@ -31,7 +31,7 @@ class NightViewModel extends _$NightViewModel {
         .map((nights) => _withoutForgotten(NightState.of(nights)));
   }
 
-  /// "Idę spać".
+  /// "Going to sleep".
   Future<Result<void>> start(DateTime at) async {
     final nights = state.value;
     if (nights == null || nights.current != null) return const Ok(null);
@@ -42,7 +42,7 @@ class NightViewModel extends _$NightViewModel {
     );
   }
 
-  /// "Idę spać" tapped again: as if the night had not been started.
+  /// "Going to sleep" tapped again: as if the night had not been started.
   Future<Result<void>> cancel() async {
     final nights = state.value;
     final current = nights?.current;
@@ -53,7 +53,7 @@ class NightViewModel extends _$NightViewModel {
     );
   }
 
-  /// "Wstaję": the night going on ends.
+  /// "Getting up": the night going on ends.
   Future<Result<void>> wake(DateTime at) async {
     final nights = state.value;
     final current = nights?.current;
@@ -61,7 +61,7 @@ class NightViewModel extends _$NightViewModel {
     return _replace(nights, current.copyWith(wokeAt: at));
   }
 
-  /// "Wstaję" tapped again: [night] goes on, and its rating is taken back.
+  /// "Getting up" tapped again: [night] goes on, and its rating is taken back.
   /// Not while another night goes on, nor once [night] would be forgotten.
   Future<Result<void>> stillAsleep(Night night, DateTime now) async {
     final nights = state.value;

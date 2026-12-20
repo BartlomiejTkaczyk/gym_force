@@ -1,11 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gym_force/features/sleep/presentation/formatters/sleep_formats.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/common/night_entry.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
+import 'package:gym_force/shared/ui/formatters/time_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 
 /// The night from falling asleep to waking up: how long it is, large, and
 /// under it a bar from one dot to the other that fills as the night goes on.
@@ -36,6 +39,7 @@ class NightSpan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final asleepAt = view.asleepAt;
     final planned = view.wokeAt == null && asleepAt != null;
     final wokeAt = view.wokeAt ?? asleepAt?.add(Duration(minutes: goalMinutes));
@@ -100,8 +104,8 @@ class NightSpan extends StatelessWidget {
                 top: 0,
                 width: 64,
                 child: _End(
-                  name: 'zaśnięcia',
-                  label: 'zaśnięcie',
+                  spoken: l10n.sleepNightTileAsleepTime,
+                  label: l10n.sleepNightTileAsleepLabel,
                   time: asleepAt,
                   look: view.phase == NightPhase.falling
                       ? _DotLook.pending
@@ -119,8 +123,12 @@ class NightSpan extends StatelessWidget {
                 top: 0,
                 width: 64,
                 child: _End(
-                  name: 'pobudki',
-                  label: planned ? 'planowana' : 'pobudka',
+                  spoken: planned
+                      ? l10n.sleepNightTilePlannedWokeTime
+                      : l10n.sleepNightTileWokeTime,
+                  label: planned
+                      ? l10n.sleepNightTilePlannedLabel
+                      : l10n.sleepNightTileWokeLabel,
                   time: wokeAt,
                   look: planned
                       ? _DotLook.planned
@@ -159,58 +167,73 @@ class _Countdown extends StatelessWidget {
   final VoidCallback onLater;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    spacing: 10,
-    children: [
-      _StepButton(
-        text: '−10',
-        label: 'Zasnę szybciej: 10 minut mniej',
-        ink: ink,
-        onTap: onSooner,
-      ),
-      Semantics(
-        label: 'Zaśniesz za ${(left.inSeconds / 60).ceil()} min',
-        excludeSemantics: true,
-        child: Container(
-          height: 38,
-          padding: const EdgeInsets.fromLTRB(13, 0, 16, 0),
-          decoration: BoxDecoration(
-            color: ink.glass,
-            borderRadius: const BorderRadius.all(Radius.circular(19)),
-            border: Border.all(color: ink.line),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final time = formatTimer(
+      (left.inMilliseconds / 1000).ceil(),
+      l10n.localeName,
+      showHours: true,
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 10,
+      children: [
+        _StepButton(
+          text: '−10',
+          label: l10n.sleepNightTileSoonerButton,
+          ink: ink,
+          onTap: onSooner,
+        ),
+        Semantics(
+          label: l10n.sleepNightTileCountdownSpoken(
+            (left.inSeconds / 60).ceil(),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 8,
-            children: [
-              MoonIcon(color: ink.dotAsleep, size: 16),
-              Text(
-                'zaśniesz za',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ink.ink),
-              ),
-              Text(
-                formatCountdown(left),
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.2,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                  color: ink.ink,
+          excludeSemantics: true,
+          child: Container(
+            height: 38,
+            padding: const EdgeInsets.fromLTRB(13, 0, 16, 0),
+            decoration: BoxDecoration(
+              color: ink.glass,
+              borderRadius: const BorderRadius.all(Radius.circular(19)),
+              border: Border.all(color: ink.line),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [
+                MoonIcon(color: ink.dotAsleep, size: 16),
+                Text.rich(
+                  TextSpan(
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: ink.ink,
+                    ),
+                    children: emphasizedSpans(
+                      l10n.sleepNightTileCountdown(time),
+                      time,
+                      const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.2,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-      _StepButton(
-        text: '+10',
-        label: 'Zasnę później: 10 minut więcej',
-        ink: ink,
-        onTap: canFallLater ? onLater : null,
-      ),
-    ],
-  );
+        _StepButton(
+          text: '+10',
+          label: l10n.sleepNightTileLaterButton,
+          ink: ink,
+          onTap: canFallLater ? onLater : null,
+        ),
+      ],
+    );
+  }
 }
 
 /// "−10" or "+10": a small glass pill. Without [onTap] it is faded.
@@ -280,7 +303,11 @@ class _StepButton extends HookWidget {
 /// gone filled in the dots' colours, and while the user sleeps a mark at
 /// now. Drawn in a box 5 px wider than the way on each side.
 class _TrackPainter extends CustomPainter {
-  const _TrackPainter({required this.fill, required this.live, required this.ink});
+  const _TrackPainter({
+    required this.fill,
+    required this.live,
+    required this.ink,
+  });
 
   /// How far the night has gone, 0…1.
   final double fill;
@@ -297,7 +324,11 @@ class _TrackPainter extends CustomPainter {
       ..color = ink.soft
       ..strokeWidth = 2;
     for (var x = start; x < start + length; x += 10) {
-      canvas.drawLine(Offset(x, y), Offset((x + 6).clamp(start, start + length), y), dash);
+      canvas.drawLine(
+        Offset(x, y),
+        Offset((x + 6).clamp(start, start + length), y),
+        dash,
+      );
     }
 
     if (fill > 0) {
@@ -308,9 +339,8 @@ class _TrackPainter extends CustomPainter {
           const Radius.circular(1),
         ),
         Paint()
-          ..shader = LinearGradient(
-            colors: [ink.dotAsleep, ink.dotWoke],
-          ).createShader(way),
+          ..shader = LinearGradient(colors: [ink.dotAsleep, ink.dotWoke])
+              .createShader(way),
       );
     }
 
@@ -346,7 +376,7 @@ enum _DotLook {
 /// dialog; without [onTap] the time cannot be typed in yet.
 class _End extends StatelessWidget {
   const _End({
-    required this.name,
+    required this.spoken,
     required this.label,
     required this.time,
     required this.look,
@@ -356,8 +386,9 @@ class _End extends StatelessWidget {
     required this.onTap,
   });
 
-  /// The time's name for screen readers, e.g. "pobudki".
-  final String name;
+  /// The time named for screen readers; it is given the time, or the words
+  /// for no time.
+  final String Function(String time) spoken;
   final String label;
   final DateTime? time;
   final _DotLook look;
@@ -368,16 +399,16 @@ class _End extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final time = this.time;
-    final shown = time == null ? '--:--' : formatClock(time);
+    final shown = time == null ? '--:--' : formatLocalClock(context, time);
     final quiet = time == null || look == _DotLook.planned;
     return Semantics(
       button: true,
       enabled: onTap != null,
       label:
-          '${look == _DotLook.planned ? 'Planowana godzina' : 'Godzina'} $name: '
-          '${time == null ? 'brak' : shown}. '
-          '${onTap == null ? 'Najpierw zaśnij.' : 'Wpisz ręcznie.'}',
+          '${spoken(time == null ? l10n.sleepNoTime : shown)} '
+          '${onTap == null ? l10n.sleepNightTileFallAsleepFirst : l10n.sleepTypeInHint}',
       excludeSemantics: true,
       child: MouseRegion(
         cursor: onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
@@ -389,7 +420,12 @@ class _End extends StatelessWidget {
               SizedBox(
                 height: 14,
                 child: Center(
-                  child: _Dot(look: look, color: color, glow: glow, soft: ink.soft),
+                  child: _Dot(
+                    look: look,
+                    color: color,
+                    glow: glow,
+                    soft: ink.soft,
+                  ),
                 ),
               ),
               SizedBox(
@@ -473,7 +509,8 @@ class _Dot extends HookWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFD6DEFF).withValues(alpha: 0.55 * (1 - out)),
+                      color: const Color(0xFFD6DEFF)
+                          .withValues(alpha: 0.55 * (1 - out)),
                       spreadRadius: 6 * out,
                     ),
                   ],
@@ -488,7 +525,10 @@ class _Dot extends HookWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: look == _DotLook.set ? color : const Color(0x00000000),
-            border: Border.all(color: look == _DotLook.blank ? soft : color, width: 2),
+            border: Border.all(
+              color: look == _DotLook.blank ? soft : color,
+              width: 2,
+            ),
             boxShadow: [
               BoxShadow(
                 color: look == _DotLook.set ? glow : glow.withValues(alpha: 0),

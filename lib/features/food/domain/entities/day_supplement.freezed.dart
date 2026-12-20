@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DaySupplement {
 
- String get id; String get name;/// As the user wrote it, e.g. "5 g" or "1 kapsułka".
+ String get id; String get name;/// As the user wrote it, e.g. "5 g" or "1 capsule".
  String get dose; SupplementShape get shape; SupplementColor get color;/// The time of the daily reminder; null without one.
  int? get reminderMinuteOfDay; bool get taken;
 /// Create a copy of DaySupplement
@@ -225,7 +225,7 @@ class _DaySupplement extends DaySupplement {
 
 @override final  String id;
 @override final  String name;
-/// As the user wrote it, e.g. "5 g" or "1 kapsułka".
+/// As the user wrote it, e.g. "5 g" or "1 capsule".
 @override final  String dose;
 @override final  SupplementShape shape;
 @override final  SupplementColor color;

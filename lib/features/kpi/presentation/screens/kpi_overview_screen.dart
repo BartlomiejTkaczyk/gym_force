@@ -5,6 +5,7 @@ import 'package:gym_force/features/kpi/presentation/screens/layouts/kpi_overview
 import 'package:gym_force/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
 import 'package:gym_force/features/kpi/presentation/view_models/progress_photos_view_model.dart';
 import 'package:gym_force/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -54,16 +55,15 @@ class KpiOverviewScreen extends ConsumerWidget {
             photos: photoList,
           );
 
-    void report(Result<void> result, String message) {
+    Future<void> removePhoto(String photoId) async {
+      final result = await ref
+          .read(progressPhotosViewModelProvider.notifier)
+          .remove(photoId);
       if (result is! Err<void> || !context.mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.kpiPhotosDeleteFailed)),
+      );
     }
-
-    Future<void> removePhoto(String photoId) async => report(
-      await ref.read(progressPhotosViewModelProvider.notifier).remove(photoId),
-      'Nie udało się usunąć zdjęcia.',
-    );
 
     return Scaffold(
       backgroundColor: AppColors.mist,

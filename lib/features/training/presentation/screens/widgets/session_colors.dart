@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:gym_force/features/training/domain/enums/set_rating.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
 /// The colours of a rating: [mark] for its dot and icon, [light] and [ink]
 /// for the chosen one.
@@ -36,8 +37,8 @@ abstract final class SessionColors {
 }
 
 /// The name of a rating, as shown and read out.
-String ratingLabel(SetRating rating) => switch (rating) {
-  SetRating.easy => 'Prosta',
-  SetRating.right => 'Odpowiednia',
-  SetRating.hard => 'Za ciężka',
+String ratingLabel(SetRating rating, AppLocalizations l10n) => switch (rating) {
+  SetRating.easy => l10n.trainingRatingEasy,
+  SetRating.right => l10n.trainingRatingRight,
+  SetRating.hard => l10n.trainingRatingHard,
 };

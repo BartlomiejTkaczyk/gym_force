@@ -1,0 +1,3345 @@
+{
+  "@@locale": "pl",
+  "commonBack": "Wróć",
+  "@commonBack": {
+    "description": "The back button in the header of a screen."
+  },
+  "commonCancel": "Anuluj",
+  "@commonCancel": {
+    "description": "Closes a dialog without doing anything."
+  },
+  "commonSave": "Zapisz",
+  "@commonSave": {
+    "description": "Confirms, in a dialog or a form, what the user typed in."
+  },
+  "commonUndo": "Cofnij",
+  "@commonUndo": {
+    "description": "The action in the message at the bottom of the screen that takes back what was just done."
+  },
+  "commonAdd": "Dodaj",
+  "@commonAdd": {
+    "description": "A button that adds what the user picked or typed in."
+  },
+  "commonRemove": "Usuń",
+  "@commonRemove": {
+    "description": "Confirms, in a dialog, removing something for good."
+  },
+  "commonChoose": "Wybierz",
+  "@commonChoose": {
+    "description": "Shown in a settings field that has no value yet, e.g. a date not set."
+  },
+  "commonRetry": "Spróbuj ponownie",
+  "@commonRetry": {
+    "description": "Tries again to load what failed to load."
+  },
+  "commonSettingsLoadFailed": "Nie udało się wczytać ustawień.",
+  "@commonSettingsLoadFailed": {
+    "description": "Shown on a settings screen when its settings could not be read."
+  },
+  "commonChangeSaveFailed": "Nie udało się zapisać zmiany.",
+  "@commonChangeSaveFailed": {
+    "description": "Shown at the bottom of the screen when a change the user made could not be stored."
+  },
+  "commonStepperLess": "{label}: mniej",
+  "@commonStepperLess": {
+    "description": "For screen readers: the minus button next to a number in the settings.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Liczba szklanek"
+      }
+    }
+  },
+  "commonStepperMore": "{label}: więcej",
+  "@commonStepperMore": {
+    "description": "For screen readers: the plus button next to a number in the settings.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Liczba szklanek"
+      }
+    }
+  },
+  "commonWeekdayShortMonday": "Pn",
+  "@commonWeekdayShortMonday": {
+    "description": "Monday in two letters, under a day's column or on a day to pick. Three or four in a language where two would not tell the days apart; never more, the place is narrow."
+  },
+  "commonWeekdayShortTuesday": "Wt",
+  "@commonWeekdayShortTuesday": {
+    "description": "Tuesday in two letters."
+  },
+  "commonWeekdayShortWednesday": "Śr",
+  "@commonWeekdayShortWednesday": {
+    "description": "Wednesday in two letters."
+  },
+  "commonWeekdayShortThursday": "Cz",
+  "@commonWeekdayShortThursday": {
+    "description": "Thursday in two letters."
+  },
+  "commonWeekdayShortFriday": "Pt",
+  "@commonWeekdayShortFriday": {
+    "description": "Friday in two letters."
+  },
+  "commonWeekdayShortSaturday": "Sb",
+  "@commonWeekdayShortSaturday": {
+    "description": "Saturday in two letters."
+  },
+  "commonWeekdayShortSunday": "Nd",
+  "@commonWeekdayShortSunday": {
+    "description": "Sunday in two letters."
+  },
+  "sleepAreaName": "Sen",
+  "@sleepAreaName": {
+    "description": "The name of the Sleep Area, under its Pebble on Home and above its Tiles."
+  },
+  "foodAreaName": "Jedzenie",
+  "@foodAreaName": {
+    "description": "The name of the Food Area: water, calories and supplements."
+  },
+  "trainingAreaName": "Trening",
+  "@trainingAreaName": {
+    "description": "The name of the Training Area."
+  },
+  "kpiAreaName": "KPI",
+  "@kpiAreaName": {
+    "description": "The name of the Area with the body measurements and progress (key performance indicators)."
+  },
+  "supplementColorViolet": "Fioletowy",
+  "@supplementColorViolet": {
+    "description": "A colour a supplement can be drawn in, to choose when setting how it looks."
+  },
+  "supplementColorFuchsia": "Purpurowy",
+  "@supplementColorFuchsia": {
+    "description": "A supplement colour: fuchsia."
+  },
+  "supplementColorRose": "Czerwony",
+  "@supplementColorRose": {
+    "description": "A supplement colour: a muted red."
+  },
+  "supplementColorOrange": "Pomarańczowy",
+  "@supplementColorOrange": {
+    "description": "A supplement colour."
+  },
+  "supplementColorAmber": "Żółty",
+  "@supplementColorAmber": {
+    "description": "A supplement colour: a muted yellow."
+  },
+  "supplementColorGreen": "Zielony",
+  "@supplementColorGreen": {
+    "description": "A supplement colour."
+  },
+  "supplementColorTeal": "Morski",
+  "@supplementColorTeal": {
+    "description": "A supplement colour: teal."
+  },
+  "supplementColorSky": "Niebieski",
+  "@supplementColorSky": {
+    "description": "A supplement colour: a muted blue."
+  },
+  "supplementShapeCapsule": "Kapsułka",
+  "@supplementShapeCapsule": {
+    "description": "A form a supplement comes in, to choose when setting how it looks."
+  },
+  "supplementShapeSoftgel": "Kapsułka miękka",
+  "@supplementShapeSoftgel": {
+    "description": "A supplement form: a soft gel capsule."
+  },
+  "supplementShapeTablet": "Tabletka",
+  "@supplementShapeTablet": {
+    "description": "A supplement form: a round tablet."
+  },
+  "supplementShapeCaplet": "Tabletka podłużna",
+  "@supplementShapeCaplet": {
+    "description": "A supplement form: an oblong tablet."
+  },
+  "supplementShapeGummy": "Żelek",
+  "@supplementShapeGummy": {
+    "description": "A supplement form: a gummy."
+  },
+  "supplementShapeScoop": "Proszek",
+  "@supplementShapeScoop": {
+    "description": "A supplement form: a powder taken by the scoop."
+  },
+  "supplementShapeDrop": "Krople",
+  "@supplementShapeDrop": {
+    "description": "A supplement form: drops."
+  },
+  "homeGreeting": "Dzień dobry",
+  "@homeGreeting": {
+    "description": "The greeting at the top of Home, at any time of day. When the profile has a first name, the app adds a comma and the name after it."
+  },
+  "homeProfileButton": "Twój profil",
+  "@homeProfileButton": {
+    "description": "For screen readers: the round button with the user's initials at the top of Home, which opens the profile."
+  },
+  "homeAreasLabel": "Obszary dnia",
+  "@homeAreasLabel": {
+    "description": "For screen readers: the bar of Pebbles at the bottom of Home, one for each Area (Sleep, Food, Training, KPI)."
+  },
+  "homeWeekDayGoals": "{day}: {met} z {needed, plural, one{{needed} celu} other{{needed} celów}}",
+  "@homeWeekDayGoals": {
+    "description": "For screen readers: a day in the week strip on Home, with how many of its goals were met, e.g. \"Pt 27: 4 z 5 celów\".",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Pt 27"
+      },
+      "met": {
+        "type": "int",
+        "example": "4"
+      },
+      "needed": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "homeDayEnded": "Ten dzień się skończył, jego wynik jest już ustalony.",
+  "@homeDayEnded": {
+    "description": "Shown in place of an Area's Tiles on a day in the past, under the date."
+  },
+  "homeBackToToday": "Wróć do dziś",
+  "@homeBackToToday": {
+    "description": "Button on a day in the past that goes back to today."
+  },
+  "homePebbleNothingNeeded": "Nic nie trzeba robić",
+  "@homePebbleNothingNeeded": {
+    "description": "Status of an Area today: there is nothing to do in it."
+  },
+  "homePebbleNothingToDo": "Nic do zrobienia",
+  "@homePebbleNothingToDo": {
+    "description": "Status of an Area on a day that is over: there was nothing to do in it."
+  },
+  "homePebbleNeedsAction": "Wymaga akcji",
+  "@homePebbleNeedsAction": {
+    "description": "Status of an Area: something is still to be done."
+  },
+  "homePebbleInProgress": "W trakcie",
+  "@homePebbleInProgress": {
+    "description": "Status of an Area: it is being done, e.g. a training under way."
+  },
+  "homePebbleJustDone": "Właśnie zrobione",
+  "@homePebbleJustDone": {
+    "description": "Status of an Area today: everything is done."
+  },
+  "homePebbleDone": "Zrobione",
+  "@homePebbleDone": {
+    "description": "Status of an Area on a day that is over: everything was done."
+  },
+  "homePebblePostponed": "Odłożone",
+  "@homePebblePostponed": {
+    "description": "Status of an Area: moved to later, e.g. a training moved to another day."
+  },
+  "homePebbleMissed": "Niewykonane",
+  "@homePebbleMissed": {
+    "description": "Status of an Area: it was not done."
+  },
+  "sleepNightsLoadFailed": "Nie udało się wczytać nocy.",
+  "@sleepNightsLoadFailed": {
+    "description": "Shown in place of a Sleep Tile when the nights or the sleep settings could not be read."
+  },
+  "sleepNightTitle": "Noc {days}",
+  "@sleepNightTitle": {
+    "description": "The name of a night, by the short names of the day it starts on and the day it ends on: the title of the night card, of the dialog to type a night in, and a night's name for screen readers.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "niedz. → pon."
+      }
+    }
+  },
+  "sleepNightWakeDate": "pobudka {date}",
+  "@sleepNightWakeDate": {
+    "description": "Under the name of a night on the night card: the date the user wakes up on. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "15 grudnia"
+      }
+    }
+  },
+  "sleepNightEntryCurrentWakeDate": "pobudka {date}, bieżąca noc",
+  "@sleepNightEntryCurrentWakeDate": {
+    "description": "Under the name of the night in the dialog to type a night in, when it is the night going on or the one to come.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "15 grudnia"
+      }
+    }
+  },
+  "sleepNightEntryAsleepLabel": "Zaśnięcie",
+  "@sleepNightEntryAsleepLabel": {
+    "description": "In the dialog to type a night in: the name of the time of falling asleep, over the time and as the title of the clock to pick it on."
+  },
+  "sleepNightEntryWokeLabel": "Pobudka",
+  "@sleepNightEntryWokeLabel": {
+    "description": "In the dialog to type a night in: the name of the time of waking up, over the time and as the title of the clock to pick it on."
+  },
+  "sleepNightEntryPlannedHint": "planowana {time}",
+  "@sleepNightEntryPlannedHint": {
+    "description": "In the dialog to type a night in, under the empty time of waking up: the time the sleep goal would be met at.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:45"
+      }
+    }
+  },
+  "sleepNightEntryNoWake": "Bez pobudki noc trwa dalej. Zakończysz ją przyciskiem „{button}”.",
+  "@sleepNightEntryNoWake": {
+    "description": "In the dialog to type a night in, when the night going on is left without the time of waking up. The parameter is the name of the button that ends the night.",
+    "placeholders": {
+      "button": {
+        "type": "String",
+        "example": "Wstaję"
+      }
+    }
+  },
+  "sleepNightEntryTotal": "Razem {duration}, {percent}% celu.",
+  "@sleepNightEntryTotal": {
+    "description": "In the dialog to type a night in: how long the night comes to, shown in bold, and what part of the sleep goal that is.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "7 h 20 min"
+      },
+      "percent": {
+        "type": "int",
+        "example": "92"
+      }
+    }
+  },
+  "sleepNightEntryWakeMissing": "Podaj godzinę pobudki.",
+  "@sleepNightEntryWakeMissing": {
+    "description": "In the dialog to type a night in: a night that is over cannot be saved without the time of waking up."
+  },
+  "sleepNightEntryWakeNotAfterAsleep": "Pobudka musi być po zaśnięciu.",
+  "@sleepNightEntryWakeNotAfterAsleep": {
+    "description": "In the dialog to type a night in: the time of waking up is the time of falling asleep or a little before it."
+  },
+  "sleepNightEntryTooLong": "Wychodzi ponad {duration} snu. Sprawdź obie godziny.",
+  "@sleepNightEntryTooLong": {
+    "description": "In the dialog to type a night in: the two times make a night longer than the longest one that can be typed in.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "16 h"
+      }
+    }
+  },
+  "sleepNightEntryWakeAhead": "Pobudka nie może być później niż teraz.",
+  "@sleepNightEntryWakeAhead": {
+    "description": "In the dialog to type a night in: the time of waking up is still ahead."
+  },
+  "sleepNightSavedAsleep": "Zapisano zaśnięcie o {time}",
+  "@sleepNightSavedAsleep": {
+    "description": "Shown at the bottom of the screen after a night typed in by hand was saved with the time of falling asleep only.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:45"
+      }
+    }
+  },
+  "sleepNightSaved": "Zapisano noc {days}: {duration}",
+  "@sleepNightSaved": {
+    "description": "Shown at the bottom of the screen after a whole night typed in by hand was saved: the short names of its two days and how long it was.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "niedz. → pon."
+      },
+      "duration": {
+        "type": "String",
+        "example": "7 h 20 min"
+      }
+    }
+  },
+  "sleepNoTime": "brak",
+  "@sleepNoTime": {
+    "description": "For screen readers: said in place of a time of a night that is not known yet."
+  },
+  "sleepNoEntry": "brak wpisu",
+  "@sleepNoEntry": {
+    "description": "For screen readers: said in place of how long a night was, when the night has no entry."
+  },
+  "sleepTypeInHint": "Wpisz ręcznie.",
+  "@sleepTypeInHint": {
+    "description": "For screen readers: after a time of a night or a night in the chart, says that a tap opens the dialog to type it in."
+  },
+  "sleepNightTileGoal": "cel: {duration} snu",
+  "@sleepNightTileGoal": {
+    "description": "At the top right of the night card: the sleep goal. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "8 h"
+      }
+    }
+  },
+  "sleepNightTileFallingCaption": "Czas snu zacznie się liczyć o {time}.",
+  "@sleepNightTileFallingCaption": {
+    "description": "On the night card after the user went to bed, under the countdown: when they are taken to have fallen asleep.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:45"
+      }
+    }
+  },
+  "sleepNightTileSleepingCaption": "Tyle już śpisz.",
+  "@sleepNightTileSleepingCaption": {
+    "description": "On the night card while the user is asleep, under the time slept so far."
+  },
+  "sleepNightTileGoalReached": "Cel {duration} osiągnięty.",
+  "@sleepNightTileGoalReached": {
+    "description": "On the night card while the user is asleep, once the time slept reaches the sleep goal.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "8 h"
+      }
+    }
+  },
+  "sleepNightTileBedNowCaption": "Idąc spać teraz, wyśpisz się do {time}.",
+  "@sleepNightTileBedNowCaption": {
+    "description": "On the night card in the evening, before the user goes to bed: the time the sleep goal would be met at if they went now.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:45"
+      }
+    }
+  },
+  "sleepNightTileEmptyCaption": "Ta noc nie ma jeszcze wpisu. Dotknij godziny, żeby ją wpisać.",
+  "@sleepNightTileEmptyCaption": {
+    "description": "On the night card during the day, when the night that ended this morning has no entry."
+  },
+  "sleepNightTileBedButton": "Idę spać",
+  "@sleepNightTileBedButton": {
+    "description": "The button at the bottom of the night card that starts the night, under a moon. Said by the user about themselves. One line, about 20 letters at most."
+  },
+  "sleepNightTileWakeButton": "Wstaję",
+  "@sleepNightTileWakeButton": {
+    "description": "The button at the bottom of the night card that ends the night, under a sun. Said by the user about themselves. One line, about 20 letters at most."
+  },
+  "sleepNightTileRatingQuestion": "Jak się spało?",
+  "@sleepNightTileRatingQuestion": {
+    "description": "On the night card once the night has ended, over three answers: bad, normal, good."
+  },
+  "sleepRatingBad": "Źle",
+  "@sleepRatingBad": {
+    "description": "For screen readers: an answer to how the night felt, the worst of three."
+  },
+  "sleepRatingNormal": "Normalnie",
+  "@sleepRatingNormal": {
+    "description": "For screen readers: an answer to how the night felt, the middle one of three."
+  },
+  "sleepRatingGood": "Dobrze",
+  "@sleepRatingGood": {
+    "description": "For screen readers: an answer to how the night felt, the best of three."
+  },
+  "sleepNightTileAsleepLabel": "zaśnięcie",
+  "@sleepNightTileAsleepLabel": {
+    "description": "On the night card, under the time of falling asleep at the left end of the night's bar. A caption 64 pixels wide: about 11 small letters at most."
+  },
+  "sleepNightTileWokeLabel": "pobudka",
+  "@sleepNightTileWokeLabel": {
+    "description": "On the night card, under the time of waking up at the right end of the night's bar. A caption 64 pixels wide: about 11 small letters at most."
+  },
+  "sleepNightTilePlannedLabel": "planowana",
+  "@sleepNightTilePlannedLabel": {
+    "description": "On the night card, under the time of waking up while it is only the one the sleep goal asks for. A caption 64 pixels wide: about 11 small letters at most."
+  },
+  "sleepNightTileAsleepTime": "Godzina zaśnięcia: {time}.",
+  "@sleepNightTileAsleepTime": {
+    "description": "For screen readers: the time of falling asleep on the night card. The parameter is the time, or the words for a time not known yet.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:45"
+      }
+    }
+  },
+  "sleepNightTileWokeTime": "Godzina pobudki: {time}.",
+  "@sleepNightTileWokeTime": {
+    "description": "For screen readers: the time of waking up on the night card. The parameter is the time, or the words for a time not known yet.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:50"
+      }
+    }
+  },
+  "sleepNightTilePlannedWokeTime": "Planowana godzina pobudki: {time}.",
+  "@sleepNightTilePlannedWokeTime": {
+    "description": "For screen readers: the time of waking up the sleep goal asks for, on the night card while the night goes on.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "06:45"
+      }
+    }
+  },
+  "sleepNightTileFallAsleepFirst": "Najpierw zaśnij.",
+  "@sleepNightTileFallAsleepFirst": {
+    "description": "For screen readers: after the time of waking up on the night card, while it cannot be typed in yet."
+  },
+  "sleepNightTileCountdown": "zaśniesz za {time}",
+  "@sleepNightTileCountdown": {
+    "description": "On the night card after the user went to bed: the time left until they are taken to have fallen asleep, in a chip. The time is shown larger. In small letters where the language allows.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:57"
+      }
+    }
+  },
+  "sleepNightTileCountdownSpoken": "Zaśniesz za {minutes} min",
+  "@sleepNightTileCountdownSpoken": {
+    "description": "For screen readers: the countdown chip on the night card, in whole minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "sleepNightTileSoonerButton": "Zasnę szybciej: 10 minut mniej",
+  "@sleepNightTileSoonerButton": {
+    "description": "For screen readers: the \"−10\" button beside the countdown on the night card. Said by the user about themselves."
+  },
+  "sleepNightTileLaterButton": "Zasnę później: 10 minut więcej",
+  "@sleepNightTileLaterButton": {
+    "description": "For screen readers: the \"+10\" button beside the countdown on the night card. Said by the user about themselves."
+  },
+  "sleepRecentNightsTitle": "{count, plural, one{Ostatnia noc} few{Ostatnie {count} noce} many{Ostatnie {count} nocy} other{Ostatnie {count} nocy}}",
+  "@sleepRecentNightsTitle": {
+    "description": "The title of the Tile with the chart of the last nights.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "sleepRecentNightsAverage": "średnio {duration}",
+  "@sleepRecentNightsAverage": {
+    "description": "Beside the title of the Tile with the last nights: how long they were on average. Short: it shares a line with the title and the goal. In small letters where the language allows.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "7 h 20 min"
+      }
+    }
+  },
+  "sleepRecentNightsGoal": "cel {duration}",
+  "@sleepRecentNightsGoal": {
+    "description": "Beside the title of the Tile with the last nights: the sleep goal. Short: it shares a line with the title and the average. In small letters where the language allows.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "8 h"
+      }
+    }
+  },
+  "sleepRecentNightsChartLabel": "Godziny snu w ostatnich nocach",
+  "@sleepRecentNightsChartLabel": {
+    "description": "For screen readers: the chart of the last nights, each a column from falling asleep to waking up."
+  },
+  "sleepRecentNightsHint": "Dotknij słupka, żeby wpisać albo poprawić noc.",
+  "@sleepRecentNightsHint": {
+    "description": "Under the chart of the last nights: what a tap on a column does."
+  },
+  "sleepRecentNightsColumn": "{night}: {value}.",
+  "@sleepRecentNightsColumn": {
+    "description": "For screen readers: a night in the chart of the last nights, by its name, with how long it was or the words for a night without an entry.",
+    "placeholders": {
+      "night": {
+        "type": "String",
+        "example": "Noc czw. → pt."
+      },
+      "value": {
+        "type": "String",
+        "example": "7 h 20 min"
+      }
+    }
+  },
+  "foodGoalOf": "z {amount}",
+  "@foodGoalOf": {
+    "description": "After a large number on a Food Tile: the goal it is counted against, with its unit, e.g. \"z 2200 kcal\" after the calories eaten. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "2200 kcal"
+      }
+    }
+  },
+  "foodNutritionTileTitle": "Kalorie i makro",
+  "@foodNutritionTileTitle": {
+    "description": "The title of the Tile with the calories and the macronutrients eaten today."
+  },
+  "foodNutritionLoadFailed": "Nie udało się wczytać kalorii i makroskładników.",
+  "@foodNutritionLoadFailed": {
+    "description": "Shown on the calories Tile when the calories and macronutrients could not be read."
+  },
+  "foodCalories": "Kalorie",
+  "@foodCalories": {
+    "description": "The name of the calories, beside the field to type them in."
+  },
+  "foodCaloriesEatenLabel": "Zjedzone kalorie",
+  "@foodCaloriesEatenLabel": {
+    "description": "For screen readers: the name of the ring on the plate that sets the calories eaten today."
+  },
+  "foodCaloriesEaten": "Zjedzone kalorie: {amount}",
+  "@foodCaloriesEaten": {
+    "description": "For screen readers: the calories eaten today, with their unit.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "1100 kcal"
+      }
+    }
+  },
+  "foodMacroProtein": "Białko",
+  "@foodMacroProtein": {
+    "description": "A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most."
+  },
+  "foodMacroFat": "Tłuszcze",
+  "@foodMacroFat": {
+    "description": "A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most."
+  },
+  "foodMacroCarbs": "Węglowodany",
+  "@foodMacroCarbs": {
+    "description": "A macronutrient, under its half circle on the calories Tile. One line about 90 pixels wide: 13 letters at most."
+  },
+  "foodMacroEatenLabel": "{macro}, zjedzone gramy",
+  "@foodMacroEatenLabel": {
+    "description": "For screen readers: the name of a macronutrient's half circle, which sets the grams eaten today.",
+    "placeholders": {
+      "macro": {
+        "type": "String",
+        "example": "Białko"
+      }
+    }
+  },
+  "foodNutritionMetButton": "Warunki spełnione",
+  "@foodNutritionMetButton": {
+    "description": "The button on the calories Tile that sets the calories and every macronutrient to its goal for today."
+  },
+  "foodNutritionGoalSet": "Kalorie i makro ustawione na cel.",
+  "@foodNutritionGoalSet": {
+    "description": "Shown at the bottom of the screen after the calories and macronutrients were set to their goals with one tap."
+  },
+  "foodNutritionEditButton": "Edytuj ręcznie",
+  "@foodNutritionEditButton": {
+    "description": "The button on the calories Tile that opens the dialog to type the calories and macronutrients in, and the title of that dialog."
+  },
+  "foodNutritionEditSubtitle": "Zjedzone dziś do tej pory",
+  "@foodNutritionEditSubtitle": {
+    "description": "Under the title of the dialog to type the calories and macronutrients in: what the numbers are."
+  },
+  "foodNutritionEditGoal": "cel {amount}",
+  "@foodNutritionEditGoal": {
+    "description": "In the dialog to type the calories and macronutrients in, beside a bar: the goal, without its unit. A caption, so short and in small letters where the language allows.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "2200"
+      }
+    }
+  },
+  "foodNutritionEditFieldLabel": "{name}, cel {amount}",
+  "@foodNutritionEditFieldLabel": {
+    "description": "For screen readers: a field in the dialog to type the calories and macronutrients in, by its name and its goal with the unit.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Kalorie"
+      },
+      "amount": {
+        "type": "String",
+        "example": "2200 kcal"
+      }
+    }
+  },
+  "foodNutritionEditWholeHint": "Wpisz liczbę całkowitą do {max}",
+  "@foodNutritionEditWholeHint": {
+    "description": "For screen readers: what to type in a field of the dialog for calories and macronutrients, when what is there cannot be saved.",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "9999"
+      }
+    }
+  },
+  "foodSupplementsTileTitle": "Suplementy",
+  "@foodSupplementsTileTitle": {
+    "description": "The title of the Tile with today's supplements."
+  },
+  "foodSupplementsEmpty": "Nie masz suplementów – dodasz je w Profilu.",
+  "@foodSupplementsEmpty": {
+    "description": "Shown on the supplements Tile when the user has no supplements. Profile is the screen with the settings."
+  },
+  "foodSupplementsLoadFailed": "Nie udało się wczytać suplementów.",
+  "@foodSupplementsLoadFailed": {
+    "description": "Shown on the supplements Tile when the supplements could not be read."
+  },
+  "foodSupplementsTakenOf": "z {count} wzięte",
+  "@foodSupplementsTakenOf": {
+    "description": "On the supplements Tile, after the large number of supplements taken today: how many there are. A caption, so in small letters where the language allows.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "foodSupplementsTaken": "{done} z {count} wzięte",
+  "@foodSupplementsTaken": {
+    "description": "For screen readers: how many of today's supplements are taken.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "3"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "foodSupplementTaken": "wzięte",
+  "@foodSupplementTaken": {
+    "description": "A small chip on a supplement's card once it is taken today. In small letters where the language allows."
+  },
+  "foodSupplementReminder": "przypomnienie o {time}",
+  "@foodSupplementReminder": {
+    "description": "For screen readers: the time of a supplement's reminder, on its card.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "8:00"
+      }
+    }
+  },
+  "foodWaterTileTitle": "Woda",
+  "@foodWaterTileTitle": {
+    "description": "The title of the Tile with the water drunk today."
+  },
+  "foodWaterLoadFailed": "Nie udało się wczytać wody.",
+  "@foodWaterLoadFailed": {
+    "description": "Shown on the water Tile when the water drunk could not be read."
+  },
+  "foodWaterDrunk": "Wypite {drunk} z {goal}",
+  "@foodWaterDrunk": {
+    "description": "For screen readers: the water drunk today and the goal, both in litres with the unit.",
+    "placeholders": {
+      "drunk": {
+        "type": "String",
+        "example": "1,25 l"
+      },
+      "goal": {
+        "type": "String",
+        "example": "2 l"
+      }
+    }
+  },
+  "foodWaterGlassesLabel": "Wypite szklanki",
+  "@foodWaterGlassesLabel": {
+    "description": "For screen readers: the row of glasses on the water Tile, each filled once it is drunk."
+  },
+  "foodWaterGlass": "Szklanka {number}",
+  "@foodWaterGlass": {
+    "description": "For screen readers: one glass on the water Tile, by its number in the row.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "foodWaterGlassesOf": "{drunk} z {goal, plural, one{{goal} szklanki} few{{goal} szklanek} many{{goal} szklanek} other{{goal} szklanek}}",
+  "@foodWaterGlassesOf": {
+    "description": "Under the glasses on the water Tile: how many glasses are drunk, to one decimal place, out of the goal.",
+    "placeholders": {
+      "drunk": {
+        "type": "String",
+        "example": "4,5"
+      },
+      "goal": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "foodWaterGlassSize": "jedna to {amount}",
+  "@foodWaterGlassSize": {
+    "description": "Under the glasses on the water Tile, at the right: how much one glass holds, with the unit. Short, in small letters where the language allows.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "250 ml"
+      }
+    }
+  },
+  "foodWaterAddLabel": "Ile wody dodać",
+  "@foodWaterAddLabel": {
+    "description": "For screen readers: the two wheels on the water Tile that pick how much water to add."
+  },
+  "foodWaterLiters": "Litry",
+  "@foodWaterLiters": {
+    "description": "For screen readers: the wheel that picks whole litres of water to add."
+  },
+  "foodWaterMilliliters": "Mililitry",
+  "@foodWaterMilliliters": {
+    "description": "For screen readers: the wheel that picks millilitres of water to add."
+  },
+  "settingProfileTitle": "Profil",
+  "@settingProfileTitle": {
+    "description": "On the main Profile screen: title."
+  },
+  "settingProfileSubtitle": "Twoje cele i plany treningowe",
+  "@settingProfileSubtitle": {
+    "description": "On the main Profile screen: subtitle."
+  },
+  "settingProfileStartDate": "Pracuję nad sobą od",
+  "@settingProfileStartDate": {
+    "description": "On the main Profile screen: start date."
+  },
+  "settingProfileStartNote": "Dni przed tą datą nie są liczone: ich kropki pokazują „{status}”.",
+  "@settingProfileStartNote": {
+    "description": "Under the Profile start date. The status is the name of the inactive day marker on Home.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "settingProfileGoalsTitle": "Cele i ustawienia",
+  "@settingProfileGoalsTitle": {
+    "description": "On the main Profile screen: goals title."
+  },
+  "settingProfileGoalsNote": "Zmiany od razu widać na ekranie Start i w treningu.",
+  "@settingProfileGoalsNote": {
+    "description": "On the main Profile screen: goals note."
+  },
+  "settingTrainingPlansTitle": "Plany treningowe",
+  "@settingTrainingPlansTitle": {
+    "description": "In the weekly training settings in Profile: plans title."
+  },
+  "settingTrainingPlansNote": "Ćwiczenia, serie, powtórzenia, opisy i filmy.",
+  "@settingTrainingPlansNote": {
+    "description": "In the weekly training settings in Profile: plans note."
+  },
+  "commonTrainingPlanName": "Trening {letter}",
+  "@commonTrainingPlanName": {
+    "description": "The app-generated name of a training plan, with its stable letter (A or B).",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportPlans": "Importuj z pliku",
+  "@settingImportPlans": {
+    "description": "When importing training plans from a ZIP file in Profile: plans."
+  },
+  "settingImportPlansNote": "Archiwum ZIP z planami A i B",
+  "@settingImportPlansNote": {
+    "description": "When importing training plans from a ZIP file in Profile: plans note."
+  },
+  "settingImportOpenFailed": "Nie udało się otworzyć pliku.",
+  "@settingImportOpenFailed": {
+    "description": "When importing training plans from a ZIP file in Profile: open failed."
+  },
+  "settingImportReplaceTitle": "{count, plural, one{Zastąpić plan?} other{Zastąpić plany?}}",
+  "@settingImportReplaceTitle": {
+    "description": "When importing training plans from a ZIP file in Profile: replace title. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingImportPlanPair": "{first} i {second}",
+  "@settingImportPlanPair": {
+    "description": "Joins the two display names when plans A and B are both imported.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportReplaceMessage": "{names} z pliku: {exercises}, {photos}. Obecne ćwiczenia tych planów znikną razem ze zdjęciami i zapisanymi seriami.",
+  "@settingImportReplaceMessage": {
+    "description": "Confirmation before overwriting plans. Names lists the imported plans; exercises and photos are already formatted counts.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "exercises": {
+        "type": "String"
+      },
+      "photos": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportPhotoCount": "{count, plural, one{{count} zdjęcie} few{{count} zdjęcia} other{{count} zdjęć}}",
+  "@settingImportPhotoCount": {
+    "description": "When importing training plans from a ZIP file in Profile: photo count. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingImportReplace": "Zastąp",
+  "@settingImportReplace": {
+    "description": "When importing training plans from a ZIP file in Profile: replace."
+  },
+  "settingImportSucceeded": "Zaimportowano: {names}.",
+  "@settingImportSucceeded": {
+    "description": "When importing training plans from a ZIP file in Profile: succeeded. Parameters: names.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportFailed": "Nie udało się zaimportować planów.",
+  "@settingImportFailed": {
+    "description": "When importing training plans from a ZIP file in Profile: failed."
+  },
+  "settingImportExerciseLocation": "{plan}, ćwiczenie {exercise}",
+  "@settingImportExerciseLocation": {
+    "description": "Identifies the plan and the one-based exercise number in an import error.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "exercise": {
+        "type": "int"
+      }
+    }
+  },
+  "settingImportFileLocation": "Plik plans.json",
+  "@settingImportFileLocation": {
+    "description": "When importing training plans from a ZIP file in Profile: file location."
+  },
+  "settingImportNotArchive": "Ten plik nie jest archiwum ZIP.",
+  "@settingImportNotArchive": {
+    "description": "When importing training plans from a ZIP file in Profile: not archive."
+  },
+  "settingImportNoPlans": "W archiwum nie ma pliku plans.json z planami.",
+  "@settingImportNoPlans": {
+    "description": "When importing training plans from a ZIP file in Profile: no plans."
+  },
+  "settingImportUnknownFormat": "Plik plans.json nie zawiera planów treningowych w formacie, który ta wersja aplikacji zna.",
+  "@settingImportUnknownFormat": {
+    "description": "When importing training plans from a ZIP file in Profile: unknown format."
+  },
+  "settingImportInvalidData": "{location}: brak albo błędna wartość „{field}”.",
+  "@settingImportInvalidData": {
+    "description": "When importing training plans from a ZIP file in Profile: invalid data. Parameters: location, field.",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportMissingPhoto": "{location}: w archiwum nie ma zdjęcia „{file}”.",
+  "@settingImportMissingPhoto": {
+    "description": "When importing training plans from a ZIP file in Profile: missing photo. Parameters: location, file.",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "settingImportInvalidPhoto": "{location}: „{file}” nie jest zdjęciem JPEG, PNG ani WebP albo ma ponad 5 MB.",
+  "@settingImportInvalidPhoto": {
+    "description": "When importing training plans from a ZIP file in Profile: invalid photo. Parameters: location, file.",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSleepGoal": "Cel snu",
+  "@settingSleepGoal": {
+    "description": "In sleep settings or its summary in Profile: goal."
+  },
+  "settingSleepLatency": "Czas zasypiania",
+  "@settingSleepLatency": {
+    "description": "In sleep settings or its summary in Profile: latency."
+  },
+  "commonDurationMinutes": "{minutes} min",
+  "@commonDurationMinutes": {
+    "description": "Short sleep duration containing only minutes. Shown in the sleep settings and the Profile summary.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDurationHours": "{hours} h",
+  "@commonDurationHours": {
+    "description": "Short sleep duration containing only hours. Shown in the sleep settings and the Profile summary.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDurationHoursAndMinutes": "{hours} h {minutes} min",
+  "@commonDurationHoursAndMinutes": {
+    "description": "Short sleep duration containing hours and minutes. Shown in the sleep settings and the Profile summary.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "settingSleepSummary": "{goal} snu · zasypianie {latency}",
+  "@settingSleepSummary": {
+    "description": "Summary on the Profile link to Sleep settings. Goal and latency are already formatted durations.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "latency": {
+        "type": "String"
+      }
+    }
+  },
+  "settingFoodDailyGoals": "Cele na dzień",
+  "@settingFoodDailyGoals": {
+    "description": "In the daily food settings in Profile: daily goals."
+  },
+  "settingFoodGlassesPerDay": "Szklanki dziennie",
+  "@settingFoodGlassesPerDay": {
+    "description": "In the daily food settings in Profile: glasses per day."
+  },
+  "settingFoodGlassSize": "Jedna szklanka",
+  "@settingFoodGlassSize": {
+    "description": "In the daily food settings in Profile: glass size."
+  },
+  "settingFoodDailyWater": "Wypijesz dziennie",
+  "@settingFoodDailyWater": {
+    "description": "In the daily food settings in Profile: daily water."
+  },
+  "settingFoodSummary": "{calories} kcal · {protein} g białka · {glasses, plural, one{{glasses} szklanka wody} few{{glasses} szklanki wody} other{{glasses} szklanek wody}}",
+  "@settingFoodSummary": {
+    "description": "Summary on the Profile link to Food settings. Calories are in kcal, protein in grams, and glasses is the daily water goal.",
+    "placeholders": {
+      "calories": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "glasses": {
+        "type": "int"
+      }
+    }
+  },
+  "settingSupplementLookNote": "Stuknij rysunek, żeby wybrać kształt i kolor.",
+  "@settingSupplementLookNote": {
+    "description": "In the supplement editor in Profile: look note."
+  },
+  "settingSupplementAdd": "Dodaj suplement",
+  "@settingSupplementAdd": {
+    "description": "In the supplement editor in Profile: add."
+  },
+  "settingSupplementNew": "Nowy suplement",
+  "@settingSupplementNew": {
+    "description": "In the supplement editor in Profile: new."
+  },
+  "settingSupplementName": "Nazwa suplementu",
+  "@settingSupplementName": {
+    "description": "In the supplement editor in Profile: name."
+  },
+  "settingName": "Nazwa",
+  "@settingName": {
+    "description": "The short name placeholder for a supplement in food settings."
+  },
+  "settingSupplementDose": "Dawka",
+  "@settingSupplementDose": {
+    "description": "In the supplement editor in Profile: dose."
+  },
+  "settingSupplementDoseLabel": "Dawka: {name}",
+  "@settingSupplementDoseLabel": {
+    "description": "In the supplement editor in Profile: dose label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementRemoveLabel": "Usuń: {name}",
+  "@settingSupplementRemoveLabel": {
+    "description": "In the supplement editor in Profile: remove label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementLookTitle": "Wygląd: {name}",
+  "@settingSupplementLookTitle": {
+    "description": "In the supplement editor in Profile: look title. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementLookLabel": "Wygląd: {name} – {shape}, {color}",
+  "@settingSupplementLookLabel": {
+    "description": "In the supplement editor in Profile: look label. Parameters: name, shape, color.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementShape": "Kształt",
+  "@settingSupplementShape": {
+    "description": "In the supplement editor in Profile: shape."
+  },
+  "settingSupplementColor": "Kolor",
+  "@settingSupplementColor": {
+    "description": "In the supplement editor in Profile: color."
+  },
+  "commonDone": "Gotowe",
+  "@commonDone": {
+    "description": "A button that closes a dialog whose changes are already applied."
+  },
+  "settingSupplementReminder": "Przypomnienie",
+  "@settingSupplementReminder": {
+    "description": "In the supplement editor in Profile: reminder."
+  },
+  "settingSupplementReminderAdd": "Dodaj przypomnienie",
+  "@settingSupplementReminderAdd": {
+    "description": "In the supplement editor in Profile: reminder add."
+  },
+  "settingSupplementReminderAddLabel": "Dodaj przypomnienie: {name}",
+  "@settingSupplementReminderAddLabel": {
+    "description": "In the supplement editor in Profile: reminder add label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementReminderLabel": "Przypomnienie: {name}, {time}",
+  "@settingSupplementReminderLabel": {
+    "description": "In the supplement editor in Profile: reminder label. Parameters: name, time.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSupplementReminderRemoveLabel": "Usuń przypomnienie: {name}",
+  "@settingSupplementReminderRemoveLabel": {
+    "description": "In the supplement editor in Profile: reminder remove label. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingTrainingThisWeek": "Ten tydzień, {range}",
+  "@settingTrainingThisWeek": {
+    "description": "In the weekly training settings in Profile: this week. Parameters: range.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "settingTrainingNextWeekNote": "Następny tydzień zacznie się od tych samych ustawień.",
+  "@settingTrainingNextWeekNote": {
+    "description": "In the weekly training settings in Profile: next week note."
+  },
+  "settingTrainingCount": "Liczba treningów",
+  "@settingTrainingCount": {
+    "description": "In the weekly training settings in Profile: count."
+  },
+  "settingTrainingCountHint": "Nie mniej niż treningów ustawionych na dni",
+  "@settingTrainingCountHint": {
+    "description": "In the weekly training settings in Profile: hint under the number of workouts, which cannot be lower than the workouts already set on days of the week (on Home)."
+  },
+  "settingTrainingCountLabel": "Liczba treningów w tygodniu",
+  "@settingTrainingCountLabel": {
+    "description": "In the weekly training settings in Profile: count label."
+  },
+  "settingTrainingTimes": "Godziny",
+  "@settingTrainingTimes": {
+    "description": "In the weekly training settings in Profile: times."
+  },
+  "settingTrainingDayTime": "Godzina, {weekday}",
+  "@settingTrainingDayTime": {
+    "description": "In the weekly training settings in Profile: day time. Parameters: weekday.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "settingTrainingWorkoutCount": "{count, plural, one{{count} trening} few{{count} treningi} other{{count} treningów}}",
+  "@settingTrainingWorkoutCount": {
+    "description": "In the weekly training settings in Profile: workout count. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingTrainingNoDays": "bez dni treningowych",
+  "@settingTrainingNoDays": {
+    "description": "In the weekly training settings in Profile: no days."
+  },
+  "settingPlanFocus": "Partie mięśni",
+  "@settingPlanFocus": {
+    "description": "In the training plan editor in Profile: focus."
+  },
+  "settingPlanFocusHint": "np. Nogi, plecy",
+  "@settingPlanFocusHint": {
+    "description": "In the training plan editor in Profile: focus hint."
+  },
+  "commonExercises": "Ćwiczenia",
+  "@commonExercises": {
+    "description": "In the training plan editor in Profile: exercises."
+  },
+  "settingPlanExerciseOrder": "Kolejność tutaj to kolejność na ekranie treningu.",
+  "@settingPlanExerciseOrder": {
+    "description": "In the training plan editor in Profile: exercise order."
+  },
+  "settingPlanExerciseAdd": "Dodaj ćwiczenie",
+  "@settingPlanExerciseAdd": {
+    "description": "In the training plan editor in Profile: exercise add."
+  },
+  "commonExerciseCount": "{count, plural, one{{count} ćwiczenie} few{{count} ćwiczenia} other{{count} ćwiczeń}}",
+  "@commonExerciseCount": {
+    "description": "In the training plan editor in Profile: exercise count. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonNoExercises": "bez ćwiczeń",
+  "@commonNoExercises": {
+    "description": "In the training plan editor in Profile: no exercises."
+  },
+  "settingPlanExerciseRemove": "Usunąć ćwiczenie?",
+  "@settingPlanExerciseRemove": {
+    "description": "In the training plan editor in Profile: exercise remove."
+  },
+  "settingPlanExerciseRemoveNamed": "Usunąć „{name}”?",
+  "@settingPlanExerciseRemoveNamed": {
+    "description": "In the training plan editor in Profile: exercise remove named. Parameters: name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanExerciseRemoveNote": "Ćwiczenie zniknie z planu {plan}.",
+  "@settingPlanExerciseRemoveNote": {
+    "description": "In the training plan editor in Profile: exercise remove note. Parameters: plan.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "commonPhotosLoadFailed": "Nie udało się wczytać zdjęć z galerii.",
+  "@commonPhotosLoadFailed": {
+    "description": "In the training plan editor in Profile: gallery load failed."
+  },
+  "settingPlanNewExercise": "Nowe ćwiczenie",
+  "@settingPlanNewExercise": {
+    "description": "The initial editable name of a newly added exercise in a training plan."
+  },
+  "settingPlanExerciseUnnamed": "Bez nazwy",
+  "@settingPlanExerciseUnnamed": {
+    "description": "In the training plan editor in Profile: exercise unnamed."
+  },
+  "settingPlanExerciseHasInstructions": "ma opis",
+  "@settingPlanExerciseHasInstructions": {
+    "description": "In the training plan editor in Profile: exercise has instructions."
+  },
+  "settingPlanExerciseHasVideo": "ma film",
+  "@settingPlanExerciseHasVideo": {
+    "description": "In the training plan editor in Profile: exercise has video."
+  },
+  "settingPlanExerciseName": "Nazwa ćwiczenia",
+  "@settingPlanExerciseName": {
+    "description": "In the training plan editor in Profile: exercise name."
+  },
+  "settingPlanSets": "Serie",
+  "@settingPlanSets": {
+    "description": "In the training plan editor in Profile: sets."
+  },
+  "settingPlanSetTarget": "{count, plural, one{{count} seria} few{{count} serie} other{{count} serii}} × {reps}",
+  "@settingPlanSetTarget": {
+    "description": "On a collapsed exercise in a training plan: number of sets and the repetitions as entered by the user.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "commonReps": "Powtórzenia",
+  "@commonReps": {
+    "description": "In the training plan editor in Profile: reps."
+  },
+  "settingPlanRepsPerSet": "Powtórzenia w serii",
+  "@settingPlanRepsPerSet": {
+    "description": "In the training plan editor in Profile: reps per set."
+  },
+  "settingPlanRepsHint": "np. 8–10",
+  "@settingPlanRepsHint": {
+    "description": "In the training plan editor in Profile: reps hint."
+  },
+  "settingPlanRest": "Przerwa między seriami",
+  "@settingPlanRest": {
+    "description": "In the training plan editor in Profile: rest."
+  },
+  "settingPlanInstructionsLabel": "Jak wykonać – każdy krok w osobnej linii",
+  "@settingPlanInstructionsLabel": {
+    "description": "In the training plan editor in Profile: instructions label."
+  },
+  "commonExerciseInstructions": "Jak wykonać",
+  "@commonExerciseInstructions": {
+    "description": "In the training plan editor in Profile: instructions."
+  },
+  "settingPlanInstructionsHint": "Np. Usiądź głęboko, plecy przy oparciu.\nWypychaj całymi stopami.",
+  "@settingPlanInstructionsHint": {
+    "description": "In the training plan editor in Profile: instructions hint."
+  },
+  "settingPlanVideo": "Film (link)",
+  "@settingPlanVideo": {
+    "description": "In the training plan editor in Profile: video."
+  },
+  "settingPlanVideoLink": "Link do filmu",
+  "@settingPlanVideoLink": {
+    "description": "In the training plan editor in Profile: video link."
+  },
+  "settingPlanMoveUp": "Wyżej",
+  "@settingPlanMoveUp": {
+    "description": "In the training plan editor in Profile: move up."
+  },
+  "settingPlanMoveDown": "Niżej",
+  "@settingPlanMoveDown": {
+    "description": "In the training plan editor in Profile: move down."
+  },
+  "settingPlanPhotoCount": "Zdjęcia ({count} z {max})",
+  "@settingPlanPhotoCount": {
+    "description": "In the training plan editor in Profile: photo count. Parameters: count, max.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPhotoNumber": "Zdjęcie {number}",
+  "@commonPhotoNumber": {
+    "description": "In the training plan editor in Profile: photo. Parameters: number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "settingPlanPhotoWithCaption": "Zdjęcie {number}: {caption}",
+  "@settingPlanPhotoWithCaption": {
+    "description": "In the training plan editor in Profile: photo with caption. Parameters: number, caption.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoReplaceLabel": "Zmień {photo}",
+  "@settingPlanPhotoReplaceLabel": {
+    "description": "In the training plan editor in Profile: photo replace label. Parameters: photo.",
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoRemoveLabel": "Usuń {photo}",
+  "@settingPlanPhotoRemoveLabel": {
+    "description": "In the training plan editor in Profile: photo remove label. Parameters: photo.",
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoCaptionLabel": "Podpis zdjęcia {number}",
+  "@settingPlanPhotoCaptionLabel": {
+    "description": "In the training plan editor in Profile: photo caption label. Parameters: number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "settingPlanPhotosAddLabel": "Dodaj zdjęcia: {exercise}",
+  "@settingPlanPhotosAddLabel": {
+    "description": "In the training plan editor in Profile: photos add label. Parameters: exercise.",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "settingPlanPhotoCaption": "Podpis",
+  "@settingPlanPhotoCaption": {
+    "description": "In the training plan editor in Profile: photo caption."
+  },
+  "settingKpiPlan": "Plan",
+  "@settingKpiPlan": {
+    "description": "In KPI settings or its summary in Profile: plan."
+  },
+  "settingKpiPlanNote": "Od tego dnia strona KPI liczy 12 tygodni planu i podsumowania po tygodniu 4, 8 i 12.",
+  "@settingKpiPlanNote": {
+    "description": "In KPI settings or its summary in Profile: plan note."
+  },
+  "settingKpiPlanStart": "Start planu",
+  "@settingKpiPlanStart": {
+    "description": "In KPI settings or its summary in Profile: plan start."
+  },
+  "settingKpiPlanStartHint": "dzień pierwszych pomiarów",
+  "@settingKpiPlanStartHint": {
+    "description": "In KPI settings or its summary in Profile: plan start hint."
+  },
+  "commonWeight": "Waga",
+  "@commonWeight": {
+    "description": "In KPI settings or its summary in Profile: weight."
+  },
+  "settingKpiWeightNote": "Cel: stała waga albo lekki spadek. Średnią z tygodnia porównuje się ze średnią sprzed {weeks, plural, one{tygodnia} other{{weeks} tygodni}}. Zmiana do ± {steady} kg to waga stała, spadek do {loss} kg – lekki spadek, większy – „za szybko”, wzrost o ponad {steady} kg – „wzrost”.",
+  "@settingKpiWeightNote": {
+    "description": "Explains weight categories using the period in weeks and the stable and slight-loss thresholds in kilograms.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "steady": {
+        "type": "String"
+      },
+      "loss": {
+        "type": "String"
+      }
+    }
+  },
+  "settingKpiSteadyWeight": "Stała waga",
+  "@settingKpiSteadyWeight": {
+    "description": "In KPI settings or its summary in Profile: steady weight."
+  },
+  "settingKpiSteadyWeightHint": "średnia zmienia się najwyżej o ±",
+  "@settingKpiSteadyWeightHint": {
+    "description": "In KPI settings or its summary in Profile: steady weight hint."
+  },
+  "settingKpiSlightLoss": "Lekki spadek",
+  "@settingKpiSlightLoss": {
+    "description": "In KPI settings or its summary in Profile: slight loss."
+  },
+  "settingKpiSlightLossHint": "średnia spada najwyżej o",
+  "@settingKpiSlightLossHint": {
+    "description": "In KPI settings or its summary in Profile: slight loss hint."
+  },
+  "settingKpiPeriod": "Okres",
+  "@settingKpiPeriod": {
+    "description": "In KPI settings or its summary in Profile: period."
+  },
+  "settingKpiWeightPeriod": "Okres porównania wagi",
+  "@settingKpiWeightPeriod": {
+    "description": "In KPI settings or its summary in Profile: weight period."
+  },
+  "settingKpiWeighDays": "Dni ważenia",
+  "@settingKpiWeighDays": {
+    "description": "In KPI settings or its summary in Profile: weigh days."
+  },
+  "settingKpiWeighDaysNote": "Przewodnik: 3–4 razy w tygodniu, w stałe dni. Kafelek przypomina w te dni.",
+  "@settingKpiWeighDaysNote": {
+    "description": "In KPI settings or its summary in Profile: weigh days note."
+  },
+  "settingKpiWaist": "Obwód w pasie",
+  "@settingKpiWaist": {
+    "description": "In KPI settings or its summary in Profile: waist."
+  },
+  "settingKpiWaistNote": "Cel: spadek o {minimum}–{maximum} cm w {weeks, plural, one{{weeks} tydzień} few{{weeks} tygodnie} other{{weeks} tygodni}}. Mniej to „za wolno”, więcej – „za szybko”. Zmiana mniejsza niż {threshold} cm to brak zmiany.",
+  "@settingKpiWaistNote": {
+    "description": "Explains the target loss in centimetres over the chosen number of weeks. Threshold is the smallest change that counts.",
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      },
+      "maximum": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "settingKpiWaistPeriod": "Okres porównania talii",
+  "@settingKpiWaistPeriod": {
+    "description": "In KPI settings or its summary in Profile: waist period."
+  },
+  "settingKpiLossMinimum": "Spadek co najmniej",
+  "@settingKpiLossMinimum": {
+    "description": "In KPI settings or its summary in Profile: loss minimum."
+  },
+  "settingKpiLossMaximum": "Spadek co najwyżej",
+  "@settingKpiLossMaximum": {
+    "description": "In KPI settings or its summary in Profile: loss maximum."
+  },
+  "settingKpiMeasureEvery": "Pomiar co",
+  "@settingKpiMeasureEvery": {
+    "description": "In KPI settings or its summary in Profile: measure every."
+  },
+  "settingKpiMeasurementReminder": "kafelek przypomni o kolejnym",
+  "@settingKpiMeasurementReminder": {
+    "description": "In KPI settings or its summary in Profile: measurement reminder."
+  },
+  "settingKpiWaistEvery": "Pomiar talii co",
+  "@settingKpiWaistEvery": {
+    "description": "In KPI settings or its summary in Profile: waist every."
+  },
+  "settingKpiCircumferences": "Ramię, klatka i udo",
+  "@settingKpiCircumferences": {
+    "description": "In KPI settings or its summary in Profile: circumferences."
+  },
+  "settingKpiCircumferencesNote": "Cel: bez spadku, najlepiej +{minimum}–{maximum} cm w {weeks, plural, one{{weeks} tydzień} few{{weeks} tygodnie} other{{weeks} tygodni}}. Ostatni pomiar porównuje się z tym sprzed wybranego okresu (dopóki historia jest krótsza – z pierwszym). Zmiana mniejsza niż {threshold} cm to brak zmiany.",
+  "@settingKpiCircumferencesNote": {
+    "description": "Explains the target gain in centimetres over the chosen number of weeks. Threshold is the smallest change that counts.",
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      },
+      "maximum": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "settingKpiGainMinimum": "Wzrost najlepiej od",
+  "@settingKpiGainMinimum": {
+    "description": "In KPI settings or its summary in Profile: gain minimum."
+  },
+  "settingKpiGainMaximum": "Wzrost najlepiej do",
+  "@settingKpiGainMaximum": {
+    "description": "In KPI settings or its summary in Profile: gain maximum."
+  },
+  "settingKpiCircumferencesPeriod": "Okres porównania obwodów",
+  "@settingKpiCircumferencesPeriod": {
+    "description": "In KPI settings or its summary in Profile: circumferences period."
+  },
+  "settingKpiCircumferencesEvery": "Pomiar obwodów co",
+  "@settingKpiCircumferencesEvery": {
+    "description": "In KPI settings or its summary in Profile: circumferences every."
+  },
+  "commonProgressPhotos": "Zdjęcia sylwetki",
+  "@commonProgressPhotos": {
+    "description": "In KPI settings or its summary in Profile: progress photos."
+  },
+  "settingKpiProgressPhotosNote": "Domyślnie wyłączone: zdjęcia w pełnym widoku KPI są zasłonięte, dopóki ich nie odsłonisz.",
+  "@settingKpiProgressPhotosNote": {
+    "description": "In KPI settings or its summary in Profile: progress photos note."
+  },
+  "settingKpiShowPhotos": "Pokazuj poprzednie zdjęcia",
+  "@settingKpiShowPhotos": {
+    "description": "In KPI settings or its summary in Profile: show photos."
+  },
+  "settingKpiPhotosEvery": "Zdjęcia co",
+  "@settingKpiPhotosEvery": {
+    "description": "In KPI settings or its summary in Profile: photos every."
+  },
+  "settingKpiWeeks": "{count} tyg.",
+  "@settingKpiWeeks": {
+    "description": "In KPI settings or its summary in Profile: weeks. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingKpiDays": "{count, plural, one{{count} dzień} other{{count} dni}}",
+  "@settingKpiDays": {
+    "description": "In KPI settings or its summary in Profile: days. Parameters: count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingKpiSummary": "Waga od −{loss} do +{steady} kg / {weightPeriod} · talia −{waistMin}–{waistMax} cm / {waistPeriod} · obwody bez spadku",
+  "@settingKpiSummary": {
+    "description": "Summary of weight (kg), waist (cm), and their preformatted comparison periods, on the Profile link to KPI settings.",
+    "placeholders": {
+      "loss": {
+        "type": "String"
+      },
+      "steady": {
+        "type": "String"
+      },
+      "weightPeriod": {
+        "type": "String"
+      },
+      "waistMin": {
+        "type": "String"
+      },
+      "waistMax": {
+        "type": "String"
+      },
+      "waistPeriod": {
+        "type": "String"
+      }
+    }
+  },
+  "settingLanguageTitle": "Język",
+  "@settingLanguageTitle": {
+    "description": "Title of the group on the Profile screen where the user chooses the language of the app."
+  },
+  "settingLanguageSystem": "Język systemu",
+  "@settingLanguageSystem": {
+    "description": "Option in the language group on Profile: the app follows the phone's language."
+  },
+  "settingLanguageGerman": "Deutsch",
+  "@settingLanguageGerman": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageEnglish": "English",
+  "@settingLanguageEnglish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageSpanish": "Español",
+  "@settingLanguageSpanish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageFrench": "Français",
+  "@settingLanguageFrench": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguagePolish": "Polski",
+  "@settingLanguagePolish": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguagePortuguese": "Português",
+  "@settingLanguagePortuguese": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageHindi": "हिन्दी",
+  "@settingLanguageHindi": {
+    "description": "Option in the language group on Profile. The language's own name, the same in every language of the app."
+  },
+  "settingLanguageNote": "Gdy aplikacja nie ma języka telefonu, jest po angielsku.",
+  "@settingLanguageNote": {
+    "description": "Note under the language group on Profile: what \"System language\" gives for a language the app does not have."
+  },
+  "settingAccountTitle": "Konto",
+  "@settingAccountTitle": {
+    "description": "Title of the Account group on Profile and of the account screen. The account keeps a copy of the data and syncs it between devices."
+  },
+  "settingAccountNote": "Kopia danych na serwerze i te same dane na każdym Twoim urządzeniu.",
+  "@settingAccountNote": {
+    "description": "Note under the Account group on Profile: what the account is for."
+  },
+  "settingAccountSignInRow": "Zaloguj się",
+  "@settingAccountSignInRow": {
+    "description": "Row in the Account group on Profile while signed out; opens the account screen."
+  },
+  "settingAccountSignedOut": "Nie zalogowano",
+  "@settingAccountSignedOut": {
+    "description": "Grey text of the account row on Profile while signed out."
+  },
+  "settingAccountSignedIn": "Zalogowano",
+  "@settingAccountSignedIn": {
+    "description": "Account screen, signed in: label of the row that shows the account's email address."
+  },
+  "settingAccountSignOutNote": "Po wylogowaniu dane zostają na tym telefonie.",
+  "@settingAccountSignOutNote": {
+    "description": "Account screen, signed in: note above the sign-out button."
+  },
+  "settingAccountSignOut": "Wyloguj",
+  "@settingAccountSignOut": {
+    "description": "Account screen, signed in: the button that signs out, shown in red."
+  },
+  "settingAccountSignOutFailed": "Nie udało się wylogować.",
+  "@settingAccountSignOutFailed": {
+    "description": "Snackbar when signing out failed."
+  },
+  "settingAccountEmailNote": "Na ten adres przyjdzie kod do logowania, bez hasła. Pierwsze logowanie zakłada konto. Konto trzyma kopię Twoich danych i przenosi je między urządzeniami.",
+  "@settingAccountEmailNote": {
+    "description": "Account screen, signed out: note under the email field. Signing in is by a code sent by email, without a password."
+  },
+  "settingAccountEmail": "E-mail",
+  "@settingAccountEmail": {
+    "description": "Account screen, signed out: short label beside the email field (about 80 px)."
+  },
+  "settingAccountEmailField": "Adres e-mail",
+  "@settingAccountEmailField": {
+    "description": "Account screen: what a screen reader says for the email field."
+  },
+  "settingAccountEmailPlaceholder": "ty@example.com",
+  "@settingAccountEmailPlaceholder": {
+    "description": "Account screen: grey sample address in the empty email field. Keep example.com."
+  },
+  "settingAccountSending": "Wysyłam…",
+  "@settingAccountSending": {
+    "description": "Account screen: the send code button while the code is being sent."
+  },
+  "settingAccountSendCode": "Wyślij kod",
+  "@settingAccountSendCode": {
+    "description": "Account screen, signed out: button that sends a sign-in code to the address."
+  },
+  "settingAccountEnterEmail": "Wpisz swój adres e-mail.",
+  "@settingAccountEnterEmail": {
+    "description": "Snackbar when the send code button is tapped without a real email address."
+  },
+  "settingAccountCodeSent": "Kod wysłaliśmy na adres {email}.",
+  "@settingAccountCodeSent": {
+    "description": "Account screen: note under the code field, with the address the code went to.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ola@example.com"
+      }
+    }
+  },
+  "settingAccountCode": "Kod z e-maila",
+  "@settingAccountCode": {
+    "description": "Account screen: label beside the field for the code from the email (about 120 px), and what a screen reader says for it."
+  },
+  "settingAccountEnterCode": "Wpisz kod z e-maila.",
+  "@settingAccountEnterCode": {
+    "description": "Snackbar when the sign-in button is tapped with no code typed."
+  },
+  "settingAccountSigningIn": "Loguję…",
+  "@settingAccountSigningIn": {
+    "description": "Account screen: the sign-in button while signing in."
+  },
+  "settingAccountSignIn": "Zaloguj",
+  "@settingAccountSignIn": {
+    "description": "Account screen: button that signs in with the code typed."
+  },
+  "settingAccountChangeEmail": "Zmień adres",
+  "@settingAccountChangeEmail": {
+    "description": "Account screen: button that goes back from the code to the email address."
+  },
+  "settingSignInCodeInvalid": "Kod jest błędny albo już wygasł.",
+  "@settingSignInCodeInvalid": {
+    "description": "Snackbar when the sign-in code is wrong or expired."
+  },
+  "settingSignInEmailInvalid": "Ten adres e-mail nie wygląda na poprawny.",
+  "@settingSignInEmailInvalid": {
+    "description": "Snackbar when the server refuses the email address."
+  },
+  "settingSignInTooManyAttempts": "Za dużo prób. Spróbuj ponownie za kilka minut.",
+  "@settingSignInTooManyAttempts": {
+    "description": "Snackbar when the server refuses more sign-in attempts for a while."
+  },
+  "settingSignInOffline": "Brak połączenia z internetem.",
+  "@settingSignInOffline": {
+    "description": "Snackbar when a code or a sign-in cannot reach the server."
+  },
+  "settingSignInFailed": "Nie udało się. Spróbuj ponownie.",
+  "@settingSignInFailed": {
+    "description": "Snackbar when asking for a code or signing in failed for another reason."
+  },
+  "settingSyncTitle": "Synchronizacja",
+  "@settingSyncTitle": {
+    "description": "Account screen, signed in: title of the group about syncing the data with the account."
+  },
+  "settingSyncNote": "Dane są zapisane na telefonie. Na konto trafiają, gdy jest internet, i stamtąd na inne Twoje urządzenia. Zdjęcia zostają na razie tylko na telefonie.",
+  "@settingSyncNote": {
+    "description": "Account screen, signed in: note under the sync group."
+  },
+  "settingSyncState": "Stan",
+  "@settingSyncState": {
+    "description": "Account screen: label of the row that shows how syncing is going."
+  },
+  "settingSyncNow": "Synchronizuj teraz",
+  "@settingSyncNow": {
+    "description": "Account screen: button that syncs the data now."
+  },
+  "settingSyncRunning": "Synchronizuję…",
+  "@settingSyncRunning": {
+    "description": "Sync status while syncing."
+  },
+  "settingSyncNever": "Jeszcze nie zsynchronizowano",
+  "@settingSyncNever": {
+    "description": "Sync status before the first sync."
+  },
+  "settingSyncDone": "Zsynchronizowano {moment}",
+  "@settingSyncDone": {
+    "description": "Sync status after a sync that went well. The moment is settingSyncTodayAt, settingSyncYesterdayAt or settingSyncDateAt.",
+    "placeholders": {
+      "moment": {
+        "type": "String",
+        "example": "dziś o 12:03"
+      }
+    }
+  },
+  "settingSyncLast": "Ostatnio {moment}",
+  "@settingSyncLast": {
+    "description": "After a sync problem: when the last good sync was. The moment is settingSyncTodayAt, settingSyncYesterdayAt or settingSyncDateAt.",
+    "placeholders": {
+      "moment": {
+        "type": "String",
+        "example": "dziś o 12:03"
+      }
+    }
+  },
+  "settingSyncOffline": "Brak połączenia, zmiany czekają",
+  "@settingSyncOffline": {
+    "description": "Sync status without a connection: the changes wait on the phone."
+  },
+  "settingSyncSessionExpired": "Sesja wygasła. Zaloguj się ponownie",
+  "@settingSyncSessionExpired": {
+    "description": "Sync status when the sign-in has ended on the server."
+  },
+  "settingSyncFailed": "Nie udało się zsynchronizować",
+  "@settingSyncFailed": {
+    "description": "Sync status after any other failure."
+  },
+  "settingSyncProblemWithLast": "{problem}. {last}",
+  "@settingSyncProblemWithLast": {
+    "description": "Sync status: a problem (settingSyncOffline or settingSyncFailed) followed by the last good sync (settingSyncLast).",
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "settingSyncTodayAt": "dziś o {time}",
+  "@settingSyncTodayAt": {
+    "description": "A sync moment today, with the time as the phone shows times.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "12:03"
+      }
+    }
+  },
+  "settingSyncYesterdayAt": "wczoraj o {time}",
+  "@settingSyncYesterdayAt": {
+    "description": "A sync moment yesterday, with the time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "7:40"
+      }
+    }
+  },
+  "settingSyncDateAt": "{date} o {time}",
+  "@settingSyncDateAt": {
+    "description": "A sync moment on an earlier day: the day and month as the language writes them, and the time.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "3.12"
+      },
+      "time": {
+        "type": "String",
+        "example": "18:15"
+      }
+    }
+  },
+  "settingDeveloperTitle": "Tryb deweloperski",
+  "@settingDeveloperTitle": {
+    "description": "Title of the group on Profile that holds the developer's tools; shown only with developer mode on."
+  },
+  "settingDeveloperRow": "Deweloper",
+  "@settingDeveloperRow": {
+    "description": "Row in the developer group on Profile that opens the developer's screen."
+  },
+  "settingDeveloperRowValue": "Narzędzia do sprawdzania aplikacji",
+  "@settingDeveloperRowValue": {
+    "description": "Grey text under the Developer row on Profile: what the developer's screen holds."
+  },
+  "settingDeveloperDialogTitle": "Czy chcesz uruchomić tryb deweloperski?",
+  "@settingDeveloperDialogTitle": {
+    "description": "Title of the dialog shown after quick taps on the Profile title, asking whether to turn developer mode on."
+  },
+  "settingDeveloperDialogBody": "W Profilu pojawi się „Deweloper”: narzędzia do sprawdzania aplikacji. Tryb wyłączy się po jej ponownym uruchomieniu.",
+  "@settingDeveloperDialogBody": {
+    "description": "Body of the developer mode dialog. Names the Developer row (settingDeveloperRow) and the Profile screen (settingProfileTitle) in the same words."
+  },
+  "settingDeveloperDialogConfirm": "Uruchom",
+  "@settingDeveloperDialogConfirm": {
+    "description": "Button in the developer mode dialog that turns the mode on."
+  },
+  "developerTitle": "Deweloper",
+  "@developerTitle": {
+    "description": "Development tool: title of the developer's screen, opened from the Developer row on Profile (settingDeveloperRow)."
+  },
+  "developerActionFailed": "Nie udało się. Szczegóły w logach.",
+  "@developerActionFailed": {
+    "description": "Development tool: snackbar when a tool on the developer's screen fails."
+  },
+  "developerIslandTitle": "Dynamic Island",
+  "@developerIslandTitle": {
+    "description": "Development tool: title of the group that tries out the rest countdown. Dynamic Island is Apple's name; keep it as Apple does in your language."
+  },
+  "developerIslandNote": "Odliczanie przerwy na ekranie blokady i w Dynamic Island, bez treningu, z dźwiękiem na koniec. Działa na iPhonie z iOS 16.2 lub nowszym.",
+  "@developerIslandNote": {
+    "description": "Development tool: note under the Dynamic Island group: what its rows try out and where it works."
+  },
+  "developerShowRest": "Pokaż przerwę",
+  "@developerShowRest": {
+    "description": "Development tool: row that starts a trial rest countdown."
+  },
+  "developerShowRestValue": "Odliczanie od {time}",
+  "@developerShowRestValue": {
+    "description": "Development tool: grey text under the Show a rest row: how long the trial rest is.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:30"
+      }
+    }
+  },
+  "developerRestStarted": "Przerwa {time} ruszyła. Wyjdź z aplikacji, by ją zobaczyć.",
+  "@developerRestStarted": {
+    "description": "Development tool: snackbar after the trial rest has started.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:30"
+      }
+    }
+  },
+  "developerEndRest": "Zakończ przerwę",
+  "@developerEndRest": {
+    "description": "Development tool: row that ends the trial rest."
+  },
+  "developerEndRestValue": "Zdejmuje odliczanie i powiadomienie",
+  "@developerEndRestValue": {
+    "description": "Development tool: grey text under the End the rest row."
+  },
+  "developerRestEnded": "Odliczanie zakończone.",
+  "@developerRestEnded": {
+    "description": "Development tool: snackbar after the trial rest has been ended."
+  },
+  "developerSampleExercise": "Suwnica",
+  "@developerSampleExercise": {
+    "description": "Development tool: the made-up exercise the trial rest is in, shown on the countdown and in its notification."
+  },
+  "trainingStartTitle": "Trening siłowy",
+  "@trainingStartTitle": {
+    "description": "On Home, in the Training area: start title."
+  },
+  "trainingWorkoutLoadFailed": "Nie udało się wczytać treningu.",
+  "@trainingWorkoutLoadFailed": {
+    "description": "On Home, in the Training area: workout load failed."
+  },
+  "trainingStartResume": "Wznów trening",
+  "@trainingStartResume": {
+    "description": "On Home, in the Training area: start resume."
+  },
+  "trainingStartBegin": "Rozpocznij trening",
+  "@trainingStartBegin": {
+    "description": "On Home, in the Training area: start begin."
+  },
+  "trainingStartNothingPlanned": "Dziś nie masz zaplanowanego treningu.",
+  "@trainingStartNothingPlanned": {
+    "description": "On Home, in the Training area: start nothing planned."
+  },
+  "trainingStartStartedAt": "Rozpoczęty o {time}",
+  "@trainingStartStartedAt": {
+    "description": "On Home, in the Training area: start started at.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartFinishedAt": "Ukończony o {time}",
+  "@trainingStartFinishedAt": {
+    "description": "On Home, in the Training area: start finished at.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartFinishedAtWithDuration": "Ukończony o {time} · {duration}",
+  "@trainingStartFinishedAtWithDuration": {
+    "description": "On Home, in the Training area: start finished at with duration.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartFinished": "Ukończony",
+  "@trainingStartFinished": {
+    "description": "On Home, in the Training area: start finished."
+  },
+  "trainingStartPlannedAt": "Zaplanowany na dziś o {time}",
+  "@trainingStartPlannedAt": {
+    "description": "On Home, in the Training area: start planned at.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingStartPlanned": "Zaplanowany na dziś",
+  "@trainingStartPlanned": {
+    "description": "On Home, in the Training area: start planned."
+  },
+  "trainingWeekTitle": "Plan na ten tydzień",
+  "@trainingWeekTitle": {
+    "description": "On Home, in the Training area: week title."
+  },
+  "trainingWeekLoadFailed": "Nie udało się wczytać planu tygodnia.",
+  "@trainingWeekLoadFailed": {
+    "description": "On Home, in the Training area: week load failed."
+  },
+  "trainingWeekRackLabel": "Treningi w tym tygodniu",
+  "@trainingWeekRackLabel": {
+    "description": "On Home, in the Training area: week rack label."
+  },
+  "trainingWeekMoveToDay": "Przenieś odważnik nad wybrany dzień.",
+  "@trainingWeekMoveToDay": {
+    "description": "On Home, in the Training area: week move to day."
+  },
+  "trainingWeekMoveToDayOrMat": "Przenieś odważnik nad wybrany dzień albo odstaw go na matę.",
+  "@trainingWeekMoveToDayOrMat": {
+    "description": "On Home, in the Training area: week move to day or mat."
+  },
+  "trainingWeekDropOnMat": "Upuść, żeby odstawić trening na matę.",
+  "@trainingWeekDropOnMat": {
+    "description": "On Home, in the Training area: week drop on mat."
+  },
+  "trainingWeekDayActive": "Tego dnia trwa trening.",
+  "@trainingWeekDayActive": {
+    "description": "On Home, in the Training area: week day active."
+  },
+  "trainingWeekDayOccupied": "W tym dniu już jest trening.",
+  "@trainingWeekDayOccupied": {
+    "description": "On Home, in the Training area: week day occupied."
+  },
+  "trainingWeekSwapDays": "Upuść, żeby zamienić treningi miejscami.",
+  "@trainingWeekSwapDays": {
+    "description": "On Home, in the Training area: week swap days."
+  },
+  "trainingWeekDropOnDay": "Upuść, żeby ustawić trening na {weekday, select, weekday3{środę} weekday6{sobotę} weekday7{niedzielę} other{{day}}}.",
+  "@trainingWeekDropOnDay": {
+    "description": "While dragging a workout: day is the name of its target weekday, weekday is weekday1 to weekday7 (Monday to Sunday) for grammatical inflection.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekChooseStatusHint": "{day}: wybierz status treningu.",
+  "@trainingWeekChooseStatusHint": {
+    "description": "On Home, in the Training area: week choose status hint.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekScheduleHint": "Przenieś odważnik z maty na dzień, w którym chcesz trenować. Stuknij ustawiony, żeby zmienić jego status.",
+  "@trainingWeekScheduleHint": {
+    "description": "On Home, in the Training area: week schedule hint."
+  },
+  "trainingWeekRescheduleHint": "Przeciągnij odważnik, żeby zmienić dzień treningu. Stuknij go, żeby zmienić status.",
+  "@trainingWeekRescheduleHint": {
+    "description": "On Home, in the Training area: week reschedule hint."
+  },
+  "trainingWeekAllScheduled": "Wszystkie treningi są ustawione",
+  "@trainingWeekAllScheduled": {
+    "description": "On Home, in the Training area: week all scheduled."
+  },
+  "trainingWeekBellWithDay": "{day}, {status}",
+  "@trainingWeekBellWithDay": {
+    "description": "For screen readers on the weekly rack: a workout’s day and status.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekBellToday": "{day}, dziś, {status}",
+  "@trainingWeekBellToday": {
+    "description": "For screen readers on the weekly rack: a workout’s day and status when that day is today.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekBellSpare": "trening do ustawienia",
+  "@trainingWeekBellSpare": {
+    "description": "On Home, in the Training area: week bell spare."
+  },
+  "trainingWeekBellPlanned": "trening w planie",
+  "@trainingWeekBellPlanned": {
+    "description": "On Home, in the Training area: week bell planned."
+  },
+  "trainingWeekBellTodo": "trening do zrobienia",
+  "@trainingWeekBellTodo": {
+    "description": "On Home, in the Training area: week bell todo."
+  },
+  "trainingWeekBellActive": "trening trwa",
+  "@trainingWeekBellActive": {
+    "description": "On Home, in the Training area: week bell active."
+  },
+  "trainingWeekBellDone": "trening zrobiony",
+  "@trainingWeekBellDone": {
+    "description": "On Home, in the Training area: week bell done."
+  },
+  "trainingWeekBellMissed": "trening opuszczony",
+  "@trainingWeekBellMissed": {
+    "description": "On Home, in the Training area: week bell missed."
+  },
+  "trainingWeekStatusPicker": "Status treningu, {day}",
+  "@trainingWeekStatusPicker": {
+    "description": "On Home, in the Training area: week status picker.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingWeekStatusPlanned": "W planie",
+  "@trainingWeekStatusPlanned": {
+    "description": "On Home, in the Training area: week status planned."
+  },
+  "trainingWeekStatusDone": "Zrobiony",
+  "@trainingWeekStatusDone": {
+    "description": "On Home, in the Training area: week status done."
+  },
+  "trainingWeekStatusMissed": "Opuszczony",
+  "@trainingWeekStatusMissed": {
+    "description": "On Home, in the Training area: week status missed."
+  },
+  "trainingChoiceTitle": "Który trening dziś robisz?",
+  "@trainingChoiceTitle": {
+    "description": "On the training session or workout choice screen: choice title."
+  },
+  "trainingChoiceLastWorkout": "Ostatni trening",
+  "@trainingChoiceLastWorkout": {
+    "description": "On the training session or workout choice screen: choice last workout."
+  },
+  "trainingChoiceToday": "dziś",
+  "@trainingChoiceToday": {
+    "description": "On the training session or workout choice screen: choice today."
+  },
+  "trainingChoiceYesterday": "wczoraj",
+  "@trainingChoiceYesterday": {
+    "description": "On the training session or workout choice screen: choice yesterday."
+  },
+  "trainingChoiceDaysAgo": "{count, plural, one{{count} dzień temu} other{{count} dni temu}}",
+  "@trainingChoiceDaysAgo": {
+    "description": "On the training session or workout choice screen: choice days ago.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingChoiceLastDate": "ostatnio {date}",
+  "@trainingChoiceLastDate": {
+    "description": "On the training session or workout choice screen: choice last date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionFinish": "Zakończ trening",
+  "@trainingSessionFinish": {
+    "description": "On the training session or workout choice screen: session finish."
+  },
+  "trainingSessionExerciseOf": "Ćwiczenie {number} z {count}",
+  "@trainingSessionExerciseOf": {
+    "description": "On the training session or workout choice screen: session exercise of.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionSetTarget": "{count, plural, one{{count} seria} few{{count} serie} other{{count} serii}} × {reps} powt.",
+  "@trainingSessionSetTarget": {
+    "description": "On a session exercise: count is the target number of sets and reps is the target or rep range entered in the training plan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionEmpty": "Ten plan nie ma jeszcze ćwiczeń. Dodasz je w Profilu → {plan}.",
+  "@trainingSessionEmpty": {
+    "description": "On the training session or workout choice screen: session empty.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryMachinePhoto": "Zdjęcie maszyny",
+  "@trainingGalleryMachinePhoto": {
+    "description": "On the training session or workout choice screen: gallery machine photo."
+  },
+  "trainingGalleryPhotos": "Zdjęcia: {name}",
+  "@trainingGalleryPhotos": {
+    "description": "On the training session or workout choice screen: gallery photos.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryPhotosAndVideo": "Zdjęcia i film: {name}",
+  "@trainingGalleryPhotosAndVideo": {
+    "description": "On the training session or workout choice screen: gallery photos and video.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryPhotoLabel": "{name}: {caption}",
+  "@trainingGalleryPhotoLabel": {
+    "description": "For screen readers: the exercise name together with a gallery photo caption.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryShowPhoto": "Pokaż zdjęcie {number}: {caption}",
+  "@trainingGalleryShowPhoto": {
+    "description": "On the training session or workout choice screen: gallery show photo.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingGalleryShowVideo": "Pokaż film",
+  "@trainingGalleryShowVideo": {
+    "description": "On the training session or workout choice screen: gallery show video."
+  },
+  "trainingGalleryOpenFailed": "Nie udało się otworzyć filmu.",
+  "@trainingGalleryOpenFailed": {
+    "description": "On the training session or workout choice screen: gallery open failed."
+  },
+  "trainingGalleryOpenVideo": "Otwórz film: jak wykonać",
+  "@trainingGalleryOpenVideo": {
+    "description": "On the training session or workout choice screen: gallery open video."
+  },
+  "trainingGalleryVideoTitle": "Film: jak wykonać",
+  "@trainingGalleryVideoTitle": {
+    "description": "On the training session or workout choice screen: gallery video title."
+  },
+  "trainingGalleryYouTube": "Otwórz na YouTube",
+  "@trainingGalleryYouTube": {
+    "description": "On the training session or workout choice screen: gallery you tube."
+  },
+  "trainingSessionExerciseName": "{number}. {name}",
+  "@trainingSessionExerciseName": {
+    "description": "On the training session or workout choice screen: session exercise name.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionExerciseProgress": "{done}/{count} serii",
+  "@trainingSessionExerciseProgress": {
+    "description": "On the training session or workout choice screen: session exercise progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionSetsCompleted": "{done} z {count, plural, one{{count} serii} other{{count} serii}}",
+  "@trainingSessionSetsCompleted": {
+    "description": "On the training session or workout choice screen: session sets completed.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionCompletedLabel": "zrobione",
+  "@trainingSessionCompletedLabel": {
+    "description": "On the training session or workout choice screen: session completed label."
+  },
+  "trainingFinishTitle": "Zakończyć trening?",
+  "@trainingFinishTitle": {
+    "description": "On the training session or workout choice screen: finish title."
+  },
+  "trainingFinishMessage": "{count, plural, one{Masz jeszcze {count} serię do zrobienia.} few{Masz jeszcze {count} serie do zrobienia.} other{Masz jeszcze {count} serii do zrobienia.}} Zapisane wyniki zostaną.",
+  "@trainingFinishMessage": {
+    "description": "On the training session or workout choice screen: finish message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingFinishContinue": "Ćwiczę dalej",
+  "@trainingFinishContinue": {
+    "description": "On the training session or workout choice screen: finish continue."
+  },
+  "trainingFinishConfirm": "Zakończ",
+  "@trainingFinishConfirm": {
+    "description": "On the training session or workout choice screen: finish confirm."
+  },
+  "trainingHistoryTitle": "Poprzednie treningi",
+  "@trainingHistoryTitle": {
+    "description": "On the training session or workout choice screen: history title."
+  },
+  "trainingHistoryUnits": "kg × powtórzenia",
+  "@trainingHistoryUnits": {
+    "description": "On the training session or workout choice screen: history units."
+  },
+  "trainingHistoryDate": "Data",
+  "@trainingHistoryDate": {
+    "description": "On the training session or workout choice screen: history date."
+  },
+  "trainingSessionSet": "Seria {number}",
+  "@trainingSessionSet": {
+    "description": "On the training session or workout choice screen: session set.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionSetOf": "{set} z {count}",
+  "@trainingSessionSetOf": {
+    "description": "Above the result entry wheels: set is the complete, separately styled name of the current set; count is the total number of sets.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingManualTitle": "Seria {number} – wprowadź ręcznie",
+  "@trainingManualTitle": {
+    "description": "On the training session or workout choice screen: manual title.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingManualWeight": "Ciężar",
+  "@trainingManualWeight": {
+    "description": "On the training session or workout choice screen: manual weight."
+  },
+  "trainingSessionRepsUnit": "powt.",
+  "@trainingSessionRepsUnit": {
+    "description": "On the training session or workout choice screen: session reps unit."
+  },
+  "trainingManualLastResult": "Ostatnio: {weight} kg × {reps}",
+  "@trainingManualLastResult": {
+    "description": "On the training session or workout choice screen: manual last result.",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingManualButton": "Wprowadź ręcznie",
+  "@trainingManualButton": {
+    "description": "On the training session or workout choice screen: manual button."
+  },
+  "trainingSessionPreviousResult": "ostatnio {result}",
+  "@trainingSessionPreviousResult": {
+    "description": "On the training session or workout choice screen: session previous result.",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRatingPrompt": "{set}: jak było?",
+  "@trainingRatingPrompt": {
+    "description": "On the training session or workout choice screen: rating prompt.",
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRatingEasy": "Prosta",
+  "@trainingRatingEasy": {
+    "description": "On the training session or workout choice screen: rating easy."
+  },
+  "trainingRatingRight": "Odpowiednia",
+  "@trainingRatingRight": {
+    "description": "On the training session or workout choice screen: rating right."
+  },
+  "trainingRatingHard": "Za ciężka",
+  "@trainingRatingHard": {
+    "description": "On the training session or workout choice screen: rating hard."
+  },
+  "trainingRestTitle": "Przerwa",
+  "@trainingRestTitle": {
+    "description": "On the training session or workout choice screen: rest title."
+  },
+  "trainingRestBeforeSet": "{rest} przed serią {number}",
+  "@trainingRestBeforeSet": {
+    "description": "Heading of a session rest panel. Rest is the separately styled title; number is the next set.",
+    "placeholders": {
+      "rest": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingRestTimeLeft": "Zostało {time}",
+  "@trainingRestTimeLeft": {
+    "description": "On the training session or workout choice screen: rest time left.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRestShorten": "{seconds, plural, one{Skróć o {seconds} sekundę} few{Skróć o {seconds} sekundy} other{Skróć o {seconds} sekund}}",
+  "@trainingRestShorten": {
+    "description": "On the training session or workout choice screen: rest shorten.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingRestExtend": "{seconds, plural, one{Wydłuż o {seconds} sekundę} few{Wydłuż o {seconds} sekundy} other{Wydłuż o {seconds} sekund}}",
+  "@trainingRestExtend": {
+    "description": "On the training session or workout choice screen: rest extend.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingRestSkip": "Pomiń",
+  "@trainingRestSkip": {
+    "description": "On the training session or workout choice screen: rest skip."
+  },
+  "trainingRestCompleted": "zrobiona",
+  "@trainingRestCompleted": {
+    "description": "On the training session or workout choice screen: rest completed."
+  },
+  "trainingWheelWeight": "Seria {number}: ciężar",
+  "@trainingWheelWeight": {
+    "description": "On the training session or workout choice screen: wheel weight.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingWheelReps": "Seria {number}: powtórzenia",
+  "@trainingWheelReps": {
+    "description": "On the training session or workout choice screen: wheel reps.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSessionProgress": "Przebieg ćwiczenia",
+  "@trainingSessionProgress": {
+    "description": "On the training session or workout choice screen: session progress."
+  },
+  "trainingSessionAllExercisesDone": "Wszystkie ćwiczenia zrobione",
+  "@trainingSessionAllExercisesDone": {
+    "description": "On the training session or workout choice screen: session all exercises done."
+  },
+  "trainingSessionExerciseDone": "Ćwiczenie zrobione",
+  "@trainingSessionExerciseDone": {
+    "description": "On the training session or workout choice screen: session exercise done."
+  },
+  "trainingSessionNextExercise": "Dalej: {name}",
+  "@trainingSessionNextExercise": {
+    "description": "On the training session or workout choice screen: session next exercise.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSessionNext": "Dalej",
+  "@trainingSessionNext": {
+    "description": "On the training session or workout choice screen: session next."
+  },
+  "trainingSessionNow": "Teraz",
+  "@trainingSessionNow": {
+    "description": "On the training session or workout choice screen: session now."
+  },
+  "trainingSessionToday": "Dzisiaj",
+  "@trainingSessionToday": {
+    "description": "On the training session or workout choice screen: session today."
+  },
+  "kpiMeasurementsTitle": "Następne pomiary",
+  "@kpiMeasurementsTitle": {
+    "description": "On the KPI tiles or overview: measurements title."
+  },
+  "kpiMeasurementsChoice": "Co mierzysz?",
+  "@kpiMeasurementsChoice": {
+    "description": "On the KPI tiles or overview: measurements choice."
+  },
+  "kpiMeasurementsWaist": "Obwód w pasie",
+  "@kpiMeasurementsWaist": {
+    "description": "On the KPI tiles or overview: measurements waist."
+  },
+  "kpiMeasurementsCircumferences": "Ramię, klatka, udo",
+  "@kpiMeasurementsCircumferences": {
+    "description": "On the KPI tiles or overview: measurements circumferences."
+  },
+  "kpiMeasurementsSummary": "Podsumowanie",
+  "@kpiMeasurementsSummary": {
+    "description": "On the KPI tiles or overview: measurements summary."
+  },
+  "kpiMeasurementsWeightToday": "Waga – dziś",
+  "@kpiMeasurementsWeightToday": {
+    "description": "On the KPI tiles or overview: measurements weight today."
+  },
+  "kpiMeasurementsWaistToday": "Obwód w pasie – dziś",
+  "@kpiMeasurementsWaistToday": {
+    "description": "On the KPI tiles or overview: measurements waist today."
+  },
+  "kpiMeasurementsCircumferencesToday": "Ramię, klatka, udo – dziś",
+  "@kpiMeasurementsCircumferencesToday": {
+    "description": "On the KPI tiles or overview: measurements circumferences today."
+  },
+  "kpiMeasurementsPrevious": "Ostatnio: {amount} ({date})",
+  "@kpiMeasurementsPrevious": {
+    "description": "On the KPI tiles or overview: measurements previous.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiMeasurementsOptional": "Wpisz te, które dziś mierzysz – puste pola się pomija.",
+  "@kpiMeasurementsOptional": {
+    "description": "On the KPI tiles or overview: measurements optional."
+  },
+  "kpiMeasurementsPreviousHint": "Szare liczby to ostatnie pomiary.",
+  "@kpiMeasurementsPreviousHint": {
+    "description": "On the KPI tiles or overview: measurements previous hint."
+  },
+  "kpiMeasurementsLoadFailed": "Nie udało się wczytać pomiarów.",
+  "@kpiMeasurementsLoadFailed": {
+    "description": "On the KPI tiles or overview: measurements load failed."
+  },
+  "kpiMeasurementsSaveFailed": "Nie udało się zapisać pomiaru. Spróbuj ponownie.",
+  "@kpiMeasurementsSaveFailed": {
+    "description": "On the KPI tiles or overview: measurements save failed."
+  },
+  "kpiMeasurementsOverdue": "zaległe",
+  "@kpiMeasurementsOverdue": {
+    "description": "On the KPI tiles or overview: measurements overdue."
+  },
+  "kpiMeasurementsToday": "dziś",
+  "@kpiMeasurementsToday": {
+    "description": "On the KPI tiles or overview: measurements today."
+  },
+  "kpiMeasurementsDueIn": "{days, plural, one{za {days} dzień} other{za {days} dni}}",
+  "@kpiMeasurementsDueIn": {
+    "description": "On the KPI tiles or overview: measurements due in.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiMeasurementsNoneScheduled": "Nic nie jest zaplanowane.",
+  "@kpiMeasurementsNoneScheduled": {
+    "description": "On the KPI tiles or overview: measurements none scheduled."
+  },
+  "kpiMeasurementsAdd": "Dodaj pomiar",
+  "@kpiMeasurementsAdd": {
+    "description": "On the KPI tiles or overview: measurements add."
+  },
+  "kpiMeasurementFieldLabel": "{name}, {unit}",
+  "@kpiMeasurementFieldLabel": {
+    "description": "On the KPI tiles or overview: measurement field label.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiBodyTitle": "Ciało",
+  "@kpiBodyTitle": {
+    "description": "On the KPI tiles or overview: body title."
+  },
+  "kpiBodyNow": "teraz",
+  "@kpiBodyNow": {
+    "description": "On the KPI tiles or overview: body now."
+  },
+  "kpiBodyFirstMeasurement": "pierwszy pomiar",
+  "@kpiBodyFirstMeasurement": {
+    "description": "On the KPI tiles or overview: body first measurement."
+  },
+  "kpiBodyStartDate": "start {date}",
+  "@kpiBodyStartDate": {
+    "description": "On the KPI tiles or overview: body start date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiBodyAtStart": "na starcie",
+  "@kpiBodyAtStart": {
+    "description": "On the KPI tiles or overview: body at start."
+  },
+  "kpiBodyWeight": "Masa ciała",
+  "@kpiBodyWeight": {
+    "description": "On the KPI tiles or overview: body weight."
+  },
+  "kpiBodyNoMeasurement": "brak pomiaru",
+  "@kpiBodyNoMeasurement": {
+    "description": "On the KPI tiles or overview: body no measurement."
+  },
+  "kpiBodyBaseline": "{label} {amount}",
+  "@kpiBodyBaseline": {
+    "description": "On the KPI tiles or overview: body baseline.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiBodyWaist": "Pas",
+  "@kpiBodyWaist": {
+    "description": "On the KPI tiles or overview: body waist."
+  },
+  "kpiBodyArm": "Ramię",
+  "@kpiBodyArm": {
+    "description": "On the KPI tiles or overview: body arm."
+  },
+  "kpiBodyChest": "Klatka",
+  "@kpiBodyChest": {
+    "description": "On the KPI tiles or overview: body chest."
+  },
+  "kpiBodyThigh": "Udo",
+  "@kpiBodyThigh": {
+    "description": "On the KPI tiles or overview: body thigh."
+  },
+  "kpiOverviewTitle": "Pełny widok KPI",
+  "@kpiOverviewTitle": {
+    "description": "On the KPI tiles or overview: overview title."
+  },
+  "kpiOverviewSubtitle": "Wszystkie wskaźniki na jednej stronie",
+  "@kpiOverviewSubtitle": {
+    "description": "On the KPI tiles or overview: overview subtitle."
+  },
+  "kpiOverviewSetStart": "Ustaw start planu w Profilu, w ustawieniach KPI",
+  "@kpiOverviewSetStart": {
+    "description": "On the KPI tiles or overview: overview set start."
+  },
+  "kpiOverviewStartsOn": "Plan zaczyna się {date}",
+  "@kpiOverviewStartsOn": {
+    "description": "On the KPI tiles or overview: overview starts on.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiOverviewPlanComplete": "{weeks, plural, one{{weeks} tydzień planu za Tobą} few{{weeks} tygodnie planu za Tobą} other{{weeks} tygodni planu za Tobą}}",
+  "@kpiOverviewPlanComplete": {
+    "description": "On the KPI tiles or overview: overview plan complete.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiOverviewPlanWeek": "Tydzień {week} z {total}",
+  "@kpiOverviewPlanWeek": {
+    "description": "On the KPI tiles or overview: overview plan week.",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiOverviewMeasurement": "Pomiar",
+  "@kpiOverviewMeasurement": {
+    "description": "On the KPI tiles or overview: overview measurement."
+  },
+  "kpiOverviewLoadFailed": "Nie udało się wczytać danych KPI.",
+  "@kpiOverviewLoadFailed": {
+    "description": "On the KPI tiles or overview: overview load failed."
+  },
+  "kpiTrainingProgressTitle": "Progres na treningach",
+  "@kpiTrainingProgressTitle": {
+    "description": "On the KPI tiles or overview: training progress title."
+  },
+  "kpiTrainingProgressLegend": "Zielony: lepiej niż ostatnio w co najmniej {percent}% ćwiczeń",
+  "@kpiTrainingProgressLegend": {
+    "description": "On the KPI tiles or overview: training progress legend.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiTrainingProgressLoadFailed": "Nie udało się wczytać treningów.",
+  "@kpiTrainingProgressLoadFailed": {
+    "description": "On the KPI tiles or overview: training progress load failed."
+  },
+  "kpiTrainingSkipped": "trening opuszczony",
+  "@kpiTrainingSkipped": {
+    "description": "On the KPI tiles or overview: training skipped."
+  },
+  "kpiTrainingFirst": "pierwszy trening – dobry start",
+  "@kpiTrainingFirst": {
+    "description": "On the KPI tiles or overview: training first."
+  },
+  "kpiTrainingImproved": "progres – lepiej w {better} z {total} ćwiczeń",
+  "@kpiTrainingImproved": {
+    "description": "On the KPI tiles or overview: training improved.",
+    "placeholders": {
+      "better": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiTrainingNotImproved": "bez progresu – lepiej w {better} z {total} ćwiczeń",
+  "@kpiTrainingNotImproved": {
+    "description": "On the KPI tiles or overview: training not improved.",
+    "placeholders": {
+      "better": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiTrainingProgressEntry": "{date}: {status}",
+  "@kpiTrainingProgressEntry": {
+    "description": "On the KPI tiles or overview: training progress entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiTrainingProgressEntryPlan": "{date}, {plan}: {status}",
+  "@kpiTrainingProgressEntryPlan": {
+    "description": "Tooltip and screen-reader label for a workout marker. Date and plan are already localized, and status is the comparison result.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiTrainingExtra": "Trening ekstra",
+  "@kpiTrainingExtra": {
+    "description": "Tooltip and screen-reader label for a workout marker in KPI: in place of the plan (see kpiTrainingProgressEntryPlan) for an extra workout without one, i.e. a missed one. An extra workout is one done on top of the week's plan."
+  },
+  "kpiTrainingExtraPlan": "{plan}, ekstra",
+  "@kpiTrainingExtraPlan": {
+    "description": "Tooltip and screen-reader label for a workout marker in KPI: the plan of an extra workout, done on top of the week's plan, e.g. \"Trening A, ekstra\". Goes in place of {plan} in kpiTrainingProgressEntryPlan.",
+    "placeholders": {
+      "plan": {
+        "type": "String",
+        "example": "Trening A"
+      }
+    }
+  },
+  "kpiTrainingProgressEmpty": "Po pierwszym treningu pojawi się tu jego kamyk.",
+  "@kpiTrainingProgressEmpty": {
+    "description": "On the KPI tiles or overview: training progress empty."
+  },
+  "kpiChartSemanticLabel": "{name}: wykres",
+  "@kpiChartSemanticLabel": {
+    "description": "On the KPI tiles or overview: chart semantic label.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiChartAwaitingMeasurement": "Po pierwszym pomiarze pojawi się tu wykres.",
+  "@kpiChartAwaitingMeasurement": {
+    "description": "On the KPI tiles or overview: chart awaiting measurement."
+  },
+  "kpiNoMeasurements": "Brak pomiarów",
+  "@kpiNoMeasurements": {
+    "description": "On the KPI tiles or overview: no measurements."
+  },
+  "kpiWeightLatest": "Ostatni pomiar: {amount}, {date}",
+  "@kpiWeightLatest": {
+    "description": "On the KPI tiles or overview: weight latest.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiReferenceMeasurement": "pomiar odniesienia",
+  "@kpiReferenceMeasurement": {
+    "description": "On the KPI tiles or overview: reference measurement."
+  },
+  "kpiWeightChangeSince": "{amount} od {date}",
+  "@kpiWeightChangeSince": {
+    "description": "On the KPI tiles or overview: weight change since.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiWeightPoint": "{date}: {amount}",
+  "@kpiWeightPoint": {
+    "description": "On the KPI tiles or overview: weight point.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCircumferencesTitle": "Obwody",
+  "@kpiCircumferencesTitle": {
+    "description": "On the KPI tiles or overview: circumferences title."
+  },
+  "kpiCircumferencesLatest": "Zmiana od pomiaru odniesienia · ostatni pomiar {date}",
+  "@kpiCircumferencesLatest": {
+    "description": "On the KPI tiles or overview: circumferences latest.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCircumferencesReference": "odniesienie",
+  "@kpiCircumferencesReference": {
+    "description": "On the KPI tiles or overview: circumferences reference."
+  },
+  "kpiCircumferencesChart": "Zmiana obwodów",
+  "@kpiCircumferencesChart": {
+    "description": "On the KPI tiles or overview: circumferences chart."
+  },
+  "kpiCircumferencesReading": "{part} {amount}, {change}",
+  "@kpiCircumferencesReading": {
+    "description": "Screen-reader chart reading: part name, measurement with units, and its change or reference label.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCircumferencesWaistLimits": "granice dla pasa",
+  "@kpiCircumferencesWaistLimits": {
+    "description": "On the KPI tiles or overview: circumferences waist limits."
+  },
+  "kpiCircumferencesOtherLimits": "granice dla ramienia, klatki i uda",
+  "@kpiCircumferencesOtherLimits": {
+    "description": "On the KPI tiles or overview: circumferences other limits."
+  },
+  "kpiPhotosAddFailed": "Nie udało się dodać zdjęć.",
+  "@kpiPhotosAddFailed": {
+    "description": "On the KPI tiles or overview: photos add failed."
+  },
+  "kpiPhotosDeleteFailed": "Nie udało się usunąć zdjęcia.",
+  "@kpiPhotosDeleteFailed": {
+    "description": "On the KPI tiles or overview: photos delete failed."
+  },
+  "kpiPhotosDeleteTitle": "Usunąć zdjęcie?",
+  "@kpiPhotosDeleteTitle": {
+    "description": "On the KPI tiles or overview: photos delete title."
+  },
+  "kpiPhotosDeleteMessage": "Zdjęcia nie da się potem przywrócić.",
+  "@kpiPhotosDeleteMessage": {
+    "description": "On the KPI tiles or overview: photos delete message."
+  },
+  "commonClose": "Zamknij",
+  "@commonClose": {
+    "description": "On the KPI tiles or overview: close."
+  },
+  "kpiPhotosTab": "Zdjęcia",
+  "@kpiPhotosTab": {
+    "description": "On the KPI tiles or overview: photos tab."
+  },
+  "kpiPhotosDaily": "Codziennie",
+  "@kpiPhotosDaily": {
+    "description": "On the KPI tiles or overview: photos daily."
+  },
+  "kpiPhotosEveryDays": "{days, plural, one{Co {days} dzień} other{Co {days} dni}}",
+  "@kpiPhotosEveryDays": {
+    "description": "On the KPI tiles or overview: photos every days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosEveryWeeks": "{weeks, plural, one{Co tydzień} few{Co {weeks} tygodnie} other{Co {weeks} tygodni}}",
+  "@kpiPhotosEveryWeeks": {
+    "description": "On the KPI tiles or overview: photos every weeks.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosCount": "{photos, plural, one{{photos} zdjęcie} few{{photos} zdjęcia} other{{photos} zdjęć}} z {sessions, plural, one{{sessions} sesji} other{{sessions} sesji}}",
+  "@kpiPhotosCount": {
+    "description": "Number of progress photos across measurement sessions on the KPI photos card.",
+    "placeholders": {
+      "photos": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosFromDate": "Zdjęcie z {date}",
+  "@kpiPhotosFromDate": {
+    "description": "On the KPI tiles or overview: photos from date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosLast": "ostatnie {date}",
+  "@kpiPhotosLast": {
+    "description": "On the KPI tiles or overview: photos last.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosEmpty": "Po pierwszych zdjęciach pojawi się tu galeria.",
+  "@kpiPhotosEmpty": {
+    "description": "On the KPI tiles or overview: photos empty."
+  },
+  "kpiPhotosStart": "Start",
+  "@kpiPhotosStart": {
+    "description": "On the KPI tiles or overview: photos start."
+  },
+  "kpiPhotosNow": "Teraz",
+  "@kpiPhotosNow": {
+    "description": "On the KPI tiles or overview: photos now."
+  },
+  "kpiPhotosAllSessions": "Wszystkie sesje",
+  "@kpiPhotosAllSessions": {
+    "description": "On the KPI tiles or overview: photos all sessions."
+  },
+  "kpiPhotosHide": "Ukryj",
+  "@kpiPhotosHide": {
+    "description": "On the KPI tiles or overview: photos hide."
+  },
+  "kpiPhotosComparisonLabel": "{side}: zdjęcie {number} z {date}",
+  "@kpiPhotosComparisonLabel": {
+    "description": "On the KPI tiles or overview: photos comparison label.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosBeforePlan": "przed planem",
+  "@kpiPhotosBeforePlan": {
+    "description": "On the KPI tiles or overview: photos before plan."
+  },
+  "kpiPhotosPlanWeek": "tydzień {week}",
+  "@kpiPhotosPlanWeek": {
+    "description": "On the KPI tiles or overview: photos plan week.",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiPhotosOlder": "Starsze zdjęcia",
+  "@kpiPhotosOlder": {
+    "description": "On the KPI tiles or overview: photos older."
+  },
+  "kpiPhotosNewer": "Nowsze zdjęcia",
+  "@kpiPhotosNewer": {
+    "description": "On the KPI tiles or overview: photos newer."
+  },
+  "kpiPhotosDateLabel": "Zdjęcie {number} z {date}",
+  "@kpiPhotosDateLabel": {
+    "description": "On the KPI tiles or overview: photos date label.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosHiddenLabel": "Zdjęcia są ukryte ({note}). Przesuń w lewo, aby je pokazać.",
+  "@kpiPhotosHiddenLabel": {
+    "description": "On the KPI tiles or overview: photos hidden label.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiPhotosRelease": "Puść",
+  "@kpiPhotosRelease": {
+    "description": "On the KPI tiles or overview: photos release."
+  },
+  "kpiPhotosKeepSliding": "Dalej",
+  "@kpiPhotosKeepSliding": {
+    "description": "On the KPI tiles or overview: photos keep sliding."
+  },
+  "kpiPhotosSlideLeft": "Przesuń w lewo, aby pokazać",
+  "@kpiPhotosSlideLeft": {
+    "description": "On the KPI tiles or overview: photos slide left."
+  },
+  "kpiStrengthTitle": "Siła",
+  "@kpiStrengthTitle": {
+    "description": "On the KPI tiles or overview: strength title."
+  },
+  "kpiStrengthTable": "Tabela",
+  "@kpiStrengthTable": {
+    "description": "On the KPI tiles or overview: strength table."
+  },
+  "kpiStrengthChart": "Wykres",
+  "@kpiStrengthChart": {
+    "description": "On the KPI tiles or overview: strength chart."
+  },
+  "kpiStrengthTableNote": "Wszystkie serie, od najnowszego treningu",
+  "@kpiStrengthTableNote": {
+    "description": "On the KPI tiles or overview: strength table note."
+  },
+  "kpiStrengthChartNote": "Najwyższy ciężar na treningu i powtórzenia z nim",
+  "@kpiStrengthChartNote": {
+    "description": "On the KPI tiles or overview: strength chart note."
+  },
+  "kpiStrengthEmpty": "Po pierwszym treningu pojawią się tu wyniki.",
+  "@kpiStrengthEmpty": {
+    "description": "On the KPI tiles or overview: strength empty."
+  },
+  "kpiStrengthView": "Widok",
+  "@kpiStrengthView": {
+    "description": "On the KPI tiles or overview: strength view."
+  },
+  "kpiStrengthBothPlans": "Oba",
+  "@kpiStrengthBothPlans": {
+    "description": "On the KPI tiles or overview: strength both plans."
+  },
+  "kpiStrengthChartHint": "Dotknij ćwiczenia, aby wyróżnić jego linię i zobaczyć powtórzenia. Przesuń palcem po wykresie, aby odczytać trening.",
+  "@kpiStrengthChartHint": {
+    "description": "On the KPI tiles or overview: strength chart hint."
+  },
+  "kpiStrengthChartLabel": "Najwyższy ciężar na treningach",
+  "@kpiStrengthChartLabel": {
+    "description": "On the KPI tiles or overview: strength chart label."
+  },
+  "kpiStrengthChartReading": "{date}, {plans}: {results}",
+  "@kpiStrengthChartReading": {
+    "description": "On the KPI tiles or overview: strength chart reading.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "plans": {
+        "type": "String"
+      },
+      "results": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiStrengthHigherWeight": "ciężar wyższy niż na poprzednim treningu",
+  "@kpiStrengthHigherWeight": {
+    "description": "On the KPI tiles or overview: strength higher weight."
+  },
+  "kpiStrengthExercise": "Ćwiczenie",
+  "@kpiStrengthExercise": {
+    "description": "On the KPI tiles or overview: strength exercise."
+  },
+  "kpiStrengthMissingResult": "brak",
+  "@kpiStrengthMissingResult": {
+    "description": "On the KPI tiles or overview: strength missing result."
+  },
+  "kpiStrengthImprovedResult": "więcej niż poprzednio: {results}",
+  "@kpiStrengthImprovedResult": {
+    "description": "On the KPI tiles or overview: strength improved result.",
+    "placeholders": {
+      "results": {
+        "type": "String"
+      }
+    }
+  },
+  "commonHourUnit": "h",
+  "@commonHourUnit": {
+    "description": "The short hours unit printed beside a large sleep duration."
+  },
+  "commonMinuteUnit": "min",
+  "@commonMinuteUnit": {
+    "description": "The short minutes unit printed beside a large sleep duration."
+  },
+  "homeAreaState": "{name}: {status}",
+  "@homeAreaState": {
+    "description": "For screen readers on the Home area bar: the area name and its current status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingRestChannelName": "Koniec przerwy",
+  "@trainingRestChannelName": {
+    "description": "Name of the kind of notification that says a rest between sets has ended, as the phone lists it in its notification settings."
+  },
+  "trainingRestChannelDescription": "Gdy przerwa między seriami skończy się, kiedy aplikacja jest w tle.",
+  "@trainingRestChannelDescription": {
+    "description": "Description of the kind of notification that says a rest between sets has ended, shown by the phone in its notification settings."
+  },
+  "trainingRestNotificationTitle": "Koniec przerwy",
+  "@trainingRestNotificationTitle": {
+    "description": "Title of the notification shown when a rest between sets ends while the app is in the background."
+  },
+  "trainingRestNotificationBody": "Czas na serię {set}: {exercise}.",
+  "@trainingRestNotificationBody": {
+    "description": "Text of the notification shown when a rest between sets ends while the app is in the background: the number of the next set and the exercise's name.",
+    "placeholders": {
+      "set": {
+        "type": "int",
+        "example": "2"
+      },
+      "exercise": {
+        "type": "String",
+        "example": "Suwnica"
+      }
+    }
+  },
+  "trainingCountdownTitle": "Przerwa · {exercise}",
+  "@trainingCountdownTitle": {
+    "description": "Live Activity of a rest, on the iPhone Lock Screen and in the Dynamic Island: the title while the rest goes on, with the exercise's name. One line, shrunk a little when long.",
+    "placeholders": {
+      "exercise": {
+        "type": "String",
+        "example": "Suwnica"
+      }
+    }
+  },
+  "trainingCountdownOver": "Koniec przerwy",
+  "@trainingCountdownOver": {
+    "description": "Live Activity of a rest: the title once the rest is over, shown by the system even with the app asleep. One line."
+  },
+  "trainingCountdownNow": "Teraz",
+  "@trainingCountdownNow": {
+    "description": "Live Activity of a rest: in place of the time left once the rest is over; the next set starts now. Very short: it also sits beside the camera in the Dynamic Island."
+  },
+  "trainingCountdownNext": "Dalej",
+  "@trainingCountdownNext": {
+    "description": "Live Activity of a rest: small grey label above the set that comes after the rest."
+  },
+  "trainingCountdownSet": "Seria {number}",
+  "@trainingCountdownSet": {
+    "description": "Live Activity of a rest: the set that comes after the rest, under the label trainingCountdownNext.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "trainingCountdownSetNow": "Czas na serię {number}",
+  "@trainingCountdownSetNow": {
+    "description": "Live Activity of a rest, once the rest is over: the set to do now, in bold above the exercise's name.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "trainingCountdownTrackLabel": "Przerwa przed serią {number} z {count}",
+  "@trainingCountdownTrackLabel": {
+    "description": "Live Activity of a rest: what VoiceOver says for the track of sets while the rest goes on.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "trainingCountdownTrackOverLabel": "Czas na serię {number} z {count}",
+  "@trainingCountdownTrackOverLabel": {
+    "description": "Live Activity of a rest: what VoiceOver says for the track of sets once the rest is over.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  }
+}

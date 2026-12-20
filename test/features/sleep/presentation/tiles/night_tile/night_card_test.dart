@@ -8,12 +8,19 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_car
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_view.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../support/test_app.dart';
+
 const _targets = SleepTargets.initial; // 8 h of sleep, 15 min to fall asleep
 
 /// What the card was asked to do.
 final _calls = <String>[];
 
-Future<void> _pumpCard(WidgetTester tester, NightState nights, DateTime now) async {
+Future<void> _pumpCard(
+  WidgetTester tester,
+  NightState nights,
+  DateTime now, {
+  Locale locale = const Locale('pl'),
+}) async {
   // A small phone.
   tester.view
     ..physicalSize = const Size(360, 800)
@@ -21,10 +28,8 @@ Future<void> _pumpCard(WidgetTester tester, NightState nights, DateTime now) asy
   addTearDown(tester.view.reset);
   _calls.clear();
   await tester.pumpWidget(
-    MaterialApp(
-      locale: const Locale('pl'),
-      supportedLocales: const [Locale('pl')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    TestApp(
+      locale: locale,
       home: Align(
         alignment: Alignment.topCenter,
         child: Padding(
@@ -60,11 +65,16 @@ void main() {
     expect(_calls, ['sleep']);
   });
 
-  testWidgets('after "Idę spać" it counts down to falling asleep', (tester) async {
+  testWidgets('after "Idę spać" it counts down to falling asleep', (
+    tester,
+  ) async {
     final night = Night(id: 'n', markedAt: evening);
-    await _pumpCard(tester, NightState(current: night), evening.add(const Duration(seconds: 3)));
-    expect(find.text('zaśniesz za'), findsOneWidget);
-    expect(find.text('14:57'), findsOneWidget);
+    await _pumpCard(
+      tester,
+      NightState(current: night),
+      evening.add(const Duration(seconds: 3)),
+    );
+    expect(find.text('zaśniesz za 14:57'), findsOneWidget);
     expect(find.text('Czas snu zacznie się liczyć o 22:45.'), findsOneWidget);
     expect(find.text('planowana'), findsOneWidget);
 
@@ -76,7 +86,11 @@ void main() {
 
   testWidgets('asleep, it counts the sleep', (tester) async {
     final night = Night(id: 'n', markedAt: evening);
-    await _pumpCard(tester, NightState(current: night), DateTime(2026, 12, 15, 2, 45));
+    await _pumpCard(
+      tester,
+      NightState(current: night),
+      DateTime(2026, 12, 15, 2, 45),
+    );
     expect(find.text('Tyle już śpisz.'), findsOneWidget);
 
     await tester.tap(find.text('Wstaję'));
@@ -100,5 +114,26 @@ void main() {
     // "Idę spać" waits until the night is taken back with "Wstaję".
     await tester.tap(find.text('Idę spać'), warnIfMissed: false);
     expect(_calls, ['rate null', 'rate bad', 'edit ${NightField.woke.name}']);
+  });
+
+  testWidgets('speaks the language of the app', (tester) async {
+    final night = Night(id: 'n', markedAt: evening);
+    await _pumpCard(
+      tester,
+      NightState(current: night),
+      evening.add(const Duration(seconds: 3)),
+      locale: const Locale('en'),
+    );
+
+    expect(find.text('Night Mon → Tue'), findsOneWidget);
+    expect(find.text('wake-up on December 15'), findsOneWidget);
+    expect(find.text('goal: 8 h of sleep'), findsOneWidget);
+    expect(find.text('asleep in 14:57'), findsOneWidget);
+    expect(
+      find.text('Sleep time starts counting at 10:45 PM.'),
+      findsOneWidget,
+    );
+    expect(find.text('Going to sleep'), findsOneWidget);
+    expect(find.text('Getting up'), findsOneWidget);
   });
 }

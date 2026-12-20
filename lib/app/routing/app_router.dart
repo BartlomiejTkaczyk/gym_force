@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gym_force/app/routing/routes.dart';
+import 'package:gym_force/dev/developer_mode_provider.dart';
+import 'package:gym_force/dev/developer_screen.dart';
 import 'package:gym_force/dev/sample_day_goals.dart';
 import 'package:gym_force/features/home/presentation/screens/home_screen.dart';
 import 'package:gym_force/features/kpi/presentation/screens/kpi_overview_screen.dart';
@@ -15,6 +17,7 @@ import 'package:gym_force/features/setting/presentation/screens/training_setting
 import 'package:gym_force/features/training/presentation/screens/training_session_screen.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
 import 'package:gym_force/shared/logging/app_log.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
@@ -79,16 +82,31 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: Routes.profile,
-        builder: (context, state) => ProfileScreen(
-          onSleepSettingsOpened: () => context.push(Routes.sleepSettings),
-          onFoodSettingsOpened: () => context.push(Routes.foodSettings),
-          onTrainingSettingsOpened: () => context.push(Routes.trainingSettings),
-          onKpiSettingsOpened: () => context.push(Routes.kpiSettings),
-          onPlanOpened: (id) => context.push(Routes.trainingPlan(id.letter)),
-          onAccountOpened: () => context.push(Routes.account),
-          // Opened straight from the address bar, it has nothing under it.
-          onBack: () =>
-              context.canPop() ? context.pop() : context.go(Routes.home),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) {
+            // Development tool: developer mode is joined to Profile here.
+            final developerMode = ref.watch(developerModeProvider);
+            return ProfileScreen(
+              onSleepSettingsOpened: () => context.push(Routes.sleepSettings),
+              onFoodSettingsOpened: () => context.push(Routes.foodSettings),
+              onTrainingSettingsOpened: () =>
+                  context.push(Routes.trainingSettings),
+              onKpiSettingsOpened: () => context.push(Routes.kpiSettings),
+              onPlanOpened: (id) =>
+                  context.push(Routes.trainingPlan(id.letter)),
+              onAccountOpened: () => context.push(Routes.account),
+              // Opened straight from the address bar, it has nothing under
+              // it.
+              onBack: () =>
+                  context.canPop() ? context.pop() : context.go(Routes.home),
+              onDeveloperModeTurnedOn: developerMode
+                  ? null
+                  : ref.read(developerModeProvider.notifier).turnOn,
+              onDeveloperOpened: developerMode
+                  ? () => context.push(Routes.developer)
+                  : null,
+            );
+          },
         ),
         routes: [
           GoRoute(
@@ -113,6 +131,13 @@ GoRouter appRouter(Ref ref) {
           GoRoute(
             path: 'account',
             builder: (context, state) => AccountScreen(onBack: context.pop),
+          ),
+          GoRoute(
+            path: 'developer',
+            // Only in developer mode; otherwise back to Profile.
+            redirect: (context, state) =>
+                ref.read(developerModeProvider) ? null : Routes.profile,
+            builder: (context, state) => DeveloperScreen(onBack: context.pop),
           ),
           GoRoute(
             path: 'plans/:letter',

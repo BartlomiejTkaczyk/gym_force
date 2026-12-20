@@ -22,12 +22,14 @@ class AddRow extends StatelessWidget {
             spacing: 8,
             children: [
               const Icon(Icons.add, size: 20, color: AppColors.brand600),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.brand600,
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.brand600,
+                  ),
                 ),
               ),
             ],

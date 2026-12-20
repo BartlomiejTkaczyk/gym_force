@@ -1,6 +1,7 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 import 'package:gym_force/features/setting/presentation/providers/exercise_photo_image_provider.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +41,10 @@ class ExercisePhotosField extends StatelessWidget {
     children: [
       ExcludeSemantics(
         child: Text(
-          'Zdjęcia (${photos.length} z ${PlanExercise.maxPhotos})',
+          context.l10n.settingPlanPhotoCount(
+            photos.length,
+            PlanExercise.maxPhotos,
+          ),
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w500,
@@ -102,8 +106,8 @@ class _PhotoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final caption = photo.caption.trim();
     final named = caption.isEmpty
-        ? 'Zdjęcie $number'
-        : 'Zdjęcie $number: $caption';
+        ? context.l10n.commonPhotoNumber(number)
+        : context.l10n.settingPlanPhotoWithCaption(number, caption);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -116,7 +120,7 @@ class _PhotoTile extends StatelessWidget {
             children: [
               Semantics(
                 button: true,
-                label: 'Zmień $named',
+                label: context.l10n.settingPlanPhotoReplaceLabel(named),
                 // Leaving out what is below takes its tap away from screen
                 // readers too.
                 excludeSemantics: true,
@@ -134,7 +138,7 @@ class _PhotoTile extends StatelessWidget {
                 right: 4,
                 child: Semantics(
                   button: true,
-                  label: 'Usuń $named',
+                  label: context.l10n.settingPlanPhotoRemoveLabel(named),
                   // Leaving out what is below takes its tap away from screen
                   // readers too.
                   excludeSemantics: true,
@@ -163,7 +167,7 @@ class _PhotoTile extends StatelessWidget {
           ),
         ),
         _CaptionField(
-          label: 'Podpis zdjęcia $number',
+          label: context.l10n.settingPlanPhotoCaptionLabel(number),
           value: photo.caption,
           onChanged: onCaptionChanged,
         ),
@@ -214,7 +218,7 @@ class _AddTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: 'Dodaj zdjęcia: $exerciseName',
+    label: context.l10n.settingPlanPhotosAddLabel(exerciseName),
     // Leaving out what is below takes its tap away from screen readers too.
     excludeSemantics: true,
     onTap: onTap,
@@ -225,18 +229,18 @@ class _AddTile extends StatelessWidget {
         aspectRatio: 4 / 3,
         child: CustomPaint(
           painter: const _DashedBorderPainter(),
-          child: const Column(
+          child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 2,
             children: [
-              Icon(
+              const Icon(
                 Icons.add_photo_alternate_outlined,
                 size: 20,
                 color: AppColors.brand600,
               ),
               Text(
-                'Dodaj',
-                style: TextStyle(
+                context.l10n.commonAdd,
+                style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColors.brand600,
@@ -326,7 +330,7 @@ class _CaptionField extends HookWidget {
           cursorColor: AppColors.brand600,
           style: _style,
           decoration: InputDecoration.collapsed(
-            hintText: 'Podpis',
+            hintText: context.l10n.settingPlanPhotoCaption,
             hintStyle: _style.copyWith(
               fontWeight: FontWeight.w400,
               color: AppColors.inkSubtle,

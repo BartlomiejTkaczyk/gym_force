@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/kpi/presentation/formatters/kpi_format.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_plan_name.dart';
 import 'package:gym_force/features/kpi/presentation/screens/widgets/strength_series.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,14 +28,14 @@ class StrengthTables extends StatelessWidget {
       children: [
         for (final plan in plans)
           _PlanTable(key: ValueKey(plan.id), plan: plan),
-        const Row(
+        Row(
           spacing: 5,
           children: [
-            Icon(Icons.arrow_upward, size: 11, color: AppColors.brand600),
+            const Icon(Icons.arrow_upward, size: 11, color: AppColors.brand600),
             Flexible(
               child: Text(
-                'ciężar wyższy niż na poprzednim treningu',
-                style: TextStyle(
+                context.l10n.kpiStrengthHigherWeight,
+                style: const TextStyle(
                   fontSize: 11.5,
                   height: 1.5,
                   color: AppColors.inkMuted,
@@ -139,7 +140,7 @@ class _PlanTable extends HookWidget {
     return width;
   }
 
-  _Training _trainingOf(DateTime date, double digit) {
+  _Training _trainingOf(DateTime date, double digit, AppLocalizations l10n) {
     final points = [
       for (final exercise in plan.exercises) exercise.pointOn(date),
     ];
@@ -147,7 +148,10 @@ class _PlanTable extends HookWidget {
     var repsLength = 0;
     for (final point in points.nonNulls) {
       for (final set in point.sets) {
-        weightLength = math.max(weightLength, formatKg(set.weightGrams).length);
+        weightLength = math.max(
+          weightLength,
+          l10n.formatKg(set.weightGrams).length,
+        );
         repsLength = math.max(repsLength, '${set.reps}'.length);
       }
     }
@@ -173,7 +177,8 @@ class _PlanTable extends HookWidget {
     final timesWidth = _timesDigits * digit;
     // Newest first.
     final trainings = [
-      for (final date in plan.dates.reversed) _trainingOf(date, digit),
+      for (final date in plan.dates.reversed)
+        _trainingOf(date, digit, context.l10n),
     ];
     double widthOf(_Training training) =>
         _cellPadding.horizontal +
@@ -242,7 +247,10 @@ class _PlanTable extends HookWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 6,
       children: [
-        StrengthPlanName(name: plan.name, focus: plan.focus),
+        StrengthPlanName(
+          name: context.l10n.commonTrainingPlanName(plan.id),
+          focus: plan.focus,
+        ),
         ClipRRect(
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           child: DecoratedBox(
@@ -389,11 +397,11 @@ class _NamesHead extends StatelessWidget {
   const _NamesHead();
 
   @override
-  Widget build(BuildContext context) => const ColoredBox(
+  Widget build(BuildContext context) => ColoredBox(
     color: AppColors.surface,
     child: Padding(
       padding: _headPadding,
-      child: Text('Ćwiczenie', style: _headStyle),
+      child: Text(context.l10n.kpiStrengthExercise, style: _headStyle),
     ),
   );
 }
@@ -411,7 +419,7 @@ class _DateCell extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: _headPadding,
     child: Text(
-      formatAxisDate(date),
+      formatAxisDate(date, context.l10n.localeName),
       textAlign: TextAlign.right,
       style: newest
           ? _headStyle.copyWith(color: AppColors.brand700)
@@ -499,7 +507,7 @@ class _SetsCell extends StatelessWidget {
         padding: _cellPadding,
         child: Text(
           '–',
-          semanticsLabel: 'brak',
+          semanticsLabel: context.l10n.kpiStrengthMissingResult,
           textAlign: TextAlign.right,
           style: _setStyle.copyWith(color: AppColors.inkSubtle),
           strutStyle: _setStrut,
@@ -508,13 +516,13 @@ class _SetsCell extends StatelessWidget {
     }
 
     final sets = point.sets;
+    final results = sets
+        .map((set) => '${context.l10n.formatKg(set.weightGrams)} × ${set.reps}')
+        .join(', ');
     return Semantics(
-      label: [
-        if (point.isUp) 'więcej niż poprzednio:',
-        sets
-            .map((set) => '${formatKg(set.weightGrams)} × ${set.reps}')
-            .join(', '),
-      ].join(' '),
+      label: point.isUp
+          ? context.l10n.kpiStrengthImprovedResult(results)
+          : results,
       child: ExcludeSemantics(
         child: Padding(
           padding: _cellPadding,
@@ -541,7 +549,8 @@ class _SetsCell extends StatelessWidget {
               SizedBox(
                 width: weightWidth,
                 child: _Lines([
-                  for (final set in sets) formatKg(set.weightGrams),
+                  for (final set in sets)
+                    context.l10n.formatKg(set.weightGrams),
                 ], style: _weightStyle),
               ),
               SizedBox(

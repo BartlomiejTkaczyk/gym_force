@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_dialog.dart';
 import 'package:gym_force/shared/ui/formatters/tenths.dart';
@@ -78,7 +79,7 @@ class _ValuesDialog<K> extends HookWidget {
       for (final field in fields)
         useTextEditingController(
           text: switch (field.initialTenths) {
-            final tenths? => formatTenths(tenths),
+            final tenths? => formatTenths(tenths, context.l10n.localeName),
             null => '',
           },
         ),
@@ -152,9 +153,9 @@ class _ValuesDialog<K> extends HookWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: Semantics(
                   liveRegion: true,
-                  child: const Text(
-                    'Nie udało się zapisać pomiaru. Spróbuj ponownie.',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.kpiMeasurementsSaveFailed,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                       color: AppColors.danger,
@@ -179,7 +180,7 @@ class _ValuesDialog<K> extends HookWidget {
               children: [
                 Expanded(
                   child: AppDialogButton(
-                    label: 'Anuluj',
+                    label: context.l10n.commonCancel,
                     onTap: saving.value
                         ? null
                         : () => Navigator.of(context).pop(),
@@ -187,7 +188,7 @@ class _ValuesDialog<K> extends HookWidget {
                 ),
                 Expanded(
                   child: AppDialogButton(
-                    label: 'Zapisz',
+                    label: context.l10n.commonSave,
                     primary: true,
                     onTap: ready && !saving.value ? save : null,
                   ),
@@ -261,7 +262,10 @@ class _Field<K> extends HookWidget {
             children: [
               Expanded(
                 child: Semantics(
-                  label: '${field.label}, ${field.unit}',
+                  label: context.l10n.kpiMeasurementFieldLabel(
+                    field.label,
+                    field.unit,
+                  ),
                   child: TextField(
                     controller: controller,
                     focusNode: focusNode,
@@ -286,7 +290,10 @@ class _Field<K> extends HookWidget {
                     ),
                     decoration: InputDecoration.collapsed(
                       hintText: switch (field.hintTenths) {
-                        final tenths? => formatTenths(tenths),
+                        final tenths? => formatTenths(
+                          tenths,
+                          context.l10n.localeName,
+                        ),
                         null => null,
                       },
                       hintStyle: const TextStyle(

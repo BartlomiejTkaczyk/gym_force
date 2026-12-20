@@ -23,8 +23,23 @@ class NightDraft {
   };
 }
 
-/// What is wrong with a [NightDraft]: the time to fix and what to tell.
-typedef NightProblem = ({NightField field, String message});
+/// What can be wrong with a [NightDraft].
+enum NightFault {
+  /// A night that is over has no time of waking up.
+  wakeMissing,
+
+  /// Waking up is at the time of falling asleep, or a little before it.
+  wakeNotAfterAsleep,
+
+  /// The night is longer than [NightEntry.longestMinutes].
+  tooLong,
+
+  /// Waking up is still ahead.
+  wakeAhead,
+}
+
+/// What is wrong with a [NightDraft]: the time to fix and why.
+typedef NightProblem = ({NightField field, NightFault fault});
 
 /// The moments a [NightDraft] stands for.
 typedef NightTimes = ({DateTime asleepAt, DateTime? wokeAt});
@@ -106,27 +121,18 @@ class NightEntry {
     if (minutes == null) {
       return current
           ? null
-          : (field: NightField.woke, message: 'Podaj godzinę pobudki.');
+          : (field: NightField.woke, fault: NightFault.wakeMissing);
     }
     // Waking up a little before falling asleep is a mistake, not a long
     // night.
     if (minutes == 0 || _day - minutes < _mistakenBefore) {
-      return (
-        field: NightField.woke,
-        message: 'Pobudka musi być po zaśnięciu.',
-      );
+      return (field: NightField.woke, fault: NightFault.wakeNotAfterAsleep);
     }
     if (minutes > longestMinutes) {
-      return (
-        field: NightField.woke,
-        message: 'Wychodzi ponad 16 h snu. Sprawdź obie godziny.',
-      );
+      return (field: NightField.woke, fault: NightFault.tooLong);
     }
     if (timesOf(draft, now).wokeAt!.isAfter(now)) {
-      return (
-        field: NightField.woke,
-        message: 'Pobudka nie może być później niż teraz.',
-      );
+      return (field: NightField.woke, fault: NightFault.wakeAhead);
     }
     return null;
   }
@@ -188,10 +194,10 @@ DateTime nearNow(int minute, DateTime now) {
 }
 
 /// The name of the night that belongs to [day], e.g. "niedz. → pon.".
-String nightName(DateTime day) {
+String nightName(DateTime day, WeekdayNames weekdays) {
   final before = DateTime(day.year, day.month, day.day - 1);
-  return '${WeekdayNames.abbreviated(before.weekday)} → '
-      '${WeekdayNames.abbreviated(day.weekday)}';
+  return '${weekdays.abbreviated(before.weekday)} → '
+      '${weekdays.abbreviated(day.weekday)}';
 }
 
 DateTime _dateOf(DateTime at) => DateTime(at.year, at.month, at.day);

@@ -1,4 +1,5 @@
 import 'package:gym_force/features/setting/domain/entities/supplement.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_shape.dart';
 import 'package:gym_force/shared/supplements/supplement_art.dart';
@@ -31,7 +32,9 @@ class SupplementLookLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = supplement.name.isEmpty ? 'Nowy suplement' : supplement.name;
+    final name = supplement.name.isEmpty
+        ? context.l10n.settingSupplementNew
+        : supplement.name;
     const shapes = SupplementShape.values;
 
     return Container(
@@ -60,7 +63,7 @@ class SupplementLookLayout extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                'Wygląd: $name',
+                context.l10n.settingSupplementLookTitle(name),
                 style: const TextStyle(
                   fontSize: 17,
                   height: 1.25,
@@ -73,7 +76,7 @@ class SupplementLookLayout extends StatelessWidget {
             const SizedBox(height: 12),
             _Preview(supplement: supplement),
             const SizedBox(height: 16),
-            const Text('Kształt', style: _legendStyle),
+            Text(context.l10n.settingSupplementShape, style: _legendStyle),
             const SizedBox(height: 8),
             Column(
               spacing: 8,
@@ -99,7 +102,7 @@ class SupplementLookLayout extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            const Text('Kolor', style: _legendStyle),
+            Text(context.l10n.settingSupplementColor, style: _legendStyle),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -124,9 +127,9 @@ class SupplementLookLayout extends StatelessWidget {
                     color: AppColors.night900,
                     borderRadius: BorderRadius.all(Radius.circular(16)),
                   ),
-                  child: const Text(
-                    'Gotowe',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.commonDone,
+                    style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFFFFFFFF),
@@ -220,7 +223,7 @@ class _ShapeOption extends StatelessWidget {
     return Semantics(
       button: true,
       selected: chosen,
-      label: shape.label,
+      label: shape.label(context.l10n),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,
@@ -271,7 +274,7 @@ class _ShapeOption extends StatelessWidget {
                 height: 26,
                 child: Center(
                   child: Text(
-                    shape.label,
+                    shape.label(context.l10n),
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     style: const TextStyle(
@@ -309,7 +312,7 @@ class _ColorOption extends StatelessWidget {
     return Semantics(
       button: true,
       selected: chosen,
-      label: color.label,
+      label: color.label(context.l10n),
       // Leaving out what is below takes its tap away from screen readers too.
       excludeSemantics: true,
       onTap: onTap,

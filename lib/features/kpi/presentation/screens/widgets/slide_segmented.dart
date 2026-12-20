@@ -26,89 +26,119 @@ class SlideSegmented<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
-    // Each option is as wide as its name; the thumb needs to know where.
-    final widths = [
-      for (final (_, name) in options)
-        (TextPainter(
-              text: TextSpan(text: name, style: _style),
-              textDirection: TextDirection.ltr,
-              textScaler: scaler,
-            )..layout()).width.ceilToDouble() +
-            2 * _padding,
+    final naturalWidths = [
+      for (final (_, name) in options) _textWidth(name, scaler) + 2 * _padding,
     ];
+    final naturalWidth = naturalWidths.fold(0.0, (a, b) => a + b);
     final chosen = options.indexWhere((option) => option.$1 == value);
-    final left = widths
-        .take(chosen < 0 ? 0 : chosen)
-        .fold(0.0, (a, b) => a + b);
 
-    return Semantics(
-      label: label,
-      container: true,
-      child: Container(
-        padding: const EdgeInsets.all(2),
-        decoration: const BoxDecoration(
-          color: Color(0x0F292B26),
-          borderRadius: BorderRadius.all(Radius.circular(12)),
-        ),
-        child: SizedBox(
-          height: 32,
-          width: widths.fold<double>(0, (a, b) => a + b),
-          child: Stack(
-            children: [
-              if (chosen >= 0)
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 380),
-                  curve: _spring,
-                  left: left,
-                  top: 0,
-                  bottom: 0,
-                  width: widths[chosen],
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppColors.night900,
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color(0x24292B26),
-                          offset: Offset(0, 1),
-                          blurRadius: 2,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final available = (constraints.maxWidth - 4).clamp(
+          0.0,
+          double.infinity,
+        );
+        final width = naturalWidth.clamp(0.0, available).toDouble();
+        final widths = [
+          for (final natural in naturalWidths) natural * width / naturalWidth,
+        ];
+        final left = widths
+            .take(chosen < 0 ? 0 : chosen)
+            .fold(0.0, (a, b) => a + b);
+
+        return Semantics(
+          label: label,
+          container: true,
+          child: Container(
+            padding: const EdgeInsets.all(2),
+            decoration: const BoxDecoration(
+              color: Color(0x0F292B26),
+              borderRadius: BorderRadius.all(Radius.circular(12)),
+            ),
+            child: SizedBox(
+              height: 32,
+              width: width,
+              child: Stack(
                 children: [
-                  for (final (index, (id, name)) in options.indexed)
-                    Semantics(
-                      button: true,
-                      selected: index == chosen,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => onChanged(id),
-                        child: SizedBox(
-                          width: widths[index],
-                          height: 32,
-                          child: Center(
-                            child: AnimatedDefaultTextStyle(
-                              duration: const Duration(milliseconds: 200),
-                              style: _style.copyWith(
-                                color: index == chosen
-                                    ? AppColors.surface
-                                    : AppColors.inkMuted,
-                              ),
-                              child: Text(name, maxLines: 1, softWrap: false),
+                  if (chosen >= 0)
+                    AnimatedPositioned(
+                      duration: const Duration(milliseconds: 380),
+                      curve: _spring,
+                      left: left,
+                      top: 0,
+                      bottom: 0,
+                      width: widths[chosen],
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AppColors.night900,
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color(0x24292B26),
+                              offset: Offset(0, 1),
+                              blurRadius: 2,
                             ),
-                          ),
+                          ],
                         ),
                       ),
                     ),
+                  Row(
+                    children: [
+                      for (final (index, (id, name)) in options.indexed)
+                        Semantics(
+                          button: true,
+                          selected: index == chosen,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => onChanged(id),
+                            child: SizedBox(
+                              width: widths[index],
+                              height: 32,
+                              child: Center(
+                                child: AnimatedDefaultTextStyle(
+                                  duration: const Duration(milliseconds: 200),
+                                  style: _style.copyWith(
+                                    color: index == chosen
+                                        ? AppColors.surface
+                                        : AppColors.inkMuted,
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 3,
+                                    ),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        name,
+                                        maxLines: 1,
+                                        softWrap: false,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
+  }
+
+  double _textWidth(String name, TextScaler scaler) {
+    final painter = TextPainter(
+      text: TextSpan(text: name, style: _style),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+    )..layout();
+    final width = painter.width.ceilToDouble();
+    painter.dispose();
+    return width;
   }
 }

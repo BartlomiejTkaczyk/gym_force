@@ -5,6 +5,7 @@ import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/arc_dr
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/nutrition_colors.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/slider_knob.dart';
 import 'package:gym_force/features/food/presentation/tiles/nutrition_tile/use_glide.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The plate seen from above. Around its rim an orange ring for the
@@ -87,7 +88,7 @@ class Plate extends HookWidget {
 
     return Semantics(
       slider: true,
-      label: 'Zjedzone kalorie',
+      label: context.l10n.foodCaloriesEatenLabel,
       value: '$caloriesEaten kcal',
       increasedValue: '${math.min(caloriesGoal, caloriesEaten + _step)} kcal',
       decreasedValue: '${math.max(0, caloriesEaten - _step)} kcal',

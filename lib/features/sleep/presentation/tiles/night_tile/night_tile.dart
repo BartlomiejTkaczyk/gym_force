@@ -13,8 +13,8 @@ import 'package:material_ui/material_ui.dart';
 /// belongs to the day a night ending now would. Until 14:00 that is the
 /// night that ended this morning, from then on the night to come.
 ///
-/// "Idę spać" starts the night with the usual time to fall asleep, tapped
-/// again it takes it back. "Wstaję" ends it, tapped again it lets the night
+/// "Going to sleep" starts the night with the usual time to fall asleep, tapped
+/// again it takes it back. "Getting up" ends it, tapped again it lets the night
 /// go on. A tap on a time opens the dialog to type the night in by hand.
 class NightTile extends HookConsumerWidget {
   const NightTile({super.key});

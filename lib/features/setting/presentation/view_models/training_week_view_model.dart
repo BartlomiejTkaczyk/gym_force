@@ -33,16 +33,6 @@ class TrainingWeekViewModel extends _$TrainingWeekViewModel {
   Future<Result<void>> changeTrainingCount(int count) =>
       _change((week) => week.withTrainingCount(count));
 
-  /// Adds a training on [weekday], or takes it away, as the user sees the
-  /// week now.
-  Future<Result<void>> toggleDay(int weekday) {
-    final week = state.value;
-    if (week == null) return Future.value(const Ok(null));
-
-    final on = !week.days.any((day) => day.weekday == weekday);
-    return _change((week) => week.withDay(weekday, on: on));
-  }
-
   Future<Result<void>> changeStartTime(int weekday, int minuteOfDay) =>
       _change((week) => week.withStartTime(weekday, minuteOfDay));
 

@@ -1,7 +1,9 @@
 import 'package:gym_force/features/training/domain/entities/training_session.dart';
-import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
 import 'package:gym_force/features/training/presentation/screens/widgets/step_panel.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/formatters/duration_format.dart';
+import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A rest after a set: the time left, also as a shrinking line, − and +
@@ -41,6 +43,7 @@ class RestPanel extends StatelessWidget {
       seconds: (rest.endsAt.difference(now).inMilliseconds / 1000).ceil(),
     );
     final total = rest.length.inMilliseconds / 1000;
+    final heading = context.l10n.trainingRestTitle;
     final share = total <= 0 ? 0.0 : (left.inSeconds / total).clamp(0.0, 1.0);
 
     return StepPanel(
@@ -58,21 +61,18 @@ class RestPanel extends StatelessWidget {
               Expanded(
                 child: Text.rich(
                   TextSpan(
-                    text: 'Przerwa ',
-                    children: [
-                      TextSpan(
-                        text: 'przed serią $nextNumber',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.inkMuted,
-                        ),
+                    children: emphasizedSpans(
+                      context.l10n.trainingRestBeforeSet(heading, nextNumber),
+                      heading,
+                      const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.ink,
                       ),
-                    ],
+                    ),
                   ),
                   style: const TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink,
+                    color: AppColors.inkMuted,
                   ),
                 ),
               ),
@@ -81,10 +81,12 @@ class RestPanel extends StatelessWidget {
           const SizedBox(height: 10),
           Semantics(
             liveRegion: true,
-            label: 'Zostało ${formatClock(left)}',
+            label: context.l10n.trainingRestTimeLeft(
+              formatTimer(left.inSeconds, context.l10n.localeName),
+            ),
             excludeSemantics: true,
             child: Text(
-              formatClock(left),
+              formatTimer(left.inSeconds, context.l10n.localeName),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 44,
@@ -127,16 +129,16 @@ class RestPanel extends StatelessWidget {
             children: [
               _ChangeButton(
                 text: '−$step',
-                label: 'Skróć o $step sekund',
+                label: context.l10n.trainingRestShorten(step),
                 onTap: () => onChanged(-step),
               ),
               Expanded(
-                child: SizedBox(
-                  height: 48,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: FilledButton.icon(
                     onPressed: onSkipped,
                     icon: const Icon(Icons.skip_next_rounded, size: 20),
-                    label: const Text('Pomiń'),
+                    label: Text(context.l10n.trainingRestSkip),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.night900,
                       foregroundColor: const Color(0xFFFFFFFF),
@@ -151,7 +153,7 @@ class RestPanel extends StatelessWidget {
               ),
               _ChangeButton(
                 text: '+$step',
-                label: 'Wydłuż o $step sekund',
+                label: context.l10n.trainingRestExtend(step),
                 onTap: () => onChanged(step),
               ),
             ],

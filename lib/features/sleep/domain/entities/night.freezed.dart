@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Night {
 
- String get id;/// When "Idę spać" was pressed. A night typed in by hand whole has its
+ String get id;/// When "Going to sleep" was pressed. A night typed in by hand whole has its
 /// time of falling asleep here; one typed in without waking up, the
 /// moment it was typed in.
  DateTime get markedAt;/// When the user fell asleep, typed in by hand or moved with "−10" and
@@ -227,7 +227,7 @@ class _Night extends Night {
   
 
 @override final  String id;
-/// When "Idę spać" was pressed. A night typed in by hand whole has its
+/// When "Going to sleep" was pressed. A night typed in by hand whole has its
 /// time of falling asleep here; one typed in without waking up, the
 /// moment it was typed in.
 @override final  DateTime markedAt;

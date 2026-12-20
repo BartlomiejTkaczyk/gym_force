@@ -1,5 +1,6 @@
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The icon of [status]. It goes with the colour of a Pebble, which never
@@ -15,16 +16,19 @@ IconData pebbleStatusIcon(DayAreaStatus status) => switch (status) {
 
 /// [status] in words. On a day that is over ([frozen]) it is worded as a
 /// result.
-String pebbleStatusLabel(DayAreaStatus status, {required bool frozen}) =>
-    switch (status) {
-      DayAreaStatus.none =>
-        frozen ? 'Nic do zrobienia' : 'Nic nie trzeba robić',
-      DayAreaStatus.todo => 'Wymaga akcji',
-      DayAreaStatus.active => 'W trakcie',
-      DayAreaStatus.done => frozen ? 'Zrobione' : 'Właśnie zrobione',
-      DayAreaStatus.postponed => 'Odłożone',
-      DayAreaStatus.missed => 'Niewykonane',
-    };
+String pebbleStatusLabel(
+  AppLocalizations l10n,
+  DayAreaStatus status, {
+  required bool frozen,
+}) => switch (status) {
+  DayAreaStatus.none =>
+    frozen ? l10n.homePebbleNothingToDo : l10n.homePebbleNothingNeeded,
+  DayAreaStatus.todo => l10n.homePebbleNeedsAction,
+  DayAreaStatus.active => l10n.homePebbleInProgress,
+  DayAreaStatus.done => frozen ? l10n.homePebbleDone : l10n.homePebbleJustDone,
+  DayAreaStatus.postponed => l10n.homePebblePostponed,
+  DayAreaStatus.missed => l10n.homePebbleMissed,
+};
 
 /// [status] as its icon and words, in the colour of its Pebble.
 class PebbleStatusLine extends StatelessWidget {
@@ -50,7 +54,7 @@ class PebbleStatusLine extends StatelessWidget {
         Icon(pebbleStatusIcon(status), size: 13, color: ink),
         Flexible(
           child: Text(
-            pebbleStatusLabel(status, frozen: frozen),
+            pebbleStatusLabel(context.l10n, status, frozen: frozen),
             style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w500,

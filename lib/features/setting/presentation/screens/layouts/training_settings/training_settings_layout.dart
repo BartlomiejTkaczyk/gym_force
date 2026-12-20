@@ -1,5 +1,6 @@
 import 'package:gym_force/features/setting/domain/entities/training_week.dart';
 import 'package:gym_force/features/setting/presentation/formatters/training_week_format.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/formatters/weekday_names.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
@@ -8,11 +9,11 @@ import 'package:gym_force/shared/ui/settings/settings_group.dart';
 import 'package:gym_force/shared/ui/settings/settings_load_error.dart';
 import 'package:gym_force/shared/ui/settings/settings_row.dart';
 import 'package:gym_force/shared/ui/settings/time_field.dart';
-import 'package:gym_force/shared/ui/settings/weekday_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The composition of the training settings: the plan of the current week,
-/// with the number of trainings, their days and the start time of each day.
+/// with the number of trainings and the start time of each training day.
+/// The days are set on Home.
 ///
 /// Shows only the header while the [week] is being read, and a way to try
 /// again when it [failed].
@@ -22,7 +23,6 @@ class TrainingSettingsLayout extends StatelessWidget {
     required this.week,
     this.failed = false,
     required this.onTrainingCountChanged,
-    required this.onDayToggled,
     required this.onStartTimeChanged,
     required this.onRetry,
     required this.onBack,
@@ -31,9 +31,6 @@ class TrainingSettingsLayout extends StatelessWidget {
   final TrainingWeek? week;
   final bool failed;
   final ValueChanged<int> onTrainingCountChanged;
-
-  /// Called with the [DateTime.weekday] tapped.
-  final ValueChanged<int> onDayToggled;
 
   /// Called with the day's [DateTime.weekday] and the new start time, in
   /// minutes since midnight.
@@ -56,7 +53,10 @@ class TrainingSettingsLayout extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ScreenHeader(title: 'Trening', onBack: onBack),
+                ScreenHeader(
+                  title: context.l10n.trainingAreaName,
+                  onBack: onBack,
+                ),
                 if (week != null)
                   ..._weekGroups(context, week)
                 else if (failed)
@@ -70,40 +70,39 @@ class TrainingSettingsLayout extends StatelessWidget {
   }
 
   List<Widget> _weekGroups(BuildContext context, TrainingWeek week) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final weekdays = WeekdayNames.of(context);
 
     return [
       SettingsGroup(
-        title: 'Ten tydzień, ${formatWeekRange(week.start, locale)}',
-        note: 'Następny tydzień zacznie się od tych samych ustawień.',
+        title: context.l10n.settingTrainingThisWeek(
+          formatWeekRange(week.start, context.l10n),
+        ),
+        note: context.l10n.settingTrainingNextWeekNote,
         children: [
           SettingsRow(
-            label: 'Liczba treningów',
-            hint: 'Nie mniej niż zaznaczonych dni',
+            label: context.l10n.settingTrainingCount,
+            hint: context.l10n.settingTrainingCountHint,
             child: NumberStepper(
-              label: 'Liczba treningów w tygodniu',
+              label: context.l10n.settingTrainingCountLabel,
               value: week.trainingCount,
               range: week.trainingCountRange,
               format: (count) => '$count',
               onChanged: onTrainingCountChanged,
             ),
           ),
-          WeekdayPicker(
-            label: 'Dni treningowe',
-            selected: {for (final day in week.days) day.weekday},
-            onToggled: onDayToggled,
-          ),
         ],
       ),
       if (week.days.isNotEmpty)
         SettingsGroup(
-          title: 'Godziny',
+          title: context.l10n.settingTrainingTimes,
           children: [
             for (final day in week.days)
               SettingsRow(
-                label: _capitalized(WeekdayNames.full(day.weekday)),
+                label: _capitalized(weekdays.full(day.weekday)),
                 child: TimeField(
-                  label: 'Godzina, ${WeekdayNames.full(day.weekday)}',
+                  label: context.l10n.settingTrainingDayTime(
+                    weekdays.full(day.weekday),
+                  ),
                   minuteOfDay: day.startMinuteOfDay,
                   onChanged: (minuteOfDay) =>
                       onStartTimeChanged(day.weekday, minuteOfDay),

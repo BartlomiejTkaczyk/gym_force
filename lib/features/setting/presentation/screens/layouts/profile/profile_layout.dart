@@ -1,5 +1,8 @@
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/language_group.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/profile_card.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/l10n/domain/enums/language_choice.dart';
 import 'package:gym_force/shared/profile/domain/entities/user_profile.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
@@ -12,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// The composition of Profile: the card with the user's name, the day the
 /// user started working on themselves, the settings of each Area, the
-/// training plans and the account.
+/// training plans, the account and the language of the app.
 ///
 /// A settings row shows its summary once the settings are read.
 class ProfileLayout extends StatelessWidget {
@@ -36,7 +39,11 @@ class ProfileLayout extends StatelessWidget {
     this.accountShown = false,
     this.accountEmail,
     this.onAccountOpened,
+    required this.language,
+    required this.onLanguageChosen,
     required this.onBack,
+    this.onTitleTapped,
+    this.onDeveloperOpened,
   });
 
   /// Null while the profile is being read or when there is none.
@@ -78,7 +85,18 @@ class ProfileLayout extends StatelessWidget {
   /// The address of the account signed in; null while signed out.
   final String? accountEmail;
   final VoidCallback? onAccountOpened;
+
+  /// The user's choice of the language of the app.
+  final LanguageChoice language;
+  final ValueChanged<LanguageChoice> onLanguageChosen;
   final VoidCallback onBack;
+
+  /// Called on each tap on the title "Profile".
+  final VoidCallback? onTitleTapped;
+
+  /// Opens the developer's screen; without it, with developer mode off,
+  /// there is no "Developer" row.
+  final VoidCallback? onDeveloperOpened;
 
   @override
   Widget build(BuildContext context) => Stack(
@@ -92,18 +110,22 @@ class ProfileLayout extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ScreenHeader(title: 'Profil', onBack: onBack),
+              ScreenHeader(
+                title: context.l10n.settingProfileTitle,
+                onBack: onBack,
+                onTitleTap: onTitleTapped,
+              ),
               ProfileCard(profile: profile, missing: profileMissing),
               if (profile case final profile?)
                 SettingsGroup(
-                  note:
-                      'Dni przed tą datą nie są liczone: ich kropki pokazują '
-                      '„Nic do zrobienia”.',
+                  note: context.l10n.settingProfileStartNote(
+                    context.l10n.homePebbleNothingToDo,
+                  ),
                   children: [
                     SettingsRow(
-                      label: 'Pracuję nad sobą od',
+                      label: context.l10n.settingProfileStartDate,
                       child: DateField(
-                        label: 'Pracuję nad sobą od',
+                        label: context.l10n.settingProfileStartDate,
                         date: profile.startDate,
                         firstDate: DateTime(2000),
                         lastDate: today,
@@ -113,8 +135,8 @@ class ProfileLayout extends StatelessWidget {
                   ],
                 ),
               SettingsGroup(
-                title: 'Cele i ustawienia',
-                note: 'Zmiany od razu widać na ekranie Start i w treningu.',
+                title: context.l10n.settingProfileGoalsTitle,
+                note: context.l10n.settingProfileGoalsNote,
                 children: [
                   LinkRow(
                     icon: const RowIcon(
@@ -122,7 +144,7 @@ class ProfileLayout extends StatelessWidget {
                       background: AppColors.brand100,
                       foreground: AppColors.brand700,
                     ),
-                    label: 'Sen',
+                    label: context.l10n.sleepAreaName,
                     value: sleepSummary,
                     onTap: onSleepSettingsOpened,
                   ),
@@ -132,7 +154,7 @@ class ProfileLayout extends StatelessWidget {
                       background: Color(0xFFF0DFB1),
                       foreground: Color(0xFF664D18),
                     ),
-                    label: 'Jedzenie',
+                    label: context.l10n.foodAreaName,
                     value: foodSummary,
                     onTap: onFoodSettingsOpened,
                   ),
@@ -142,7 +164,7 @@ class ProfileLayout extends StatelessWidget {
                       background: AppColors.night900,
                       foreground: Color(0xFFFFFFFF),
                     ),
-                    label: 'Trening',
+                    label: context.l10n.trainingAreaName,
                     value: trainingSummary,
                     onTap: onTrainingSettingsOpened,
                   ),
@@ -152,15 +174,15 @@ class ProfileLayout extends StatelessWidget {
                       background: Color(0xFFC8DCD5),
                       foreground: Color(0xFF2E5148),
                     ),
-                    label: 'KPI',
+                    label: context.l10n.kpiAreaName,
                     value: kpiSummary,
                     onTap: onKpiSettingsOpened,
                   ),
                 ],
               ),
               SettingsGroup(
-                title: 'Plany treningowe',
-                note: 'Ćwiczenia, serie, powtórzenia, opisy i filmy.',
+                title: context.l10n.settingTrainingPlansTitle,
+                note: context.l10n.settingTrainingPlansNote,
                 children: [
                   for (final id in TrainingPlanId.values)
                     LinkRow(
@@ -169,7 +191,7 @@ class ProfileLayout extends StatelessWidget {
                         background: AppColors.night900,
                         foreground: const Color(0xFFFFFFFF),
                       ),
-                      label: id.planName,
+                      label: context.l10n.commonTrainingPlanName(id.letter),
                       value: planSummaries[id],
                       onTap: () => onPlanOpened(id),
                     ),
@@ -179,18 +201,16 @@ class ProfileLayout extends StatelessWidget {
                       background: AppColors.mist,
                       foreground: AppColors.ink,
                     ),
-                    label: 'Importuj z pliku',
-                    value: 'Archiwum ZIP z planami A i B',
+                    label: context.l10n.settingImportPlans,
+                    value: context.l10n.settingImportPlansNote,
                     onTap: onPlansImported,
                   ),
                 ],
               ),
               if (accountShown)
                 SettingsGroup(
-                  title: 'Konto',
-                  note:
-                      'Kopia danych na serwerze i te same dane na każdym '
-                      'Twoim urządzeniu.',
+                  title: context.l10n.settingAccountTitle,
+                  note: context.l10n.settingAccountNote,
                   children: [
                     LinkRow(
                       icon: const RowIcon(
@@ -198,9 +218,29 @@ class ProfileLayout extends StatelessWidget {
                         background: AppColors.sageLight,
                         foreground: AppColors.sageInk,
                       ),
-                      label: accountEmail == null ? 'Zaloguj się' : 'Konto',
-                      value: accountEmail ?? 'Nie zalogowano',
+                      label: accountEmail == null
+                          ? context.l10n.settingAccountSignInRow
+                          : context.l10n.settingAccountTitle,
+                      value:
+                          accountEmail ?? context.l10n.settingAccountSignedOut,
                       onTap: onAccountOpened,
+                    ),
+                  ],
+                ),
+              LanguageGroup(choice: language, onChosen: onLanguageChosen),
+              if (onDeveloperOpened case final onDeveloperOpened?)
+                SettingsGroup(
+                  title: context.l10n.settingDeveloperTitle,
+                  children: [
+                    LinkRow(
+                      icon: const RowIcon(
+                        icon: Icons.code,
+                        background: AppColors.night900,
+                        foreground: Color(0xFFFFFFFF),
+                      ),
+                      label: context.l10n.settingDeveloperRow,
+                      value: context.l10n.settingDeveloperRowValue,
+                      onTap: onDeveloperOpened,
                     ),
                   ],
                 ),

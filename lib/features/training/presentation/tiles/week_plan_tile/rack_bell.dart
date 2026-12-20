@@ -3,27 +3,35 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How a kettlebell shows its training.
 enum BellLook {
   /// Without a day yet.
-  spare(BellColors.plan, 'trening do ustawienia'),
-  plan(BellColors.plan, 'trening w planie'),
+  spare(BellColors.plan),
+  plan(BellColors.plan),
 
   /// Today's, still ahead.
-  todo(BellColors.todo, 'trening do zrobienia'),
-  active(BellColors.active, 'trening trwa'),
-  done(BellColors.done, 'trening zrobiony'),
-  missed(BellColors.missed, 'trening opuszczony');
+  todo(BellColors.todo),
+  active(BellColors.active),
+  done(BellColors.done),
+  missed(BellColors.missed);
 
-  const BellLook(this.colors, this.label);
+  const BellLook(this.colors);
 
   final BellColors colors;
 
   /// What the bell says about its training, for screen readers.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    spare => l10n.trainingWeekBellSpare,
+    plan => l10n.trainingWeekBellPlanned,
+    todo => l10n.trainingWeekBellTodo,
+    active => l10n.trainingWeekBellActive,
+    done => l10n.trainingWeekBellDone,
+    missed => l10n.trainingWeekBellMissed,
+  };
 }
 
 /// A bell let go on its way to its place.

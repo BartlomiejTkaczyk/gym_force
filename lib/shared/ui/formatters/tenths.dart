@@ -1,12 +1,13 @@
-/// Tenths as a decimal number, e.g. 5 → "0,5", 713 → "71,3", 720 → "72".
-String formatTenths(int tenths) {
-  final whole = tenths ~/ 10;
-  final rest = tenths % 10;
-  return rest == 0 ? '$whole' : '$whole,$rest';
-}
+import 'package:intl/intl.dart';
+
+/// Tenths as a decimal number in [locale], e.g. 5 → "0,5", 713 → "71,3",
+/// 720 → "72" in Polish; 713 → "71.3" in English.
+String formatTenths(int tenths, String locale) =>
+    NumberFormat('0.#', locale).format(tenths / 10);
 
 /// The tenths [text] stands for, e.g. "71,3" or "71.3" → 713; null unless
-/// it is a number with one decimal place at most.
+/// it is a number with one decimal place at most. Takes either separator,
+/// whatever the language.
 int? parseTenths(String text) {
   final match = RegExp(r'^(\d{1,6})(?:[.,](\d)?)?$').firstMatch(text.trim());
   if (match == null) return null;

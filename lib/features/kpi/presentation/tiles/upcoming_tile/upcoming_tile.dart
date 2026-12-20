@@ -14,9 +14,9 @@ import 'package:gym_force/features/kpi/presentation/tiles/upcoming_tile/values_d
 import 'package:gym_force/features/kpi/presentation/view_models/circumference_measurements_view_model.dart';
 import 'package:gym_force/features/kpi/presentation/view_models/progress_photos_view_model.dart';
 import 'package:gym_force/features/kpi/presentation/view_models/weight_measurements_view_model.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
-import 'package:gym_force/shared/ui/formatters/plural.dart';
 import 'package:gym_force/shared/ui/pick_photos.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -67,9 +67,9 @@ class UpcomingTile extends ConsumerWidget {
       if (result is! Err<void> || !context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Nie udało się dodać zdjęć.'),
+          content: Text(context.l10n.kpiPhotosAddFailed),
           action: SnackBarAction(
-            label: 'Ponów',
+            label: context.l10n.commonRetry,
             onPressed: () => addPhotos(images),
           ),
         ),
@@ -79,22 +79,24 @@ class UpcomingTile extends ConsumerWidget {
     Future<void> add() async {
       final kind = await showMeasurementChoiceDialog(context);
       if (kind == null || !context.mounted) return;
-      final locale = Localizations.localeOf(context).toLanguageTag();
+      final l10n = context.l10n;
 
       switch (kind) {
         case MeasurementKind.weight:
           final latest = weightList?.lastOrNull;
           await showValuesDialog<MeasurementKind>(
             context,
-            title: 'Waga – dziś',
+            title: context.l10n.kpiMeasurementsWeightToday,
             note: latest == null
                 ? null
-                : 'Ostatnio: ${formatKg(latest.grams)} kg '
-                      '(${formatShortDate(latest.date, locale)})',
+                : l10n.kpiMeasurementsPrevious(
+                    '${l10n.formatKg(latest.grams)} kg',
+                    formatShortDate(latest.date, l10n.localeName),
+                  ),
             fields: [
               ValueField(
                 key: MeasurementKind.weight,
-                label: 'Waga',
+                label: context.l10n.commonWeight,
                 unit: 'kg',
                 minTenths: WeightMeasurement.minGrams ~/ 100,
                 maxTenths: WeightMeasurement.maxGrams ~/ 100,
@@ -110,18 +112,21 @@ class UpcomingTile extends ConsumerWidget {
           final latest = _latestOf(circumferenceList, BodyPart.waist);
           await showValuesDialog<BodyPart>(
             context,
-            title: 'Obwód w pasie – dziś',
+            title: context.l10n.kpiMeasurementsWaistToday,
             note: latest == null
                 ? null
-                : 'Ostatnio: ${formatCm(latest.mm)} cm '
-                      '(${formatShortDate(latest.date, locale)})',
-            fields: [_fieldOf(BodyPart.waist, latest)],
+                : l10n.kpiMeasurementsPrevious(
+                    '${l10n.formatCm(latest.mm)} cm',
+                    formatShortDate(latest.date, l10n.localeName),
+                  ),
+            fields: [_fieldOf(l10n, BodyPart.waist, latest)],
             onSave: saveCircumferences,
           );
         case MeasurementKind.circumferences:
           final fields = [
             for (final part in BodyPart.limbs)
               _fieldOf(
+                l10n,
                 part,
                 _latestOf(circumferenceList, part),
                 optional: true,
@@ -129,11 +134,12 @@ class UpcomingTile extends ConsumerWidget {
           ];
           await showValuesDialog<BodyPart>(
             context,
-            title: 'Ramię, klatka, udo – dziś',
-            note: fields.any((field) => field.hintTenths != null)
-                ? 'Wpisz te, które dziś mierzysz – puste pola się pomija. '
-                      'Szare liczby to ostatnie pomiary.'
-                : 'Wpisz te, które dziś mierzysz – puste pola się pomija.',
+            title: context.l10n.kpiMeasurementsCircumferencesToday,
+            note: [
+              l10n.kpiMeasurementsOptional,
+              if (fields.any((field) => field.hintTenths != null))
+                l10n.kpiMeasurementsPreviousHint,
+            ].join(' '),
             fields: fields,
             onSave: saveCircumferences,
           );
@@ -147,9 +153,7 @@ class UpcomingTile extends ConsumerWidget {
             case Err():
               if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Nie udało się wczytać zdjęć z galerii.'),
-                ),
+                SnackBar(content: Text(context.l10n.commonPhotosLoadFailed)),
               );
           }
         case MeasurementKind.summary:
@@ -160,7 +164,7 @@ class UpcomingTile extends ConsumerWidget {
 
     return TileCard(
       icon: Icons.event_outlined,
-      title: 'Następne pomiary',
+      title: context.l10n.kpiMeasurementsTitle,
       child:
           planValue != null &&
               weightList != null &&
@@ -185,9 +189,9 @@ class UpcomingTile extends ConsumerWidget {
               onAdd: add,
             )
           : failed
-          ? const Text(
-              'Nie udało się wczytać pomiarów.',
-              style: TextStyle(fontSize: 13, color: AppColors.inkMuted),
+          ? Text(
+              context.l10n.kpiMeasurementsLoadFailed,
+              style: const TextStyle(fontSize: 13, color: AppColors.inkMuted),
             )
           : const SizedBox(height: 96),
     );
@@ -206,12 +210,13 @@ CircumferenceMeasurement? _latestOf(
 /// [optional] one starts empty and shows that length in grey only: a part
 /// not measured today must not be saved again as today's.
 ValueField<BodyPart> _fieldOf(
+  AppLocalizations l10n,
   BodyPart part,
   CircumferenceMeasurement? latest, {
   bool optional = false,
 }) => ValueField(
   key: part,
-  label: bodyPartLabel(part),
+  label: l10n.bodyPartLabel(part),
   unit: 'cm',
   minTenths: part.rangeMm.min,
   maxTenths: part.rangeMm.max,
@@ -233,12 +238,12 @@ class _Upcoming extends StatelessWidget {
   final VoidCallback onAdd;
 
   /// "zaległe", "dziś", "za 1 dzień", "za 5 dni".
-  String _whenLabel(UpcomingDay day) {
-    if (day.isLate) return 'zaległe';
+  String _whenLabel(UpcomingDay day, AppLocalizations l10n) {
+    if (day.isLate) return l10n.kpiMeasurementsOverdue;
     final left = today.daysUntil(day.date);
     return left == 0
-        ? 'dziś'
-        : 'za $left ${plural(left, 'dzień', 'dni', 'dni')}';
+        ? l10n.kpiMeasurementsToday
+        : l10n.kpiMeasurementsDueIn(left);
   }
 
   @override
@@ -246,9 +251,9 @@ class _Upcoming extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (days.isEmpty)
-        const Text(
-          'Nic nie jest zaplanowane.',
-          style: TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
+        Text(
+          context.l10n.kpiMeasurementsNoneScheduled,
+          style: const TextStyle(fontSize: 12.5, color: AppColors.inkMuted),
         )
       else
         for (final (index, day) in days.indexed) ...[
@@ -267,7 +272,7 @@ class _Upcoming extends StatelessWidget {
                 SizedBox(
                   width: 96,
                   child: Text(
-                    _whenLabel(day),
+                    _whenLabel(day, context.l10n),
                     style: day.isLate || today.isSameDay(day.date)
                         ? const TextStyle(
                             fontSize: 13,
@@ -282,7 +287,9 @@ class _Upcoming extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    day.kinds.map(measurementKindLabel).join(' · '),
+                    day.kinds
+                        .map(context.l10n.measurementKindLabel)
+                        .join(' · '),
                     style: const TextStyle(
                       fontSize: 14,
                       height: 1.375,
@@ -315,14 +322,14 @@ class _Upcoming extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 6,
               children: [
-                Icon(Icons.add, size: 18, color: Color(0xFFFFFFFF)),
+                const Icon(Icons.add, size: 18, color: Color(0xFFFFFFFF)),
                 Text(
-                  'Dodaj pomiar',
-                  style: TextStyle(
+                  context.l10n.kpiMeasurementsAdd,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFFFFFFFF),

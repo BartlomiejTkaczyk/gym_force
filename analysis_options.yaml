@@ -11,6 +11,7 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - lib/shared/l10n/generated/**
     - build/**
     - android/**
     - ios/**

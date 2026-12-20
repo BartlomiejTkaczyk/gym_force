@@ -3,11 +3,12 @@ import 'package:gym_force/features/sleep/domain/enums/sleep_rating.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_sky.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_icons.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 
-/// "Jak się spało?" over three small moons: Źle, Normalnie, Dobrze. The
-/// answer takes its pebble's colour: red like "Niewykonane", pearl grey
-/// like "Nic nie trzeba robić", green like "Zrobione". A tap on the answer
-/// takes it back.
+/// "How did you sleep?" over three small moons: bad, normal, good. The
+/// answer takes its pebble's colour: red like a missed Area, pearl grey
+/// like one with nothing to do, green like one that is done. A tap on the
+/// answer takes it back.
 class NightRating extends StatelessWidget {
   const NightRating({
     super.key,
@@ -25,13 +26,13 @@ class NightRating extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     container: true,
-    label: 'Jak się spało?',
+    label: context.l10n.sleepNightTileRatingQuestion,
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         ExcludeSemantics(
           child: Text(
-            'Jak się spało?',
+            context.l10n.sleepNightTileRatingQuestion,
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,
@@ -74,10 +75,11 @@ class _Answer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final (label, mark, fill, on) = switch (rating) {
-      SleepRating.bad => ('Źle', MoonMark.minus, SkyColors.missedLight, SkyColors.missedDark),
-      SleepRating.normal => ('Normalnie', MoonMark.none, SkyColors.noneLight, SkyColors.noneDark),
-      SleepRating.good => ('Dobrze', MoonMark.plus, SkyColors.doneLight, SkyColors.doneDark),
+      SleepRating.bad => (l10n.sleepRatingBad, MoonMark.minus, SkyColors.missedLight, SkyColors.missedDark),
+      SleepRating.normal => (l10n.sleepRatingNormal, MoonMark.none, SkyColors.noneLight, SkyColors.noneDark),
+      SleepRating.good => (l10n.sleepRatingGood, MoonMark.plus, SkyColors.doneLight, SkyColors.doneDark),
     };
     return Semantics(
       button: true,

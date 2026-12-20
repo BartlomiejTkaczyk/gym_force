@@ -1,5 +1,6 @@
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 import 'package:gym_force/features/setting/presentation/screens/widgets/plan_exercise_editor.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/ui/app_background.dart';
 import 'package:gym_force/shared/ui/screen_header.dart';
 import 'package:gym_force/shared/ui/settings/add_row.dart';
@@ -89,7 +90,7 @@ class TrainingPlanLayout extends StatelessWidget {
               children: [
                 ScreenHeader(title: title, onBack: onBack),
                 if (plan != null)
-                  ..._planGroups(plan)
+                  ..._planGroups(context.l10n, plan)
                 else if (failed)
                   SettingsLoadError(onRetry: onRetry),
               ],
@@ -100,20 +101,20 @@ class TrainingPlanLayout extends StatelessWidget {
     );
   }
 
-  List<Widget> _planGroups(TrainingPlan plan) {
+  List<Widget> _planGroups(AppLocalizations l10n, TrainingPlan plan) {
     final exercises = plan.exercises;
 
     return [
       SettingsGroup(
         children: [
           SettingsRow(
-            label: 'Partie mięśni',
+            label: l10n.settingPlanFocus,
             child: SizedBox(
               width: 176,
               child: SettingsTextField(
-                label: 'Partie mięśni',
+                label: l10n.settingPlanFocus,
                 value: plan.focus,
-                placeholder: 'np. Nogi, plecy',
+                placeholder: l10n.settingPlanFocusHint,
                 onChanged: onFocusChanged,
               ),
             ),
@@ -121,8 +122,8 @@ class TrainingPlanLayout extends StatelessWidget {
         ],
       ),
       SettingsGroup(
-        title: 'Ćwiczenia',
-        note: 'Kolejność tutaj to kolejność na ekranie treningu.',
+        title: l10n.commonExercises,
+        note: l10n.settingPlanExerciseOrder,
         children: [
           for (final (index, exercise) in exercises.indexed)
             PlanExerciseEditor(
@@ -144,7 +145,7 @@ class TrainingPlanLayout extends StatelessWidget {
               onPhotoReplaced: (photoId) =>
                   onPhotoReplaced(exercise.id, photoId),
             ),
-          AddRow(label: 'Dodaj ćwiczenie', onTap: onExerciseAdded),
+          AddRow(label: l10n.settingPlanExerciseAdd, onTap: onExerciseAdded),
         ],
       ),
     ];

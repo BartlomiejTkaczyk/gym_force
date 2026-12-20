@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_shape.dart';
 
@@ -9,15 +10,16 @@ typedef SupplementTones = ({Color light, Color base, Color deep});
 
 /// How a supplement colour is shown and named.
 extension SupplementColorLook on SupplementColor {
-  String get label => switch (this) {
-    SupplementColor.violet => 'Fioletowy',
-    SupplementColor.fuchsia => 'Purpurowy',
-    SupplementColor.rose => 'Czerwony',
-    SupplementColor.orange => 'Pomarańczowy',
-    SupplementColor.amber => 'Żółty',
-    SupplementColor.green => 'Zielony',
-    SupplementColor.teal => 'Morski',
-    SupplementColor.sky => 'Niebieski',
+  /// The colour's name, e.g. "Fioletowy".
+  String label(AppLocalizations l10n) => switch (this) {
+    SupplementColor.violet => l10n.supplementColorViolet,
+    SupplementColor.fuchsia => l10n.supplementColorFuchsia,
+    SupplementColor.rose => l10n.supplementColorRose,
+    SupplementColor.orange => l10n.supplementColorOrange,
+    SupplementColor.amber => l10n.supplementColorAmber,
+    SupplementColor.green => l10n.supplementColorGreen,
+    SupplementColor.teal => l10n.supplementColorTeal,
+    SupplementColor.sky => l10n.supplementColorSky,
   };
 
   SupplementTones get tones => switch (this) {
@@ -66,14 +68,15 @@ extension SupplementColorLook on SupplementColor {
 
 /// How a supplement shape is named and turned.
 extension SupplementShapeLook on SupplementShape {
-  String get label => switch (this) {
-    SupplementShape.capsule => 'Kapsułka',
-    SupplementShape.softgel => 'Kapsułka miękka',
-    SupplementShape.tablet => 'Tabletka',
-    SupplementShape.caplet => 'Tabletka podłużna',
-    SupplementShape.gummy => 'Żelek',
-    SupplementShape.scoop => 'Proszek',
-    SupplementShape.drop => 'Krople',
+  /// The shape's name, e.g. "Kapsułka".
+  String label(AppLocalizations l10n) => switch (this) {
+    SupplementShape.capsule => l10n.supplementShapeCapsule,
+    SupplementShape.softgel => l10n.supplementShapeSoftgel,
+    SupplementShape.tablet => l10n.supplementShapeTablet,
+    SupplementShape.caplet => l10n.supplementShapeCaplet,
+    SupplementShape.gummy => l10n.supplementShapeGummy,
+    SupplementShape.scoop => l10n.supplementShapeScoop,
+    SupplementShape.drop => l10n.supplementShapeDrop,
   };
 
   /// How far the supplement's own picture is turned, in degrees.

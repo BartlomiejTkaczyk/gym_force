@@ -93,9 +93,6 @@ abstract class SessionPlan with _$SessionPlan {
 
   const SessionPlan._();
 
-  /// "Trening A" or "Trening B".
-  String get name => 'Trening $letter';
-
   /// The letters of the two plans, in the order they are shown.
   static const letters = ['A', 'B'];
 }

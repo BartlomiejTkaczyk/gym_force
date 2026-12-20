@@ -5,6 +5,7 @@ import 'package:gym_force/features/kpi/presentation/providers/training_history_p
 import 'package:gym_force/features/kpi/presentation/tiles/training_progress_tile/progress_pebble.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/extra_glow.dart';
 import 'package:gym_force/shared/ui/tile_card.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +13,8 @@ import 'package:material_ui/material_ui.dart';
 /// Progres na treningach: a pebble per training on a line, oldest on the
 /// left, the days between them written over the line. Green: better than
 /// last time in enough exercises; red: in too few; black: a training
-/// missed. The pebble carries the letter of its plan.
+/// missed. The pebble carries the letter of its plan; an extra training
+/// has a golden glow behind it.
 class TrainingProgressTile extends ConsumerWidget {
   const TrainingProgressTile({super.key});
 
@@ -46,6 +48,9 @@ class _Strip extends StatelessWidget {
   final List<TrainingProgress> trainings;
 
   static const _pebble = 28.0;
+
+  /// The golden glow behind the pebble of an extra training.
+  static const _glow = 50.0;
   static const _edge = 22.0;
 
   /// Room above the pebbles for the day counts.
@@ -67,7 +72,7 @@ class _Strip extends StatelessWidget {
       };
 
   /// What a pebble says, e.g. "16 lis, Trening A: progres – lepiej w 4 z 5
-  /// ćwiczeń".
+  /// ćwiczeń", or "17 gru, Trening A, ekstra: …" for an extra training.
   static String _describe(TrainingProgress entry, AppLocalizations l10n) {
     final day = formatShortDate(entry.training.date, l10n.localeName);
     final status = switch (entry.kind) {
@@ -83,13 +88,16 @@ class _Strip extends StatelessWidget {
       ),
     };
     final letter = _letterOf(entry);
-    return letter == null
+    final plan = letter == null ? null : l10n.commonTrainingPlanName(letter);
+    final label = switch ((plan, entry.training.isExtra)) {
+      (null, false) => null,
+      (null, true) => l10n.kpiTrainingExtra,
+      (final plan?, false) => plan,
+      (final plan?, true) => l10n.kpiTrainingExtraPlan(plan),
+    };
+    return label == null
         ? l10n.kpiTrainingProgressEntry(day, status)
-        : l10n.kpiTrainingProgressEntryPlan(
-            day,
-            l10n.commonTrainingPlanName(letter),
-            status,
-          );
+        : l10n.kpiTrainingProgressEntryPlan(day, label, status);
   }
 
   /// The letter of the plan of a training with results; a missed one has
@@ -189,11 +197,24 @@ class _Strip extends StatelessWidget {
                                 child: Column(
                                   spacing: 6,
                                   children: [
-                                    ProgressPebble(
-                                      look: _lookOf(entry.kind),
-                                      letter: _letterOf(entry),
-                                      icon: Icons.close,
-                                      size: _pebble,
+                                    Stack(
+                                      clipBehavior: Clip.none,
+                                      children: [
+                                        // Behind the pebble, without
+                                        // taking room around it.
+                                        if (entry.training.isExtra)
+                                          const Positioned(
+                                            left: (_pebble - _glow) / 2,
+                                            top: (_pebble - _glow) / 2,
+                                            child: ExtraGlow(size: _glow),
+                                          ),
+                                        ProgressPebble(
+                                          look: _lookOf(entry.kind),
+                                          letter: _letterOf(entry),
+                                          icon: Icons.close,
+                                          size: _pebble,
+                                        ),
+                                      ],
                                     ),
                                     Text(
                                       formatAxisDate(

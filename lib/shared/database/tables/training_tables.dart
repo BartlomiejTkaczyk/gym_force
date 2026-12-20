@@ -70,6 +70,10 @@ class TrainingLogs extends Table {
   /// The exercise shown on the training screen; null for the first one.
   TextColumn get openExerciseId => text().nullable()();
 
+  /// Whether it is an extra training: one done on a day the plan of its
+  /// week has no training on. It is not one of the trainings of the week.
+  BoolColumn get isExtra => boolean().withDefault(const Constant(false))();
+
   DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
 
   @override

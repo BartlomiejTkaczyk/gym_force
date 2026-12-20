@@ -1,6 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/dev/sample_data.dart';
+import 'package:gym_force/features/training/domain/entities/week_plan.dart';
+import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
+import 'package:gym_force/features/training/infrastructure/repositories/drift_week_plan_repository.dart';
 import 'package:gym_force/shared/database/app_database.dart';
 
 void main() {
@@ -63,5 +66,50 @@ void main() {
     final supplements = await database.select(database.supplements).get();
     expect(supplements.map((row) => row.id), ['own']);
     expect(await database.select(database.supplementIntakes).get(), isEmpty);
+  });
+
+  test('puts the sample trainings on Monday, Wednesday and Friday', () async {
+    await writeSampleData(database);
+
+    final now = DateTime.now();
+    final thisWeek = WeekPlan.startOf(DateTime(now.year, now.month, now.day));
+    final repository = DriftWeekPlanRepository(database);
+    const days = [DateTime.monday, DateTime.wednesday, DateTime.friday];
+    for (final weeksBefore in [2, 1]) {
+      final start = DateTime(
+        thisWeek.year,
+        thisWeek.month,
+        thisWeek.day - 7 * weeksBefore,
+      );
+      final plan = await repository.watchWeek(start).first;
+      expect([
+        for (final weekday in days) plan.trainingOn(weekday)?.status,
+      ], List.filled(3, WeekTrainingStatus.done));
+    }
+    final plan = await repository.watchWeek(thisWeek).first;
+    expect([
+      for (final training in plan.trainings) training.weekday,
+    ], unorderedEquals([...days, null]));
+  });
+
+  test('keeps the training days the user set', () async {
+    final start = DateTime(2026, 1, 5);
+    await database
+        .into(database.weeklyTrainingSchedules)
+        .insert(
+          WeeklyTrainingSchedulesCompanion.insert(
+            weekStartDate: start,
+            trainingCount: 2,
+          ),
+        );
+
+    await writeSampleData(database);
+
+    final weeks = await database.select(database.weeklyTrainingSchedules).get();
+    expect(weeks.map((week) => week.weekStartDate), [start]);
+    expect(
+      await database.select(database.scheduledTrainingDays).get(),
+      isEmpty,
+    );
   });
 }

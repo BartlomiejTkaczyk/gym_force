@@ -1264,10 +1264,10 @@ abstract class AppLocalizations {
   /// **'Liczba treningów'**
   String get settingTrainingCount;
 
-  /// In the weekly training settings in Profile: count hint.
+  /// In the weekly training settings in Profile: hint under the number of workouts, which cannot be lower than the workouts already set on days of the week (on Home).
   ///
   /// In pl, this message translates to:
-  /// **'Nie mniej niż zaznaczonych dni'**
+  /// **'Nie mniej niż treningów ustawionych na dni'**
   String get settingTrainingCountHint;
 
   /// In the weekly training settings in Profile: count label.
@@ -1275,12 +1275,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Liczba treningów w tygodniu'**
   String get settingTrainingCountLabel;
-
-  /// In the weekly training settings in Profile: days.
-  ///
-  /// In pl, this message translates to:
-  /// **'Dni treningowe'**
-  String get settingTrainingDays;
 
   /// In the weekly training settings in Profile: times.
   ///
@@ -2780,6 +2774,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'{date}, {plan}: {status}'**
   String kpiTrainingProgressEntryPlan(String date, String plan, String status);
+
+  /// Tooltip and screen-reader label for a workout marker in KPI: in place of the plan (see kpiTrainingProgressEntryPlan) for an extra workout without one, i.e. a missed one. An extra workout is one done on top of the week's plan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Trening ekstra'**
+  String get kpiTrainingExtra;
+
+  /// Tooltip and screen-reader label for a workout marker in KPI: the plan of an extra workout, done on top of the week's plan, e.g. "Trening A, ekstra". Goes in place of {plan} in kpiTrainingProgressEntryPlan.
+  ///
+  /// In pl, this message translates to:
+  /// **'{plan}, ekstra'**
+  String kpiTrainingExtraPlan(String plan);
 
   /// On the KPI tiles or overview: training progress empty.
   ///

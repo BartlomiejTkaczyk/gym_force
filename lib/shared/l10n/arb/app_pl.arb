@@ -1194,17 +1194,13 @@
   "@settingTrainingCount": {
     "description": "In the weekly training settings in Profile: count."
   },
-  "settingTrainingCountHint": "Nie mniej niż zaznaczonych dni",
+  "settingTrainingCountHint": "Nie mniej niż treningów ustawionych na dni",
   "@settingTrainingCountHint": {
-    "description": "In the weekly training settings in Profile: count hint."
+    "description": "In the weekly training settings in Profile: hint under the number of workouts, which cannot be lower than the workouts already set on days of the week (on Home)."
   },
   "settingTrainingCountLabel": "Liczba treningów w tygodniu",
   "@settingTrainingCountLabel": {
     "description": "In the weekly training settings in Profile: count label."
-  },
-  "settingTrainingDays": "Dni treningowe",
-  "@settingTrainingDays": {
-    "description": "In the weekly training settings in Profile: days."
   },
   "settingTrainingTimes": "Godziny",
   "@settingTrainingTimes": {
@@ -2655,6 +2651,20 @@
       },
       "status": {
         "type": "String"
+      }
+    }
+  },
+  "kpiTrainingExtra": "Trening ekstra",
+  "@kpiTrainingExtra": {
+    "description": "Tooltip and screen-reader label for a workout marker in KPI: in place of the plan (see kpiTrainingProgressEntryPlan) for an extra workout without one, i.e. a missed one. An extra workout is one done on top of the week's plan."
+  },
+  "kpiTrainingExtraPlan": "{plan}, ekstra",
+  "@kpiTrainingExtraPlan": {
+    "description": "Tooltip and screen-reader label for a workout marker in KPI: the plan of an extra workout, done on top of the week's plan, e.g. \"Trening A, ekstra\". Goes in place of {plan} in kpiTrainingProgressEntryPlan.",
+    "placeholders": {
+      "plan": {
+        "type": "String",
+        "example": "Trening A"
       }
     }
   },

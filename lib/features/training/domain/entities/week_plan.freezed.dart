@@ -23,7 +23,9 @@ mixin _$WeekTraining {
  DateTime? get startedAt;/// When it was ended or set done.
  DateTime? get finishedAt;/// The id under which what became of it is kept, with what was done in
 /// it; null while it is planned.
- String? get logId;
+ String? get logId;/// Whether it is an extra training: one done on a day without a
+/// training in the plan, beside the trainings of the week.
+ bool get isExtra;
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -35,20 +37,20 @@ $WeekTrainingCopyWith<WeekTraining> get copyWith => _$WeekTrainingCopyWithImpl<W
 @override
 bool operator ==(Object other) {
   final _this = this as WeekTraining;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeekTraining&&(identical(other.weekday, _this.weekday) || other.weekday == _this.weekday)&&(identical(other.startMinuteOfDay, _this.startMinuteOfDay) || other.startMinuteOfDay == _this.startMinuteOfDay)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt)&&(identical(other.logId, _this.logId) || other.logId == _this.logId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeekTraining&&(identical(other.weekday, _this.weekday) || other.weekday == _this.weekday)&&(identical(other.startMinuteOfDay, _this.startMinuteOfDay) || other.startMinuteOfDay == _this.startMinuteOfDay)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt)&&(identical(other.logId, _this.logId) || other.logId == _this.logId)&&(identical(other.isExtra, _this.isExtra) || other.isExtra == _this.isExtra));
 }
 
 
 @override
 int get hashCode {
   final _this = this as WeekTraining;
-  return Object.hash(runtimeType,_this.weekday,_this.startMinuteOfDay,_this.status,_this.startedAt,_this.finishedAt,_this.logId);
+  return Object.hash(runtimeType,_this.weekday,_this.startMinuteOfDay,_this.status,_this.startedAt,_this.finishedAt,_this.logId,_this.isExtra);
 }
 
 @override
 String toString() {
   final _this = this as WeekTraining;
-  return 'WeekTraining(weekday: ${_this.weekday}, startMinuteOfDay: ${_this.startMinuteOfDay}, status: ${_this.status}, startedAt: ${_this.startedAt}, finishedAt: ${_this.finishedAt}, logId: ${_this.logId})';
+  return 'WeekTraining(weekday: ${_this.weekday}, startMinuteOfDay: ${_this.startMinuteOfDay}, status: ${_this.status}, startedAt: ${_this.startedAt}, finishedAt: ${_this.finishedAt}, logId: ${_this.logId}, isExtra: ${_this.isExtra})';
 }
 
 
@@ -59,7 +61,7 @@ abstract mixin class $WeekTrainingCopyWith<$Res>  {
   factory $WeekTrainingCopyWith(WeekTraining value, $Res Function(WeekTraining) _then) = _$WeekTrainingCopyWithImpl;
 @useResult
 $Res call({
- int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt, String? logId
+ int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt, String? logId, bool isExtra
 });
 
 
@@ -76,7 +78,7 @@ class _$WeekTrainingCopyWithImpl<$Res>
 
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? logId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? logId = freezed,Object? isExtra = null,}) {
   return _then(WeekTraining(
 weekday: freezed == weekday ? _self.weekday : weekday // ignore: cast_nullable_to_non_nullable
 as int?,startMinuteOfDay: freezed == startMinuteOfDay ? _self.startMinuteOfDay : startMinuteOfDay // ignore: cast_nullable_to_non_nullable
@@ -84,7 +86,8 @@ as int?,status: null == status ? _self.status : status // ignore: cast_nullable_
 as WeekTrainingStatus,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,finishedAt: freezed == finishedAt ? _self.finishedAt : finishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,logId: freezed == logId ? _self.logId : logId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isExtra: null == isExtra ? _self.isExtra : isExtra // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -169,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId,  bool isExtra)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WeekTraining() when $default != null:
-return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId);case _:
+return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId,_that.isExtra);case _:
   return orElse();
 
 }
@@ -190,10 +193,10 @@ return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId,  bool isExtra)  $default,) {final _that = this;
 switch (_that) {
 case _WeekTraining():
-return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId);case _:
+return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId,_that.isExtra);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +213,10 @@ return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? weekday,  int? startMinuteOfDay,  WeekTrainingStatus status,  DateTime? startedAt,  DateTime? finishedAt,  String? logId,  bool isExtra)?  $default,) {final _that = this;
 switch (_that) {
 case _WeekTraining() when $default != null:
-return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId);case _:
+return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedAt,_that.finishedAt,_that.logId,_that.isExtra);case _:
   return null;
 
 }
@@ -225,7 +228,7 @@ return $default(_that.weekday,_that.startMinuteOfDay,_that.status,_that.startedA
 
 
 class _WeekTraining extends WeekTraining {
-  const _WeekTraining({this.weekday, this.startMinuteOfDay, this.status = WeekTrainingStatus.planned, this.startedAt, this.finishedAt, this.logId}): super._();
+  const _WeekTraining({this.weekday, this.startMinuteOfDay, this.status = WeekTrainingStatus.planned, this.startedAt, this.finishedAt, this.logId, this.isExtra = false}): super._();
   
 
 /// [DateTime.monday] (1) to [DateTime.sunday] (7); null while the
@@ -242,6 +245,9 @@ class _WeekTraining extends WeekTraining {
 /// The id under which what became of it is kept, with what was done in
 /// it; null while it is planned.
 @override final  String? logId;
+/// Whether it is an extra training: one done on a day without a
+/// training in the plan, beside the trainings of the week.
+@override@JsonKey() final  bool isExtra;
 
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
@@ -253,18 +259,18 @@ _$WeekTrainingCopyWith<_WeekTraining> get copyWith => __$WeekTrainingCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeekTraining&&(identical(other.weekday, weekday) || other.weekday == weekday)&&(identical(other.startMinuteOfDay, startMinuteOfDay) || other.startMinuteOfDay == startMinuteOfDay)&&(identical(other.status, status) || other.status == status)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt)&&(identical(other.logId, logId) || other.logId == logId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeekTraining&&(identical(other.weekday, weekday) || other.weekday == weekday)&&(identical(other.startMinuteOfDay, startMinuteOfDay) || other.startMinuteOfDay == startMinuteOfDay)&&(identical(other.status, status) || other.status == status)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt)&&(identical(other.logId, logId) || other.logId == logId)&&(identical(other.isExtra, isExtra) || other.isExtra == isExtra));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,weekday,startMinuteOfDay,status,startedAt,finishedAt,logId);
+    return Object.hash(runtimeType,weekday,startMinuteOfDay,status,startedAt,finishedAt,logId,isExtra);
 }
 
 @override
 String toString() {
-    return 'WeekTraining(weekday: $weekday, startMinuteOfDay: $startMinuteOfDay, status: $status, startedAt: $startedAt, finishedAt: $finishedAt, logId: $logId)';
+    return 'WeekTraining(weekday: $weekday, startMinuteOfDay: $startMinuteOfDay, status: $status, startedAt: $startedAt, finishedAt: $finishedAt, logId: $logId, isExtra: $isExtra)';
 }
 
 
@@ -275,7 +281,7 @@ abstract mixin class _$WeekTrainingCopyWith<$Res> implements $WeekTrainingCopyWi
   factory _$WeekTrainingCopyWith(_WeekTraining value, $Res Function(_WeekTraining) _then) = __$WeekTrainingCopyWithImpl;
 @override @useResult
 $Res call({
- int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt, String? logId
+ int? weekday, int? startMinuteOfDay, WeekTrainingStatus status, DateTime? startedAt, DateTime? finishedAt, String? logId, bool isExtra
 });
 
 
@@ -292,7 +298,7 @@ class __$WeekTrainingCopyWithImpl<$Res>
 
 /// Create a copy of WeekTraining
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? logId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? weekday = freezed,Object? startMinuteOfDay = freezed,Object? status = null,Object? startedAt = freezed,Object? finishedAt = freezed,Object? logId = freezed,Object? isExtra = null,}) {
   return _then(_WeekTraining(
 weekday: freezed == weekday ? _self.weekday : weekday // ignore: cast_nullable_to_non_nullable
 as int?,startMinuteOfDay: freezed == startMinuteOfDay ? _self.startMinuteOfDay : startMinuteOfDay // ignore: cast_nullable_to_non_nullable
@@ -300,7 +306,8 @@ as int?,status: null == status ? _self.status : status // ignore: cast_nullable_
 as WeekTrainingStatus,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,finishedAt: freezed == finishedAt ? _self.finishedAt : finishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,logId: freezed == logId ? _self.logId : logId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isExtra: null == isExtra ? _self.isExtra : isExtra // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -312,7 +319,10 @@ mixin _$WeekPlan {
 
 /// The Monday the week starts on.
  DateTime get start;/// One per day at most; the ones without a day come in any place.
- List<WeekTraining> get trainings;
+ List<WeekTraining> get trainings;/// The extra trainings, each on a day without one of [trainings]:
+/// going on or done. They are not counted among the trainings of the
+/// week.
+ List<WeekTraining> get extras;
 /// Create a copy of WeekPlan
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -324,20 +334,20 @@ $WeekPlanCopyWith<WeekPlan> get copyWith => _$WeekPlanCopyWithImpl<WeekPlan>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as WeekPlan;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeekPlan&&(identical(other.start, _this.start) || other.start == _this.start)&&const DeepCollectionEquality().equals(other.trainings, _this.trainings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeekPlan&&(identical(other.start, _this.start) || other.start == _this.start)&&const DeepCollectionEquality().equals(other.trainings, _this.trainings)&&const DeepCollectionEquality().equals(other.extras, _this.extras));
 }
 
 
 @override
 int get hashCode {
   final _this = this as WeekPlan;
-  return Object.hash(runtimeType,_this.start,const DeepCollectionEquality().hash(_this.trainings));
+  return Object.hash(runtimeType,_this.start,const DeepCollectionEquality().hash(_this.trainings),const DeepCollectionEquality().hash(_this.extras));
 }
 
 @override
 String toString() {
   final _this = this as WeekPlan;
-  return 'WeekPlan(start: ${_this.start}, trainings: ${_this.trainings})';
+  return 'WeekPlan(start: ${_this.start}, trainings: ${_this.trainings}, extras: ${_this.extras})';
 }
 
 
@@ -348,7 +358,7 @@ abstract mixin class $WeekPlanCopyWith<$Res>  {
   factory $WeekPlanCopyWith(WeekPlan value, $Res Function(WeekPlan) _then) = _$WeekPlanCopyWithImpl;
 @useResult
 $Res call({
- DateTime start, List<WeekTraining> trainings
+ DateTime start, List<WeekTraining> trainings, List<WeekTraining> extras
 });
 
 
@@ -365,10 +375,11 @@ class _$WeekPlanCopyWithImpl<$Res>
 
 /// Create a copy of WeekPlan
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? start = null,Object? trainings = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? start = null,Object? trainings = null,Object? extras = null,}) {
   return _then(WeekPlan(
 start: null == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
 as DateTime,trainings: null == trainings ? _self.trainings : trainings // ignore: cast_nullable_to_non_nullable
+as List<WeekTraining>,extras: null == extras ? _self.extras : extras // ignore: cast_nullable_to_non_nullable
 as List<WeekTraining>,
   ));
 }
@@ -454,10 +465,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime start,  List<WeekTraining> trainings)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime start,  List<WeekTraining> trainings,  List<WeekTraining> extras)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WeekPlan() when $default != null:
-return $default(_that.start,_that.trainings);case _:
+return $default(_that.start,_that.trainings,_that.extras);case _:
   return orElse();
 
 }
@@ -475,10 +486,10 @@ return $default(_that.start,_that.trainings);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime start,  List<WeekTraining> trainings)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime start,  List<WeekTraining> trainings,  List<WeekTraining> extras)  $default,) {final _that = this;
 switch (_that) {
 case _WeekPlan():
-return $default(_that.start,_that.trainings);case _:
+return $default(_that.start,_that.trainings,_that.extras);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -495,10 +506,10 @@ return $default(_that.start,_that.trainings);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime start,  List<WeekTraining> trainings)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime start,  List<WeekTraining> trainings,  List<WeekTraining> extras)?  $default,) {final _that = this;
 switch (_that) {
 case _WeekPlan() when $default != null:
-return $default(_that.start,_that.trainings);case _:
+return $default(_that.start,_that.trainings,_that.extras);case _:
   return null;
 
 }
@@ -510,7 +521,7 @@ return $default(_that.start,_that.trainings);case _:
 
 
 class _WeekPlan extends WeekPlan {
-  const _WeekPlan({required this.start, required  List<WeekTraining> trainings}): _trainings = trainings,super._();
+  const _WeekPlan({required this.start, required  List<WeekTraining> trainings,  List<WeekTraining> extras = const []}): _trainings = trainings,_extras = extras,super._();
   
 
 /// The Monday the week starts on.
@@ -524,6 +535,19 @@ class _WeekPlan extends WeekPlan {
   return EqualUnmodifiableListView(_trainings);
 }
 
+/// The extra trainings, each on a day without one of [trainings]:
+/// going on or done. They are not counted among the trainings of the
+/// week.
+ final  List<WeekTraining> _extras;
+/// The extra trainings, each on a day without one of [trainings]:
+/// going on or done. They are not counted among the trainings of the
+/// week.
+@override@JsonKey() List<WeekTraining> get extras {
+  if (_extras is EqualUnmodifiableListView) return _extras;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_extras);
+}
+
 
 /// Create a copy of WeekPlan
 /// with the given fields replaced by the non-null parameter values.
@@ -535,18 +559,18 @@ _$WeekPlanCopyWith<_WeekPlan> get copyWith => __$WeekPlanCopyWithImpl<_WeekPlan>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeekPlan&&(identical(other.start, start) || other.start == start)&&const DeepCollectionEquality().equals(other.trainings, _trainings));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeekPlan&&(identical(other.start, start) || other.start == start)&&const DeepCollectionEquality().equals(other.trainings, _trainings)&&const DeepCollectionEquality().equals(other.extras, _extras));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,start,const DeepCollectionEquality().hash(_trainings));
+    return Object.hash(runtimeType,start,const DeepCollectionEquality().hash(_trainings),const DeepCollectionEquality().hash(_extras));
 }
 
 @override
 String toString() {
-    return 'WeekPlan(start: $start, trainings: $trainings)';
+    return 'WeekPlan(start: $start, trainings: $trainings, extras: $extras)';
 }
 
 
@@ -557,7 +581,7 @@ abstract mixin class _$WeekPlanCopyWith<$Res> implements $WeekPlanCopyWith<$Res>
   factory _$WeekPlanCopyWith(_WeekPlan value, $Res Function(_WeekPlan) _then) = __$WeekPlanCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime start, List<WeekTraining> trainings
+ DateTime start, List<WeekTraining> trainings, List<WeekTraining> extras
 });
 
 
@@ -574,10 +598,11 @@ class __$WeekPlanCopyWithImpl<$Res>
 
 /// Create a copy of WeekPlan
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? start = null,Object? trainings = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? start = null,Object? trainings = null,Object? extras = null,}) {
   return _then(_WeekPlan(
 start: null == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
 as DateTime,trainings: null == trainings ? _self._trainings : trainings // ignore: cast_nullable_to_non_nullable
+as List<WeekTraining>,extras: null == extras ? _self._extras : extras // ignore: cast_nullable_to_non_nullable
 as List<WeekTraining>,
   ));
 }

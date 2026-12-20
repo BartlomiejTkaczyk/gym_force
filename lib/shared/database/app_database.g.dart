@@ -1393,6 +1393,21 @@ class $TrainingLogsTable extends TrainingLogs
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _isExtraMeta = const VerificationMeta(
+    'isExtra',
+  );
+  @override
+  late final GeneratedColumn<bool> isExtra = GeneratedColumn<bool>(
+    'is_extra',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_extra" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -1414,6 +1429,7 @@ class $TrainingLogsTable extends TrainingLogs
     finishedAt,
     planId,
     openExerciseId,
+    isExtra,
     updatedAt,
   ];
   @override
@@ -1468,6 +1484,12 @@ class $TrainingLogsTable extends TrainingLogs
         ),
       );
     }
+    if (data.containsKey('is_extra')) {
+      context.handle(
+        _isExtraMeta,
+        isExtra.isAcceptableOrUnknown(data['is_extra']!, _isExtraMeta),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -1513,6 +1535,10 @@ class $TrainingLogsTable extends TrainingLogs
         DriftSqlType.string,
         data['${effectivePrefix}open_exercise_id'],
       ),
+      isExtra: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_extra'],
+      )!,
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -1553,6 +1579,10 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
 
   /// The exercise shown on the training screen; null for the first one.
   final String? openExerciseId;
+
+  /// Whether it is an extra training: one done on a day the plan of its
+  /// week has no training on. It is not one of the trainings of the week.
+  final bool isExtra;
   final DateTime updatedAt;
   const TrainingLogRow({
     required this.id,
@@ -1562,6 +1592,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
     this.finishedAt,
     this.planId,
     this.openExerciseId,
+    required this.isExtra,
     required this.updatedAt,
   });
   @override
@@ -1586,6 +1617,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
     if (!nullToAbsent || openExerciseId != null) {
       map['open_exercise_id'] = Variable<String>(openExerciseId);
     }
+    map['is_extra'] = Variable<bool>(isExtra);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -1607,6 +1639,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
       openExerciseId: openExerciseId == null && nullToAbsent
           ? const Value.absent()
           : Value(openExerciseId),
+      isExtra: Value(isExtra),
       updatedAt: Value(updatedAt),
     );
   }
@@ -1624,6 +1657,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
       finishedAt: serializer.fromJson<DateTime?>(json['finishedAt']),
       planId: serializer.fromJson<String?>(json['planId']),
       openExerciseId: serializer.fromJson<String?>(json['openExerciseId']),
+      isExtra: serializer.fromJson<bool>(json['isExtra']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -1638,6 +1672,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
       'finishedAt': serializer.toJson<DateTime?>(finishedAt),
       'planId': serializer.toJson<String?>(planId),
       'openExerciseId': serializer.toJson<String?>(openExerciseId),
+      'isExtra': serializer.toJson<bool>(isExtra),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -1650,6 +1685,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
     Value<DateTime?> finishedAt = const Value.absent(),
     Value<String?> planId = const Value.absent(),
     Value<String?> openExerciseId = const Value.absent(),
+    bool? isExtra,
     DateTime? updatedAt,
   }) => TrainingLogRow(
     id: id ?? this.id,
@@ -1661,6 +1697,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
     openExerciseId: openExerciseId.present
         ? openExerciseId.value
         : this.openExerciseId,
+    isExtra: isExtra ?? this.isExtra,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   TrainingLogRow copyWithCompanion(TrainingLogsCompanion data) {
@@ -1678,6 +1715,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
       openExerciseId: data.openExerciseId.present
           ? data.openExerciseId.value
           : this.openExerciseId,
+      isExtra: data.isExtra.present ? data.isExtra.value : this.isExtra,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1692,6 +1730,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
           ..write('finishedAt: $finishedAt, ')
           ..write('planId: $planId, ')
           ..write('openExerciseId: $openExerciseId, ')
+          ..write('isExtra: $isExtra, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -1706,6 +1745,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
     finishedAt,
     planId,
     openExerciseId,
+    isExtra,
     updatedAt,
   );
   @override
@@ -1719,6 +1759,7 @@ class TrainingLogRow extends DataClass implements Insertable<TrainingLogRow> {
           other.finishedAt == this.finishedAt &&
           other.planId == this.planId &&
           other.openExerciseId == this.openExerciseId &&
+          other.isExtra == this.isExtra &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -1730,6 +1771,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
   final Value<DateTime?> finishedAt;
   final Value<String?> planId;
   final Value<String?> openExerciseId;
+  final Value<bool> isExtra;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const TrainingLogsCompanion({
@@ -1740,6 +1782,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
     this.finishedAt = const Value.absent(),
     this.planId = const Value.absent(),
     this.openExerciseId = const Value.absent(),
+    this.isExtra = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1751,6 +1794,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
     this.finishedAt = const Value.absent(),
     this.planId = const Value.absent(),
     this.openExerciseId = const Value.absent(),
+    this.isExtra = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1764,6 +1808,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
     Expression<DateTime>? finishedAt,
     Expression<String>? planId,
     Expression<String>? openExerciseId,
+    Expression<bool>? isExtra,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -1775,6 +1820,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
       if (finishedAt != null) 'finished_at': finishedAt,
       if (planId != null) 'plan_id': planId,
       if (openExerciseId != null) 'open_exercise_id': openExerciseId,
+      if (isExtra != null) 'is_extra': isExtra,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1788,6 +1834,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
     Value<DateTime?>? finishedAt,
     Value<String?>? planId,
     Value<String?>? openExerciseId,
+    Value<bool>? isExtra,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1799,6 +1846,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
       finishedAt: finishedAt ?? this.finishedAt,
       planId: planId ?? this.planId,
       openExerciseId: openExerciseId ?? this.openExerciseId,
+      isExtra: isExtra ?? this.isExtra,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1830,6 +1878,9 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
     if (openExerciseId.present) {
       map['open_exercise_id'] = Variable<String>(openExerciseId.value);
     }
+    if (isExtra.present) {
+      map['is_extra'] = Variable<bool>(isExtra.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1849,6 +1900,7 @@ class TrainingLogsCompanion extends UpdateCompanion<TrainingLogRow> {
           ..write('finishedAt: $finishedAt, ')
           ..write('planId: $planId, ')
           ..write('openExerciseId: $openExerciseId, ')
+          ..write('isExtra: $isExtra, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -9416,6 +9468,7 @@ typedef $$TrainingLogsTableCreateCompanionBuilder =
       Value<DateTime?> finishedAt,
       Value<String?> planId,
       Value<String?> openExerciseId,
+      Value<bool> isExtra,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -9428,6 +9481,7 @@ typedef $$TrainingLogsTableUpdateCompanionBuilder =
       Value<DateTime?> finishedAt,
       Value<String?> planId,
       Value<String?> openExerciseId,
+      Value<bool> isExtra,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -9499,6 +9553,11 @@ class $$TrainingLogsTableFilterComposer
 
   ColumnFilters<String> get openExerciseId => $composableBuilder(
     column: $table.openExerciseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isExtra => $composableBuilder(
+    column: $table.isExtra,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9577,6 +9636,11 @@ class $$TrainingLogsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isExtra => $composableBuilder(
+    column: $table.isExtra,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -9619,6 +9683,9 @@ class $$TrainingLogsTableAnnotationComposer
     column: $table.openExerciseId,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get isExtra =>
+      $composableBuilder(column: $table.isExtra, builder: (column) => column);
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -9684,6 +9751,7 @@ class $$TrainingLogsTableTableManager
                 Value<DateTime?> finishedAt = const Value.absent(),
                 Value<String?> planId = const Value.absent(),
                 Value<String?> openExerciseId = const Value.absent(),
+                Value<bool> isExtra = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TrainingLogsCompanion(
@@ -9694,6 +9762,7 @@ class $$TrainingLogsTableTableManager
                 finishedAt: finishedAt,
                 planId: planId,
                 openExerciseId: openExerciseId,
+                isExtra: isExtra,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -9706,6 +9775,7 @@ class $$TrainingLogsTableTableManager
                 Value<DateTime?> finishedAt = const Value.absent(),
                 Value<String?> planId = const Value.absent(),
                 Value<String?> openExerciseId = const Value.absent(),
+                Value<bool> isExtra = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TrainingLogsCompanion.insert(
@@ -9716,6 +9786,7 @@ class $$TrainingLogsTableTableManager
                 finishedAt: finishedAt,
                 planId: planId,
                 openExerciseId: openExerciseId,
+                isExtra: isExtra,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),

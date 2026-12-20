@@ -36,7 +36,6 @@ class TrainingSettingsScreen extends ConsumerWidget {
         failed: week.hasError && !week.hasValue,
         onTrainingCountChanged: (count) =>
             store(viewModel.changeTrainingCount(count)),
-        onDayToggled: (weekday) => store(viewModel.toggleDay(weekday)),
         onStartTimeChanged: (weekday, minuteOfDay) =>
             store(viewModel.changeStartTime(weekday, minuteOfDay)),
         onRetry: () => ref.invalidate(trainingWeekViewModelProvider),

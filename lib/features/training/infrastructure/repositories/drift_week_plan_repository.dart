@@ -10,7 +10,8 @@ import 'package:gym_force/shared/database/drift_errors.dart';
 
 /// Reads the trainings of the weeks from the local database and keeps them
 /// there: the plan of a week in the tables the training settings use, and
-/// what became of the trainings in their logs.
+/// what became of the trainings in their logs. An extra training has only
+/// its log, marked as extra.
 class DriftWeekPlanRepository implements WeekPlanRepository {
   const DriftWeekPlanRepository(this._database);
 
@@ -24,6 +25,9 @@ class DriftWeekPlanRepository implements WeekPlanRepository {
     final days = _database.scheduledTrainingDays;
     final logs = _database.trainingLogs;
     final startDate = _date.toSql(start);
+    final endDate = _date.toSql(
+      DateTime(start.year, start.month, start.day + DateTime.sunday - 1),
+    );
 
     // The latest week set on or before the one asked for.
     final followedStart = subqueryExpression<String>(
@@ -51,24 +55,25 @@ class DriftWeekPlanRepository implements WeekPlanRepository {
           ..orderBy([OrderingTerm.asc(days.weekday)]);
 
     return query.watch().asyncMap((rows) async {
+      // The logs of the week, for its extra trainings, and for the days of
+      // a week not set yet.
+      final stored =
+          await (_database.select(logs)..where(
+                (log) => log.trainingDate.isBetweenValues(startDate, endDate),
+              ))
+              .get();
+      final WeekPlan plan;
       if (rows.isNotEmpty) {
-        return rows.first.readTable(weeks).toDomain([
+        plan = rows.first.readTable(weeks).toDomain([
           for (final row in rows)
             if (row.readTableOrNull(days) case final day?)
               (day, row.readTableOrNull(logs)),
         ], start: start);
+      } else {
+        // No week set yet: the initial days, with what became of them.
+        plan = WeekPlan.initial(start).withLogRows(stored);
       }
-      // No week set yet: the initial days, with what became of them.
-      final initial = WeekPlan.initial(start);
-      final stored =
-          await (_database.select(logs)..where(
-                (log) => log.trainingDate.isBetweenValues(
-                  startDate,
-                  _date.toSql(initial.dateOf(DateTime.sunday)),
-                ),
-              ))
-              .get();
-      return initial.withLogRows(stored);
+      return plan.withExtraRows(stored);
     }).mapDriftErrors();
   }
 

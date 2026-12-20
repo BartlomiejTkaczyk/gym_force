@@ -772,13 +772,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingTrainingCountHint =>
-      'Mindestens so viele wie ausgewählte Tage';
+      'Mindestens so viele wie Trainings an Tagen';
 
   @override
   String get settingTrainingCountLabel => 'Anzahl der Trainings pro Woche';
-
-  @override
-  String get settingTrainingDays => 'Trainingstage';
 
   @override
   String get settingTrainingTimes => 'Startzeiten';
@@ -1801,6 +1798,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String kpiTrainingProgressEntryPlan(String date, String plan, String status) {
     return '$date, $plan: $status';
+  }
+
+  @override
+  String get kpiTrainingExtra => 'Extratraining';
+
+  @override
+  String kpiTrainingExtraPlan(String plan) {
+    return '$plan, extra';
   }
 
   @override

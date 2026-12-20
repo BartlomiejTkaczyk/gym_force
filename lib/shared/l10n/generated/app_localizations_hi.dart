@@ -749,13 +749,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingTrainingCount => 'वर्कआउट की संख्या';
 
   @override
-  String get settingTrainingCountHint => 'कम से कम चुने गए दिनों की संख्या';
+  String get settingTrainingCountHint =>
+      'कम से कम उतने, जितने वर्कआउट दिनों पर रखे गए हैं';
 
   @override
   String get settingTrainingCountLabel => 'हफ़्ते में वर्कआउट की संख्या';
-
-  @override
-  String get settingTrainingDays => 'वर्कआउट के दिन';
 
   @override
   String get settingTrainingTimes => 'शुरू होने का समय';
@@ -1669,6 +1667,14 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String kpiTrainingProgressEntryPlan(String date, String plan, String status) {
     return '$date, $plan: $status';
+  }
+
+  @override
+  String get kpiTrainingExtra => 'एक्स्ट्रा वर्कआउट';
+
+  @override
+  String kpiTrainingExtraPlan(String plan) {
+    return '$plan, एक्स्ट्रा';
   }
 
   @override

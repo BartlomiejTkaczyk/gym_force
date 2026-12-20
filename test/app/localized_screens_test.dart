@@ -215,7 +215,6 @@ void main() {
           TrainingSettingsLayout(
             week: TrainingWeek.initial(TrainingWeek.startOf(today)),
             onTrainingCountChanged: (_) {},
-            onDayToggled: (_) {},
             onStartTimeChanged: (_, _) {},
             onRetry: () {},
             onBack: () {},

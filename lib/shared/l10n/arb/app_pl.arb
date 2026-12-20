@@ -1717,6 +1717,62 @@
   "@settingDeveloperDialogConfirm": {
     "description": "Button in the developer mode dialog that turns the mode on."
   },
+  "developerTitle": "Deweloper",
+  "@developerTitle": {
+    "description": "Development tool: title of the developer's screen, opened from the Developer row on Profile (settingDeveloperRow)."
+  },
+  "developerActionFailed": "Nie udało się. Szczegóły w logach.",
+  "@developerActionFailed": {
+    "description": "Development tool: snackbar when a tool on the developer's screen fails."
+  },
+  "developerIslandTitle": "Dynamic Island",
+  "@developerIslandTitle": {
+    "description": "Development tool: title of the group that tries out the rest countdown. Dynamic Island is Apple's name; keep it as Apple does in your language."
+  },
+  "developerIslandNote": "Odliczanie przerwy na ekranie blokady i w Dynamic Island, bez treningu, z dźwiękiem na koniec. Działa na iPhonie z iOS 16.2 lub nowszym.",
+  "@developerIslandNote": {
+    "description": "Development tool: note under the Dynamic Island group: what its rows try out and where it works."
+  },
+  "developerShowRest": "Pokaż przerwę",
+  "@developerShowRest": {
+    "description": "Development tool: row that starts a trial rest countdown."
+  },
+  "developerShowRestValue": "Odliczanie od {time}",
+  "@developerShowRestValue": {
+    "description": "Development tool: grey text under the Show a rest row: how long the trial rest is.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:30"
+      }
+    }
+  },
+  "developerRestStarted": "Przerwa {time} ruszyła. Wyjdź z aplikacji, by ją zobaczyć.",
+  "@developerRestStarted": {
+    "description": "Development tool: snackbar after the trial rest has started.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:30"
+      }
+    }
+  },
+  "developerEndRest": "Zakończ przerwę",
+  "@developerEndRest": {
+    "description": "Development tool: row that ends the trial rest."
+  },
+  "developerEndRestValue": "Zdejmuje odliczanie i powiadomienie",
+  "@developerEndRestValue": {
+    "description": "Development tool: grey text under the End the rest row."
+  },
+  "developerRestEnded": "Odliczanie zakończone.",
+  "@developerRestEnded": {
+    "description": "Development tool: snackbar after the trial rest has been ended."
+  },
+  "developerSampleExercise": "Suwnica",
+  "@developerSampleExercise": {
+    "description": "Development tool: the made-up exercise the trial rest is in, shown on the countdown and in its notification."
+  },
   "trainingStartTitle": "Trening siłowy",
   "@trainingStartTitle": {
     "description": "On Home, in the Training area: start title."
@@ -2991,6 +3047,76 @@
       "exercise": {
         "type": "String",
         "example": "Suwnica"
+      }
+    }
+  },
+  "trainingCountdownTitle": "Przerwa · {exercise}",
+  "@trainingCountdownTitle": {
+    "description": "Live Activity of a rest, on the iPhone Lock Screen and in the Dynamic Island: the title while the rest goes on, with the exercise's name. One line, shrunk a little when long.",
+    "placeholders": {
+      "exercise": {
+        "type": "String",
+        "example": "Suwnica"
+      }
+    }
+  },
+  "trainingCountdownOver": "Koniec przerwy",
+  "@trainingCountdownOver": {
+    "description": "Live Activity of a rest: the title once the rest is over, shown by the system even with the app asleep. One line."
+  },
+  "trainingCountdownNow": "Teraz",
+  "@trainingCountdownNow": {
+    "description": "Live Activity of a rest: in place of the time left once the rest is over; the next set starts now. Very short: it also sits beside the camera in the Dynamic Island."
+  },
+  "trainingCountdownNext": "Dalej",
+  "@trainingCountdownNext": {
+    "description": "Live Activity of a rest: small grey label above the set that comes after the rest."
+  },
+  "trainingCountdownSet": "Seria {number}",
+  "@trainingCountdownSet": {
+    "description": "Live Activity of a rest: the set that comes after the rest, under the label trainingCountdownNext.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "trainingCountdownSetNow": "Czas na serię {number}",
+  "@trainingCountdownSetNow": {
+    "description": "Live Activity of a rest, once the rest is over: the set to do now, in bold above the exercise's name.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "trainingCountdownTrackLabel": "Przerwa przed serią {number} z {count}",
+  "@trainingCountdownTrackLabel": {
+    "description": "Live Activity of a rest: what VoiceOver says for the track of sets while the rest goes on.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "trainingCountdownTrackOverLabel": "Czas na serię {number} z {count}",
+  "@trainingCountdownTrackOverLabel": {
+    "description": "Live Activity of a rest: what VoiceOver says for the track of sets once the rest is over.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
       }
     }
   }

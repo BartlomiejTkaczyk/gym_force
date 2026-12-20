@@ -1171,6 +1171,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingDeveloperDialogConfirm => 'Einschalten';
 
   @override
+  String get developerTitle => 'Entwickler';
+
+  @override
+  String get developerActionFailed =>
+      'Hat nicht geklappt. Details stehen im Log.';
+
+  @override
+  String get developerIslandTitle => 'Dynamic Island';
+
+  @override
+  String get developerIslandNote =>
+      'Der Pausen-Countdown auf dem Sperrbildschirm und in der Dynamic Island, ohne Training, mit Ton am Ende. Funktioniert auf einem iPhone mit iOS 16.2 oder neuer.';
+
+  @override
+  String get developerShowRest => 'Pause zeigen';
+
+  @override
+  String developerShowRestValue(String time) {
+    return 'Countdown ab $time';
+  }
+
+  @override
+  String developerRestStarted(String time) {
+    return 'Eine Pause von $time läuft. Verlass die App, um sie zu sehen.';
+  }
+
+  @override
+  String get developerEndRest => 'Pause beenden';
+
+  @override
+  String get developerEndRestValue => 'Entfernt Countdown und Mitteilung';
+
+  @override
+  String get developerRestEnded => 'Countdown beendet.';
+
+  @override
+  String get developerSampleExercise => 'Beinpresse';
+
+  @override
   String get trainingStartTitle => 'Krafttraining';
 
   @override
@@ -2027,5 +2066,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String trainingRestNotificationBody(int set, String exercise) {
     return 'Zeit für Satz $set: $exercise.';
+  }
+
+  @override
+  String trainingCountdownTitle(String exercise) {
+    return 'Pause · $exercise';
+  }
+
+  @override
+  String get trainingCountdownOver => 'Pause vorbei';
+
+  @override
+  String get trainingCountdownNow => 'Jetzt';
+
+  @override
+  String get trainingCountdownNext => 'Als Nächstes';
+
+  @override
+  String trainingCountdownSet(int number) {
+    return 'Satz $number';
+  }
+
+  @override
+  String trainingCountdownSetNow(int number) {
+    return 'Zeit für Satz $number';
+  }
+
+  @override
+  String trainingCountdownTrackLabel(int number, int count) {
+    return 'Pause vor Satz $number von $count';
+  }
+
+  @override
+  String trainingCountdownTrackOverLabel(int number, int count) {
+    return 'Zeit für Satz $number von $count';
   }
 }

@@ -1165,6 +1165,44 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingDeveloperDialogConfirm => 'Uruchom';
 
   @override
+  String get developerTitle => 'Deweloper';
+
+  @override
+  String get developerActionFailed => 'Nie udało się. Szczegóły w logach.';
+
+  @override
+  String get developerIslandTitle => 'Dynamic Island';
+
+  @override
+  String get developerIslandNote =>
+      'Odliczanie przerwy na ekranie blokady i w Dynamic Island, bez treningu, z dźwiękiem na koniec. Działa na iPhonie z iOS 16.2 lub nowszym.';
+
+  @override
+  String get developerShowRest => 'Pokaż przerwę';
+
+  @override
+  String developerShowRestValue(String time) {
+    return 'Odliczanie od $time';
+  }
+
+  @override
+  String developerRestStarted(String time) {
+    return 'Przerwa $time ruszyła. Wyjdź z aplikacji, by ją zobaczyć.';
+  }
+
+  @override
+  String get developerEndRest => 'Zakończ przerwę';
+
+  @override
+  String get developerEndRestValue => 'Zdejmuje odliczanie i powiadomienie';
+
+  @override
+  String get developerRestEnded => 'Odliczanie zakończone.';
+
+  @override
+  String get developerSampleExercise => 'Suwnica';
+
+  @override
   String get trainingStartTitle => 'Trening siłowy';
 
   @override
@@ -2020,5 +2058,39 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String trainingRestNotificationBody(int set, String exercise) {
     return 'Czas na serię $set: $exercise.';
+  }
+
+  @override
+  String trainingCountdownTitle(String exercise) {
+    return 'Przerwa · $exercise';
+  }
+
+  @override
+  String get trainingCountdownOver => 'Koniec przerwy';
+
+  @override
+  String get trainingCountdownNow => 'Teraz';
+
+  @override
+  String get trainingCountdownNext => 'Dalej';
+
+  @override
+  String trainingCountdownSet(int number) {
+    return 'Seria $number';
+  }
+
+  @override
+  String trainingCountdownSetNow(int number) {
+    return 'Czas na serię $number';
+  }
+
+  @override
+  String trainingCountdownTrackLabel(int number, int count) {
+    return 'Przerwa przed serią $number z $count';
+  }
+
+  @override
+  String trainingCountdownTrackOverLabel(int number, int count) {
+    return 'Czas na serię $number z $count';
   }
 }

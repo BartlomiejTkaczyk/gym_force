@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:gym_force/core/errors/app_error.dart';
 import 'package:gym_force/core/result/result.dart';
+import 'package:gym_force/features/training/domain/entities/rest_countdown_texts.dart';
 import 'package:gym_force/features/training/domain/ports/rest_countdown.dart';
 import 'package:gym_force/shared/logging/app_log.dart';
 
@@ -34,6 +35,7 @@ final class LiveActivityRestCountdown implements RestCountdown {
     required String exercise,
     required int nextSet,
     required int setCount,
+    required RestCountdownTexts texts,
   }) => _run(
     'Showing the rest countdown',
     () => _channel.invokeMethod<void>('show', {
@@ -42,6 +44,18 @@ final class LiveActivityRestCountdown implements RestCountdown {
       'exercise': exercise,
       'nextSet': nextSet,
       'setCount': setCount,
+      // Read by RestActivityAttributes.Texts.
+      'texts': {
+        'title': texts.title,
+        'overTitle': texts.overTitle,
+        'now': texts.now,
+        'next': texts.next,
+        'nextSet': texts.nextSet,
+        'setNow': texts.setNow,
+        'skip': texts.skip,
+        'trackLabel': texts.trackLabel,
+        'trackOverLabel': texts.trackOverLabel,
+      },
     }),
     orElse: null,
   );

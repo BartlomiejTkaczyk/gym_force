@@ -3,7 +3,7 @@ import AppIntents
 import Foundation
 import UserNotifications
 
-/// "Pomiń" on the countdown of a rest. Built into both targets: the
+/// "Skip" on the countdown of a rest. Built into both targets: the
 /// extension draws the button, and the system runs its intent in the app.
 enum RestSkip {
   /// Where the moment of the skip waits for the app's Dart side to take it,

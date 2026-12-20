@@ -4,7 +4,7 @@ import Foundation
 
 /// The rest countdown of lib/features/training/infrastructure/adapters/
 /// live_activity_rest_countdown.dart: starts, moves and ends the Live
-/// Activity drawn by the RestActivity extension, and passes on "Pomiń"
+/// Activity drawn by the RestActivity extension, and passes on "Skip"
 /// pressed there. Before iOS 16.2, or with Live Activities turned off in
 /// the settings, it does nothing.
 enum RestCountdownChannel {
@@ -55,7 +55,9 @@ enum RestCountdownChannel {
       let endsAt = date(arguments["endsAt"]),
       let exercise = arguments["exercise"] as? String,
       let nextSet = (arguments["nextSet"] as? NSNumber)?.intValue,
-      let setCount = (arguments["setCount"] as? NSNumber)?.intValue
+      let setCount = (arguments["setCount"] as? NSNumber)?.intValue,
+      let texts = (arguments["texts"] as? [String: String])
+        .flatMap { RestActivityAttributes.Texts($0) }
     else {
       throw RestCountdownError.badArguments
     }
@@ -64,7 +66,8 @@ enum RestCountdownChannel {
       endsAt: endsAt,
       exercise: exercise,
       nextSet: nextSet,
-      setCount: setCount
+      setCount: setCount,
+      texts: texts
     )
     // Stale from the end of the rest on: the activity then says it is over,
     // even with the app asleep.
@@ -93,7 +96,7 @@ enum RestCountdownChannel {
     }
   }
 
-  /// When "Pomiń" was pressed on the countdown, in milliseconds since the
+  /// When "Skip" was pressed on the countdown, in milliseconds since the
   /// epoch, given once; nil if it was not.
   private static func takeSkip() -> NSNumber? {
     let defaults = UserDefaults.standard
@@ -108,6 +111,37 @@ enum RestCountdownChannel {
   private static func date(_ value: Any?) -> Date? {
     guard let milliseconds = (value as? NSNumber)?.doubleValue else { return nil }
     return Date(timeIntervalSince1970: milliseconds / 1000)
+  }
+}
+
+extension RestActivityAttributes.Texts {
+  /// The texts sent from Dart; nil when one is missing. In an extension,
+  /// so the struct keeps its memberwise initializer.
+  init?(_ map: [String: String]) {
+    guard
+      let title = map["title"],
+      let overTitle = map["overTitle"],
+      let now = map["now"],
+      let next = map["next"],
+      let nextSet = map["nextSet"],
+      let setNow = map["setNow"],
+      let skip = map["skip"],
+      let trackLabel = map["trackLabel"],
+      let trackOverLabel = map["trackOverLabel"]
+    else {
+      return nil
+    }
+    self.init(
+      title: title,
+      overTitle: overTitle,
+      now: now,
+      next: next,
+      nextSet: nextSet,
+      setNow: setNow,
+      skip: skip,
+      trackLabel: trackLabel,
+      trackOverLabel: trackOverLabel
+    )
   }
 }
 

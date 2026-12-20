@@ -1164,6 +1164,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingDeveloperDialogConfirm => 'Turn on';
 
   @override
+  String get developerTitle => 'Developer';
+
+  @override
+  String get developerActionFailed =>
+      'That didn’t work. See the logs for details.';
+
+  @override
+  String get developerIslandTitle => 'Dynamic Island';
+
+  @override
+  String get developerIslandNote =>
+      'The rest countdown on the Lock Screen and in the Dynamic Island, without a workout, with a sound at the end. Works on an iPhone with iOS 16.2 or later.';
+
+  @override
+  String get developerShowRest => 'Show a rest';
+
+  @override
+  String developerShowRestValue(String time) {
+    return 'Counts down from $time';
+  }
+
+  @override
+  String developerRestStarted(String time) {
+    return 'A $time rest has started. Leave the app to see it.';
+  }
+
+  @override
+  String get developerEndRest => 'End the rest';
+
+  @override
+  String get developerEndRestValue =>
+      'Removes the countdown and the notification';
+
+  @override
+  String get developerRestEnded => 'Countdown ended.';
+
+  @override
+  String get developerSampleExercise => 'Leg press';
+
+  @override
   String get trainingStartTitle => 'Strength training';
 
   @override
@@ -2009,5 +2049,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String trainingRestNotificationBody(int set, String exercise) {
     return 'Time for set $set: $exercise.';
+  }
+
+  @override
+  String trainingCountdownTitle(String exercise) {
+    return 'Rest · $exercise';
+  }
+
+  @override
+  String get trainingCountdownOver => 'Rest is over';
+
+  @override
+  String get trainingCountdownNow => 'Now';
+
+  @override
+  String get trainingCountdownNext => 'Next';
+
+  @override
+  String trainingCountdownSet(int number) {
+    return 'Set $number';
+  }
+
+  @override
+  String trainingCountdownSetNow(int number) {
+    return 'Time for set $number';
+  }
+
+  @override
+  String trainingCountdownTrackLabel(int number, int count) {
+    return 'Rest before set $number of $count';
+  }
+
+  @override
+  String trainingCountdownTrackOverLabel(int number, int count) {
+    return 'Time for set $number of $count';
   }
 }

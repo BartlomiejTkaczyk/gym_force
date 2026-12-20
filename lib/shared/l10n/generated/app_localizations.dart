@@ -1851,6 +1851,72 @@ abstract class AppLocalizations {
   /// **'Uruchom'**
   String get settingDeveloperDialogConfirm;
 
+  /// Development tool: title of the developer's screen, opened from the Developer row on Profile (settingDeveloperRow).
+  ///
+  /// In pl, this message translates to:
+  /// **'Deweloper'**
+  String get developerTitle;
+
+  /// Development tool: snackbar when a tool on the developer's screen fails.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się. Szczegóły w logach.'**
+  String get developerActionFailed;
+
+  /// Development tool: title of the group that tries out the rest countdown. Dynamic Island is Apple's name; keep it as Apple does in your language.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dynamic Island'**
+  String get developerIslandTitle;
+
+  /// Development tool: note under the Dynamic Island group: what its rows try out and where it works.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odliczanie przerwy na ekranie blokady i w Dynamic Island, bez treningu, z dźwiękiem na koniec. Działa na iPhonie z iOS 16.2 lub nowszym.'**
+  String get developerIslandNote;
+
+  /// Development tool: row that starts a trial rest countdown.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pokaż przerwę'**
+  String get developerShowRest;
+
+  /// Development tool: grey text under the Show a rest row: how long the trial rest is.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odliczanie od {time}'**
+  String developerShowRestValue(String time);
+
+  /// Development tool: snackbar after the trial rest has started.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przerwa {time} ruszyła. Wyjdź z aplikacji, by ją zobaczyć.'**
+  String developerRestStarted(String time);
+
+  /// Development tool: row that ends the trial rest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończ przerwę'**
+  String get developerEndRest;
+
+  /// Development tool: grey text under the End the rest row.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdejmuje odliczanie i powiadomienie'**
+  String get developerEndRestValue;
+
+  /// Development tool: snackbar after the trial rest has been ended.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odliczanie zakończone.'**
+  String get developerRestEnded;
+
+  /// Development tool: the made-up exercise the trial rest is in, shown on the countdown and in its notification.
+  ///
+  /// In pl, this message translates to:
+  /// **'Suwnica'**
+  String get developerSampleExercise;
+
   /// On Home, in the Training area: start title.
   ///
   /// In pl, this message translates to:
@@ -3098,6 +3164,54 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Czas na serię {set}: {exercise}.'**
   String trainingRestNotificationBody(int set, String exercise);
+
+  /// Live Activity of a rest, on the iPhone Lock Screen and in the Dynamic Island: the title while the rest goes on, with the exercise's name. One line, shrunk a little when long.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przerwa · {exercise}'**
+  String trainingCountdownTitle(String exercise);
+
+  /// Live Activity of a rest: the title once the rest is over, shown by the system even with the app asleep. One line.
+  ///
+  /// In pl, this message translates to:
+  /// **'Koniec przerwy'**
+  String get trainingCountdownOver;
+
+  /// Live Activity of a rest: in place of the time left once the rest is over; the next set starts now. Very short: it also sits beside the camera in the Dynamic Island.
+  ///
+  /// In pl, this message translates to:
+  /// **'Teraz'**
+  String get trainingCountdownNow;
+
+  /// Live Activity of a rest: small grey label above the set that comes after the rest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dalej'**
+  String get trainingCountdownNext;
+
+  /// Live Activity of a rest: the set that comes after the rest, under the label trainingCountdownNext.
+  ///
+  /// In pl, this message translates to:
+  /// **'Seria {number}'**
+  String trainingCountdownSet(int number);
+
+  /// Live Activity of a rest, once the rest is over: the set to do now, in bold above the exercise's name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czas na serię {number}'**
+  String trainingCountdownSetNow(int number);
+
+  /// Live Activity of a rest: what VoiceOver says for the track of sets while the rest goes on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przerwa przed serią {number} z {count}'**
+  String trainingCountdownTrackLabel(int number, int count);
+
+  /// Live Activity of a rest: what VoiceOver says for the track of sets once the rest is over.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czas na serię {number} z {count}'**
+  String trainingCountdownTrackOverLabel(int number, int count);
 }
 
 class _AppLocalizationsDelegate

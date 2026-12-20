@@ -7,6 +7,7 @@ import 'package:gym_force/features/training/di/rest_chime_provider.dart';
 import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/features/training/domain/entities/training_session.dart';
+import 'package:gym_force/features/training/presentation/formatters/rest_countdown_format.dart';
 import 'package:gym_force/features/training/presentation/view_models/training_session_view_model.dart';
 import 'package:gym_force/shared/clock/today_provider.dart';
 import 'package:gym_force/shared/l10n/di/app_localizations_provider.dart';
@@ -19,8 +20,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// shortened to now ends without a word.
 ///
 /// While a rest goes on, the system also counts it down outside the app:
-/// on the Lock Screen and in the Dynamic Island. "Skip" there ends the
-/// rest as it does in the app.
+/// on the Lock Screen and in the Dynamic Island, in the app's language.
+/// "Skip" there ends the rest as it does in the app.
 ///
 /// Placed above the app, around [child], so it takes its texts from
 /// [appLocalizationsProvider]. The notification's name in the system
@@ -100,7 +101,7 @@ class RestAlarm extends HookConsumerWidget {
     }
 
     // Also on the first build: takes away a countdown left by the app
-    // closed during a rest.
+    // closed during a rest. Again with the language changed, for its texts.
     useEffect(() {
       final rest = goingOn;
       unawaited(() async {
@@ -116,10 +117,16 @@ class RestAlarm extends HookConsumerWidget {
           exercise: rest.exercise.name,
           nextSet: rest.index + 2,
           setCount: rest.exercise.sets,
+          texts: restCountdownTexts(
+            l10n,
+            exercise: rest.exercise.name,
+            nextSet: rest.index + 2,
+            setCount: rest.exercise.sets,
+          ),
         );
       }());
       return null;
-    }, [endsAt]);
+    }, [endsAt, l10n.localeName]);
 
     useEffect(() {
       final skips = countdown.skips.listen(

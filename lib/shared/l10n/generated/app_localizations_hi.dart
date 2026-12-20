@@ -1097,6 +1097,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingDeveloperDialogConfirm => 'चालू करें';
 
   @override
+  String get developerTitle => 'डेवलपर';
+
+  @override
+  String get developerActionFailed => 'नहीं हो सका। विवरण लॉग में है।';
+
+  @override
+  String get developerIslandTitle => 'Dynamic Island';
+
+  @override
+  String get developerIslandNote =>
+      'लॉक स्क्रीन और Dynamic Island में आराम की उलटी गिनती, बिना ट्रेनिंग के, अंत में आवाज़ के साथ। iOS 16.2 या नए वाले iPhone पर चलता है।';
+
+  @override
+  String get developerShowRest => 'आराम दिखाएँ';
+
+  @override
+  String developerShowRestValue(String time) {
+    return '$time से उलटी गिनती';
+  }
+
+  @override
+  String developerRestStarted(String time) {
+    return '$time का आराम शुरू हुआ। इसे देखने के लिए ऐप से बाहर जाएँ।';
+  }
+
+  @override
+  String get developerEndRest => 'आराम खत्म करें';
+
+  @override
+  String get developerEndRestValue => 'उलटी गिनती और सूचना हटाता है';
+
+  @override
+  String get developerRestEnded => 'उलटी गिनती खत्म हुई।';
+
+  @override
+  String get developerSampleExercise => 'लेग प्रेस';
+
+  @override
   String get trainingStartTitle => 'स्ट्रेंथ ट्रेनिंग';
 
   @override
@@ -1873,5 +1911,39 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String trainingRestNotificationBody(int set, String exercise) {
     return 'सेट $set का समय: $exercise।';
+  }
+
+  @override
+  String trainingCountdownTitle(String exercise) {
+    return 'आराम · $exercise';
+  }
+
+  @override
+  String get trainingCountdownOver => 'आराम खत्म हुआ';
+
+  @override
+  String get trainingCountdownNow => 'अभी';
+
+  @override
+  String get trainingCountdownNext => 'अगला';
+
+  @override
+  String trainingCountdownSet(int number) {
+    return 'सेट $number';
+  }
+
+  @override
+  String trainingCountdownSetNow(int number) {
+    return 'सेट $number का समय';
+  }
+
+  @override
+  String trainingCountdownTrackLabel(int number, int count) {
+    return '$count में से सेट $number से पहले आराम';
+  }
+
+  @override
+  String trainingCountdownTrackOverLabel(int number, int count) {
+    return '$count में से सेट $number का समय';
   }
 }

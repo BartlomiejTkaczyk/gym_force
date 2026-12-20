@@ -6,7 +6,8 @@ import WidgetKit
 /// The countdown of a rest on the Lock Screen and in the Dynamic Island: a
 /// track from set to set that fills as the rest goes by. The system counts
 /// the time itself; the app only says when the rest ends. Past that moment
-/// the activity is stale and says the rest is over.
+/// the activity is stale and says the rest is over. Its texts come from
+/// the app, in the app's language.
 struct RestActivityWidget: Widget {
   var body: some WidgetConfiguration {
     ActivityConfiguration(for: RestActivityAttributes.self) { context in
@@ -90,13 +91,13 @@ struct RestActivityWidget: Widget {
   }
 }
 
-/// "Przerwa · Suwnica", or "Koniec przerwy" once it is over.
+/// E.g. "Rest · Leg press", or "Rest is over" once it is over.
 private struct RestTitle: View {
   let state: RestActivityAttributes.ContentState
   let isOver: Bool
 
   var body: some View {
-    Text(isOver ? "Koniec przerwy" : "Przerwa · \(state.exercise)")
+    Text(isOver ? state.texts.overTitle : state.texts.title)
       .font(.system(size: 17, weight: .medium))
       .foregroundStyle(RestColors.apricotSoft)
       .lineLimit(1)
@@ -104,7 +105,7 @@ private struct RestTitle: View {
   }
 }
 
-/// The time left, counted down by the system, e.g. "1:05"; "Teraz" once
+/// The time left, counted down by the system, e.g. "1:05"; e.g. "Now" once
 /// the rest is over.
 private struct RestTime: View {
   let state: RestActivityAttributes.ContentState
@@ -113,7 +114,7 @@ private struct RestTime: View {
   var body: some View {
     Group {
       if isOver {
-        Text("Teraz")
+        Text(state.texts.now)
       } else {
         // A counting text takes all the width it is offered.
         Text(timerInterval: whole(state), countsDown: true)
@@ -156,9 +157,7 @@ private struct SetTrack: View {
     )
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(
-      isOver
-        ? "Czas na serię \(state.nextSet) z \(count)"
-        : "Przerwa przed serią \(state.nextSet) z \(count)"
+      isOver ? state.texts.trackOverLabel : state.texts.trackLabel
     )
   }
 
@@ -255,7 +254,7 @@ private struct SetStop: View {
   }
 }
 
-/// What comes after the rest, with "Pomiń" while it goes on.
+/// What comes after the rest, with "Skip" while it goes on.
 private struct NextSetRow: View {
   let state: RestActivityAttributes.ContentState
   let isOver: Bool
@@ -272,17 +271,17 @@ private struct NextSetRow: View {
 
       VStack(alignment: .leading, spacing: 1) {
         if isOver {
-          Text("Czas na serię \(state.nextSet)")
+          Text(state.texts.setNow)
             .font(.system(size: 17, weight: .bold))
             .foregroundStyle(.white)
           Text(state.exercise)
             .font(.system(size: 13))
             .foregroundStyle(.white.opacity(0.6))
         } else {
-          Text("Dalej")
+          Text(state.texts.next)
             .font(.system(size: 13))
             .foregroundStyle(.white.opacity(0.6))
-          Text("Seria \(state.nextSet)")
+          Text(state.texts.nextSet)
             .font(.system(size: 16, weight: .semibold))
             .foregroundStyle(.white)
         }
@@ -292,19 +291,21 @@ private struct NextSetRow: View {
       Spacer(minLength: 8)
 
       if !isOver {
-        SkipButton()
+        SkipButton(label: state.texts.skip)
       }
     }
   }
 }
 
-/// "Pomiń": ends the rest without opening the app. Buttons on a Live
+/// "Skip": ends the rest without opening the app. Buttons on a Live
 /// Activity came with iOS 17; before it there is none.
 private struct SkipButton: View {
+  let label: String
+
   var body: some View {
     if #available(iOS 17.0, *) {
       Button(intent: SkipRestIntent()) {
-        Label("Pomiń", systemImage: "forward.end.fill")
+        Label(label, systemImage: "forward.end.fill")
           .font(.system(size: 15, weight: .semibold))
           .foregroundStyle(.white)
           .padding(.horizontal, 16)
@@ -352,6 +353,6 @@ private enum RestColors {
   static let stop = Color(red: 0x6B / 255, green: 0x42 / 255, blue: 0x29 / 255)
   /// AppColors.night900.
   static let night = Color(red: 0x30 / 255, green: 0x33 / 255, blue: 0x2C / 255)
-  /// "Pomiń".
+  /// "Skip".
   static let button = Color(red: 0x2C / 255, green: 0x2C / 255, blue: 0x2A / 255)
 }

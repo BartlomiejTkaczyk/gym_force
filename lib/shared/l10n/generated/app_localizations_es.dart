@@ -1167,6 +1167,45 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingDeveloperDialogConfirm => 'Activar';
 
   @override
+  String get developerTitle => 'Desarrollador';
+
+  @override
+  String get developerActionFailed =>
+      'No ha funcionado. Los detalles están en los registros.';
+
+  @override
+  String get developerIslandTitle => 'Dynamic Island';
+
+  @override
+  String get developerIslandNote =>
+      'La cuenta atrás del descanso en la pantalla de bloqueo y en la Dynamic Island, sin entrenamiento, con un sonido al final. Funciona en un iPhone con iOS 16.2 o posterior.';
+
+  @override
+  String get developerShowRest => 'Mostrar un descanso';
+
+  @override
+  String developerShowRestValue(String time) {
+    return 'Cuenta atrás desde $time';
+  }
+
+  @override
+  String developerRestStarted(String time) {
+    return 'Ha empezado un descanso de $time. Sal de la app para verlo.';
+  }
+
+  @override
+  String get developerEndRest => 'Terminar el descanso';
+
+  @override
+  String get developerEndRestValue => 'Quita la cuenta atrás y la notificación';
+
+  @override
+  String get developerRestEnded => 'Cuenta atrás terminada.';
+
+  @override
+  String get developerSampleExercise => 'Prensa de piernas';
+
+  @override
   String get trainingStartTitle => 'Entrenamiento de fuerza';
 
   @override
@@ -2017,5 +2056,39 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String trainingRestNotificationBody(int set, String exercise) {
     return 'Es hora de la serie $set: $exercise.';
+  }
+
+  @override
+  String trainingCountdownTitle(String exercise) {
+    return 'Descanso · $exercise';
+  }
+
+  @override
+  String get trainingCountdownOver => 'Se acabó el descanso';
+
+  @override
+  String get trainingCountdownNow => 'Ahora';
+
+  @override
+  String get trainingCountdownNext => 'Siguiente';
+
+  @override
+  String trainingCountdownSet(int number) {
+    return 'Serie $number';
+  }
+
+  @override
+  String trainingCountdownSetNow(int number) {
+    return 'Es hora de la serie $number';
+  }
+
+  @override
+  String trainingCountdownTrackLabel(int number, int count) {
+    return 'Descanso antes de la serie $number de $count';
+  }
+
+  @override
+  String trainingCountdownTrackOverLabel(int number, int count) {
+    return 'Es hora de la serie $number de $count';
   }
 }

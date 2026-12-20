@@ -8,6 +8,7 @@ import 'package:gym_force/features/training/di/rest_chime_provider.dart';
 import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/features/training/di/training_session_repository_provider.dart';
+import 'package:gym_force/features/training/domain/entities/rest_countdown_texts.dart';
 import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:gym_force/features/training/domain/entities/training_session.dart';
 import 'package:gym_force/features/training/domain/enums/set_rating.dart';
@@ -84,6 +85,7 @@ final class _RecordingCountdown implements RestCountdown {
   String? exercise;
   int? nextSet;
   int? setCount;
+  RestCountdownTexts? texts;
 
   /// Given once by [takeSkip].
   DateTime? skippedAt;
@@ -96,12 +98,14 @@ final class _RecordingCountdown implements RestCountdown {
     required String exercise,
     required int nextSet,
     required int setCount,
+    required RestCountdownTexts texts,
   }) async {
     calls.add('show');
     this.endsAt = endsAt;
     this.exercise = exercise;
     this.nextSet = nextSet;
     this.setCount = setCount;
+    this.texts = texts;
     return const Ok(null);
   }
 
@@ -381,6 +385,38 @@ void main() {
 
     await tester.pump(rest);
     expect(countdown.calls.last, 'end');
+  });
+
+  testWidgets("gives the countdown its texts in the app's language, again "
+      'when it changes', (tester) async {
+    await pumpAlarm(tester);
+    await show(tester, _resting(DateTime.now().add(rest)));
+
+    expect(
+      countdown.texts,
+      const RestCountdownTexts(
+        title: 'Przerwa · Suwnica',
+        overTitle: 'Koniec przerwy',
+        now: 'Teraz',
+        next: 'Dalej',
+        nextSet: 'Seria 2',
+        setNow: 'Czas na serię 2',
+        skip: 'Pomiń',
+        trackLabel: 'Przerwa przed serią 2 z 3',
+        trackOverLabel: 'Czas na serię 2 z 3',
+      ),
+    );
+
+    await ProviderScope.containerOf(tester.element(find.byType(SizedBox)))
+        .read(chosenLanguageProvider.notifier)
+        .choose(LanguageChoice.english);
+    await tester.pump();
+    await tester.pump();
+
+    expect(countdown.calls.last, 'show');
+    expect(countdown.texts?.title, 'Rest · Suwnica');
+    expect(countdown.texts?.skip, 'Skip');
+    expect(countdown.texts?.trackLabel, 'Rest before set 2 of 3');
   });
 
   testWidgets('moves the countdown to the new end of a rest made longer', (

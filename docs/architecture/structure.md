@@ -254,8 +254,9 @@ Nie używają typów Fluttera ani SDK integracji.
 
 Źródłem prawdy są dane zapisane lokalnie; aplikacja działa bez internetu.
 Feature korzysta z kontraktu repozytorium w `domain/repositories/`
-i nie zna sposobu zapisu. Synchronizacja z Supabase dojdzie później
-jako osobny adapter, bez zmian w domenie i prezentacji.
+i nie zna sposobu zapisu. Synchronizacja z kontem Supabase działa obok,
+w `shared/sync/`: wyzwalacze SQLite zapisują zmiany w kolejce, a silnik
+wymienia je z serwerem. Repozytoria feature’ów o niej nie wiedzą.
 Tabele, zapis kolumn i migracje opisuje [database.md](database.md).
 
 ## Dependency injection

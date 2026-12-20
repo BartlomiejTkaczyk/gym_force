@@ -11,8 +11,9 @@ w twojej przeglądarce.
 
 - Działa na telefonie. Wersja w przeglądarce służy do podglądu podczas pracy,
   żeby nie uruchamiać emulatora.
-- Działa bez internetu: dane są zapisywane lokalnie. Synchronizacja i kopia
-  zapasowa w Supabase są planowane na później.
+- Działa bez internetu: dane są zapisywane lokalnie. Po zalogowaniu do konta
+  Supabase trafiają na serwer i na inne urządzenia użytkownika; zdjęcia
+  zostają na razie tylko na telefonie.
 
 ## Zrzuty ekranu
 

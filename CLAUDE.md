@@ -10,8 +10,10 @@ training, sleep, food and body measurements (KPI) day by day.
 - Phone only. The browser build exists for previewing during development,
   so the emulator is not needed; it is not a product target. The `web/` and
   `windows/` folders stay.
-- Works offline. Data is stored locally with Drift. Sync and backup in
-  Supabase are planned for later.
+- Works offline. Data is stored locally with Drift. Signed in to a Supabase
+  account, it is synced to the server and the user's other devices; photos
+  stay on the device for now. A build without a Supabase project works on
+  the device only. See `supabase/README.md`.
 - The clickable design mockup (React) is the reference for the look of the
   screens only, not for behaviour or rules. It lives outside this repository,
   at `C:\Users\LENOVO\Documents\temp\health_force_mockup`.

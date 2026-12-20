@@ -36,7 +36,8 @@ a nie domyślnie `StorageError`.
 Wspólne błędy: `NetworkError`, `TimeoutError`, `UnauthorizedError`,
 `StorageError`, `StorageFullError`, `ConstraintViolationError`,
 `ConflictError`, `UnexpectedError`.
-Błędy sieciowe zaczną być używane razem z synchronizacją. `ConflictError`
+Błędy sieciowe zwraca mapper błędów Supabase, używany przez konto
+i synchronizację. `ConflictError`
 zwraca już repozytorium lokalnej bazy, gdy zapis opiera się na danych,
 które zmieniły się od odczytu.
 

@@ -1078,6 +1078,25 @@ class AppLocalizationsHi extends AppLocalizations {
       'अगर ऐप में फ़ोन की भाषा उपलब्ध नहीं है, तो ऐप अंग्रेज़ी में दिखता है।';
 
   @override
+  String get settingDeveloperTitle => 'डेवलपर मोड';
+
+  @override
+  String get settingDeveloperRow => 'डेवलपर';
+
+  @override
+  String get settingDeveloperRowValue => 'ऐप जाँचने के टूल';
+
+  @override
+  String get settingDeveloperDialogTitle => 'डेवलपर मोड चालू करें?';
+
+  @override
+  String get settingDeveloperDialogBody =>
+      'प्रोफ़ाइल में “डेवलपर” दिखेगा: ऐप जाँचने के टूल। ऐप दोबारा शुरू करने पर यह मोड बंद हो जाएगा।';
+
+  @override
+  String get settingDeveloperDialogConfirm => 'चालू करें';
+
+  @override
   String get trainingStartTitle => 'स्ट्रेंथ ट्रेनिंग';
 
   @override

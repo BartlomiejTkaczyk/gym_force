@@ -1,6 +1,7 @@
+import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/setting/domain/entities/training_plan.dart';
 import 'package:gym_force/features/setting/domain/entities/training_plans_import.dart';
@@ -11,6 +12,7 @@ import 'package:gym_force/features/setting/presentation/formatters/training_plan
 import 'package:gym_force/features/setting/presentation/formatters/training_week_format.dart';
 import 'package:gym_force/features/setting/presentation/mappers/training_plans_import_message.dart';
 import 'package:gym_force/features/setting/presentation/screens/layouts/profile/profile_layout.dart';
+import 'package:gym_force/features/setting/presentation/screens/widgets/developer_mode_dialog.dart';
 import 'package:gym_force/features/setting/presentation/view_models/food_settings_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/kpi_settings_view_model.dart';
 import 'package:gym_force/features/setting/presentation/view_models/sleep_settings_view_model.dart';
@@ -25,6 +27,7 @@ import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/ui/pick_file.dart';
 import 'package:gym_force/shared/ui/remove_dialog.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Profile: who the user is, since when they work on themselves, the way
@@ -33,7 +36,11 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The callbacks open the settings screens and the plans; [onBack] leaves
 /// the screen. The plans can also be imported here from a ZIP file.
-class ProfileScreen extends ConsumerWidget {
+///
+/// A few quick taps on the title "Profile" ask whether to turn developer
+/// mode on, when [onDeveloperModeTurnedOn] is given; [onDeveloperOpened],
+/// given with the mode on, adds the "Developer" row.
+class ProfileScreen extends HookConsumerWidget {
   const ProfileScreen({
     super.key,
     required this.onSleepSettingsOpened,
@@ -42,6 +49,8 @@ class ProfileScreen extends ConsumerWidget {
     required this.onKpiSettingsOpened,
     required this.onPlanOpened,
     required this.onBack,
+    this.onDeveloperModeTurnedOn,
+    this.onDeveloperOpened,
   });
 
   final VoidCallback onSleepSettingsOpened;
@@ -50,6 +59,14 @@ class ProfileScreen extends ConsumerWidget {
   final VoidCallback onKpiSettingsOpened;
   final ValueChanged<TrainingPlanId> onPlanOpened;
   final VoidCallback onBack;
+  final VoidCallback? onDeveloperModeTurnedOn;
+  final VoidCallback? onDeveloperOpened;
+
+  /// How many taps on the title ask about developer mode.
+  static const _developerTaps = 5;
+
+  /// How close to the last one each of those taps must come.
+  static const _developerTapGap = Duration(milliseconds: 500);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,6 +94,28 @@ class ProfileScreen extends ConsumerWidget {
     }
 
     final importing = ref.watch(trainingPlansImportViewModelProvider);
+
+    // The quick taps on the title so far; a pause counts them anew.
+    final titleTaps = useRef(0);
+    final tapPause = useRef<Timer?>(null);
+    useEffect(
+      () =>
+          () => tapPause.value?.cancel(),
+      const [],
+    );
+
+    Future<void> tapTitle() async {
+      final turnOn = onDeveloperModeTurnedOn;
+      if (turnOn == null) return;
+      tapPause.value?.cancel();
+      titleTaps.value++;
+      if (titleTaps.value < _developerTaps) {
+        tapPause.value = Timer(_developerTapGap, () => titleTaps.value = 0);
+        return;
+      }
+      titleTaps.value = 0;
+      if (await showDeveloperModeDialog(context)) turnOn();
+    }
 
     Future<void> importPlans() async {
       final messenger = ScaffoldMessenger.of(context);
@@ -173,6 +212,8 @@ class ProfileScreen extends ConsumerWidget {
         onLanguageChosen: (choice) =>
             store(ref.read(chosenLanguageProvider.notifier).choose(choice)),
         onBack: onBack,
+        onTitleTapped: tapTitle,
+        onDeveloperOpened: onDeveloperOpened,
       ),
     );
   }

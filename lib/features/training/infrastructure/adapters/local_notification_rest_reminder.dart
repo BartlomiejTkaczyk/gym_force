@@ -38,12 +38,14 @@ final class LocalNotificationRestReminder implements RestReminder {
     ),
     // iOS gives the notification a sound only with presentSound. Shown in
     // the app, where it is never meant to come, it would be heard only.
-    iOS: const DarwinNotificationDetails(
+    // The sound is the app's bell, built into the Runner target.
+    iOS: DarwinNotificationDetails(
       presentAlert: false,
       presentBanner: false,
       presentList: false,
       presentBadge: false,
       presentSound: true,
+      sound: 'rest_end.wav',
     ),
   );
 

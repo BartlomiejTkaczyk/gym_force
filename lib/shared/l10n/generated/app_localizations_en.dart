@@ -1145,6 +1145,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'If the app does not have the phone\'s language, it is in English.';
 
   @override
+  String get settingDeveloperTitle => 'Developer mode';
+
+  @override
+  String get settingDeveloperRow => 'Developer';
+
+  @override
+  String get settingDeveloperRowValue => 'Tools for checking the app';
+
+  @override
+  String get settingDeveloperDialogTitle => 'Turn on developer mode?';
+
+  @override
+  String get settingDeveloperDialogBody =>
+      'Profile will show “Developer”: tools for checking the app. The mode turns off when the app starts again.';
+
+  @override
+  String get settingDeveloperDialogConfirm => 'Turn on';
+
+  @override
   String get trainingStartTitle => 'Strength training';
 
   @override

@@ -1152,6 +1152,25 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn die App die Sprache des Telefons nicht anbietet, wird sie auf Englisch angezeigt.';
 
   @override
+  String get settingDeveloperTitle => 'Entwicklermodus';
+
+  @override
+  String get settingDeveloperRow => 'Entwickler';
+
+  @override
+  String get settingDeveloperRowValue => 'Werkzeuge zum Prüfen der App';
+
+  @override
+  String get settingDeveloperDialogTitle => 'Entwicklermodus einschalten?';
+
+  @override
+  String get settingDeveloperDialogBody =>
+      'Im Profil erscheint „Entwickler“: Werkzeuge zum Prüfen der App. Der Modus endet beim nächsten Start der App.';
+
+  @override
+  String get settingDeveloperDialogConfirm => 'Einschalten';
+
+  @override
   String get trainingStartTitle => 'Krafttraining';
 
   @override

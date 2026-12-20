@@ -1145,6 +1145,26 @@ class AppLocalizationsPl extends AppLocalizations {
       'Gdy aplikacja nie ma języka telefonu, jest po angielsku.';
 
   @override
+  String get settingDeveloperTitle => 'Tryb deweloperski';
+
+  @override
+  String get settingDeveloperRow => 'Deweloper';
+
+  @override
+  String get settingDeveloperRowValue => 'Narzędzia do sprawdzania aplikacji';
+
+  @override
+  String get settingDeveloperDialogTitle =>
+      'Czy chcesz uruchomić tryb deweloperski?';
+
+  @override
+  String get settingDeveloperDialogBody =>
+      'W Profilu pojawi się „Deweloper”: narzędzia do sprawdzania aplikacji. Tryb wyłączy się po jej ponownym uruchomieniu.';
+
+  @override
+  String get settingDeveloperDialogConfirm => 'Uruchom';
+
+  @override
   String get trainingStartTitle => 'Trening siłowy';
 
   @override

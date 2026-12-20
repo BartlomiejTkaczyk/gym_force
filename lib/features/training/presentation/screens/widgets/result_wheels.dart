@@ -1,6 +1,7 @@
 import 'package:gym_force/features/training/presentation/formatters/session_format.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
-import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/wheel/wheel.dart';
+import 'package:gym_force/shared/ui/wheel/wheel_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The two wheels a set's result is picked on, kilograms and repetitions,
@@ -39,142 +40,31 @@ class ResultWheels extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
-    alignment: Alignment.center,
-    children: [
-      Container(
-        height: 28,
-        decoration: const BoxDecoration(
-          color: Color(0x0F292B26),
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-        ),
-      ),
-      Row(
-        children: [
-          Expanded(
-            flex: 23,
-            child: _Wheel(
-              controller: weights,
-              labels: [
-                for (final kg in weightValues)
-                  formatWeight(kg, context.l10n.localeName),
-              ],
-              unit: 'kg',
-              unitWidth: 36,
-              label: context.l10n.trainingWheelWeight(number),
-              onChanged: (index) => onWeightChanged(weightValues[index]),
-            ),
-          ),
-          Expanded(
-            flex: 20,
-            child: _Wheel(
-              controller: reps,
-              labels: [for (final count in repsValues) '$count'],
-              unit: context.l10n.trainingSessionRepsUnit,
-              unitWidth: 48,
-              label: context.l10n.trainingWheelReps(number),
-              onChanged: (index) => onRepsChanged(repsValues[index]),
-            ),
-          ),
+  Widget build(BuildContext context) => WheelRow(
+    wheels: [
+      Wheel(
+        flex: 23,
+        controller: weights,
+        values: [
+          for (final kg in weightValues)
+            formatWeight(kg, context.l10n.localeName),
         ],
+        unit: 'kg',
+        unitWidth: 36,
+        label: context.l10n.trainingWheelWeight(number),
+        onChanged: (index) => onWeightChanged(weightValues[index]),
+        pickOnTap: true,
+      ),
+      Wheel(
+        flex: 20,
+        controller: reps,
+        values: [for (final count in repsValues) '$count'],
+        unit: context.l10n.trainingSessionRepsUnit,
+        unitWidth: 48,
+        label: context.l10n.trainingWheelReps(number),
+        onChanged: (index) => onRepsChanged(repsValues[index]),
+        pickOnTap: true,
       ),
     ],
-  );
-}
-
-/// A wheel like the iOS Timer's: the values scroll past the band in the
-/// middle and the one in the band is picked.
-class _Wheel extends StatelessWidget {
-  const _Wheel({
-    required this.controller,
-    required this.labels,
-    required this.unit,
-    required this.unitWidth,
-    required this.label,
-    required this.onChanged,
-  });
-
-  final FixedExtentScrollController controller;
-  final List<String> labels;
-  final String unit;
-  final double unitWidth;
-  final String label;
-
-  /// Called with the place of the value picked.
-  final ValueChanged<int> onChanged;
-
-  static const _row = 28.0;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    child: Row(
-      children: [
-        Expanded(
-          child: SizedBox(
-            height: _row * 5,
-            child: ShaderMask(
-              // Fades the values out towards the top and bottom.
-              shaderCallback: (bounds) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x00000000),
-                  Color(0xFF000000),
-                  Color(0xFF000000),
-                  Color(0x00000000),
-                ],
-                stops: [0, 0.3, 0.7, 1],
-              ).createShader(bounds),
-              child: ListWheelScrollView.useDelegate(
-                controller: controller,
-                itemExtent: _row,
-                diameterRatio: 1.6,
-                perspective: 0.004,
-                physics: const FixedExtentScrollPhysics(),
-                onSelectedItemChanged: onChanged,
-                childDelegate: ListWheelChildBuilderDelegate(
-                  childCount: labels.length,
-                  builder: (context, index) => GestureDetector(
-                    onTap: () => controller.animateToItem(
-                      index,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOutCubic,
-                    ),
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        labels[index],
-                        style: const TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w600,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                          color: AppColors.ink,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        SizedBox(
-          width: unitWidth,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 6),
-            child: Text(
-              unit,
-              maxLines: 1,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: AppColors.inkMuted,
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
   );
 }

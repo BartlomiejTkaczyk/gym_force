@@ -39,6 +39,8 @@ class ProfileLayout extends StatelessWidget {
     required this.language,
     required this.onLanguageChosen,
     required this.onBack,
+    this.onTitleTapped,
+    this.onDeveloperOpened,
   });
 
   /// Null while the profile is being read or when there is none.
@@ -78,6 +80,13 @@ class ProfileLayout extends StatelessWidget {
   final ValueChanged<LanguageChoice> onLanguageChosen;
   final VoidCallback onBack;
 
+  /// Called on each tap on the title "Profile".
+  final VoidCallback? onTitleTapped;
+
+  /// Opens the developer's screen; without it, with developer mode off,
+  /// there is no "Developer" row.
+  final VoidCallback? onDeveloperOpened;
+
   @override
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
@@ -93,6 +102,7 @@ class ProfileLayout extends StatelessWidget {
               ScreenHeader(
                 title: context.l10n.settingProfileTitle,
                 onBack: onBack,
+                onTitleTap: onTitleTapped,
               ),
               ProfileCard(profile: profile, missing: profileMissing),
               if (profile case final profile?)
@@ -187,6 +197,22 @@ class ProfileLayout extends StatelessWidget {
                 ],
               ),
               LanguageGroup(choice: language, onChosen: onLanguageChosen),
+              if (onDeveloperOpened case final onDeveloperOpened?)
+                SettingsGroup(
+                  title: context.l10n.settingDeveloperTitle,
+                  children: [
+                    LinkRow(
+                      icon: const RowIcon(
+                        icon: Icons.code,
+                        background: AppColors.night900,
+                        foreground: Color(0xFFFFFFFF),
+                      ),
+                      label: context.l10n.settingDeveloperRow,
+                      value: context.l10n.settingDeveloperRowValue,
+                      onTap: onDeveloperOpened,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

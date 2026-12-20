@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/features/training/di/rest_chime_provider.dart';
+import 'package:gym_force/features/training/di/rest_countdown_provider.dart';
 import 'package:gym_force/features/training/di/rest_reminder_provider.dart';
 import 'package:gym_force/features/training/di/training_session_repository_provider.dart';
 import 'package:gym_force/features/training/domain/entities/session_plan.dart';
 import 'package:gym_force/features/training/domain/entities/training_session.dart';
 import 'package:gym_force/features/training/domain/enums/set_rating.dart';
 import 'package:gym_force/features/training/domain/ports/rest_chime.dart';
+import 'package:gym_force/features/training/domain/ports/rest_countdown.dart';
 import 'package:gym_force/features/training/domain/ports/rest_reminder.dart';
 import 'package:gym_force/features/training/domain/repositories/training_session_repository.dart';
 import 'package:gym_force/features/training/presentation/alarms/rest_alarm.dart';
@@ -76,6 +78,50 @@ final class _RecordingReminder implements RestReminder {
   }
 }
 
+final class _RecordingCountdown implements RestCountdown {
+  final calls = <String>[];
+  DateTime? endsAt;
+  String? exercise;
+  int? nextSet;
+  int? setCount;
+
+  /// Given once by [takeSkip].
+  DateTime? skippedAt;
+  final skipped = StreamController<void>.broadcast();
+
+  @override
+  Future<Result<void>> show({
+    required DateTime startedAt,
+    required DateTime endsAt,
+    required String exercise,
+    required int nextSet,
+    required int setCount,
+  }) async {
+    calls.add('show');
+    this.endsAt = endsAt;
+    this.exercise = exercise;
+    this.nextSet = nextSet;
+    this.setCount = setCount;
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> end() async {
+    calls.add('end');
+    return const Ok(null);
+  }
+
+  @override
+  Stream<void> get skips => skipped.stream;
+
+  @override
+  Future<Result<DateTime?>> takeSkip() async {
+    final at = skippedAt;
+    skippedAt = null;
+    return Ok(at);
+  }
+}
+
 /// Gives the training put in [sessions]; nothing else is called.
 final class _SessionRepository implements TrainingSessionRepository {
   final sessions = StreamController<TrainingSession?>.broadcast();
@@ -114,13 +160,19 @@ final class _SessionRepository implements TrainingSessionRepository {
     SetRating rating,
   ) => throw UnimplementedError();
 
+  /// The exercise, set and end of each rest end saved.
+  final restEnds = <(String, int, DateTime)>[];
+
   @override
   Future<Result<void>> saveRestEnd(
     String sessionId,
     String exerciseId,
     int index,
     DateTime endsAt,
-  ) => throw UnimplementedError();
+  ) async {
+    restEnds.add((exerciseId, index, endsAt));
+    return const Ok(null);
+  }
 
   @override
   Future<Result<Uint8List?>> readPhotoImage(String photoId) =>
@@ -160,6 +212,7 @@ TrainingSession _resting(DateTime endsAt) => TrainingSession(
 void main() {
   late _CountingChime chime;
   late _RecordingReminder reminder;
+  late _RecordingCountdown countdown;
   late _SessionRepository repository;
 
   // The rest is measured with the real clock, which stands still while
@@ -169,12 +222,14 @@ void main() {
   Future<void> pumpAlarm(WidgetTester tester) async {
     chime = _CountingChime();
     reminder = _RecordingReminder();
+    countdown = _RecordingCountdown();
     repository = _SessionRepository();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           restChimeProvider.overrideWithValue(chime),
           restReminderProvider.overrideWithValue(reminder),
+          restCountdownProvider.overrideWithValue(countdown),
           trainingSessionRepositoryProvider.overrideWithValue(repository),
           todayProvider.overrideWithValue(DateTime(2026, 12, 16)),
           languageChoiceRepositoryProvider.overrideWithValue(
@@ -309,5 +364,84 @@ void main() {
     await tester.pump();
 
     expect(reminder.names, ['Koniec przerwy', 'End of rest']);
+  });
+
+  testWidgets('counts a rest down outside the app until it runs out', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    final endsAt = DateTime.now().add(rest);
+    await show(tester, _resting(endsAt));
+
+    expect(countdown.calls, ['end', 'show']);
+    expect(countdown.endsAt, endsAt);
+    expect(countdown.exercise, 'Suwnica');
+    expect(countdown.nextSet, 2);
+    expect(countdown.setCount, 3);
+
+    await tester.pump(rest);
+    expect(countdown.calls.last, 'end');
+  });
+
+  testWidgets('moves the countdown to the new end of a rest made longer', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    await show(tester, _resting(DateTime.now().add(rest)));
+
+    final endsAt = DateTime.now().add(rest * 2);
+    await show(tester, _resting(endsAt));
+
+    expect(countdown.calls, ['end', 'show', 'show']);
+    expect(countdown.endsAt, endsAt);
+  });
+
+  testWidgets('takes the countdown away for a rest ended with "Pomiń"', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    await show(tester, _resting(DateTime.now().add(rest)));
+
+    await show(tester, _resting(DateTime.now()));
+
+    expect(countdown.calls, ['end', 'show', 'end']);
+  });
+
+  testWidgets('"Pomiń" on the countdown ends the rest', (tester) async {
+    await pumpAlarm(tester);
+    await show(tester, _resting(DateTime.now().add(rest)));
+
+    countdown
+      ..skippedAt = DateTime.now()
+      ..skipped.add(null);
+    await tester.pump();
+    await tester.pump();
+
+    expect(repository.restEnds, hasLength(1));
+    expect(repository.restEnds.single.$1, _legPress.id);
+    expect(repository.restEnds.single.$2, 0);
+  });
+
+  testWidgets('a rest skipped on the countdown with the app closed is ended, '
+      'not shown again', (tester) async {
+    await pumpAlarm(tester);
+    countdown.skippedAt = DateTime.now();
+    await show(tester, _resting(DateTime.now().add(rest)));
+    await tester.pump();
+
+    expect(repository.restEnds, hasLength(1));
+    expect(countdown.calls, isNot(contains('show')));
+  });
+
+  testWidgets('a skip of an earlier rest leaves the one going on', (
+    tester,
+  ) async {
+    await pumpAlarm(tester);
+    countdown.skippedAt = DateTime.now().subtract(const Duration(hours: 1));
+    await show(tester, _resting(DateTime.now().add(rest)));
+    await tester.pump();
+
+    expect(repository.restEnds, isEmpty);
+    expect(countdown.calls, contains('show'));
   });
 }

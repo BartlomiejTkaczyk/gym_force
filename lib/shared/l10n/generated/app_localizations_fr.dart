@@ -1153,6 +1153,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Si l’application n’existe pas dans la langue du téléphone, elle s’affiche en anglais.';
 
   @override
+  String get settingDeveloperTitle => 'Mode développeur';
+
+  @override
+  String get settingDeveloperRow => 'Développeur';
+
+  @override
+  String get settingDeveloperRowValue => 'Outils pour tester l’application';
+
+  @override
+  String get settingDeveloperDialogTitle => 'Activer le mode développeur ?';
+
+  @override
+  String get settingDeveloperDialogBody =>
+      'Dans Profil apparaîtra « Développeur » : des outils pour tester l’application. Le mode se désactivera au prochain lancement de l’application.';
+
+  @override
+  String get settingDeveloperDialogConfirm => 'Activer';
+
+  @override
   String get trainingStartTitle => 'Musculation';
 
   @override

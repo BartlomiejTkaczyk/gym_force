@@ -1693,6 +1693,30 @@
   "@settingLanguageNote": {
     "description": "Note under the language group on Profile: what \"System language\" gives for a language the app does not have."
   },
+  "settingDeveloperTitle": "Tryb deweloperski",
+  "@settingDeveloperTitle": {
+    "description": "Title of the group on Profile that holds the developer's tools; shown only with developer mode on."
+  },
+  "settingDeveloperRow": "Deweloper",
+  "@settingDeveloperRow": {
+    "description": "Row in the developer group on Profile that opens the developer's screen."
+  },
+  "settingDeveloperRowValue": "Narzędzia do sprawdzania aplikacji",
+  "@settingDeveloperRowValue": {
+    "description": "Grey text under the Developer row on Profile: what the developer's screen holds."
+  },
+  "settingDeveloperDialogTitle": "Czy chcesz uruchomić tryb deweloperski?",
+  "@settingDeveloperDialogTitle": {
+    "description": "Title of the dialog shown after quick taps on the Profile title, asking whether to turn developer mode on."
+  },
+  "settingDeveloperDialogBody": "W Profilu pojawi się „Deweloper”: narzędzia do sprawdzania aplikacji. Tryb wyłączy się po jej ponownym uruchomieniu.",
+  "@settingDeveloperDialogBody": {
+    "description": "Body of the developer mode dialog. Names the Developer row (settingDeveloperRow) and the Profile screen (settingProfileTitle) in the same words."
+  },
+  "settingDeveloperDialogConfirm": "Uruchom",
+  "@settingDeveloperDialogConfirm": {
+    "description": "Button in the developer mode dialog that turns the mode on."
+  },
   "trainingStartTitle": "Trening siłowy",
   "@trainingStartTitle": {
     "description": "On Home, in the Training area: start title."

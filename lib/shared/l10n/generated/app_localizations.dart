@@ -1815,6 +1815,42 @@ abstract class AppLocalizations {
   /// **'Gdy aplikacja nie ma języka telefonu, jest po angielsku.'**
   String get settingLanguageNote;
 
+  /// Title of the group on Profile that holds the developer's tools; shown only with developer mode on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tryb deweloperski'**
+  String get settingDeveloperTitle;
+
+  /// Row in the developer group on Profile that opens the developer's screen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Deweloper'**
+  String get settingDeveloperRow;
+
+  /// Grey text under the Developer row on Profile: what the developer's screen holds.
+  ///
+  /// In pl, this message translates to:
+  /// **'Narzędzia do sprawdzania aplikacji'**
+  String get settingDeveloperRowValue;
+
+  /// Title of the dialog shown after quick taps on the Profile title, asking whether to turn developer mode on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czy chcesz uruchomić tryb deweloperski?'**
+  String get settingDeveloperDialogTitle;
+
+  /// Body of the developer mode dialog. Names the Developer row (settingDeveloperRow) and the Profile screen (settingProfileTitle) in the same words.
+  ///
+  /// In pl, this message translates to:
+  /// **'W Profilu pojawi się „Deweloper”: narzędzia do sprawdzania aplikacji. Tryb wyłączy się po jej ponownym uruchomieniu.'**
+  String get settingDeveloperDialogBody;
+
+  /// Button in the developer mode dialog that turns the mode on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uruchom'**
+  String get settingDeveloperDialogConfirm;
+
   /// On Home, in the Training area: start title.
   ///
   /// In pl, this message translates to:

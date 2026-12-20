@@ -1147,6 +1147,25 @@ class AppLocalizationsPt extends AppLocalizations {
       'Se o app não tiver o idioma do celular, ele aparece em inglês.';
 
   @override
+  String get settingDeveloperTitle => 'Modo desenvolvedor';
+
+  @override
+  String get settingDeveloperRow => 'Desenvolvedor';
+
+  @override
+  String get settingDeveloperRowValue => 'Ferramentas para testar o app';
+
+  @override
+  String get settingDeveloperDialogTitle => 'Ativar o modo desenvolvedor?';
+
+  @override
+  String get settingDeveloperDialogBody =>
+      'Em Perfil aparecerá “Desenvolvedor”: ferramentas para testar o app. O modo será desativado quando o app for aberto de novo.';
+
+  @override
+  String get settingDeveloperDialogConfirm => 'Ativar';
+
+  @override
   String get trainingStartTitle => 'Treino de força';
 
   @override

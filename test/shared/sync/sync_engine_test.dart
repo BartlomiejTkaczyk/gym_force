@@ -165,6 +165,27 @@ void main() {
       expect(row['updated_at'], row['deleted_at']);
     });
 
+    test('a deletion leaves only the key on the server', () async {
+      await server.put('water_intakes', {
+        ...remoteWater(500, at: earlier),
+        'added_by_a_newer_app': 'x',
+      });
+      await sync();
+
+      await phone.delete(phone.waterIntakes).go();
+      await sync();
+
+      expect(
+        server.rowsOf('water_intakes').single.keys,
+        unorderedEquals([
+          'intake_date',
+          'updated_at',
+          'deleted_at',
+          'server_seq',
+        ]),
+      );
+    });
+
     test('each kind of value is sent as JSON has it', () async {
       await phone
           .into(phone.kpiSettings)
@@ -396,6 +417,21 @@ void main() {
       await sync();
 
       expect(await waterOf(phone), 500);
+    });
+
+    test('a column the app does not know keeps its value there', () async {
+      await server.put('water_intakes', {
+        ...remoteWater(500, at: earlier),
+        'added_by_a_newer_app': 'x',
+      });
+      await sync();
+
+      await setWater(phone, 700, at: now);
+      await sync();
+
+      final row = server.rowsOf('water_intakes').single;
+      expect(row['drunk_ml'], 700);
+      expect(row['added_by_a_newer_app'], 'x');
     });
 
     test('rows of a table the app does not know are passed over', () async {

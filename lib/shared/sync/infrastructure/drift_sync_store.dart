@@ -101,20 +101,23 @@ class DriftSyncStore {
   }
 
   /// What to send for [changes] of [table]: each row as it is now, or as
-  /// deleted when it is gone.
-  Future<List<RemoteRow>> readRows(
+  /// deleted when it is gone, with the key the server finds it by.
+  Future<List<KeyedRow>> readRows(
     String table,
     List<LocalChange> changes,
   ) async {
     final info = _tables[table]!;
     return [
       for (final change in changes)
-        switch (await _readRow(info, change.key)) {
+        _keyed(info, switch (await _readRow(info, change.key)) {
           final stored? => _mapper.toRemote(info, stored),
           null => _mapper.toRemoteDeleted(info, change.key, change.changedAt),
-        },
+        }),
     ];
   }
+
+  KeyedRow _keyed(TableInfo<Table, Object?> table, RemoteRow row) =>
+      (key: _mapper.remoteKeyOf(table, row), row: row);
 
   /// Takes [changes] off the queue once sent. A row changed again since it
   /// was read has a new entry, which stays.

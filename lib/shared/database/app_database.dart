@@ -107,6 +107,12 @@ class AppDatabase extends _$AppDatabase {
       if (details.wasCreated || details.hadUpgrade) {
         await createChangeTriggers();
       }
+      // The server may hold values of columns a newer schema has just
+      // added: the next exchange takes every row again, with them.
+      if (details.hadUpgrade) {
+        await update(syncStates)
+            .write(const SyncStatesCompanion(pulledSeq: Value(0)));
+      }
     },
   );
 

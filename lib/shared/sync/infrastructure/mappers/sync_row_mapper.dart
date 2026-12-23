@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:gym_force/shared/sync/domain/ports/sync_remote.dart';
 
@@ -50,6 +52,11 @@ class SyncRowMapper {
       if (row.containsKey(column.$name))
         column.$name: _toStored(column, row[column.$name]),
   };
+
+  /// The key the server finds [row] of [table] by: the values of the key
+  /// columns, as JSON has them, in a JSON list.
+  String remoteKeyOf(TableInfo<Table, Object?> table, RemoteRow row) =>
+      jsonEncode([for (final column in table.$primaryKey) row[column.$name]]);
 
   /// The primary key of a row of [table] among its [stored] values, in the
   /// order of the key columns.

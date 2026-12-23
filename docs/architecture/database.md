@@ -156,6 +156,24 @@ podnosi wersję i dodaje krok w `onUpgrade`, warunkowany numerem wersji
 Przed otwarciem bazy włączamy sprawdzanie kluczy obcych
 (`PRAGMA foreign_keys = ON`).
 
+## Synchronizacja
+
+Serwer trzyma wiersze jako JSON i nie zna tabel, więc zmiana schematu nie
+wymaga migracji w Supabase (zob. `supabase/README.md`). Przez jakiś czas
+z kontem łączą się jednak różne wersje aplikacji, dlatego schemat zmieniamy
+tak, żeby starsza i nowsza wersja się rozumiały:
+
+- Kolumny i tabele tylko dodajemy.
+- Nie zmieniamy nazwy kolumny ani tabeli i nie zmieniamy znaczenia
+  zapisanych wartości. Zamiast tego dodajemy nową kolumnę i w migracji
+  Drifta przepisujemy do niej dane.
+- Nowa kolumna ma wartość domyślną: wiersze ze starszych wersji jej nie
+  mają.
+
+Wersja, która nie zna kolumny albo tabeli, pomija je. Po aktualizacji
+schematu urządzenie przy następnej wymianie pobiera wszystkie wiersze
+jeszcze raz i uzupełnia nowe kolumny.
+
 ## Błędy
 
 Oba narzędzia są w `shared/database/drift_errors.dart`. Zamieniają wyjątek

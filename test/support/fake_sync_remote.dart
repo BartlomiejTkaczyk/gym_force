@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:gym_force/core/errors/app_error.dart';
 import 'package:gym_force/core/result/result.dart';
 import 'package:gym_force/shared/database/app_database.dart';
@@ -5,8 +7,9 @@ import 'package:gym_force/shared/database/change_tracking.dart';
 import 'package:gym_force/shared/sync/domain/ports/sync_remote.dart';
 
 /// A stand-in for the server that behaves as the migration in
-/// `supabase/migrations/` makes it: rows by primary key, each change
-/// numbered, and an older change of a row left out.
+/// `supabase/migrations/` makes it: rows by table and key, each change
+/// numbered, an older change of a row left out, a newer one merged into it,
+/// and only the key kept of a deleted row.
 ///
 /// Several devices may share one, as they share an account.
 class FakeSyncRemote implements SyncRemote {
@@ -39,7 +42,11 @@ class FakeSyncRemote implements SyncRemote {
 
   /// Stores [row] as another device would: one call of [push].
   Future<void> put(String table, RemoteRow row) async {
-    await push(table, [row]);
+    // A table the app does not know, as a newer version of it may add, is
+    // taken to have the key "id".
+    final columns = _keyColumns[table] ?? const ['id'];
+    final key = jsonEncode([for (final column in columns) row[column]]);
+    await push(table, [(key: key, row: row)]);
     pushes.removeLast();
   }
 
@@ -59,20 +66,24 @@ class FakeSyncRemote implements SyncRemote {
   }
 
   @override
-  Future<Result<void>> push(String table, List<RemoteRow> rows) async {
+  Future<Result<void>> push(String table, List<KeyedRow> rows) async {
     if (failure case final failure?) return Err(failure);
-    pushes.add((table: table, rows: rows));
+    pushes.add((table: table, rows: [for (final (:row, key: _) in rows) row]));
     final stored = _rows.putIfAbsent(table, () => {});
-    for (final row in rows) {
-      // A table the app does not know, as a newer version of it may add,
-      // is taken to have the key "id".
-      final columns = _keyColumns[table] ?? const ['id'];
-      final key = [for (final column in columns) row[column]].join('|');
+    for (final (:key, :row) in rows) {
       final current = stored[key];
       if (current != null && _changedAt(row).isBefore(_changedAt(current))) {
         continue;
       }
-      stored[key] = {...row, SyncColumns.serverSeq: ++_seq};
+      final merged = row[SyncColumns.deletedAt] != null
+          // The key has no empty values; the rest of the row goes.
+          ? {
+              for (final MapEntry(key: column, :value) in row.entries)
+                column: ?value,
+            }
+          // A column the row does not carry keeps its value.
+          : {...?current, ...row};
+      stored[key] = {...merged, SyncColumns.serverSeq: ++_seq};
     }
     return const Ok(null);
   }

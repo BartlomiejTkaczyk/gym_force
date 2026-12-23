@@ -97,4 +97,39 @@ void main() {
     expect(log.planId, 'A');
     expect(log.isExtra, isFalse);
   });
+
+  test('an upgrade makes the next exchange take every row again', () async {
+    final database = open();
+    await database
+        .into(database.syncStates)
+        .insert(
+          SyncStatesCompanion.insert(
+            accountId: 'account',
+            pulledSeq: const Value(7),
+          ),
+        );
+    await database.close();
+
+    // Opened again at the same version, it goes on from where it was.
+    final same = open();
+    expect((await same.select(same.syncStates).getSingle()).pulledSeq, 7);
+    await same.close();
+
+    final upgraded = _NextVersion(
+      NativeDatabase.opened(sqlite, closeUnderlyingOnClose: false),
+    );
+    addTearDown(upgraded.close);
+    final state = await upgraded.select(upgraded.syncStates).getSingle();
+    expect(state.pulledSeq, 0);
+    expect(state.accountId, 'account');
+  });
+}
+
+/// The app's database as the next version of the app opens it: a schema
+/// one version later, with nothing to change in the tables.
+class _NextVersion extends AppDatabase {
+  _NextVersion(QueryExecutor super.executor);
+
+  @override
+  int get schemaVersion => super.schemaVersion + 1;
 }

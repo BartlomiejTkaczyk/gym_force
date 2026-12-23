@@ -32,21 +32,30 @@ jawny z założenia: dostępu do danych pilnują reguły RLS z migracji.
 
 ## Jak to działa
 
-- Każda synchronizowana tabela ma na serwerze kopię z kluczem
-  `(user_id, klucz lokalny)`. Wiersz widzi i zapisuje tylko jego właściciel.
+Źródłem prawdy jest baza na telefonie. Serwer nie zna jej tabel: trzyma
+wiersze wszystkich tabel w jednej, `sync_rows`, a kolumny wiersza
+w obiekcie JSON (`data`).
+
+- Wiersz ma klucz `(user_id, table_name, row_key)`, gdzie `row_key` to
+  wartości klucza lokalnego jako lista JSON, np. `["2026-12-14"]`. Wiersz
+  widzi i zapisuje tylko jego właściciel.
 - O wierszu decyduje nowsza zmiana (`updated_at`). Starszą serwer pomija.
-- Usunięty wiersz zostaje na serwerze z pustymi polami i `deleted_at`.
+- Nowszą zmianę serwer łączy z wierszem, który ma. Kolumna, której wersja
+  aplikacji wysyłającej zmianę jeszcze nie zna, zachowuje wartość.
+- Usunięty wiersz zostaje na serwerze z samym kluczem i `deleted_at`.
 - Każda zmiana dostaje kolejny numer w ramach konta (`server_seq`).
   Urządzenie pobiera zmiany o numerach wyższych od ostatniego pobranego,
   jednym wywołaniem `sync_pull`.
 
 ## Nowa tabela albo kolumna
 
-1. Dodaj ją w Drifcie; nową tabelę dopisz do `syncedTables`
-   w `lib/shared/database/change_tracking.dart`.
-2. Dodaj tutaj nowy plik migracji: `alter table … add column …` albo
-   `create table …` z `select public.sync_track('…')`.
-3. W migracji Drifta wyzeruj `pulled_seq` w `sync_states`, żeby urządzenie
-   pobrało wiersze jeszcze raz, już z nowymi danymi.
+Serwer nie potrzebuje żadnej zmiany ani migracji.
 
-Zgodności obu stron pilnuje test `test/shared/sync/server_schema_test.dart`.
+1. Dodaj ją w Drifcie, z migracją. Nową tabelę dopisz do `syncedTables`
+   w `lib/shared/database/change_tracking.dart`.
+2. Trzymaj się zasad zgodności z
+   [database.md](../docs/architecture/database.md#synchronizacja).
+
+Po aktualizacji schematu urządzenie samo pobiera przy następnej wymianie
+wszystkie wiersze jeszcze raz, razem z wartościami nowych kolumn zapisanymi
+już przez nowszą wersję aplikacji.

@@ -4,6 +4,11 @@ import 'package:gym_force/core/result/result.dart';
 /// as JSON has them.
 typedef RemoteRow = Map<String, Object?>;
 
+/// A row sent to the server, with its [key]: the values of its table's key
+/// columns as a JSON list, e.g. `["2026-12-14"]`. The server does not know
+/// the tables, so it finds a row by the table's name and this key.
+typedef KeyedRow = ({String key, RemoteRow row});
+
 /// The columns every table has on the server, besides those of the row.
 abstract final class SyncColumns {
   /// When the row last changed on a device. The later change wins.
@@ -25,6 +30,7 @@ abstract interface class SyncRemote {
   Future<Result<Map<String, List<RemoteRow>>>> fetchChanges(int since);
 
   /// Stores [rows] in [table]. The server keeps its own row where that one
-  /// changed later.
-  Future<Result<void>> push(String table, List<RemoteRow> rows);
+  /// changed later, and merges a row into the one it has: a column the row
+  /// does not carry keeps its value there.
+  Future<Result<void>> push(String table, List<KeyedRow> rows);
 }

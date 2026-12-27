@@ -56,8 +56,8 @@ enum RestCountdownChannel {
       let exercise = arguments["exercise"] as? String,
       let nextSet = (arguments["nextSet"] as? NSNumber)?.intValue,
       let setCount = (arguments["setCount"] as? NSNumber)?.intValue,
-      let texts = (arguments["texts"] as? [String: String])
-        .flatMap { RestActivityAttributes.Texts($0) }
+      let textMap = arguments["texts"] as? [String: String],
+      let texts = RestActivityAttributes.Texts(textMap)
     else {
       throw RestCountdownError.badArguments
     }
@@ -114,6 +114,7 @@ enum RestCountdownChannel {
   }
 }
 
+@available(iOS 16.2, *)
 extension RestActivityAttributes.Texts {
   /// The texts sent from Dart; nil when one is missing. In an extension,
   /// so the struct keeps its memberwise initializer.

@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
@@ -64,30 +63,15 @@ class DayTabBar extends StatelessWidget {
       ),
     );
 
-    if (kIsWeb) {
-      // AnimatedSlide drives a SlideTransition in units of one tab width.
-      return FractionallySizedBox(
-        alignment: Alignment.centerLeft,
-        widthFactor: 1 / areas.length,
-        heightFactor: 1,
-        child: AnimatedSlide(
-          offset: Offset(index.toDouble(), 0),
-          duration: duration,
-          curve: curve,
-          child: pill,
-        ),
-      );
-    }
-    return AnimatedAlign(
-      alignment: Alignment(
-        areas.length > 1 ? 2 * index / (areas.length - 1) - 1 : 0,
-        0,
-      ),
-      duration: duration,
-      curve: curve,
-      child: FractionallySizedBox(
-        widthFactor: 1 / areas.length,
-        heightFactor: 1,
+    // AnimatedSlide drives a SlideTransition in units of one tab width.
+    return FractionallySizedBox(
+      alignment: Alignment.centerLeft,
+      widthFactor: 1 / areas.length,
+      heightFactor: 1,
+      child: AnimatedSlide(
+        offset: Offset(index.toDouble(), 0),
+        duration: duration,
+        curve: curve,
         child: pill,
       ),
     );

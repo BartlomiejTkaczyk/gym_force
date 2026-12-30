@@ -85,7 +85,7 @@ class PebbleStone extends HookWidget {
         ],
       ),
     );
-    return kIsWeb ? RepaintBoundary(child: stone) : stone;
+    return RepaintBoundary(child: stone);
   }
 }
 

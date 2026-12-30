@@ -5,41 +5,12 @@ import 'package:gym_force/features/training/domain/entities/week_plan.dart';
 import 'package:gym_force/features/training/domain/enums/week_training_status.dart';
 import 'package:gym_force/features/training/infrastructure/repositories/drift_week_plan_repository.dart';
 import 'package:gym_force/shared/database/app_database.dart';
-import 'package:gym_force/shared/preferences/preference_keys.dart';
-import 'package:gym_force/shared/preferences/shared_preferences_provider.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 void main() {
   late AppDatabase database;
 
   setUp(() => database = AppDatabase(NativeDatabase.memory()));
   tearDown(() => database.close());
-
-  test(
-    'web demo skips a seeded database but handles reset and upgrade',
-    () async {
-      SharedPreferencesAsyncPlatform.instance =
-          InMemorySharedPreferencesAsync.withData({});
-      final prefs = await openSharedPreferences();
-      await prepareWebDemo(database, prefs);
-      expect(await database.select(database.nights).get(), isNotEmpty);
-
-      // Keep an intentional deletion on subsequent visits.
-      await database.delete(database.nights).go();
-      await prepareWebDemo(database, prefs);
-      expect(await database.select(database.nights).get(), isEmpty);
-
-      await prefs.setInt(PreferenceKeys.demoDataVersion, 0);
-      await prepareWebDemo(database, prefs);
-      expect(await database.select(database.nights).get(), isNotEmpty);
-
-      await database.close();
-      database = AppDatabase(NativeDatabase.memory());
-      await prepareWebDemo(database, prefs);
-      expect(await database.select(database.nights).get(), isNotEmpty);
-    },
-  );
 
   /// How many rows each table of Jedzenie holds.
   Future<List<int>> foodRows() async => [

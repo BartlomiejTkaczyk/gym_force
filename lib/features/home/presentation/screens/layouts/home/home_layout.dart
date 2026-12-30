@@ -144,7 +144,7 @@ class HomeLayout extends HookWidget {
                               children: header,
                             ),
                           ),
-                          if (tiles != null) tiles,
+                          ?tiles,
                         ],
                       ),
                     ),

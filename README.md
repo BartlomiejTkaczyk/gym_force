@@ -47,6 +47,13 @@ telefonu. Po każdym pushu na `main` CI publikuje je na GitHub Pages.
 flutter run -d chrome --dart-define=DEMO=true
 ```
 
+Wydanie demo można zbudować lokalnie poleceniem
+`flutter build web --release --wasm --dart-define=DEMO=true`.
+Flutter wybiera Wasm w obsługiwanych przeglądarkach, w tym w Safari od
+wersji 26.2. Do porównania na tym samym telefonie dodaj `?wasm=0` przed
+`#` w adresie demo, aby wymusić JavaScript i CanvasKit. Przy obu próbach
+użyj tego samego dnia i obszaru po zakończeniu ładowania.
+
 ## Praca nad kodem
 
 ```sh

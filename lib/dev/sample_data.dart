@@ -2,7 +2,27 @@ import 'package:drift/drift.dart';
 import 'package:gym_force/dev/sample_photos.dart';
 import 'package:gym_force/shared/database/app_database.dart';
 import 'package:gym_force/shared/database/converters/calendar_date_converter.dart';
+import 'package:gym_force/shared/preferences/preference_keys.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+
+/// Bump this when new samples need to be added to existing demos.
+const _sampleVersion = 1;
+
+/// A browser can clear IndexedDB independently of shared preferences.
+/// Check the singleton profile before trusting the saved version.
+Future<void> prepareWebDemo(
+  AppDatabase database,
+  SharedPreferencesWithCache? preferences,
+) async {
+  const key = PreferenceKeys.demoDataVersion;
+  if (preferences?.getInt(key) == _sampleVersion &&
+      await database.select(database.userProfiles).getSingleOrNull() != null) {
+    return;
+  }
+  await database.transaction(() => writeSampleData(database));
+  await preferences?.setInt(key, _sampleVersion);
+}
 
 /// Stores sample data where nothing is stored yet; existing data stays as it
 /// is. The app has no way to enter this data yet.

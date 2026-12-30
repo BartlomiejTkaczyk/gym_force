@@ -67,7 +67,7 @@ jobs:
       # Pages serves the site under /<repository>/.
       - name: Build the demo
         run: >-
-          flutter build web --release
+          flutter build web --release --wasm
           --dart-define=DEMO=true
           --base-href /${{ github.event.repository.name }}/
 

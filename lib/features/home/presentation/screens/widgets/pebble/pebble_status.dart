@@ -1,7 +1,16 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Labels only display the last known value, including during a refresh.
+DayAreaStatus? watchStatusValue(WidgetRef ref, DayArea area, DateTime date) {
+  final status = area.statusProvider(date);
+  if (kIsWeb) return ref.watch(status.select((state) => state.value));
+  return ref.watch(status).value;
+}
 
 /// The icon of [status]. It goes with the colour of a Pebble, which never
 /// stands alone.

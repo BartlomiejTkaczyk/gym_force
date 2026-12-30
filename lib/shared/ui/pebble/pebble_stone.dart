@@ -46,7 +46,7 @@ class PebbleStone extends HookWidget {
     final icon = this.icon;
     final overhang = size * pebbleIceOverhang;
 
-    return SizedBox.square(
+    final stone = SizedBox.square(
       dimension: size,
       child: Stack(
         clipBehavior: Clip.none,
@@ -85,8 +85,15 @@ class PebbleStone extends HookWidget {
         ],
       ),
     );
+    return kIsWeb ? RepaintBoundary(child: stone) : stone;
   }
 }
+
+/// Compare time slots instead of rounding a frame interval to whole ticks.
+/// At 60 Hz the gap alternates between two and three display frames.
+@visibleForTesting
+int webPebbleFrame(Duration elapsed) =>
+    elapsed.inMicroseconds * 24 ~/ Duration.microsecondsPerSecond;
 
 /// Runs the motion of a Pebble and returns what to draw at the moment.
 ValueListenable<PebbleFrame> _usePebbleFrame(
@@ -106,6 +113,13 @@ ValueListenable<PebbleFrame> _usePebbleFrame(
     ticker = tickers.createTicker((elapsed) {
       // The count starts again whenever the ticker does.
       if (elapsed < last) last = Duration.zero;
+      // Only throttle ambient motion. Keep the entire elapsed time for
+      // the next step so that skipping a paint never slows the waves.
+      if (kIsWeb &&
+          !motion.isChanging &&
+          webPebbleFrame(elapsed) == webPebbleFrame(last)) {
+        return;
+      }
       final seconds =
           (elapsed - last).inMicroseconds / Duration.microsecondsPerSecond;
       last = elapsed;

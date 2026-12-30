@@ -95,7 +95,12 @@ Future<SupabaseClient?> _startSupabase() async {
 /// even if it fails.
 Future<void> _writeSampleData(ProviderContainer container) async {
   try {
-    await writeSampleData(container.read(appDatabaseProvider));
+    final database = container.read(appDatabaseProvider);
+    if (kIsWeb && demoBuild) {
+      await prepareWebDemo(database, container.read(sharedPreferencesProvider));
+    } else {
+      await writeSampleData(database);
+    }
   } on Object catch (error, stackTrace) {
     // The type only: the message may contain stored data.
     appLog.error(

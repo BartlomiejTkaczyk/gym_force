@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/area_header.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/area_tiles.dart';
@@ -82,6 +83,44 @@ class HomeLayout extends HookWidget {
       }
     }
 
+    // Each Area keeps its own scroll position.
+    final key = PageStorageKey(selectedArea?.id);
+    final padding = EdgeInsets.fromLTRB(20, 12, 20, bottomInset + _barRoom);
+    final header = <Widget>[
+      HomeHeader(
+        profile: profile,
+        missing: profileMissing,
+        onProfileOpened: onProfileOpened,
+      ),
+      const SizedBox(height: 16),
+      WeekStrip(
+        today: today,
+        selectedDate: selectedDate,
+        onDateSelected: onDateSelected,
+        goalsOf: goalsOf,
+      ),
+      if (selectedArea != null) ...[
+        const SizedBox(height: 24),
+        AreaHeader(
+          area: selectedArea,
+          date: selectedDate,
+          frozen: !isToday,
+          beforeStart: beforeStart,
+        ),
+        const SizedBox(height: 12),
+        if (!isToday)
+          EndedDayCard(
+            area: selectedArea,
+            date: selectedDate,
+            beforeStart: beforeStart,
+            onTodayOpened: () => onDateSelected(today),
+          ),
+      ],
+    ];
+    final tiles = isToday && selectedArea != null
+        ? AreaTiles(area: selectedArea)
+        : null;
+
     // Fills the screen even when the content is shorter, so the background
     // reaches the bottom.
     return Stack(
@@ -90,49 +129,36 @@ class HomeLayout extends HookWidget {
         const AppBackground(),
         SafeArea(
           bottom: false,
-          child: SingleChildScrollView(
-            // Each Area has its own place the screen was scrolled to, and
-            // comes back there when it is selected again.
-            key: PageStorageKey(selectedArea?.id),
-            controller: scroll,
-            padding: EdgeInsets.fromLTRB(20, 12, 20, bottomInset + _barRoom),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                HomeHeader(
-                  profile: profile,
-                  missing: profileMissing,
-                  onProfileOpened: onProfileOpened,
-                ),
-                const SizedBox(height: 16),
-                WeekStrip(
-                  today: today,
-                  selectedDate: selectedDate,
-                  onDateSelected: onDateSelected,
-                  goalsOf: goalsOf,
-                ),
-                if (selectedArea != null) ...[
-                  const SizedBox(height: 24),
-                  AreaHeader(
-                    area: selectedArea,
-                    date: selectedDate,
-                    frozen: !isToday,
-                    beforeStart: beforeStart,
-                  ),
-                  const SizedBox(height: 12),
-                  if (isToday)
-                    AreaTiles(area: selectedArea)
-                  else
-                    EndedDayCard(
-                      area: selectedArea,
-                      date: selectedDate,
-                      beforeStart: beforeStart,
-                      onTodayOpened: () => onDateSelected(today),
+          child: kIsWeb
+              ? CustomScrollView(
+                  key: key,
+                  controller: scroll,
+                  slivers: [
+                    SliverPadding(
+                      padding: padding,
+                      sliver: SliverMainAxisGroup(
+                        slivers: [
+                          SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: header,
+                            ),
+                          ),
+                          if (tiles != null) tiles,
+                        ],
+                      ),
                     ),
-                ],
-              ],
-            ),
-          ),
+                  ],
+                )
+              : SingleChildScrollView(
+                  key: key,
+                  controller: scroll,
+                  padding: padding,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [...header, ?tiles],
+                  ),
+                ),
         ),
         if (selectedArea != null)
           Positioned(

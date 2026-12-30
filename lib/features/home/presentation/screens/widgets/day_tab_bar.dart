@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
@@ -44,6 +45,54 @@ class DayTabBar extends StatelessWidget {
   /// Called with the Area of the tab that was tapped, the selected one too.
   final ValueChanged<DayArea> onAreaTapped;
 
+  Widget _selection(int index, bool reduceMotion) {
+    final duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 500);
+    const curve = Cubic(0.32, 0.72, 0, 1);
+    const pill = DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.night900,
+        borderRadius: _tabRadius,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x0D000000),
+            offset: Offset(0, 1),
+            blurRadius: 2,
+          ),
+        ],
+      ),
+    );
+
+    if (kIsWeb) {
+      // AnimatedSlide drives a SlideTransition in units of one tab width.
+      return FractionallySizedBox(
+        alignment: Alignment.centerLeft,
+        widthFactor: 1 / areas.length,
+        heightFactor: 1,
+        child: AnimatedSlide(
+          offset: Offset(index.toDouble(), 0),
+          duration: duration,
+          curve: curve,
+          child: pill,
+        ),
+      );
+    }
+    return AnimatedAlign(
+      alignment: Alignment(
+        areas.length > 1 ? 2 * index / (areas.length - 1) - 1 : 0,
+        0,
+      ),
+      duration: duration,
+      curve: curve,
+      child: FractionallySizedBox(
+        widthFactor: 1 / areas.length,
+        heightFactor: 1,
+        child: pill,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
@@ -80,39 +129,7 @@ class DayTabBar extends StatelessWidget {
                 child: Stack(
                   children: [
                     if (index >= 0)
-                      Positioned.fill(
-                        child: AnimatedAlign(
-                          // From the first tab on the left to the last one
-                          // on the right.
-                          alignment: Alignment(
-                            areas.length > 1
-                                ? 2 * index / (areas.length - 1) - 1
-                                : 0,
-                            0,
-                          ),
-                          duration: reduceMotion
-                              ? Duration.zero
-                              : const Duration(milliseconds: 500),
-                          curve: const Cubic(0.32, 0.72, 0, 1),
-                          child: FractionallySizedBox(
-                            widthFactor: 1 / areas.length,
-                            heightFactor: 1,
-                            child: const DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: AppColors.night900,
-                                borderRadius: _tabRadius,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Color(0x0D000000),
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      Positioned.fill(child: _selection(index, reduceMotion)),
                     Row(
                       children: [
                         for (final area in areas)
@@ -163,7 +180,7 @@ class _Tab extends ConsumerWidget {
     // Null while the status is not known.
     final status = beforeStart
         ? DayAreaStatus.none
-        : ref.watch(area.statusProvider(date)).value;
+        : watchStatusValue(ref, area, date);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final name = area.name(context.l10n);
 

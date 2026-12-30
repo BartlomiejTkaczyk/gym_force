@@ -34,10 +34,10 @@ void main() {
       await prepareWebDemo(database, prefs);
       expect(await database.select(database.nights).get(), isNotEmpty);
 
-      final fresh = AppDatabase(NativeDatabase.memory());
-      addTearDown(fresh.close);
-      await prepareWebDemo(fresh, prefs);
-      expect(await fresh.select(fresh.nights).get(), isNotEmpty);
+      await database.close();
+      database = AppDatabase(NativeDatabase.memory());
+      await prepareWebDemo(database, prefs);
+      expect(await database.select(database.nights).get(), isNotEmpty);
     },
   );
 

@@ -19,9 +19,9 @@ w twojej przeglądarce.
 
 Ekran główny z czterema obszarami dnia:
 
-| Sen | Jedzenie | Trening | KPI |
+| Jedzenie | Trening | Sen | KPI |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/home-sleep.png" width="200" alt="Ekran główny, obszar Sen: karta nocy z czasem snu"> | <img src="screenshots/home-food.png" width="200" alt="Ekran główny, obszar Jedzenie: suplementy i wypita woda"> | <img src="screenshots/home-training.png" width="200" alt="Ekran główny, obszar Trening: plan tygodnia z odważnikami"> | <img src="screenshots/home-kpi.png" width="200" alt="Ekran główny, obszar KPI: następne pomiary i obwody ciała"> |
+| <img src="screenshots/home-food.png" width="200" alt="Ekran główny, obszar Jedzenie: suplementy i wypita woda"> | <img src="screenshots/home-training.png" width="200" alt="Ekran główny, obszar Trening: plan tygodnia z odważnikami"> | <img src="screenshots/home-sleep.png" width="200" alt="Ekran główny, obszar Sen: karta nocy z czasem snu"> | <img src="screenshots/home-kpi.png" width="200" alt="Ekran główny, obszar KPI: następne pomiary i obwody ciała"> |
 
 Trening, pomiary i ustawienia:
 

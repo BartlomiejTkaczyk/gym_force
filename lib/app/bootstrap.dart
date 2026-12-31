@@ -4,10 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/app/day_areas.dart';
 import 'package:gym_force/app/gym_force_app.dart';
 import 'package:gym_force/dev/demo_build.dart';
+import 'package:gym_force/dev/demo_language.dart';
 import 'package:gym_force/dev/sample_data.dart';
 import 'package:gym_force/features/training/presentation/alarms/rest_alarm.dart';
 import 'package:gym_force/shared/database/app_database_provider.dart';
 import 'package:gym_force/shared/day_areas/day_areas_provider.dart';
+import 'package:gym_force/shared/l10n/di/chosen_language_provider.dart';
 import 'package:gym_force/shared/logging/app_log.dart';
 import 'package:gym_force/shared/logging/app_provider_observer.dart';
 import 'package:gym_force/shared/preferences/shared_preferences_provider.dart';
@@ -35,6 +37,12 @@ Future<void> bootstrap() async {
   // A developer's run and the demo only: any other build starts with what
   // the user stored.
   if (kDebugMode || demoBuild) await _writeSampleData(container);
+  // A link to the demo may name its language, as in `?lang=en`. It counts
+  // as a choice made in the demo, on every visit through that link.
+  final linkLanguage = demoBuild ? demoLanguageOf(Uri.base) : null;
+  if (linkLanguage != null) {
+    await container.read(chosenLanguageProvider.notifier).choose(linkLanguage);
+  }
   // Exchanges the data with the account from now on, while signed in.
   container.read(syncRunnerProvider);
 

@@ -555,5 +555,10 @@
   "trainingCountdownSet": "Série {number}",
   "trainingCountdownSetNow": "Hora da série {number}",
   "trainingCountdownTrackLabel": "Descanso antes da série {number} de {count}",
-  "trainingCountdownTrackOverLabel": "Hora da série {number} de {count}"
+  "trainingCountdownTrackOverLabel": "Hora da série {number} de {count}",
+  "demoFrameAbout": "Um app para celular que ajuda você a alcançar resultados na academia. Dia após dia, ele orienta o treino, o sono, a nutrição e as medidas do corpo.",
+  "demoFrameNote": "Esta é uma demo com dados de exemplo. Tudo o que você alterar fica só neste navegador.",
+  "demoFramePhoneTitle": "Celular",
+  "demoFrameLanguageTitle": "Idioma",
+  "demoFrameCodeLink": "Código no GitHub"
 }

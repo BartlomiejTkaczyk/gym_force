@@ -4,8 +4,13 @@ import 'dart:math' as math;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/dev/demo_phone.dart';
+import 'package:gym_force/shared/l10n/di/app_locale_provider.dart';
+import 'package:gym_force/shared/l10n/di/chosen_language_provider.dart';
+import 'package:gym_force/shared/l10n/domain/enums/language_choice.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
 import 'package:gym_force/shared/ui/open_link.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The demo on a wide screen, such as a laptop's: the app in a phone, laid
@@ -72,11 +77,18 @@ class DemoFrame extends HookWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (withAbout) ...[
-              SizedBox(
-                width: _aboutWidth,
-                child: _About(
-                  phone: phone.value,
-                  onPhoneSelected: (selected) => phone.value = selected,
+              // Smaller as a whole in a window too low for all of it.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: room.height),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: _aboutWidth,
+                    child: _About(
+                      phone: phone.value,
+                      onPhoneSelected: (selected) => phone.value = selected,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: _aboutGap),
@@ -354,8 +366,8 @@ class _Clock extends HookWidget {
   }
 }
 
-/// What the app is, that this is a demo, the choice of phones and the way
-/// to the code.
+/// What the app is, that this is a demo, the choice of phones, the choice
+/// of the language and the way to the code.
 class _About extends StatelessWidget {
   const _About({required this.phone, required this.onPhoneSelected});
 
@@ -365,8 +377,9 @@ class _About extends StatelessWidget {
   static const _repositoryUrl =
       'https://github.com/BartlomiejTkaczyk/gym_force';
 
-  // The words are read first, then the phones in their order, then the
-  // link: by position alone, the two rows of phones and the link mix.
+  // The words are read first, then the phones and the languages in their
+  // order, then the link: by position alone, the rows of choices and the
+  // link mix.
   @override
   Widget build(BuildContext context) => Semantics(
     container: true,
@@ -388,30 +401,25 @@ class _About extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'Aplikacja na telefon, która pomaga osiągać wyniki na siłowni. '
-            'Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.',
-            style: TextStyle(fontSize: 17, height: 1.45, color: AppColors.ink),
+          Text(
+            context.l10n.demoFrameAbout,
+            style: const TextStyle(
+              fontSize: 17,
+              height: 1.45,
+              color: AppColors.ink,
+            ),
           ),
           const SizedBox(height: 12),
-          const Text(
-            'To wersja demo z przykładowymi danymi. Wszystko, co zmienisz, '
-            'zostaje tylko w tej przeglądarce.',
-            style: TextStyle(
+          Text(
+            context.l10n.demoFrameNote,
+            style: const TextStyle(
               fontSize: 15,
               height: 1.45,
               color: AppColors.inkMuted,
             ),
           ),
           const SizedBox(height: 28),
-          const Text(
-            'Telefon',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.inkMuted,
-            ),
-          ),
+          _Heading(context.l10n.demoFramePhoneTitle),
           const SizedBox(height: 10),
           Semantics(
             container: true,
@@ -421,7 +429,7 @@ class _About extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final (index, option) in DemoPhone.values.indexed)
-                  _PhoneChip(
+                  _Chip(
                     label: option.label,
                     order: index,
                     selected: option == phone,
@@ -431,11 +439,22 @@ class _About extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
+          _Heading(context.l10n.demoFrameLanguageTitle),
+          const SizedBox(height: 10),
+          Semantics(
+            container: true,
+            sortKey: const OrdinalSortKey(1),
+            child: const _Languages(),
+          ),
+          const SizedBox(height: 28),
           Semantics(
             // Its own node: otherwise the whole panel would read as the link.
             container: true,
-            sortKey: const OrdinalSortKey(1),
-            child: const _Link(label: 'Kod na GitHubie', url: _repositoryUrl),
+            sortKey: const OrdinalSortKey(2),
+            child: _Link(
+              label: context.l10n.demoFrameCodeLink,
+              url: _repositoryUrl,
+            ),
           ),
         ],
       ),
@@ -443,9 +462,67 @@ class _About extends StatelessWidget {
   );
 }
 
-/// One phone in the choice; the [selected] one is dark.
-class _PhoneChip extends StatelessWidget {
-  const _PhoneChip({
+/// The name of a choice in the panel, over its chips.
+class _Heading extends StatelessWidget {
+  const _Heading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: const TextStyle(
+      fontSize: 13,
+      fontWeight: FontWeight.w600,
+      color: AppColors.inkMuted,
+    ),
+  );
+}
+
+/// The app's languages, each under its own name; the one the app is shown
+/// in is dark. A tap chooses a language as the picker on Profile does, so
+/// the two always agree.
+class _Languages extends ConsumerWidget {
+  const _Languages();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final shown = ref.watch(appLocaleProvider).languageCode;
+    final options = [
+      for (final choice in LanguageChoice.values)
+        if (choice.languageCode != null) choice,
+    ];
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final (index, option) in options.indexed)
+          _Chip(
+            label: switch (option) {
+              LanguageChoice.system => l10n.settingLanguageSystem,
+              LanguageChoice.german => l10n.settingLanguageGerman,
+              LanguageChoice.english => l10n.settingLanguageEnglish,
+              LanguageChoice.spanish => l10n.settingLanguageSpanish,
+              LanguageChoice.french => l10n.settingLanguageFrench,
+              LanguageChoice.polish => l10n.settingLanguagePolish,
+              LanguageChoice.portuguese => l10n.settingLanguagePortuguese,
+              LanguageChoice.hindi => l10n.settingLanguageHindi,
+            },
+            order: index,
+            selected: option.languageCode == shown,
+            onTap: () =>
+                ref.read(chosenLanguageProvider.notifier).choose(option),
+          ),
+      ],
+    );
+  }
+}
+
+/// One phone or language in its choice; the [selected] one is dark.
+class _Chip extends StatelessWidget {
+  const _Chip({
     required this.label,
     required this.order,
     required this.selected,

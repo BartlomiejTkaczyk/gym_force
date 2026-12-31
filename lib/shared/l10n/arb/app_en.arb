@@ -555,5 +555,10 @@
   "trainingCountdownSet": "Set {number}",
   "trainingCountdownSetNow": "Time for set {number}",
   "trainingCountdownTrackLabel": "Rest before set {number} of {count}",
-  "trainingCountdownTrackOverLabel": "Time for set {number} of {count}"
+  "trainingCountdownTrackOverLabel": "Time for set {number} of {count}",
+  "demoFrameAbout": "A phone app that helps you get results at the gym. Day by day, it guides your training, sleep, food and body measurements.",
+  "demoFrameNote": "This is a demo with sample data. Anything you change stays in this browser only.",
+  "demoFramePhoneTitle": "Phone",
+  "demoFrameLanguageTitle": "Language",
+  "demoFrameCodeLink": "Code on GitHub"
 }

@@ -1,7 +1,16 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_force/dev/demo_frame.dart';
+import 'package:gym_force/dev/demo_language.dart';
 import 'package:gym_force/dev/demo_phone.dart';
+import 'package:gym_force/shared/l10n/di/app_locale_provider.dart';
+import 'package:gym_force/shared/l10n/di/language_choice_repository_provider.dart';
+import 'package:gym_force/shared/l10n/di/phone_locales_provider.dart';
+import 'package:gym_force/shared/l10n/domain/enums/language_choice.dart';
+import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../support/memory_language_choice_repository.dart';
 
 const _app = Key('app');
 
@@ -11,18 +20,40 @@ late MediaQueryData _seen;
 /// How many times the app was created.
 var _created = 0;
 
-/// Shows an app in the frame in a window of [window].
-Future<void> _pumpIn(WidgetTester tester, Size window) async {
+/// The language the app was shown in the last time it was built.
+late String _seenLanguage;
+
+/// Shows an app in the frame in a window of [window], wired to its
+/// language as the real app is. The browser's languages are [browser].
+Future<void> _pumpIn(
+  WidgetTester tester,
+  Size window, {
+  List<Locale> browser = const [Locale('pl')],
+}) async {
   tester.view.physicalSize = window;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
   await tester.pumpWidget(
-    MaterialApp(
-      builder: (context, child) => DemoFrame(child: child!),
-      home: const _App(),
+    ProviderScope(
+      overrides: [
+        languageChoiceRepositoryProvider.overrideWithValue(
+          MemoryLanguageChoiceRepository(),
+        ),
+        phoneLocalesProvider.overrideWithValue(browser),
+      ],
+      child: Consumer(
+        builder: (context, ref, _) => MaterialApp(
+          locale: ref.watch(appLocaleProvider),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          builder: (context, child) => DemoFrame(child: child!),
+          home: const _App(),
+        ),
+      ),
     ),
   );
+  await tester.pump();
 }
 
 void main() {
@@ -93,6 +124,79 @@ void main() {
     }
   });
 
+  testWidgets('the panel offers every language under its own name and '
+      'shows the one in use', (tester) async {
+    await _pumpIn(tester, const Size(1440, 1000));
+
+    for (final name in [
+      'Deutsch',
+      'English',
+      'Español',
+      'Français',
+      'Polski',
+      'Português',
+      'हिन्दी',
+    ]) {
+      expect(find.text(name), findsOneWidget);
+    }
+    expect(find.text('Język'), findsOneWidget);
+    expect(_seenLanguage, 'pl');
+  });
+
+  testWidgets('choosing a language turns the panel and the app to it and '
+      'keeps the app as it was', (tester) async {
+    await _pumpIn(tester, const Size(1440, 1000));
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Code on GitHub'), findsOneWidget);
+    expect(find.text('Language'), findsOneWidget);
+    expect(_seenLanguage, 'en');
+    expect(_created, 1);
+  });
+
+  testWidgets("the demo starts in the browser's language, and in English "
+      'when the app does not have it', (tester) async {
+    await _pumpIn(
+      tester,
+      const Size(1440, 1000),
+      browser: const [Locale('de', 'AT')],
+    );
+    expect(find.text('Code auf GitHub'), findsOneWidget);
+    expect(_seenLanguage, 'de');
+
+    await tester.pumpWidget(const SizedBox());
+    await _pumpIn(
+      tester,
+      const Size(1440, 1000),
+      browser: const [Locale('ja'), Locale('sv')],
+    );
+    expect(find.text('Code on GitHub'), findsOneWidget);
+    expect(_seenLanguage, 'en');
+  });
+
+  testWidgets('the panel fits a window too low for it', (tester) async {
+    await _pumpIn(tester, const Size(1440, 600));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Kod na GitHubie'), findsOneWidget);
+  });
+
+  test('a link names the language of the demo with lang', () {
+    LanguageChoice? of(String address) => demoLanguageOf(Uri.parse(address));
+    const demo = 'https://example.github.io/gym_force/';
+
+    expect(of('$demo?lang=en#/'), LanguageChoice.english);
+    expect(of('$demo?lang=DE'), LanguageChoice.german);
+    expect(of('$demo?lang=pt-BR'), LanguageChoice.portuguese);
+    expect(of('$demo?wasm=0&lang=hi'), LanguageChoice.hindi);
+    // Not a language of the app, or none named: the browser's counts.
+    expect(of('$demo?lang=ja'), isNull);
+    expect(of('$demo?lang='), isNull);
+    expect(of(demo), isNull);
+  });
+
   testWidgets('a low window makes the whole phone smaller', (tester) async {
     const window = Size(1280, 720);
     await _pumpIn(tester, window);
@@ -136,6 +240,7 @@ class _AppState extends State<_App> {
   @override
   Widget build(BuildContext context) {
     _seen = MediaQuery.of(context);
+    _seenLanguage = Localizations.localeOf(context).languageCode;
     return const SizedBox.expand(key: _app);
   }
 }

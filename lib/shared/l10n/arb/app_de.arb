@@ -555,5 +555,10 @@
   "trainingCountdownSet": "Satz {number}",
   "trainingCountdownSetNow": "Zeit für Satz {number}",
   "trainingCountdownTrackLabel": "Pause vor Satz {number} von {count}",
-  "trainingCountdownTrackOverLabel": "Zeit für Satz {number} von {count}"
+  "trainingCountdownTrackOverLabel": "Zeit für Satz {number} von {count}",
+  "demoFrameAbout": "Eine App fürs Telefon, die dir hilft, im Fitnessstudio Ergebnisse zu erreichen. Tag für Tag begleitet sie Training, Schlaf, Ernährung und Körpermaße.",
+  "demoFrameNote": "Das ist eine Demo mit Beispieldaten. Alles, was du änderst, bleibt nur in diesem Browser.",
+  "demoFramePhoneTitle": "Telefon",
+  "demoFrameLanguageTitle": "Sprache",
+  "demoFrameCodeLink": "Code auf GitHub"
 }

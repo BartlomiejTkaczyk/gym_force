@@ -2253,4 +2253,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String trainingCountdownTrackOverLabel(int number, int count) {
     return 'C’est l’heure de la série $number sur $count';
   }
+
+  @override
+  String get demoFrameAbout =>
+      'Une application pour téléphone qui vous aide à obtenir des résultats à la salle de sport. Jour après jour, elle guide l’entraînement, le sommeil, la nutrition et les mensurations.';
+
+  @override
+  String get demoFrameNote =>
+      'Ceci est une démo avec des données d’exemple. Tout ce que vous modifiez reste uniquement dans ce navigateur.';
+
+  @override
+  String get demoFramePhoneTitle => 'Téléphone';
+
+  @override
+  String get demoFrameLanguageTitle => 'Langue';
+
+  @override
+  String get demoFrameCodeLink => 'Code sur GitHub';
 }

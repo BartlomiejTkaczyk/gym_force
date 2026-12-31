@@ -3464,6 +3464,36 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Czas na serię {number} z {count}'**
   String trainingCountdownTrackOverLabel(int number, int count);
+
+  /// Browser demo: what the app is, in the panel beside the phone on a wide screen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aplikacja na telefon, która pomaga osiągać wyniki na siłowni. Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.'**
+  String get demoFrameAbout;
+
+  /// Browser demo: note in the panel beside the phone that this is a demo with sample data, kept in the browser.
+  ///
+  /// In pl, this message translates to:
+  /// **'To wersja demo z przykładowymi danymi. Wszystko, co zmienisz, zostaje tylko w tej przeglądarce.'**
+  String get demoFrameNote;
+
+  /// Browser demo: heading over the choice of phones the app is shown on.
+  ///
+  /// In pl, this message translates to:
+  /// **'Telefon'**
+  String get demoFramePhoneTitle;
+
+  /// Browser demo: heading over the choice of the app's language.
+  ///
+  /// In pl, this message translates to:
+  /// **'Język'**
+  String get demoFrameLanguageTitle;
+
+  /// Browser demo: link to the source code on GitHub.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kod na GitHubie'**
+  String get demoFrameCodeLink;
 }
 
 class _AppLocalizationsDelegate

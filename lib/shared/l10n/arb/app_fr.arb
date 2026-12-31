@@ -555,5 +555,10 @@
   "trainingCountdownSet": "Série {number}",
   "trainingCountdownSetNow": "C’est l’heure de la série {number}",
   "trainingCountdownTrackLabel": "Repos avant la série {number} sur {count}",
-  "trainingCountdownTrackOverLabel": "C’est l’heure de la série {number} sur {count}"
+  "trainingCountdownTrackOverLabel": "C’est l’heure de la série {number} sur {count}",
+  "demoFrameAbout": "Une application pour téléphone qui vous aide à obtenir des résultats à la salle de sport. Jour après jour, elle guide l’entraînement, le sommeil, la nutrition et les mensurations.",
+  "demoFrameNote": "Ceci est une démo avec des données d’exemple. Tout ce que vous modifiez reste uniquement dans ce navigateur.",
+  "demoFramePhoneTitle": "Téléphone",
+  "demoFrameLanguageTitle": "Langue",
+  "demoFrameCodeLink": "Code sur GitHub"
 }

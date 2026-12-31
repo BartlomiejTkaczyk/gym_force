@@ -3341,5 +3341,25 @@
         "example": "3"
       }
     }
+  },
+  "demoFrameAbout": "Aplikacja na telefon, która pomaga osiągać wyniki na siłowni. Dzień po dniu prowadzi trening, sen, jedzenie i pomiary ciała.",
+  "@demoFrameAbout": {
+    "description": "Browser demo: what the app is, in the panel beside the phone on a wide screen."
+  },
+  "demoFrameNote": "To wersja demo z przykładowymi danymi. Wszystko, co zmienisz, zostaje tylko w tej przeglądarce.",
+  "@demoFrameNote": {
+    "description": "Browser demo: note in the panel beside the phone that this is a demo with sample data, kept in the browser."
+  },
+  "demoFramePhoneTitle": "Telefon",
+  "@demoFramePhoneTitle": {
+    "description": "Browser demo: heading over the choice of phones the app is shown on."
+  },
+  "demoFrameLanguageTitle": "Język",
+  "@demoFrameLanguageTitle": {
+    "description": "Browser demo: heading over the choice of the app's language."
+  },
+  "demoFrameCodeLink": "Kod na GitHubie",
+  "@demoFrameCodeLink": {
+    "description": "Browser demo: link to the source code on GitHub."
   }
 }

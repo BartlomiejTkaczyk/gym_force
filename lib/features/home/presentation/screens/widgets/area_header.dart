@@ -31,7 +31,7 @@ class AreaHeader extends ConsumerWidget {
     // Null while the status is not known. Only the name is shown then.
     final status = beforeStart
         ? DayAreaStatus.none
-        : ref.watch(area.statusProvider(date)).value;
+        : watchStatusValue(ref, area, date);
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/night_stars.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/real_moon.dart';
-import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_hooks.dart';
 import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts.dart';
+import 'package:gym_force/shared/ui/ambient_clock.dart';
 
 /// The sky at an hour: how much of the night card's four skies shows, and
 /// where the sun and the moon are on their way.
@@ -250,7 +250,9 @@ class _Stars extends HookWidget {
   const _Stars();
 
   @override
-  Widget build(BuildContext context) => StarField(seconds: useSkySeconds());
+  Widget build(BuildContext context) =>
+      // The stars twinkle over seconds, so the slow pace is enough.
+      StarField(seconds: useAmbientSeconds(pace: AmbientPace.slow));
 }
 
 class _SkyPainter extends CustomPainter {

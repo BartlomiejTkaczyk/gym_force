@@ -10,6 +10,7 @@ import 'package:gym_force/shared/supplements/supplement_color.dart';
 import 'package:gym_force/shared/supplements/supplement_palette.dart';
 import 'package:gym_force/shared/supplements/supplement_shape.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/ambient_clock.dart';
 import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -375,26 +376,12 @@ class _Stage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final tones = color.tones;
-    final float = useAnimationController(
-      duration: const Duration(milliseconds: 3400),
-    );
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-
-    useEffect(() {
-      if (taken || reduceMotion) {
-        float.stop();
-        float.value = 0;
-        return null;
-      }
-      var stopped = false;
-      Future.delayed(floatDelay, () {
-        if (!stopped) float.repeat();
-      }).ignore();
-      return () {
-        stopped = true;
-        float.stop();
-      };
-    }, [taken, reduceMotion]);
+    final float = useAmbientLoop(
+      period: const Duration(milliseconds: 3400),
+      delay: floatDelay,
+      running: !taken && !reduceMotion,
+    );
 
     return SizedBox(
       height: 54,
@@ -547,33 +534,24 @@ class _Spark extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final twinkle = useAnimationController(
-      duration: const Duration(milliseconds: 2600),
-    );
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-
-    useEffect(() {
-      if (reduceMotion) {
-        twinkle.value = 0.5;
-        return null;
-      }
-      var stopped = false;
-      Future.delayed(Duration(milliseconds: delay), () {
-        if (!stopped) twinkle.repeat();
-      }).ignore();
-      return () {
-        stopped = true;
-        twinkle.stop();
-      };
-    }, [reduceMotion]);
+    final twinkle = useAmbientLoop(
+      period: const Duration(milliseconds: 2600),
+      delay: Duration(milliseconds: delay),
+      running: !reduceMotion,
+    );
 
     return AnimatedBuilder(
       animation: twinkle,
-      builder: (context, child) => Opacity(
-        // 0.15 → 1 → 0.15 over one round.
-        opacity: 0.15 + 0.85 * (1 - math.cos(twinkle.value * 2 * math.pi)) / 2,
-        child: child,
-      ),
+      builder: (context, child) {
+        // Without motion it stays halfway through a round.
+        final round = reduceMotion ? 0.5 : twinkle.value;
+        return Opacity(
+          // 0.15 → 1 → 0.15 over one round.
+          opacity: 0.15 + 0.85 * (1 - math.cos(round * 2 * math.pi)) / 2,
+          child: child,
+        );
+      },
       child: CustomPaint(size: Size.square(size), painter: _StarPainter(color)),
     );
   }

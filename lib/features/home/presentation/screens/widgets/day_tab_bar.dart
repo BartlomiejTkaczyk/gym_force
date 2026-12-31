@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
@@ -44,6 +45,43 @@ class DayTabBar extends StatelessWidget {
   /// Called with the Area of the tab that was tapped, the selected one too.
   final ValueChanged<DayArea> onAreaTapped;
 
+  /// The browser draws the blur under the bar again on every frame, and
+  /// under a surface this opaque it hardly shows: there the bar is solid.
+  static const _surfaceAlpha = kIsWeb ? 1.0 : 0.95;
+
+  Widget _selection(int index, bool reduceMotion) {
+    final duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 500);
+    const curve = Cubic(0.32, 0.72, 0, 1);
+    const pill = DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.night900,
+        borderRadius: _tabRadius,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x0D000000),
+            offset: Offset(0, 1),
+            blurRadius: 2,
+          ),
+        ],
+      ),
+    );
+
+    // AnimatedSlide drives a SlideTransition in units of one tab width.
+    return FractionallySizedBox(
+      alignment: Alignment.centerLeft,
+      widthFactor: 1 / areas.length,
+      heightFactor: 1,
+      child: AnimatedSlide(
+        offset: Offset(index.toDouble(), 0),
+        duration: duration,
+        curve: curve,
+        child: pill,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
@@ -66,12 +104,10 @@ class DayTabBar extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: _radius,
-          // What scrolls under the bar shows through it only as a blur.
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: _Backdrop(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.95),
+                color: AppColors.surface.withValues(alpha: _surfaceAlpha),
                 borderRadius: _radius,
                 border: Border.all(color: AppColors.rule),
               ),
@@ -80,39 +116,7 @@ class DayTabBar extends StatelessWidget {
                 child: Stack(
                   children: [
                     if (index >= 0)
-                      Positioned.fill(
-                        child: AnimatedAlign(
-                          // From the first tab on the left to the last one
-                          // on the right.
-                          alignment: Alignment(
-                            areas.length > 1
-                                ? 2 * index / (areas.length - 1) - 1
-                                : 0,
-                            0,
-                          ),
-                          duration: reduceMotion
-                              ? Duration.zero
-                              : const Duration(milliseconds: 500),
-                          curve: const Cubic(0.32, 0.72, 0, 1),
-                          child: FractionallySizedBox(
-                            widthFactor: 1 / areas.length,
-                            heightFactor: 1,
-                            child: const DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: AppColors.night900,
-                                borderRadius: _tabRadius,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Color(0x0D000000),
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      Positioned.fill(child: _selection(index, reduceMotion)),
                     Row(
                       children: [
                         for (final area in areas)
@@ -141,6 +145,22 @@ class DayTabBar extends StatelessWidget {
 
 /// One tab: the Pebble of [area] with the icon of its status, and the name
 /// of the Area under it.
+/// What scrolls under the bar shows through it only as a blur; in the
+/// browser not at all, see [DayTabBar._surfaceAlpha].
+class _Backdrop extends StatelessWidget {
+  const _Backdrop({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => kIsWeb
+      ? child
+      : BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: child,
+        );
+}
+
 class _Tab extends ConsumerWidget {
   const _Tab({
     required this.area,
@@ -163,7 +183,7 @@ class _Tab extends ConsumerWidget {
     // Null while the status is not known.
     final status = beforeStart
         ? DayAreaStatus.none
-        : ref.watch(area.statusProvider(date)).value;
+        : watchStatusValue(ref, area, date);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final name = area.name(context.l10n);
 

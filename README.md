@@ -19,9 +19,9 @@ w twojej przeglądarce.
 
 Ekran główny z czterema obszarami dnia:
 
-| Sen | Jedzenie | Trening | KPI |
+| Jedzenie | Trening | Sen | KPI |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/home-sleep.png" width="200" alt="Ekran główny, obszar Sen: karta nocy z czasem snu"> | <img src="screenshots/home-food.png" width="200" alt="Ekran główny, obszar Jedzenie: suplementy i wypita woda"> | <img src="screenshots/home-training.png" width="200" alt="Ekran główny, obszar Trening: plan tygodnia z odważnikami"> | <img src="screenshots/home-kpi.png" width="200" alt="Ekran główny, obszar KPI: następne pomiary i obwody ciała"> |
+| <img src="screenshots/home-food.png" width="200" alt="Ekran główny, obszar Jedzenie: suplementy i wypita woda"> | <img src="screenshots/home-training.png" width="200" alt="Ekran główny, obszar Trening: plan tygodnia z odważnikami"> | <img src="screenshots/home-sleep.png" width="200" alt="Ekran główny, obszar Sen: karta nocy z czasem snu"> | <img src="screenshots/home-kpi.png" width="200" alt="Ekran główny, obszar KPI: następne pomiary i obwody ciała"> |
 
 Trening, pomiary i ustawienia:
 
@@ -46,6 +46,13 @@ telefonu. Po każdym pushu na `main` CI publikuje je na GitHub Pages.
 ```sh
 flutter run -d chrome --dart-define=DEMO=true
 ```
+
+Wydanie demo można zbudować lokalnie poleceniem
+`flutter build web --release --wasm --dart-define=DEMO=true`.
+Flutter wybiera Wasm w obsługiwanych przeglądarkach, w tym w Safari od
+wersji 26.2. Do porównania na tym samym telefonie dodaj `?wasm=0` przed
+`#` w adresie demo, aby wymusić JavaScript i CanvasKit. Przy obu próbach
+użyj tego samego dnia i obszaru po zakończeniu ładowania.
 
 ## Praca nad kodem
 

@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/features/training/presentation/tiles/week_plan_tile/kettlebell.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
 import 'package:gym_force/shared/theme/app_colors.dart';
+import 'package:gym_force/shared/ui/ambient_clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How a kettlebell shows its training.
@@ -111,9 +112,6 @@ class RackBell extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final heave = useAnimationController(
-      duration: const Duration(milliseconds: 1900),
-    );
     final land = useAnimationController(
       duration: const Duration(milliseconds: 480),
     );
@@ -121,19 +119,11 @@ class RackBell extends HookWidget {
       duration: const Duration(milliseconds: 340),
     );
     final still = MediaQuery.disableAnimationsOf(context);
-    final heaving = look == BellLook.active && !still;
+    final heave = useAmbientLoop(
+      period: const Duration(milliseconds: 1900),
+      running: look == BellLook.active && !still,
+    );
     final settle = still ? Duration.zero : _settle;
-
-    useEffect(() {
-      if (heaving) {
-        heave.repeat();
-      } else {
-        heave
-          ..stop()
-          ..value = 0;
-      }
-      return null;
-    }, [heaving]);
     useEffect(() {
       if (landed > 0 && !still) land.forward(from: 0);
       return null;

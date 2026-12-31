@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_ice.dart';
@@ -9,6 +8,7 @@ import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_motion.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_stone_painter.dart';
 import 'package:gym_force/shared/day_areas/day_area.dart';
+import 'package:gym_force/shared/ui/ambient_clock.dart';
 
 /// How long a Pebble eases into a new status.
 const _changeDuration = Duration(milliseconds: 700);
@@ -89,12 +89,6 @@ class PebbleStone extends HookWidget {
   }
 }
 
-/// Compare time slots instead of rounding a frame interval to whole ticks.
-/// At 60 Hz the gap alternates between two and three display frames.
-@visibleForTesting
-int webPebbleFrame(Duration elapsed) =>
-    elapsed.inMicroseconds * 24 ~/ Duration.microsecondsPerSecond;
-
 /// Runs the motion of a Pebble and returns what to draw at the moment.
 ValueListenable<PebbleFrame> _usePebbleFrame(
   PebbleLook look, {
@@ -103,34 +97,19 @@ ValueListenable<PebbleFrame> _usePebbleFrame(
   final still = MediaQuery.disableAnimationsOf(useContext());
   final motion = useMemoized(() => PebbleMotion(look));
   final frame = useValueNotifier(motion.step(0));
-  // The ticker reads it on every tick, so it must not be captured.
-  final isFrozen = useRef(frozen)..value = frozen;
+  // The seconds of the clock at the last step; null when the next beat is
+  // the first since the stone stood still.
+  final last = useRef<double?>(null);
 
-  final tickers = useSingleTickerProvider();
-  final ticker = useMemoized(() {
-    var last = Duration.zero;
-    late final Ticker ticker;
-    ticker = tickers.createTicker((elapsed) {
-      // The count starts again whenever the ticker does.
-      if (elapsed < last) last = Duration.zero;
-      // Only throttle ambient motion. Keep the entire elapsed time for
-      // the next step so that skipping a paint never slows the waves.
-      if (kIsWeb &&
-          !motion.isChanging &&
-          webPebbleFrame(elapsed) == webPebbleFrame(last)) {
-        return;
-      }
-      final seconds =
-          (elapsed - last).inMicroseconds / Duration.microsecondsPerSecond;
-      last = elapsed;
-      // A long gap, e.g. after the app was in the background, must not make
-      // the stone jump.
-      frame.value = motion.step(math.min(seconds, 0.1), frozen: isFrozen.value);
-      if (isFrozen.value && !motion.isChanging) ticker.stop();
-    });
-    return ticker;
-  }, [tickers]);
-  useEffect(() => ticker.dispose, [ticker]);
+  late final AmbientBeat beat;
+  beat = useAmbientBeat((now) {
+    final seconds = now - (last.value ?? now);
+    last.value = now;
+    // A long gap, e.g. after the app was in the background, must not make
+    // the stone jump.
+    frame.value = motion.step(math.min(seconds, 0.1), frozen: frozen);
+    if (frozen && !motion.isChanging) beat.stop();
+  });
 
   useEffect(() {
     motion.moveTo(
@@ -143,8 +122,11 @@ ValueListenable<PebbleFrame> _usePebbleFrame(
 
     // A frozen Pebble only finishes a change of status.
     final moves = !still && (!frozen || motion.isChanging);
-    if (moves && !ticker.isActive) ticker.start();
-    if (!moves && ticker.isActive) ticker.stop();
+    if (moves && !beat.isActive) {
+      last.value = null;
+      beat.start();
+    }
+    if (!moves) beat.stop();
     return null;
   }, [look, frozen, still]);
 

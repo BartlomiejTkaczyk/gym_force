@@ -8,6 +8,7 @@ import 'package:gym_force/features/sleep/presentation/tiles/night_tile/sky_parts
 import 'package:gym_force/shared/ui/formatters/duration_format.dart';
 import 'package:gym_force/shared/ui/formatters/time_format.dart';
 import 'package:gym_force/shared/l10n/l10n.dart';
+import 'package:gym_force/shared/ui/ambient_clock.dart';
 import 'package:gym_force/shared/ui/formatters/emphasized_spans.dart';
 
 /// The night from falling asleep to waking up: how long it is, large, and
@@ -481,17 +482,13 @@ class _Dot extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final breath = useAnimationController(duration: const Duration(seconds: 1));
     final still = MediaQuery.disableAnimationsOf(context);
     final pending = look == _DotLook.pending && !still;
-    useEffect(() {
-      if (pending) {
-        breath.repeat(reverse: true);
-      } else {
-        breath.value = 0;
-      }
-      return null;
-    }, [pending]);
+    // A second out and a second back.
+    final breath = useAmbientLoop(
+      period: const Duration(seconds: 2),
+      running: pending,
+    );
 
     return Stack(
       alignment: Alignment.center,
@@ -501,7 +498,9 @@ class _Dot extends HookWidget {
           AnimatedBuilder(
             animation: breath,
             builder: (context, _) {
-              final out = Curves.easeInOut.transform(breath.value);
+              final out = Curves.easeInOut.transform(
+                1 - (2 * breath.value - 1).abs(),
+              );
               return Container(
                 width: 12,
                 height: 12,

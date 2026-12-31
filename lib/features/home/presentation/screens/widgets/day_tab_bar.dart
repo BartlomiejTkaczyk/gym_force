@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_force/features/home/presentation/screens/widgets/pebble/pebble.dart';
 import 'package:gym_force/shared/ui/pebble/pebble_look.dart';
@@ -43,6 +44,10 @@ class DayTabBar extends StatelessWidget {
 
   /// Called with the Area of the tab that was tapped, the selected one too.
   final ValueChanged<DayArea> onAreaTapped;
+
+  /// The browser draws the blur under the bar again on every frame, and
+  /// under a surface this opaque it hardly shows: there the bar is solid.
+  static const _surfaceAlpha = kIsWeb ? 1.0 : 0.95;
 
   Widget _selection(int index, bool reduceMotion) {
     final duration = reduceMotion
@@ -99,12 +104,10 @@ class DayTabBar extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: _radius,
-          // What scrolls under the bar shows through it only as a blur.
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: _Backdrop(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.95),
+                color: AppColors.surface.withValues(alpha: _surfaceAlpha),
                 borderRadius: _radius,
                 border: Border.all(color: AppColors.rule),
               ),
@@ -142,6 +145,22 @@ class DayTabBar extends StatelessWidget {
 
 /// One tab: the Pebble of [area] with the icon of its status, and the name
 /// of the Area under it.
+/// What scrolls under the bar shows through it only as a blur; in the
+/// browser not at all, see [DayTabBar._surfaceAlpha].
+class _Backdrop extends StatelessWidget {
+  const _Backdrop({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => kIsWeb
+      ? child
+      : BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: child,
+        );
+}
+
 class _Tab extends ConsumerWidget {
   const _Tab({
     required this.area,

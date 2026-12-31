@@ -60,9 +60,24 @@ class NightCard extends StatelessWidget {
 
   static const _radius = BorderRadius.all(Radius.circular(28));
 
+  /// The sky follows the clock in steps of this many seconds. In a second
+  /// the sun and the moon move too little to see, yet each new place would
+  /// set them gliding again, so a card that counts the seconds would never
+  /// rest.
+  static const _skyStepSeconds = 30;
+
   @override
   Widget build(BuildContext context) {
-    final light = SkyLight.at(now);
+    final light = SkyLight.at(
+      DateTime(
+        now.year,
+        now.month,
+        now.day,
+        now.hour,
+        now.minute,
+        now.second - now.second % _skyStepSeconds,
+      ),
+    );
     return TweenAnimationBuilder(
       tween: SkyInkTween(end: SkyInk.of(light)),
       duration: const Duration(milliseconds: 500),
